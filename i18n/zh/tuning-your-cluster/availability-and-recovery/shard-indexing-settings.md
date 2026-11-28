@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 设置
-parent: 分片索引背压
-nav_order: 50
-grand_parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/shard-indexing-settings/
 ---
 
 # 设置

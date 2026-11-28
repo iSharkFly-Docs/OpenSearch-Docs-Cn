@@ -1,10 +1,6 @@
 ---
-layout: default
 title: 告警和发现结果 API
-parent: API 工具
-nav_order: 50
 ---
-
 
 # 告警和发现结果 API
 

@@ -1,22 +1,18 @@
 ---
-layout: default
 title: 安装 OpenSearch Benchmark
-nav_order: 5
-parent: 用户指南
-redirect_from: /benchmark/installing-benchmark/
 ---
 
 # 安装 OpenSearch Benchmark
 
 你可以直接在运行 Linux 或 macOS 的主机上安装 OpenSearch Benchmark，也可以在任何兼容主机上的 Docker 容器中运行 OpenSearch Benchmark。本页提供 OpenSearch Benchmark 主机的一般注意事项以及安装 OpenSearch Benchmark 的说明。
 
-
 ## 选择适当的硬件
 
-OpenSearch Benchmark 可用于配置用于测试的 OpenSearch 节点。如果你打算使用 OpenSearch Benchmark 在你的环境中配置节点，请直接在集群中的每个主机上安装 OpenSearch Benchmark。此外，你必须为 OpenSearch 配置集群中的每个主机。请参阅[安装 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/) 以获取有关重要主机设置的指导。
+OpenSearch Benchmark 可用于配置用于测试的 OpenSearch 节点。如果你打算使用 OpenSearch Benchmark 在你的环境中配置节点，请直接在集群中的每个主机上安装 OpenSearch Benchmark。此外，你必须为 OpenSearch 配置集群中的每个主机。请参阅[安装 OpenSearch](/install-and-configure/install-opensearch/) 以获取有关重要主机设置的指导。
 
+::: warning IMPORTANT
 请记住，当你在 Docker 容器中运行 OpenSearch Benchmark 时，OpenSearch Benchmark 无法用于配置 OpenSearch 节点。如果你想使用 OpenSearch Benchmark 配置节点，或者想使用 OpenSearch Benchmark 守护进程分发基准测试工作负载，则必须使用 Python 和 pip 直接在每个主机上安装 OpenSearch Benchmark。
-{: .important}
+:::
 
 选择主机时，你还应该考虑要运行哪些工作负载。要查看默认基准测试工作负载列表，请访问 GitHub 上的 [opensearch-benchmark-workloads](https://github.com/opensearch-project/opensearch-benchmark-workloads) 仓库。作为一般规则，确保 OpenSearch Benchmark 主机有足够的可用存储空间来存储压缩数据和完全解压缩的数据语料库（在安装 OpenSearch Benchmark 后）。
 
@@ -37,13 +33,15 @@ OpenSearch Benchmark 可用于配置用于测试的 OpenSearch 节点。如果�
 | pmc | 574,199 | 5.5 GB | 21.7 GB |
 | so | 36,062,278 | 8.9 GB | 33.1 GB |
 
+::: tip TIP
 你的 OpenSearch Benchmark 主机应使用固态驱动器（SSD）进行存储，因为它们执行读写操作比传统的旋转磁盘硬盘快得多。旋转磁盘硬盘可能会引入性能瓶颈，这可能使基准测试结果不可靠和不一致。
-{: .tip}
+:::
 
 ## 在 Linux 和 macOS 上安装
 
+::: warning IMPORTANT
 如果你想在 Docker 容器中运行 OpenSearch Benchmark，请参阅[使用 Docker 安装](#使用-docker-安装)。OpenSearch Benchmark Docker 镜像包含所有必需的软件，因此不需要额外的步骤。
-{: .important}
+:::
 
 要直接在 UNIX 主机（如 Linux 或 macOS）上安装 OpenSearch Benchmark，请确保已安装 **Python 3.8 或更高版本**。
 
@@ -53,29 +51,27 @@ OpenSearch Benchmark 可用于配置用于测试的 OpenSearch 节点。如果�
 
 在开始安装 OpenSearch Benchmark 之前，请检查以下软件依赖项。
 
+::: tip TIP
 使用 [pyenv](https://github.com/pyenv/pyenv) 管理主机上的多个 Python 版本。如果你的"系统"Python 版本早于 3.8，这特别有用。
-{: .tip}
+:::
 
 - 检查是否安装了 Python 3.8 或更高版本：
 
   ```bash
   python3 --version
   ```
-  {% include copy.html %}
 
 - 检查 `pip` 是否已安装并正常工作：
 
   ```bash
   pip --version
   ```
-  {% include copy.html %}
 
 - _可选_：使用以下命令检查已安装的 `git` 版本是否为 **Git 1.9 或更高版本**。`git` 不是 OpenSearch Benchmark 安装所必需的，但在你想要执行测试时从仓库获取基准测试工作负载资源时是必需的。有关安装 Git 的帮助，请参阅官方 Git [文档](https://git-scm.com/doc)。
 
   ```bash
   git --version
   ```
-  {% include copy.html %}
 
 ### 完成安装
 
@@ -84,22 +80,18 @@ OpenSearch Benchmark 可用于配置用于测试的 OpenSearch 节点。如果�
 ```bash
 pip install opensearch-benchmark
 ```
-{% include copy.html %}
 
 安装完成后，你可以使用以下命令显示帮助信息：
 
 ```bash
 opensearch-benchmark -h
 ```
-{% include copy.html %}
 
-
-现在 OpenSearch Benchmark 已安装在你的主机上，你可以了解[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+现在 OpenSearch Benchmark 已安装在你的主机上，你可以了解[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 
 ## 使用 Docker 安装
 
 你可以在 [Docker Hub](https://hub.docker.com/r/opensearchproject/opensearch-benchmark) 或 [Amazon ECR Public Gallery](https://gallery.ecr.aws/opensearchproject/opensearch-benchmark) 上找到 OpenSearch Benchmark 的官方 Docker 镜像。
-
 
 ### Docker 限制
 
@@ -115,14 +107,12 @@ opensearch-benchmark -h
 ```bash
 docker pull opensearchproject/opensearch-benchmark:latest
 ```
-{% include copy.html %}
 
 要从 Amazon Elastic Container Registry（Amazon ECR）拉取镜像：
 
 ```bash
 docker pull public.ecr.aws/opensearchproject/opensearch-benchmark:latest
 ```
-{% include copy.html %}
 
 ### 使用 Docker 运行 OpenSearch Benchmark
 
@@ -133,8 +123,6 @@ docker pull public.ecr.aws/opensearchproject/opensearch-benchmark:latest
 ```bash
 docker run opensearchproject/opensearch-benchmark -h
 ```
-{% include copy.html %}
-
 
 ### 在 Docker 容器中建立卷持久性
 
@@ -147,14 +135,14 @@ docker run opensearchproject/opensearch-benchmark -h
 ```bash
 docker run -v $HOME/benchmarks:/opensearch-benchmark/.benchmark opensearchproject/opensearch-benchmark execute-test --target-hosts https://198.51.100.25:9200 --pipeline benchmark-only --workload geonames --client-options basic_auth_user:admin,basic_auth_password:admin,verify_certs:false --test-mode
 ```
-{% include copy.html %}
 
-请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/) 以了解有关 `/opensearch-benchmark/.benchmark` 中文件和子目录的更多信息。
+请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark) 以了解有关 `/opensearch-benchmark/.benchmark` 中文件和子目录的更多信息。
 
 ## 通过测试配置 OpenSearch 集群
 
+::: info NOTE
 OpenSearch Benchmark 兼容 JDK 版本 17、16、15、14、13、12、11 和 8。
-{: .note}
+:::
 
 如果你使用 PyPi 安装了 OpenSearch，你还可以通过在 `execute-test` 命令中指定 `distribution-version` 来配置新的 OpenSearch 集群。
 
@@ -195,7 +183,7 @@ OpenSearch Benchmark 兼容 JDK 版本 17、16、15、14、13、12、11 和 8。
 │   └── benchmark.log
 ```
 
-* `benchmark.ini`：包含测试的任何可调整配置。有关如何配置 OpenSearch Benchmark 的信息，请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+* `benchmark.ini`：包含测试的任何可调整配置。有关如何配置 OpenSearch Benchmark 的信息，请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 * `data`：包含与 OpenSearch Benchmark [官方工作负载](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/geonames)相关的所有数据语料库和文档。
 * `distributions`：包含从 [OpenSearch.org](http://opensearch.org/) 下载的所有 OpenSearch 发行版，用于配置集群。
 * `test_executions`：包含 OpenSearch Benchmark 之前运行的所有测试 `execution_id`。
@@ -203,8 +191,7 @@ OpenSearch Benchmark 兼容 JDK 版本 17、16、15、14、13、12、11 和 8。
 * `logging.json`：包含与 OpenSearch Benchmark 中如何执行日志记录相关的所有配置选项。
 * `logs`：包含 OpenSearch Benchmark 运行的所有日志。当你在运行期间遇到错误时，这会很有帮助。
 
-
 ## 后续步骤
 
-- [配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)
-- [创建自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)
+- [配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)
+- [创建自定义工作负载](/benchmark/user-guide/creating-osb-workloads)

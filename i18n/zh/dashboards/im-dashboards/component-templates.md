@@ -1,27 +1,23 @@
 ---
-layout: default
 title: 组件模板
-parent: 索引管理
-nav_order: 50
 ---
 
 # 组件模板
-引入于 2.7 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.7 版本" />
 
 组件模板允许你创建一个匹配多个索引的单一索引模式。此模式可以包含通配符或正则表达式，使你能够同时对多个索引应用相同的设置或映射。
 
-将它们与[索引模板]({{site.url}}{{site.baseurl}}/im-plugin/index-templates/)一起使用可以提供管理大量数据的强大工具。你可以创建一个索引模板来定义索引的基本结构和设置，然后使用组件模板将设置应用于匹配特定模式或一组条件的所有索引。
+将它们与[索引模板](/im-plugin/index-templates)一起使用可以提供管理大量数据的强大工具。你可以创建一个索引模板来定义索引的基本结构和设置，然后使用组件模板将设置应用于匹配特定模式或一组条件的所有索引。
 
 你可以使用索引管理 UI 创建组件模板。该 UI 最大限度地提高了常见索引和数据流管理操作的易用性，例如创建、读取、更新、删除 (CRUD) 和映射索引；CRUD 和映射别名；重新索引；以及打开/关闭、收缩和拆分索引，同时还包括操作监控和审计记录日志。
 
 下面的 GIF 演示了创建组件模板的过程。
 
-![组件模板演示]({{site.url}}{{site.baseurl}}/images/admin-ui-index/component.gif)
+![组件模板演示](/images/admin-ui-index/component.gif)
 
 ## 前提条件
 
-本教程面向[管理 OpenSearch 集群]({{site.url}}{{site.baseurl}}/tuning-your-cluster/cluster/)且熟悉 [OpenSearch Dashboards 中索引管理]({{site.url}}{{site.baseurl}}/dashboards/im-dashboards/index/)的管理员用户。
+本教程面向[管理 OpenSearch 集群](/tuning-your-cluster/)且熟悉 [OpenSearch Dashboards 中索引管理](/dashboards/im-dashboards/)的管理员用户。
 
 ## 关键术语
 
@@ -41,13 +37,14 @@ nav_order: 50
 1. 选择 **创建**，然后定义组件模板设置。
 1. 要配置别名、设置和映射，请切换 **使用配置**，如下图所示。
 
-    ![组件模板使用配置]({{site.url}}{{site.baseurl}}/images/admin-ui-index/component_use_config.png)
+    ![组件模板使用配置](/images/admin-ui-index/component_use_config.png)
 
 1. 在别名、设置和映射字段中输入详细信息。
 1. 选择 **创建组件模板**。
 
+::: info NOTE
 创建组件模板时，这些模板仅适用于你创建的新索引模板，而不适用于现有索引模板。
-{: .note }
+:::
 
 ## 将组件模板与索引模板关联
 
@@ -58,7 +55,7 @@ nav_order: 50
 1. 选择 **组件模板** 作为定义模板的方法。
 1. 在 **组件模板** 窗格中，选择 **关联组件模板**，如下图所示。
 
-    ![组件模板关联配置]({{site.url}}{{site.baseurl}}/images/admin-ui-index/associate_component.png)
+    ![组件模板关联配置](/images/admin-ui-index/associate_component.png)
 
 1. 在 **关联组件模板** 弹出窗口中，选择要与索引模板关联的组件模板。
 1. 选择 **关联**。

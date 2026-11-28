@@ -1,9 +1,5 @@
 ---
-layout: default
 title: stdout sink
-parent: Sinks
-grand_parent: 管道
-nav_order: 45
 ---
 
 # stdout sink

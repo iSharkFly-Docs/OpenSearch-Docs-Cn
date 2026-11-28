@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 日志分析
-parent: 常见用例
-nav_order: 30
 ---
 
 # 日志分析
@@ -11,7 +8,7 @@ Data Prepper 是一个可扩展、可配置且可伸缩的解决方案，用于�
 
 以下图片显示了使用 Fluent Bit、Data Prepper 和 OpenSearch 进行日志分析所使用的所有组件。
 
-![Log analytics component]({{site.url}}{{site.baseurl}}/images/data-prepper/log-analytics/log-analytics-components.jpg)
+![Log analytics component](/images/data-prepper/log-analytics/log-analytics-components.jpg)
 
 在应用程序环境中，运行 Fluent Bit。Fluent Bit 可以通过 Kubernetes、Docker 或 Amazon Elastic Container Service (Amazon ECS) 进行容器化。你也可以在 Amazon Elastic Compute Cloud (Amazon EC2) 上将 Fluent Bit 作为代理运行。配置 [Fluent Bit http output 插件](https://docs.fluentbit.io/manual/pipeline/outputs/http)以将日志数据导出到 Data Prepper。然后将 Data Prepper 部署为中间组件，并配置它将丰富的日志数据发送到你的 OpenSearch 集群。从那里，使用 OpenSearch Dashboards 进行更深入的可视化和分析。
 
@@ -19,7 +16,7 @@ Data Prepper 是一个可扩展、可配置且可伸缩的解决方案，用于�
 
 Data Prepper 中的日志分析管道是高度可定制的。以下图片显示了一个简单的管道。
 
-![Log analytics component]({{site.url}}{{site.baseurl}}/images/data-prepper/log-analytics/log-ingestion-pipeline.jpg)
+![Log analytics component](/images/data-prepper/log-analytics/log-ingestion-pipeline.jpg)
 
 ### HTTP source
 

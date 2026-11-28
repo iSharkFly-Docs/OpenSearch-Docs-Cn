@@ -1,9 +1,5 @@
 ---
-layout: default
 title: pipeline 
-parent: Sinks
-grand_parent: 管道
-nav_order: 55
 ---
 
 # pipeline

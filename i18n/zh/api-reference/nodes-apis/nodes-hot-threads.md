@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点热线程
-parent: 节点 API
-nav_order: 30
 ---
 
 # 节点热线程
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点热线程端点提供有关所选集群节点的繁忙 JVM 线程的信息。它提供了每个节点活动的独特视图。
 
@@ -16,7 +12,6 @@ nav_order: 30
 ```json
 GET /_nodes/hot_threads
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -31,7 +26,7 @@ GET /_nodes/<nodeId>/hot_threads
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-nodeId | 字符串 | 用于过滤结果的节点 ID 的逗号分隔列表。支持[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#节点过滤器)。默认为 `_all`。
+nodeId | 字符串 | 用于过滤结果的节点 ID 的逗号分隔列表。支持[节点过滤器](/api-reference/nodes-apis/#节点过滤器)。默认为 `_all`。
 
 ## 查询参数
 
@@ -51,7 +46,6 @@ timeout | 时间 | 设置节点响应的时间限制。默认值为 `30s`。
 ```json
 GET /_nodes/hot_threads
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

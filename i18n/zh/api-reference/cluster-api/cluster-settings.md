@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 集群设置
-nav_order: 50
-parent: 集群 API
-redirect_from:
-  - /api-reference/cluster-settings/
-  - /opensearch/rest-api/cluster-settings/
 ---
 
 # 集群设置
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 集群设置操作允许你检查集群的当前设置、查看默认设置和更改设置。当你使用 API 更新设置时，OpenSearch 会将其应用于集群中的所有节点。
 
@@ -32,13 +25,11 @@ include_defaults（仅 GET） | 布尔值 | 是否将默认设置作为响应的
 cluster_manager_timeout | 时间单位 | 等待集群管理器节点响应的时间量。默认为 `30 秒`。
 timeout（仅 PUT） | 时间单位 | 等待集群响应的时间量。默认为 `30 秒`。
 
-
 #### 示例请求
 
 ```json
 GET _cluster/settings?include_defaults=true
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -55,10 +46,11 @@ PUT _cluster/settings
 
 GET 操作没有请求正文选项。所有集群设置字段参数都是可选的。
 
+::: info NOTE
 并非所有集群设置都可以使用集群设置 API 更新。当尝试通过 API 配置这些设置时，你将收到错误消息 `"setting [cluster.some.setting], not dynamically updateable"`。
-{: .note }
+:::
 
-有关所有集群设置的列表，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+有关所有集群设置的列表，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 #### 示例请求
 
@@ -72,9 +64,8 @@ PUT _cluster/settings
    }
 }
 ```
-{% include copy-curl.html %}
 
-有关临时设置、持久设置和优先级的更多信息，请参阅 [OpenSearch 配置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/)。
+有关临时设置、持久设置和优先级的更多信息，请参阅 [OpenSearch 配置](/install-and-configure/configuring-opensearch/)。
 
 #### 示例响应
 

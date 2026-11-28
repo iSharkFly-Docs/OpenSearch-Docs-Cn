@@ -1,24 +1,14 @@
 ---
-layout: default
 title: ISM 错误预防
-nav_order: 90
-has_children: true
-has_toc: false
-redirect_from:
-  - /im-plugin/ism/error-prevention/
-  - /im-plugin/ism/error-prevention/index/
 ---
 
 # ISM 错误预防
 
-错误预防在执行索引状态管理 (ISM) 操作之前验证它们，以防止操作失败。它还在 [Index Explain API]({{site.url}}{{site.baseurl}}/im-plugin/ism/api/#explain-index) 的响应中输出来自操作验证结果的附加信息。每个操作的验证规则和故障排除都在以下部分列出。
+错误预防在执行索引状态管理 (ISM) 操作之前验证它们，以防止操作失败。它还在 [Index Explain API](/im-plugin/ism/api#explain-index) 的响应中输出来自操作验证结果的附加信息。每个操作的验证规则和故障排除都在以下部分列出。
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -26,11 +16,11 @@ redirect_from:
 
 在以下任何条件下，ISM 不会对索引执行 `rollover` 操作：
 
-- [索引不是写入索引]({{site.url}}{{site.baseurl}}/im-plugin/ism/error-prevention/resolutions/#the-index-is-not-the-write-index)。
-- [索引没有别名]({{site.url}}{{site.baseurl}}/im-plugin/ism/error-prevention/resolutions/#the-index-does-not-have-an-alias)。
-- [滚动策略没有包含 rollover_alias 索引设置]({{site.url}}{{site.baseurl}}/im-plugin/ism/error-prevention/resolutions/#the-rollover-policy-misses-rollover_alias-index-setting)。
-- [发生了跳过滚动操作]({{site.url}}{{site.baseurl}}/im-plugin/ism/error-prevention/resolutions/#skipping-rollover-action-is-true)。
-- [索引已经使用该别名成功滚动]({{site.url}}{{site.baseurl}}/im-plugin/ism/error-prevention/resolutions/#this-index-has-already-been-rolled-over-successfully)。
+- [索引不是写入索引](/im-plugin/ism/error-prevention/resolutions#the-index-is-not-the-write-index)。
+- [索引没有别名](/im-plugin/ism/error-prevention/resolutions#the-index-does-not-have-an-alias)。
+- [滚动策略没有包含 rollover_alias 索引设置](/im-plugin/ism/error-prevention/resolutions#the-rollover-policy-misses-rollover_alias-index-setting)。
+- [发生了跳过滚动操作](/im-plugin/ism/error-prevention/resolutions#skipping-rollover-action-is-true)。
+- [索引已经使用该别名成功滚动](/im-plugin/ism/error-prevention/resolutions#this-index-has-already-been-rolled-over-successfully)。
 
 ## delete 
 
@@ -68,7 +58,6 @@ redirect_from:
 ## read_write 
 
 如果索引被阻止，ISM 不会对索引执行 `read_write` 操作。
-
 
 ## close
 

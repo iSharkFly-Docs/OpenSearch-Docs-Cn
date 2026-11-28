@@ -1,32 +1,18 @@
 ---
-layout: default
 title: 告警 API
-parent: 告警
-nav_order: 15
-redirect_from:
-  - /monitoring-plugins/alerting/api/
 ---
 
 # 告警 API
 
-使用告警 API 可以通过编程方式创建、更新和管理监控器与告警。有关专门支持复合监控器的 API，请参阅[使用 API 管理复合监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/composite-monitors/#managing-composite-monitors-with-the-api)。
+使用告警 API 可以通过编程方式创建、更新和管理监控器与告警。有关专门支持复合监控器的 API，请参阅[使用 API 管理复合监控器](/observing-your-data/alerting/composite-monitors#managing-composite-monitors-with-the-api)。
 
 ---
-
-<details markdown="block">
-  <summary>
-    目录
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
 
 ---
 
 ## 创建查询级监控器
 
-查询级监控器运行查询并检查结果是否应触发告警。查询级监控器一次只能触发一个告警。有关查询级监控器和桶级监控器的更多信息，请参阅[创建监控器]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/)。
+查询级监控器运行查询并检查结果是否应触发告警。查询级监控器一次只能触发一个告警。有关查询级监控器和桶级监控器的更多信息，请参阅[创建监控器](/observing-your-data/alerting/monitors)。
 
 #### 示例请求
 
@@ -54,8 +40,8 @@ POST _plugins/_alerting/monitors
             "filter": {
               "range": {
                 "@timestamp": {
-                  "gte": {% raw %}"{{period_end}}||-1h"{% endraw %},
-                  "lte": {% raw %}"{{period_end}}"{% endraw %},
+                  "gte": "{{period_end}}||-1h",
+                  "lte": "{{period_end}}",
                   "format": "epoch_millis"
                 }
               }
@@ -98,7 +84,7 @@ POST _plugins/_alerting/monitors
 ```json
 {
   "message_template": {
-    {% raw %}"source": "{ \"text\": \"Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue. - Trigger: {{ctx.trigger.name}} - Severity: {{ctx.trigger.severity}} - Period start: {{ctx.periodStart}} - Period end: {{ctx.periodEnd}}\" }"{% endraw %}
+    "source": "{ \"text\": \"Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue. - Trigger: {{ctx.trigger.name}} - Severity: {{ctx.trigger.severity}} - Period start: {{ctx.periodStart}} - Period end: {{ctx.periodEnd}}\" }"
   }
 }
 ```
@@ -173,7 +159,7 @@ POST _plugins/_alerting/monitors
 }
 ```
 
-要了解有关使用后端角色限制访问的更多信息，请参阅[（高级）通过后端角色限制访问]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/security/#advanced-limit-access-by-backend-role)。
+要了解有关使用后端角色限制访问的更多信息，请参阅[（高级）通过后端角色限制访问](/observing-your-data/alerting/security#advanced-limit-access-by-backend-role)。
 
 #### 示例响应
 
@@ -207,8 +193,8 @@ POST _plugins/_alerting/monitors
               "filter": [{
                 "range": {
                   "@timestamp": {
-                    "from": {% raw %}"{{period_end}}||-1h"{% endraw %},
-                    "to": {% raw %}"{{period_end}}"{% endraw %},
+                    "from": "{{period_end}}||-1h",
+                    "to": "{{period_end}}",
                     "include_lower": true,
                     "include_upper": true,
                     "format": "epoch_millis",
@@ -254,7 +240,7 @@ POST _plugins/_alerting/monitors
 }
 ```
 
-如果您想指定时区，可以在请求的 `schedule` 部分中包含带有时区名称的 [cron 表达式]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/cron/)。
+如果您想指定时区，可以在请求的 `schedule` 部分中包含带有时区名称的 [cron 表达式](/observing-your-data/alerting/cron)。
 
 以下示例创建一个在每月 1 日太平洋时间 12:10 PM 运行的监控器。
 
@@ -283,8 +269,8 @@ POST _plugins/_alerting/monitors
             "filter": {
               "range": {
                 "@timestamp": {
-                  "gte": {% raw %}"{{period_end}}||-1h"{% endraw %},
-                  "lte": {% raw %}"{{period_end}}"{% endraw %},
+                  "gte": "{{period_end}}||-1h",
+                  "lte": "{{period_end}}",
                   "format": "epoch_millis"
                 }
               }
@@ -328,7 +314,7 @@ POST _plugins/_alerting/monitors
 
 ## 桶级监控器
 
-桶级监控器将结果分类到按字段分隔的桶中。然后监控器使用每个桶的结果运行您的脚本，并评估是否触发告警。有关桶级监控器和查询级监控器的更多信息，请参阅[创建监控器]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/)。
+桶级监控器将结果分类到按字段分隔的桶中。然后监控器使用每个桶的结果运行您的脚本，并评估是否触发告警。有关桶级监控器和查询级监控器的更多信息，请参阅[创建监控器](/observing-your-data/alerting/monitors)。
 
 ```json
 POST _plugins/_alerting/monitors
@@ -357,8 +343,8 @@ POST _plugins/_alerting/monitors
                 {
                   "range": {
                     "order_date": {
-                      "from": {% raw %}"{{period_end}}||-1h"{% endraw %},
-                      "to": {% raw %}"{{period_end}}"{% endraw %},
+                      "from": "{{period_end}}||-1h",
+                      "to": "{{period_end}}",
                       "include_lower": true,
                       "include_upper": true,
                       "format": "epoch_millis"
@@ -415,7 +401,7 @@ POST _plugins/_alerting/monitors
             "name": "test-action",
             "destination_id": "E4o5hnsB6KjPKmHtpfCA",
             "message_template": {
-              "source": {% raw %}"""Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.   - Trigger: {{ctx.trigger.name}}   - Severity: {{ctx.trigger.severity}}   - Period start: {{ctx.periodStart}}   - Period end: {{ctx.periodEnd}}    - Deduped Alerts:   {{ctx.dedupedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.dedupedAlerts}}    - New Alerts:   {{ctx.newAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.newAlerts}}    - Completed Alerts:   {{ctx.completedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.completedAlerts}}"""{% endraw %},
+              "source": """Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.   - Trigger: {{ctx.trigger.name}}   - Severity: {{ctx.trigger.severity}}   - Period start: {{ctx.periodStart}}   - Period end: {{ctx.periodEnd}}    - Deduped Alerts:   {{ctx.dedupedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.dedupedAlerts}}    - New Alerts:   {{ctx.newAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.newAlerts}}    - Completed Alerts:   {{ctx.completedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.completedAlerts}}""",
               "lang": "mustache"
             },
             "throttle_enabled": false,
@@ -486,8 +472,8 @@ POST _plugins/_alerting/monitors
                   {
                     "range" : {
                       "order_date" : {
-                        "from" : {% raw %}"{{period_end}}||-1h"{% endraw %},
-                        "to" : {% raw %}"{{period_end}}"{% endraw %},
+                        "from" : "{{period_end}}||-1h",
+                        "to" : "{{period_end}}",
                         "include_lower" : true,
                         "include_upper" : true,
                         "format" : "epoch_millis",
@@ -553,7 +539,7 @@ POST _plugins/_alerting/monitors
               "name" : "test-action",
               "destination_id" : "E4o5hnsB6KjPKmHtpfCA",
               "message_template" : {
-                "source" : {% raw %}"Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.   - Trigger: {{ctx.trigger.name}}   - Severity: {{ctx.trigger.severity}}   - Period start: {{ctx.periodStart}}   - Period end: {{ctx.periodEnd}}    - Deduped Alerts:   {{ctx.dedupedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.dedupedAlerts}}    - New Alerts:   {{ctx.newAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.newAlerts}}    - Completed Alerts:   {{ctx.completedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.completedAlerts}}"{% endraw %},
+                "source" : "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.   - Trigger: {{ctx.trigger.name}}   - Severity: {{ctx.trigger.severity}}   - Period start: {{ctx.periodStart}}   - Period end: {{ctx.periodEnd}}    - Deduped Alerts:   {{ctx.dedupedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.dedupedAlerts}}    - New Alerts:   {{ctx.newAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.newAlerts}}    - Completed Alerts:   {{ctx.completedAlerts}}     * {{id}} : {{bucket_keys}}   {{ctx.completedAlerts}}",
                 "lang" : "mustache"
               },
               "throttle_enabled" : false,
@@ -585,12 +571,11 @@ POST _plugins/_alerting/monitors
 }
 ```
 ## 文档级监控器
-2.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.0 版本引入" />
 
 文档级监控器检查索引中的单个文档是否匹配触发条件。如果匹配，监控器将生成告警通知。当您使用文档级监控器运行查询时，会为每个匹配触发条件的文档返回结果。您可以基于查询名称、查询 ID 或组合多个查询的标签来创建触发条件。
 
-要了解有关功能类似于文档级监控器 API 的按文档监控器的更多信息，请参阅[监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)。
+要了解有关功能类似于文档级监控器 API 的按文档监控器的更多信息，请参阅[监控器](/observing-your-data/alerting/monitors)。
 
 ### 搜索发现索引
 
@@ -601,7 +586,6 @@ POST _plugins/_alerting/monitors
 ```json
 GET /_plugins/_alerting/findings/_search?
 ```
-
 
 要检索单个文档发现条目的元数据，您可以按其 `findingId` 搜索发现，如下所示：
 
@@ -702,7 +686,7 @@ POST _plugins/_alerting/monitors
             "name": "test-action",
             "destination_id": "E4o5hnsB6KjPKmHtpfCA",
             "message_template": {
-                "source": {% raw %}"""Monitor  just entered alert status. Please investigate the issue. Related Finding Ids: {{ctx.alerts.0.finding_ids}}, Related Document Ids: {{ctx.alerts.0.related_doc_ids}}"""{% endraw %},
+                "source": """Monitor  just entered alert status. Please investigate the issue. Related Finding Ids: {{ctx.alerts.0.finding_ids}}, Related Document Ids: {{ctx.alerts.0.related_doc_ids}}""",
                 "lang": "mustache"
             },
             "action_execution_policy": {
@@ -725,8 +709,9 @@ POST _plugins/_alerting/monitors
 
 ### 限制
 
+::: tip TIP
 如果您在索引重新索引时运行文档级查询，API 响应将不会返回重新索引的结果。要获取更新，请等待重新索引过程完成，然后重新运行查询。
-{: .tip}
+:::
 
 ## 更新监控器
 
@@ -901,7 +886,6 @@ PUT _plugins/_alerting/monitors/<monitor_id>?if_seq_no=3&if_primary_term=1
 }
 ```
 
-
 ---
 
 ## 获取监控器
@@ -972,7 +956,6 @@ GET _plugins/_alerting/monitors/<monitor_id>
   }
 }
 ```
-
 
 ---
 
@@ -1162,7 +1145,6 @@ GET _plugins/_alerting/<node-id>/stats/<metric>
 }
 ```
 
-
 ---
 
 ## 删除监控器
@@ -1191,7 +1173,6 @@ DELETE _plugins/_alerting/monitors/<monitor_id>
   "_primary_term": 1
 }
 ```
-
 
 ---
 
@@ -1253,8 +1234,8 @@ GET _plugins/_alerting/monitors/_search
                   "filter": [{
                     "range": {
                       "@timestamp": {
-                        "from": {% raw %}"{{period_end}}||-1h"{% endraw %},
-                        "to": {% raw %}"{{period_end}}"{% endraw %},
+                        "from": "{{period_end}}||-1h",
+                        "to": "{{period_end}}",
                         "include_lower": true,
                         "include_upper": true,
                         "format": "epoch_millis",
@@ -1289,13 +1270,11 @@ GET _plugins/_alerting/monitors/_search
 }
 ```
 
-
 ---
 
 ## 运行监控器
 
 您可以在 URL 中添加可选的 `?dryrun=true` 参数，以显示运行结果而不让操作发送任何消息。
-
 
 #### 请求
 
@@ -1413,7 +1392,6 @@ GET _plugins/_alerting/monitors/alerts
 
 [获取告警](#获取告警)后，您可以在一次调用中确认任意数量的活动告警。如果告警已处于 ERROR、COMPLETED 或 ACKNOWLEDGED 状态，它将出现在 `failed` 数组中。
 
-
 #### 请求
 
 ```json
@@ -1509,7 +1487,6 @@ POST _plugins/_alerting/destinations
 }
 ```
 
-
 ---
 
 ## 更新目标
@@ -1557,7 +1534,6 @@ PUT _plugins/_alerting/destinations/<destination-id>?if_seq_no=3&if_primary_term
 }
 ```
 
-
 ---
 
 ## 获取目标
@@ -1602,7 +1578,6 @@ GET _plugins/_alerting/destinations/<destination-id>
 }
 ```
 
-
 ---
 
 ## 获取所有目标
@@ -1646,7 +1621,6 @@ GET _plugins/_alerting/destinations
   ]
 }
 ```
-
 
 ---
 

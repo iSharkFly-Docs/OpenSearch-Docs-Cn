@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 统计 API
-parent: 分片索引背压
-nav_order: 2
-grand_parent: 可用性和恢复
-has_children: false
-redirect_from: 
-  - /opensearch/stats-api/
 ---
 
 # 统计 API
@@ -14,8 +7,7 @@ redirect_from:
 使用统计操作来监控分片索引背压。
 
 ## 统计
-1.2 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.2 版本引入" />
 
 返回索引请求拒绝的节点级别和分片级别统计信息。
 

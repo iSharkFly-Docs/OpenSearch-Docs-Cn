@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Grafana
-nav_order: 200
-has_children: false
 ---
 
 # Grafana 支持

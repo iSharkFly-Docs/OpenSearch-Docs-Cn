@@ -1,18 +1,9 @@
 ---
-layout: default
 title: 连接器
-has_children: false
-has_toc: false
-nav_order: 61
-parent: 连接外部托管模型 
-grand_parent: 集成机器学习模型
-redirect_from: 
-  - /ml-commons-plugin/extensibility/connectors/
 ---
 
 # 为第三方 ML 平台创建连接器
-**2.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本引入" />
 
 连接器用于访问第三方机器学习（ML）平台上托管的模型。
 
@@ -29,7 +20,7 @@ _连接器蓝图_定义了在发送 API 请求以创建特定连接器时需要�
 
 OpenSearch 为多个 ML 平台和模型提供连接器蓝图。有关 OpenSearch 提供的连接器蓝图的完整列表，请参阅[支持的连接器](#支持的连接器)。
 
-作为 ML 开发人员，您还可以为其他平台和模型创建连接器蓝图。然后，数据科学家和管理员可以使用蓝图创建连接器。他们只需要输入连接服务的 `credential` 设置，如 `openAI_key`。有关创建连接器蓝图的信息，包括所有参数的描述，请参阅[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
+作为 ML 开发人员，您还可以为其他平台和模型创建连接器蓝图。然后，数据科学家和管理员可以使用蓝图创建连接器。他们只需要输入连接服务的 `credential` 设置，如 `openAI_key`。有关创建连接器蓝图的信息，包括所有参数的描述，请参阅[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)。
 
 ## 支持的连接器
 
@@ -57,7 +48,7 @@ OpenSearch 为多个 ML 平台和模型提供连接器蓝图。有关 OpenSearch
 
 ## 创建独立连接器
 
-独立连接器可以被多个模型使用。要创建独立连接器，请向 `connectors/_create` 端点发送请求，并提供[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)中描述的所有参数：
+独立连接器可以被多个模型使用。要创建独立连接器，请向 `connectors/_create` 端点发送请求，并提供[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)中描述的所有参数：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -86,11 +77,10 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 为特定模型创建连接器
 
-要为特定模型创建连接器，请在向 `models/_register` 端点发送的请求的 `connector` 对象中提供[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)中描述的所有参数：
+要为特定模型创建连接器，请在向 `models/_register` 端点发送的请求的 `connector` 对象中提供[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)中描述的所有参数：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -127,7 +117,6 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 连接器示例
 
@@ -164,7 +153,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ### Amazon SageMaker 连接器
 
@@ -199,7 +187,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 `credential` 参数包含以下为 `aws_sigv4` 认证保留的选项：
 
@@ -247,7 +234,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### Amazon Bedrock 连接器
 
@@ -285,7 +271,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 更新连接器凭证
 
@@ -304,5 +289,5 @@ PUT /_plugins/_ml/models/<model_id>
 
 ## 后续步骤
 
-- 要了解更多关于连接外部模型的信息，请参阅[连接外部托管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
-- 要了解更多关于模型访问控制和模型组的信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+- 要了解更多关于连接外部模型的信息，请参阅[连接外部托管模型](/ml-commons-plugin/remote-models/)。
+- 要了解更多关于模型访问控制和模型组的信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。

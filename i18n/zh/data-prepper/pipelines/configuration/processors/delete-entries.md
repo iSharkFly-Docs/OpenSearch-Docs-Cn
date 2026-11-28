@@ -1,9 +1,5 @@
 ---
-layout: default
 title: delete_entries
-parent: 处理器
-grand_parent: 管道
-nav_order: 51
 ---
 
 # delete_entries
@@ -32,9 +28,8 @@ pipeline:
         with_keys: ["message"]
   sink:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 例如，在运行 `delete_entries` 处理器之前，如果 `logs_json.log` 文件包含以下事件记录：
 

@@ -1,13 +1,8 @@
 ---
-layout: default
 title: string_converter
-parent: 处理器
-grand_parent: 管道
-nav_order: 105
 ---
 
 # string_converter
-
 
 `string_converter` 处理器将字符串转换为大写或小写。你可以将其用作开发自己处理器的示例。下表描述了可用于配置 `string_converter` 处理器的选项。
 

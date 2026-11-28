@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点重新加载安全设置
-parent: 节点 API
-nav_order: 50
 ---
 
 # 节点重新加载安全设置
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点重新加载安全设置端点允许你更改节点上的安全设置并重新加载安全设置，而无需重新启动节点。
 
@@ -24,7 +20,7 @@ POST _nodes/<nodeId>/reload_secure_settings
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#节点过滤器)。默认为 `_all`。
+nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器](/api-reference/nodes-apis/#节点过滤器)。默认为 `_all`。
 
 ## 请求字段
 
@@ -43,7 +39,6 @@ nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持
 ```
 POST _nodes/reload_secure_settings
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

@@ -1,21 +1,16 @@
 ---
-layout: default
 title: 命令参考
-nav_order: 50
-has_children: true
-parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/index/
 ---
 
 # OpenSearch Benchmark 命令参考
 
 本节提供 OpenSearch Benchmark 支持的命令列表，包括常用命令如 `execute-test` 和 `list`。
 
-- [compare]({{site.url}}{{site.baseurl}}/benchmark/commands/compare/)
-- [download]({{site.url}}{{site.baseurl}}/benchmark/commands/download/)
-- [execute-test]({{site.url}}{{site.baseurl}}/benchmark/commands/execute-test/)
-- [info]({{site.url}}{{site.baseurl}}/benchmark/commands/info/)
-- [list]({{site.url}}{{site.baseurl}}/benchmark/commands/list/)
+- [compare](/benchmark/reference/commands/compare)
+- [download](/benchmark/reference/commands/download)
+- [execute-test](/benchmark/reference/commands/execute-test)
+- [info](/benchmark/reference/commands/info)
+- [list](/benchmark/reference/commands/list)
 
 ## 常用选项列表
 

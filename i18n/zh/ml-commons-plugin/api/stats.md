@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 统计
-parent: ML Commons API
-nav_order: 50
 ---
 
 # 统计
@@ -23,7 +20,6 @@ GET /_plugins/_ml/<nodeId>/stats/<stat>
 ```json
 GET /_plugins/_ml/stats
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -58,22 +54,15 @@ GET /_plugins/_ml/stats
 ```json
 GET /_plugins/_ml/<nodeId>/stats/
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：获取特定节点的指定统计信息
 
 ```json
 GET /_plugins/_ml/<nodeId>/stats/<stat>
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：获取所有节点的指定统计信息
 
 ```json
 GET /_plugins/_ml/stats/<stat>
 ```
-{% include copy-curl.html %}
-
-
-
-

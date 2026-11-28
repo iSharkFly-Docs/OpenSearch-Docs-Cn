@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 训练和预测
-parent: 训练和预测 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 ## 训练和预测
@@ -45,7 +41,6 @@ POST /_plugins/_ml/_train_predict/kmeans
     ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：直接使用数据进行训练和预测
 
@@ -145,7 +140,6 @@ POST /_plugins/_ml/_train_predict/kmeans
     }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

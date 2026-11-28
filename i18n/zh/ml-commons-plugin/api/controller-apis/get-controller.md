@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取控制器
-parent: 控制器 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 获取控制器
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
 使用此 API 通过模型 ID 检索模型控制器的信息。
 
@@ -31,7 +26,6 @@ GET /_plugins/_ml/controllers/<model_id>
 ```json
 GET /_plugins/_ml/controllers/T_S-cY0BKCJ3ot9qr0aP
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -71,7 +65,7 @@ GET /_plugins/_ml/controllers/T_S-cY0BKCJ3ot9qr0aP
 
 ## 响应字段
 
-有关响应字段的描述，请参阅[创建控制器 API 请求字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/controller-apis/create-controller#request-fields)。
+有关响应字段的描述，请参阅[创建控制器 API 请求字段](/ml-commons-plugin/api/controller-apis/create-controller#request-fields)。
 
 ## 所需权限
 

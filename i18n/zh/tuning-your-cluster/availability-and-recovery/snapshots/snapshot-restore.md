@@ -1,14 +1,5 @@
 ---
-layout: default
 title: 创建和恢复快照
-parent: 快照
-nav_order: 10
-has_children: false
-grand_parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/snapshots/snapshot-restore/
-  - /opensearch/snapshot-restore/
-  - /availability-and-recovery/snapshots/snapshot-restore/
 ---
 
 # 创建和恢复快照
@@ -19,26 +10,17 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
 
 换句话说，每小时创建一周的快照（共 168 个快照）可能不会比在周末创建单个快照使用更多的磁盘空间。此外，你越频繁地创建快照，它们完成所需的时间就越少。一些 OpenSearch 用户每 30 分钟创建一次快照。
 
+::: tip TIP
 如果你需要删除快照，请确保使用 OpenSearch API 而不是导航到存储位置并清除文件。来自集群的增量快照通常共享大量相同的数据；当你使用 API 时，OpenSearch 只删除没有其他快照使用的数据。
-{: .tip }
+:::
 
 ---
-
-<details markdown="block">
-  <summary>
-    目录
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
 
 ---
 
 ## 注册仓库
 
 在创建快照之前，你必须"注册"快照仓库。快照仓库只是一个存储位置：共享文件系统、Amazon Simple Storage Service (Amazon S3)、Hadoop 分布式文件系统 (HDFS) 或 Azure Storage。
-
 
 ### 共享文件系统
 
@@ -66,7 +48,6 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
      }
    }
    ```
-  {% include copy-curl.html %}
 
 你很可能不需要指定除 `location` 之外的任何参数。有关允许的请求参数，请参阅[注册或更新快照仓库 API](https://opensearch.org/docs/latest/api-reference/snapshots/create-repository/)。
 
@@ -78,10 +59,10 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
    sudo ./bin/opensearch-plugin install repository-s3
    ```
 
-   如果使用 Docker 安装，请参阅[使用插件]({{site.url}}{{site.baseurl}}/opensearch/install/docker#working-with-plugins)。你的 `Dockerfile` 应该类似于：
+   如果使用 Docker 安装，请参阅[使用插件](/install-and-configure/install-opensearch/docker#working-with-plugins)。你的 `Dockerfile` 应该类似于：
 
    ```
-   FROM opensearchproject/opensearch:{{site.opensearch_version}}
+   FROM opensearchproject/opensearch:2.12.0
 
    ENV AWS_ACCESS_KEY_ID <access-key>
    ENV AWS_SECRET_ACCESS_KEY <secret-key>
@@ -170,7 +151,6 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
    ```
    POST /_nodes/reload_secure_settings
    ```
-  {% include copy-curl.html %}
 
 1. 如果你还没有 S3 存储桶，请创建一个。要创建快照，你需要访问存储桶的权限。以下 IAM 策略是这些权限的示例：
 
@@ -202,7 +182,6 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
      }
    }
    ```
-   {% include copy-curl.html %}
 
 你很可能不需要指定除 `bucket` 和 `base_path` 之外的任何参数。有关允许的请求参数，请参阅[注册或更新快照仓库 API](https://opensearch.org/docs/latest/api-reference/snapshots/create-repository/)。
 
@@ -218,7 +197,6 @@ OpenSearch 快照是增量的，这意味着它们只存储自上次成功快照
 ```json
 PUT /_snapshot/my-repository/1
 ```
-{% include copy-curl.html %}
 
 你还可以添加请求正文来包含或排除某些索引或指定其他设置：
 
@@ -231,7 +209,6 @@ PUT /_snapshot/my-repository/2
   "partial": false
 }
 ```
-{% include copy-curl.html %}
 
 请求字段 | 描述
 :--- | :---
@@ -260,14 +237,12 @@ GET /_snapshot/my-repository/2
   }]
 }
 ```
-{% include copy-curl.html %}
 
 请注意，快照仍在进行中。如果你想等待快照完成后再继续，请将 `wait_for_completion` 参数添加到你的请求中。快照可能需要一段时间才能完成，因此请考虑此选项是否适合你的用例：
 
 ```
 PUT _snapshot/my-repository/3?wait_for_completion=true
 ```
-{% include copy-curl.html %}
 
 快照具有以下状态：
 
@@ -284,8 +259,6 @@ INCOMPATIBLE | 快照与在此集群上运行的 OpenSearch 版本不兼容。�
 ```
 GET /_snapshot/_status
 ```
-{% include copy-curl.html %}
-
 
 ## 恢复快照
 
@@ -294,21 +267,18 @@ GET /_snapshot/_status
 ```
 GET /_snapshot/_all
 ```
-{% include copy-curl.html %}
 
 要查看仓库中的所有快照：
 
 ```
 GET /_snapshot/my-repository/_all
 ```
-{% include copy-curl.html %}
 
 然后恢复快照：
 
 ```
 POST /_snapshot/my-repository/2/_restore
 ```
-{% include copy-curl.html %}
 
 就像创建快照时一样，你可以添加请求正文来包含或排除某些索引或指定其他设置：
 
@@ -330,7 +300,6 @@ POST /_snapshot/my-repository/2/_restore
   ]
 }
 ```
-{% include copy-curl.html %}
 
 请求参数 | 描述
 :--- | :---
@@ -341,9 +310,9 @@ POST /_snapshot/my-repository/2/_restore
 `partial` | 是否允许恢复部分快照。默认为 false。
 `rename_pattern` | 如果你想在恢复时重命名索引，请使用此选项指定与你想要恢复的所有索引匹配的正则表达式。使用捕获组 (`()`) 重用索引名称的部分内容。
 `rename_replacement` | 如果你想在恢复时重命名索引，请使用此选项指定替换模式。使用 `$0` 包含整个匹配的索引名称，使用 `$1` 包含第一个捕获组的内容，依此类推。
-`index_settings` | 如果你想更改恢复操作期间应用的[索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)，请在此处指定。你无法更改 `index.number_of_shards`。
+`index_settings` | 如果你想更改恢复操作期间应用的[索引设置](/install-and-configure/configuring-opensearch/index-settings)，请在此处指定。你无法更改 `index.number_of_shards`。
 `ignore_index_settings` | 你可以使用集群默认值忽略快照中的某些索引设置，而不是使用 `index_settings` 显式指定新设置。你不能忽略 `index.number_of_shards`、`index.number_of_replicas` 或 `index.auto_expand_replicas`。
-`storage_type` | `local` 表示所有快照元数据和索引数据都将下载到本地存储。<br /><br > `remote_snapshot` 表示快照元数据将下载到集群，但远程仓库将保持作为索引数据的权威存储。数据将根据需要下载和缓存以服务查询。集群中至少有一个节点必须配置[搜索角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/)才能使用 `remote_snapshot` 类型恢复快照。<br /><br > 默认为 `local`。
+`storage_type` | `local` 表示所有快照元数据和索引数据都将下载到本地存储。<br /><br > `remote_snapshot` 表示快照元数据将下载到集群，但远程仓库将保持作为索引数据的权威存储。数据将根据需要下载和缓存以服务查询。集群中至少有一个节点必须配置[搜索角色](/security/access-control/users-roles)才能使用 `remote_snapshot` 类型恢复快照。<br /><br > 默认为 `local`。
 
 ### 冲突和兼容性
 
@@ -375,18 +344,17 @@ POST /_snapshot/my-repository/3/_restore
   "include_global_state": false
 }
 ```
-{% include copy-curl.html %}
 
 `.opendistro_security` 索引包含敏感数据，因此我们建议在创建快照时排除它。如果你确实需要从快照恢复该索引，你必须在请求中包含管理员证书：
 
 ```bash
 curl -k --cert ./kirk.pem --key ./kirk-key.pem -XPOST 'https://localhost:9200/_snapshot/my-repository/3/_restore?pretty'
 ```
-{% include copy-curl.html %}
 
-我们强烈建议不要使用管理员证书恢复 `.opendistro_security`，因为这样做可能会改变整个集群的安全态势。有关备份和恢复安全插件配置的建议过程，请参阅[注意事项]({{site.url}}{{site.baseurl}}/security-plugin/configuration/security-admin/#a-word-of-caution)。
-{: .warning}
+::: danger WARNING
+我们强烈建议不要使用管理员证书恢复 `.opendistro_security`，因为这样做可能会改变整个集群的安全态势。有关备份和恢复安全插件配置的建议过程，请参阅[注意事项](/security/configuration/security-admin#a-word-of-caution)。
+:::
 
 ## 索引编解码器注意事项
 
-有关索引编解码器注意事项，请参阅[索引编解码器]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/#snapshots)。
+有关索引编解码器注意事项，请参阅[索引编解码器](/im-plugin/index-codecs#snapshots)。

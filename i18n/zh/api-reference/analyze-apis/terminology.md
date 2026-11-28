@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 分析 API 术语
-parent: 分析 API
-
-nav_order: 1
 ---
 
 # 术语

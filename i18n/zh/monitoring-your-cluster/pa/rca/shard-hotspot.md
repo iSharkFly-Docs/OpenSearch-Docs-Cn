@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 热点分片识别
-parent: 根因分析
-grand_parent: 性能分析器
-nav_order: 30
 ---
 
 # 热点分片识别
@@ -26,7 +22,6 @@ nav_order: 30
 ```bash
 GET _plugins/_performanceanalyzer/rca?name=HotShardClusterRca
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

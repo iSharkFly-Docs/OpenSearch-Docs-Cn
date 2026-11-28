@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 异常结果映射
-parent: 异常检测
-nav_order: 6
-redirect_from: 
-  - /monitoring-plugins/ad/result-mapping/
 ---
 
 # 异常结果映射

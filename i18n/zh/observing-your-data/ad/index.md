@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 异常检测
-nav_order: 80
-has_children: true
-redirect_from:
-  - /monitoring-plugins/ad/
-  - /monitoring-plugins/ad/index/
 ---
 
 # 异常检测
@@ -16,7 +10,7 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 异常检测使用随机切割森林（RCF）算法自动在近实时检测 OpenSearch 数据中的异常。RCF 是一种无监督机器学习算法，它对传入数据流进行建模草图，为每个传入数据点计算 `anomaly grade`（异常等级）和 `confidence score`（置信度分数）值。这些值用于区分异常和正常变化。有关 RCF 工作原理的更多信息，请参阅[随机切割森林](https://www.semanticscholar.org/paper/Robust-Random-Cut-Forest-Based-Anomaly-Detection-on-Guha-Mishra/ecb365ef9b67cd5540cc4c53035a6a7bd88678f9)。
 
-你可以将异常检测插件与[告警插件]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/)配对使用，以便在检测到异常时立即通知你。
+你可以将异常检测插件与[告警插件](/observing-your-data/alerting/)配对使用，以便在检测到异常时立即通知你。
 
 要开始使用，请在 OpenSearch Dashboards 中选择**异常检测**。
 要首先使用示例流数据进行测试，你可以尝试使用其中一个预配置的检测器和示例数据集。
@@ -47,8 +41,9 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 1. 指定自定义结果索引。
    - 如果你想将异常检测结果存储在自己的索引中，请选择**启用自定义结果索引**并指定存储结果的自定义索引。异常检测插件会在你输入的索引名称前添加 `opensearch-ad-plugin-result-` 前缀。例如，如果你输入 `abc` 作为结果索引名称，最终索引名称将是 `opensearch-ad-plugin-result-abc`。
 
+   ::: info NOTE
    你可以使用破折号"-"分隔命名空间来管理自定义结果索引权限。例如，如果你使用 `opensearch-ad-plugin-result-financial-us-group1` 作为结果索引，你可以��于模式 `opensearch-ad-plugin-result-financial-us-*` 创建权限角色，以在"us"区域为"financial"部门提供细粒度表示。
-   {: .note }
+   :::
 
       - 如果你指定的自定义索引尚不存在，异常检测插件会在你创建检测器并启动实时或历史分析时创建此索引。
       - 如果自定义索引已存在，插件会检查自定义索引的索引映射是否与异常结果文件匹配。你需要确保自定义索引具有有效的映射，如下所示：[anomaly-results.json](https://github.com/opensearch-project/anomaly-detection/blob/main/src/main/resources/mappings/anomaly-results.json)。
@@ -60,7 +55,7 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
       - `indices:data/write/bulk*` - 你需要 `bulk*` 权限，因为异常检测插件使用批量 API 将结果写入自定义索引。
    - 管理自定义结果索引：
       - 异常检测仪表板从所有自定义结果索引查询所有检测器的结果。拥有太多自定义结果索引可能会影响异常检测插件的性能。
-      - 你可以使用[索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)来滚动旧的结果索引。你也可以手动删除或归档任何旧的结果索引。我们建议为多个检测器重用自定义结果索引。
+      - 你可以使用[索引状态管理](/im-plugin/ism/)来滚动旧的结果索引。你也可以手动删除或归档任何旧的结果索引。我们建议为多个检测器重用自定义结果索引。
 1. 选择**下一步**。
 
 定义检测器后，下一步是配置模型。
@@ -73,8 +68,9 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 例如，如果你选择 `min()`，检测器会专注于根据特征的最小值查找异常。如果你选择 `average()`，检测器会根据特征的平均值查找异常。
 
+::: info NOTE
 多特征模型会关联其所有特征之间的异常。[维度灾难](https://en.wikipedia.org/wiki/Curse_of_dimensionality)使得与单特征模型相比，多特征模型识别较小异常的可能性降低。添加更多特征可能会对模型的[精确率和召回率](https://en.wikipedia.org/wiki/Precision_and_recall)产生负面影响。数据中更高比例的噪声可能会进一步放大这种负面影响。选择最优特征集通常是一个迭代过程。默认情况下，检测器的最大特征数为 5。你可以通过 `plugins.anomaly_detection.max_anomaly_features` 设置调整此限制。
-{: .note }
+:::
 
 要基于聚合方法配置异常检测模型，请按照以下步骤操作：
 
@@ -88,8 +84,9 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 1. 对于**基于以下内容查找异常**，选择**自定义表达式**。你会看到 JSON 编辑器窗口打开。
 1. 在编辑器中输入你的 JSON 聚合查询。
 
-有关可接受的 JSON 查询语法，请参阅 [OpenSearch 查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/index/)
-{: .note }
+::: info NOTE
+有关可接受的 JSON 查询语法，请参阅 [OpenSearch 查询 DSL](/query-dsl/)
+:::
 
 #### （可选）为高基数设置类别字段
 
@@ -105,7 +102,7 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 (数据节点 * 堆大小 * 异常检测最大内存百分比) / (检测器的实体模型大小)
 ```
 
-要获取检测器的实体模型大小，请使用[配置检测器 API]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/api/#profile-detector)。你可以使用 `plugins.anomaly_detection.model_max_size_percent` 设置调整最大内存百分比。
+要获取检测器的实体模型大小，请使用[配置检测器 API](/observing-your-data/ad/api#profile-detector)。你可以使用 `plugins.anomaly_detection.model_max_size_percent` 设置调整最大内存百分比。
 
 考虑一个拥有 3 个数据节点、每个节点有 8 GB JVM 堆大小和默认 10% 内存分配的集群。使用 1 MB 的实体模型大小，以下公式计算预估的唯一实体数：
 
@@ -115,8 +112,9 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 如果实际的唯一实体总数高于你计算的数量（在本例中为 2,429），异常检测器将尝试对额外的实体进行建模。检测器会优先处理出现频率更高和更近期的实体。
 
+::: info NOTE
 此公式作为起点。确保使用代表性工作负载进行测试。你可以在[改进异常检测：一分钟内一百万个实体](https://opensearch.org/blog/one-million-enitities-in-one-minute/)博客文章中找到更多信息。
-{: .note }
+:::
 
 #### （高级设置）设置 shingle 大小
 
@@ -149,22 +147,24 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 审查你的检测器设置和模型配置，确保它们有效，然后选择**创建检测器**。
 
-![异常检测结果]({{site.url}}{{site.baseurl}}/images/review_ad.png)
+![异常检测结果](/images/review_ad.png)
 
+::: info NOTE
 如果你看到任何验证错误，请编辑设置以修复错误，然后返回此页面。
-{: .note }
+:::
 
 ## 步骤 5：观察结果
 
 选择**实时结果**或**历史分析**选项卡。对于实时结果，你需要等待一段时间才能看到异常结果。如果检测器间隔是 10 分钟，检测器可能需要超过一小时才能开始，因为它在等待足够的数据来生成异常。
 
 较短的间隔意味着模型更快地通过 shingle 过程并更早开始生成异常结果。
-使用[配置检测器]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/api#profile-detector)操作确保你有足够的数据点。
+使用[配置检测器](/observing-your-data/ad/api#profile-detector)操作确保你有足够的数据点。
 
 如果你看到检测器处于"初始化"待处理状态超过一天，请使用检测器间隔聚合现有数据，以检查是否有任何缺失的数据点。如果你从聚合数据中发现大量缺失的数据点，请考虑增加检测器间隔。
 
+::: info NOTE
 选择并拖动异常折线图以放大并查看异常的更详细视图。
-{: .note }
+:::
 
 使用以下可视化分析异常：
 
@@ -179,17 +179,15 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 - **特征分解**根据聚合方法绘制特征。你可以改变检测器的日期时间范围。在特征折线图上选择一个点会显示**特征输出**（字段在索引中出现的次数）和**预期值**（特征输出的预测值）。在没有异常的地方，输出和预期值相等。
 
-    ![异常检测结果]({{site.url}}{{site.baseurl}}/images/feature-contribution-ad.png)
+    ![异常检测结果](/images/feature-contribution-ad.png)
 
 - **异常发生**显示每个检测到的异常的 `开始时间`、`结束时间`、`数据置信度` 和 `异常等级`。
 
 在异常折线图上选择一个点会显示**特征贡献**，即特征对异常贡献的百分比
 
-![异常检测结果]({{site.url}}{{site.baseurl}}/images/feature-contribution-ad.png)
-
+![异常检测结果](/images/feature-contribution-ad.png)
 
 如果你设置了类别字段，你会看到一个额外的**热力图**图表。热力图关联异常实体的结果。在你选择异常实体之前，此图表是空的。你还会看到异常时间段（`anomaly_grade` > 0）的异常和特征折线图。
-
 
 如果你设置了多个类别字段，你可以选择字段子集来过滤和排序字段。选择字段子集可以让你看到一个字段的顶部值，这些值与另一个字段共享一个公共值。
 
@@ -197,7 +195,7 @@ OpenSearch 中的异常是时间序列数据中任何不寻常的行为变化。
 
 ## 步骤 6：设置告警
 
-在**实时结果**下，选择**设置告警**并配置监控器，以在检测到异常时通知你。有关创建监控器和基于异常检测器设置通知的步骤，请参阅[监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)。
+在**实时结果**下，选择**设置告警**并配置监控器，以在检测到异常时通知你。有关创建监控器和基于异常检测器设置通知的步骤，请参阅[监控器](/observing-your-data/alerting/monitors)。
 
 如果你停止或删除检测器，请确保删除与其关联的任何监控器。
 

@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 验证快照存储库
-parent: 快照 API
-
-nav_order: 4
 ---
 
 # 验证快照存储库
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 验证快照存储库是否正常工作。在集群中的每个节点上验证存储库。
 
 如果验证成功，验证快照存储库 API 返回连接到快照存储库的节点列表。如果验证失败，API 返回错误。
 
+::: info NOTE
 如果你使用安全插件，你必须拥有 `manage cluster` 权限。
-{: .note}
+:::
 
 ## 路径参数
 

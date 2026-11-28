@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 管理索引
-nav_order: 15
-has_children: true
-has_toc: false
-redirect_from:
-  - /im-plugin/
-  - /im-plugin/index/
 ---
 
 # 管理索引
@@ -15,7 +8,7 @@ redirect_from:
 
 ## 索引
 
-OpenSearch *索引*是一组相关文档的集合，这些文档存储为 JSON 对象。每个文档由*字段*组成，字段是包含数据的键值对。OpenSearch 使用称为 Apache Lucene 的反向索引数据结构来索引字段，以支持快速全文搜索。每个索引的设置定义了分片数量、复制品数量和刷新率等属性。要了解更多关于索引设置的信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)。
+OpenSearch *索引*是一组相关文档的集合，这些文档存储为 JSON 对象。每个文档由*字段*组成，字段是包含数据的键值对。OpenSearch 使用称为 Apache Lucene 的反向索引数据结构来索引字段，以支持快速全文搜索。每个索引的设置定义了分片数量、复制品数量和刷新率等属性。要了解更多关于索引设置的信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
 ## 索引命名约定
 
@@ -37,7 +30,7 @@ OpenSearch *索引*是一组相关文档的集合，这些文档存储为 JSON �
 
 每个索引操作首先在主分片上执行，然后在所有副本分片上执行。OpenSearch 通过将文档路由到特定分片来索引文档。默认情况下，文档使用以下公式进行路由：`shard_num = hash(_routing) % num_primary_shards`。`_routing` 的默认值是文档的 `_id`。用于将文档路由到特定分片的哈希函数可能会导致分片大小不均匀，所以 OpenSearch 允许自定义路由值来提供更均匀的分片分布或按特定模式对数据进行分组。
 
-读取请求由[协调节点]({{site.url}}{{site.baseurl}}/opensearch/cluster/)处理，协调节点将请求路由到持有相关分片的节点。搜索可以由主分片或任何副本分片处理，以通过将负载分布在分片之间来提高读取吞吐量。
+读取请求由[协调节点](/tuning-your-cluster/)处理，协调节点将请求路由到持有相关分片的节点。搜索可以由主分片或任何副本分片处理，以通过将负载分布在分片之间来提高读取吞吐量。
 
 ## 索引一个文档
 
@@ -52,7 +45,6 @@ PUT sample-index/_doc/1
   "keyword_field": "some more text"
 }
 ```
-{% include copy-curl.html %}
 
 ## 动态和显式映射
 
@@ -93,7 +85,6 @@ PUT sample-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -112,7 +103,6 @@ PUT sample-index
 ```json
 GET sample-index
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -170,7 +160,6 @@ PUT sample-index/_mapping
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -187,7 +176,6 @@ PUT sample-index/_mapping
 ```json
 DELETE sample-index
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -201,8 +189,8 @@ DELETE sample-index
 
 要了解更多关于 OpenSearch 中索引管理的信息，请参阅以下资源：
 
-- [索引 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index/)
-- [索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)
-- [索引模板]({{site.url}}{{site.baseurl}}/im-plugin/index-templates/)
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)
+- [索引 API](/api-reference/index-apis/)
+- [索引设置](/install-and-configure/configuring-opensearch/index-settings)
+- [索引模板](/im-plugin/index-templates)
+- [数据流](/im-plugin/data-streams)
+- [索引状态管理](/im-plugin/ism/)

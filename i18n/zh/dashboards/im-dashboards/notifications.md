@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 通知设置
-parent: 索引管理
-nav_order: 60
 ---
 
 # 通知设置
@@ -24,10 +21,11 @@ nav_order: 60
 
 你可以选择在操作完成或失败时收到通知。此外，你可以为此通知选择通知渠道，如下图所示。
 
-![默认通知设置]({{site.url}}{{site.baseurl}}/images/admin-ui-index/notifications.png)
+![默认通知设置](/images/admin-ui-index/notifications.png)
 
+::: info NOTE
 如果你没有权限查看通知设置，则无法查看默认设置。
-{: .note}
+:::
 
 ## 为单个操作配置通知设置
 
@@ -43,18 +41,23 @@ nav_order: 60
 
 1. 选择所有重新索引选项后，展开 **高级设置**。在 **通知** 下，列出了默认通知。
     
+
+    ::: info NOTE
     如果你没有权限查看通知设置，则无法查看默认设置。
-    {: .note}
+    :::
 
 1. 要接收其他通知，请选择 **发送其他通知**，如下图所示。
 
-    ![单个操作通知设置]({{site.url}}{{site.baseurl}}/images/admin-ui-index/notifications-individual.png)
+    ![单个操作通知设置](/images/admin-ui-index/notifications-individual.png)
 
 1. 选择你是否希望在操作失败或完成时收到通知。
 
 1. 从 **通知渠道** 下拉列表中选择一个渠道。如果你想配置新的通知渠道，请选择 **管理渠道**。
     
+
+    ::: info NOTE
     要配置新的通知渠道，请确认在 OpenSearch Dashboards 中启用了 `dashboards-notification` 插件。
-    {: .note}
+    :::
+
     
 1. 选择 **重新索引** 按钮。

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: routes
-parent: 处理器
-grand_parent: 管道
-nav_order: 90
 ---
 
 # Routes

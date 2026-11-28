@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 操作
-nav_order: 50
-grand_parent: 告警
-parent: 监控器
 ---
 
 # 操作
 
-操作在触发条件满足时发送通知。请参阅[通知]({{site.url}}{{site.baseurl}}/notifications-plugin/index/)了解如何创建通知。如果你不想接收通知，请不要向触发器添加操作。
+操作在触发条件满足时发送通知。请参阅[通知](/observing-your-data/notifications/)了解如何创建通知。如果你不想接收通知，请不要向触发器添加操作。
 
 ## 添加操作
 
@@ -22,10 +18,10 @@ parent: 监控器
     如果你的通知渠道是期望特定数据格式的自定义 webhook，请直接在消息正文中包含 JSON（或 XML）：
 
     ```json
-    {% raw %}{ "text": "监控器 {{ctx.monitor.name}} 刚刚进入告警状态。请调查该问题。- 触发器：{{ctx.trigger.name}} - 严重性：{{ctx.trigger.severity}} - 周期开始：{{ctx.periodStart}} - 周期结束：{{ctx.periodEnd}}" }{% endraw %}
+    { "text": "监控器 {{ctx.monitor.name}} 刚刚进入告警状态。请调查该问题。- 触发器：{{ctx.trigger.name}} - 严重性：{{ctx.trigger.severity}} - 周期开始：{{ctx.periodStart}} - 周期结束：{{ctx.periodEnd}}" }
     ```
 
-    在前面的示例中，消息内容必须符合[自定义 webhook]({{site.url}}{{site.baseurl}}/notifications-plugin/index/) 中的 `Content-Type` 头。
+    在前面的示例中，消息内容必须符合[自定义 webhook](/observing-your-data/notifications/) 中的 `Content-Type` 头。
 
 1. 如果你使用桶级监控器，请选择监控器是应该为每次执行还是为每个告警执行操作。
 1. （可选）使用操作节流来限制你在给定时间范围内收到的通知数量。
@@ -34,20 +30,21 @@ parent: 监控器
 
 1. 选择 **创建**。
 
-操作发送消息后，该消息的内容就已经脱离了[安全分析]({{site.url}}{{site.baseurl}}/security-analytics/index/)插件的管辖范围。保护对消息的访问（例如，对 Slack 频道的访问）是你的责任。
+操作发送消息后，该消息的内容就已经脱离了[安全分析](/security-analytics/)插件的管辖范围。保护对消息的访问（例如，对 Slack 频道的访问）是你的责任。
 
 #### 示例消息
 
 ```mustache
-{% raw %}监控器 {{ctx.monitor.name}} 刚刚进入告警状态。请调查该问题。
+监控器 {{ctx.monitor.name}} 刚刚进入告警状态。请调查该问题。
 - 触发器：{{ctx.trigger.name}}
 - 严重性：{{ctx.trigger.severity}}
 - 周期开始：{{ctx.periodStart}}
-- 周期结束：{{ctx.periodEnd}}{% endraw %}
+- 周期结束：{{ctx.periodEnd}}
 ```
 
-要在消息中使用 `ctx.results` 变量，请使用 `{% raw %}{{ctx.results.0}}{% endraw %}` 而不是 `{% raw %}{{ctx.results[0]}}{% endraw %}`。这种差异是由于 Mustache 处理括号表示法的方式。
-{: .note }
+::: info NOTE
+要在消息中使用 `ctx.results` 变量，请使用 `{{ctx.results.0}}` 而不是 `{{ctx.results[0]}}`。这种差异是由于 Mustache 处理括号表示法的方式。
+:::
 
 #### 操作变量
 

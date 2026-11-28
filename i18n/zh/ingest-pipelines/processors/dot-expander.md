@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Dot expander
-parent: 摄取处理器
-nav_order: 65
 ---
 
 # Dot expander
@@ -18,7 +15,6 @@ nav_order: 65
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -60,12 +56,12 @@ PUT /_ingest/pipeline/dot-expander-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -84,7 +80,6 @@ POST _ingest/pipeline/dot-expander-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应
 
@@ -125,7 +120,6 @@ PUT testindex1/_doc/1?pipeline=dot-expander-pipeline
   "user.address.state": "CO"
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 4（可选）：检索文档
 
@@ -134,7 +128,6 @@ PUT testindex1/_doc/1?pipeline=dot-expander-pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 #### 响应
 
@@ -183,7 +176,6 @@ PUT /_ingest/pipeline/dot-expander-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以按如下方式模拟管道：
 
@@ -204,7 +196,6 @@ POST _ingest/pipeline/dot-expander-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 `dot_expander` 处理器将文档转换为以下结构：
 
@@ -238,7 +229,6 @@ PUT /_ingest/pipeline/dot-expander-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用包含两个具有完全相同路径 `user.name` 的值的文档模拟管道：
 
@@ -259,7 +249,6 @@ POST _ingest/pipeline/dot-expander-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应确认值已合并到一个数组中：
 
@@ -325,7 +314,6 @@ PUT /_ingest/pipeline/dot-expander-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 现在你可以模拟管道：
 
@@ -344,7 +332,6 @@ POST _ingest/pipeline/dot-expander-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应确认字段已合并：
 

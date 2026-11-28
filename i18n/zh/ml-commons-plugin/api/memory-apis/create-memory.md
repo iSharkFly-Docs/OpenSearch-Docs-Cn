@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 创建或更新记忆
-parent: 记忆 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 创建或更新记忆
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-使用此 API 为[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)创建或更新对话记忆。记忆存储当前对话的对话历史。
+使用此 API 为[对话式搜索](/search-plugins/conversational-search)创建或更新对话记忆。记忆存储当前对话的对话历史。
 
 创建记忆后，您将向其他 API 提供其 `memory_id`。
 
 POST 方法创建新记忆。PUT 方法更新现有记忆。
 
+::: warning IMPORTANT
 启用安全插件后，所有记忆都处于 `private` 安全模式。只有创建记忆的用户才能与该记忆及其消息进行交互。
-{: .important}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -50,7 +46,6 @@ POST /_plugins/_ml/memory/
   "name": "Conversation for a RAG pipeline"
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

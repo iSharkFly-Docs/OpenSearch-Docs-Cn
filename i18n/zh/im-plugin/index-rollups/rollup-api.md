@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 索引滚动 API
-parent: 索引滚动
-nav_order: 9
 ---
 
 # 索引滚动 API
@@ -13,14 +10,11 @@ nav_order: 9
 
 #### 目录
 - TOC
-{:toc}
-
 
 ---
 
 ## 创建或更新索引滚动作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 创建或更新索引滚动作业。
 你必须提供 `seq_no` 和 `primary_term` 参数。
@@ -95,7 +89,7 @@ PUT _plugins/_rollup/jobs/<rollup_id>?if_seq_no=1&if_primary_term=1 // 更新
 选项 | 描述 | 类型 | 必需
 :--- | :--- |:--- |:--- |
 `source_index` | 检测器的名称。 | 字符串 | 是
-`target_index` | 指定滚动数据摄取到的目标索引。你可以创建新的目标索引或使用现有索引。目标索引不能是原始数据和滚动数据的组合。此字段支持动态生成的索引名称，如 {% raw %}`rollup_{{ctx.source_index}}`{% endraw %}，其中 `source_index` 不能包含通配符。 | 字符串 | 是
+`target_index` | 指定滚动数据摄取到的目标索引。你可以创建新的目标索引或使用现有索引。目标索引不能是原始数据和滚动数据的组合。此字段支持动态生成的索引名称，如 `rollup_{{ctx.source_index}}`，其中 `source_index` 不能包含通配符。 | 字符串 | 是
 `schedule` | 索引滚动作业的计划，可以是间隔或 cron 表达式。 | 对象 | 是
 `schedule.interval` | 指定滚动作业的执行频率。 | 对象 | 否
 `schedule.interval.start_time` | 间隔的开始时间。 | 时间戳 | 是
@@ -110,9 +104,8 @@ PUT _plugins/_rollup/jobs/<rollup_id>?if_seq_no=1&if_primary_term=1 // 更新
 `error_notification` | 设置错误通知的 Mustache 消息模板。例如，如果索引滚动作业失败，系统会向 Slack 频道发送消息。 | 对象 | 否
 `page_size` | 指定滚动期间每次分页的桶数。 | 数字 | 是
 `delay` | 延迟索引滚动作业执行的毫秒数。 | 长整数 | 否
-`dimensions` | 指定聚合以创建滚动时间窗口的维度。支持的组有 `terms`、`histogram` 和 `date_histogram`。有关更多信息，请参阅[桶聚合]({{site.url}}{{site.baseurl}}/opensearch/bucket-agg)。 | 数组 | 是
-`metrics` | 指定表示你要计算的字段和指标的对象列表。支持的指标有 `sum`、`max`、`min`、`value_count` 和 `avg`。有关更多信息，请参阅[指标聚合]({{site.url}}{{site.baseurl}}/opensearch/metric-agg)。 | 数组 | 否
-
+`dimensions` | 指定聚合以创建滚动时间窗口的维度。支持的组有 `terms`、`histogram` 和 `date_histogram`。有关更多信息，请参阅[桶聚合](/aggregations/bucket/)。 | 数组 | 是
+`metrics` | 指定表示你要计算的字段和指标的对象列表。支持的指标有 `sum`、`max`、`min`、`value_count` 和 `avg`。有关更多信息，请参阅[指标聚合](/aggregations/metric/)。 | 数组 | 否
 
 #### 示例响应
 
@@ -185,10 +178,8 @@ PUT _plugins/_rollup/jobs/<rollup_id>?if_seq_no=1&if_primary_term=1 // 更新
 }
 ```
 
-
 ## 获取索引滚动作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 根据 `rollup_id` 返回索引滚动作业的所有信息。
 
@@ -197,7 +188,6 @@ PUT _plugins/_rollup/jobs/<rollup_id>?if_seq_no=1&if_primary_term=1 // 更新
 ```json
 GET _plugins/_rollup/jobs/<rollup_id>
 ```
-
 
 #### 示例响应
 
@@ -210,12 +200,10 @@ GET _plugins/_rollup/jobs/<rollup_id>
 }
 ```
 
-
 ---
 
 ## 删除索引滚动作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 根据 `rollup_id` 删除索引滚动作业。
 
@@ -233,10 +221,8 @@ DELETE _plugins/_rollup/jobs/<rollup_id>
 
 ---
 
-
 ## 启动或停止索引滚动作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 启动或停止索引滚动作业。
 
@@ -247,19 +233,16 @@ POST _plugins/_rollup/jobs/<rollup_id>/_start
 POST _plugins/_rollup/jobs/<rollup_id>/_stop
 ```
 
-
 #### 示例响应
 
 ```json
 200 OK
 ```
 
-
 ---
 
 ## 解释索引滚动作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 返回有关索引滚动作业及其当前进度的详细元数据信息。
 
@@ -268,7 +251,6 @@ POST _plugins/_rollup/jobs/<rollup_id>/_stop
 ```json
 GET _plugins/_rollup/jobs/<rollup_id>/_explain
 ```
-
 
 #### 示例响应
 

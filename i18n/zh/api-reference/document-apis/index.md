@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 文档 API
-has_children: true
-nav_order: 25
-redirect_from:
-  - /opensearch/rest-api/document-apis/index/
 ---
 
 # 文档 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 文档 API 允许你处理与索引相关的文档，例如添加、更新和删除文档。
 

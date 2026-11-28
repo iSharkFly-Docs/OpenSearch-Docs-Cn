@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点 API
-has_children: true
-nav_order: 50
 ---
 
 # 节点 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点 API 可以检索集群中各个节点的信息。
 
@@ -52,14 +48,12 @@ table th:nth-of-type(3) {
 ```json
 GET /_nodes/_cluster_manager/stats
 ```
-{% include copy-curl.html %}
 
 要从仅数据节点获取统计信息，请使用以下查询：
 
 ```json
 GET /_nodes/data:true/stats
 ```
-{% include copy-curl.html %}
 
 ### 解析机制顺序
 
@@ -70,11 +64,9 @@ GET /_nodes/data:true/stats
 ```json
 GET /_nodes/_all,cluster_manager:false/stats
 ```
-{% include copy-curl.html %}
 
 但是，如果你切换解析机制，结果将包括所有集群节点，包括集群管理器节点：
 
 ```json
 GET /_nodes/cluster_manager:false,_all/stats
 ```
-{% include copy-curl.html %}

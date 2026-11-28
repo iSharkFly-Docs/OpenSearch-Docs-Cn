@@ -1,9 +1,5 @@
 ---
-layout: default
 title: .NET 低级客户端
-nav_order: 30
-has_children: false
-parent: .NET 客户端
 ---
 
 # .NET 低级客户端 (OpenSearch.Net)
@@ -30,7 +26,6 @@ public class Student
     public double Gpa { get; init; }
 }
 ```
-{% include copy.html %}
 
 ## 安装 Opensearch.Net 客户端
 
@@ -48,7 +43,6 @@ public class Student
   </ItemGroup>
 </Project>
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -57,7 +51,6 @@ public class Student
 ```cs
 var client  = new OpenSearchLowLevelClient();
 ```
-{% include copy.html %}
 
 要通过具有已知地址的单个节点连接到 OpenSearch 集群，请创建一个具有该地址的 ConnectionConfiguration 对象并将其传递给 OpenSearch.Net 构造函数：
 
@@ -66,9 +59,8 @@ var nodeAddress = new Uri("http://myserver:9200");
 var config = new ConnectionConfiguration(nodeAddress);
 var client = new OpenSearchLowLevelClient(config);
 ```
-{% include copy.html %}
 
-你还可以使用[连接池]({{site.url}}{{site.baseurl}}/clients/dot-net-conventions#connection-pools)来管理集群中的节点。此外，你可以设置连接配置以让 OpenSearch 返回格式化的 JSON 响应。
+你还可以使用[连接池](/clients/dot-net-conventions#connection-pools)来管理集群中的节点。此外，你可以设置连接配置以让 OpenSearch 返回格式化的 JSON 响应。
 
 ```cs
 var uri = new Uri("http://localhost:9200");
@@ -76,9 +68,8 @@ var connectionPool = new SingleNodeConnectionPool(uri);
 var settings = new ConnectionConfiguration(connectionPool).PrettyJson();
 var client = new OpenSearchLowLevelClient(settings);
 ```
-{% include copy.html %}
 
-要使用多个节点连接到 OpenSearch 集群，请创建一个包含其地址的连接池。在此示例中，使用 [`SniffingConnectionPool`]({{site.url}}{{site.baseurl}}/clients/dot-net-conventions#connection-pools)，因为它会跟踪从集群中移除或添加的节点，因此最适合自动扩展的集群。
+要使用多个节点连接到 OpenSearch 集群，请创建一个包含其地址的连接池。在此示例中，使用 [`SniffingConnectionPool`](/clients/dot-net-conventions#connection-pools)，因为它会跟踪从集群中移除或添加的节点，因此最适合自动扩展的集群。
 
 ```cs
 var uris = new[]
@@ -91,7 +82,6 @@ var connectionPool = new SniffingConnectionPool(uris);
 var settings = new ConnectionConfiguration(connectionPool).PrettyJson();
 var client = new OpenSearchLowLevelClient(settings);
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -117,7 +107,6 @@ namespace Application
     }
 }
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -143,8 +132,6 @@ namespace Application
     }
 }
 ```
-{% include copy.html %}
-
 
 ## 使用 ConnectionSettings
 
@@ -166,7 +153,6 @@ var settings = new ConnectionSettings(connectionPool)
 
 var client = new OpenSearchLowLevelClient(settings);
 ```
-{% include copy.html %}
 
 ## 索引单个文档
 
@@ -181,7 +167,6 @@ var student = new Student {
     GradYear = 2021 
 };
 ```
-{% include copy.html %}
 
 或者，你可以使用匿名类型创建 Student 实例：
 
@@ -194,7 +179,6 @@ var student = new {
     GradYear = 2021 
 };
 ```
-{% include copy.html %}
 
 接下来，使用 `Index` 方法将此 Student 上传到 `students` 索引中：
 
@@ -203,7 +187,6 @@ var response = client.Index<StringResponse>("students", "100",
                                 PostData.Serializable(student));
 Console.WriteLine(response.Body);
 ```
-{% include copy.html %}
 
 `Index` 方法的泛型类型参数指定响应体类型。在上面的示例中，响应是字符串。
 
@@ -232,7 +215,6 @@ var studentArray = new object[]
 
 var manyResponse = client.Bulk<StringResponse>(PostData.MultiJson(studentArray));
 ```
-{% include copy.html %}
 
 你可以在接受请求体的 API 中将请求体作为匿名对象、字符串、字节数组或流发送。对于接受多行 JSON 的 API，你可以像上面的示例一样将请求体作为字节列表或对象列表发送。`PostData` 类具有以所有这些形式发送请求体的静态方法。
 
@@ -262,7 +244,6 @@ var searchResponseLow = client.Search<StringResponse>("students",
 
 Console.WriteLine(searchResponseLow.Body);
 ```
-{% include copy.html %}
 
 或者，你可以使用字符串构建请求。使用字符串时，你必须转义 `"` 字符：
 
@@ -283,7 +264,6 @@ var searchResponse = client.Search<StringResponse>("students",
 
 Console.WriteLine(searchResponse.Body);
 ```
-{% include copy.html %}
 
 ## 异步使用 OpenSearch.Net 方法
 
@@ -298,7 +278,6 @@ var response = client.Index<StringResponse>("students", "100",
 var response = client.IndexAsync<StringResponse>("students", "100", 
                                     PostData.Serializable(student));
 ```
-{% include copy.html %}
 
 ## 处理异常
 
@@ -321,7 +300,6 @@ var searchResponse = client.Search<StringResponse>("students1",
 
 Console.WriteLine(searchResponse.Body);
 ```
-{% include copy.html %}
 
 响应包含错误状态码 404，这是搜索请求的预期错误码之一，因此不会抛出异常。你可以在 `status` 字段中看到状态码：
 
@@ -358,7 +336,6 @@ var settings = new ConnectionConfiguration(connectionPool)
                         .PrettyJson().ThrowExceptions();
 var client = new OpenSearchLowLevelClient(settings);
 ```
-{% include copy.html %}
 
 你可以使用响应对象的以下属性来确定响应是否成功：
 
@@ -393,7 +370,6 @@ internal class Program
             .PrettyJson();
         var client = new OpenSearchLowLevelClient(settings);
 
-
         Console.WriteLine("Indexing one student......");
         var student = new Student { 
             Id = 100, 
@@ -427,7 +403,6 @@ internal class Program
         var manyResponse = client.Bulk<StringResponse>(PostData.MultiJson(studentArray));
 
         Console.WriteLine(manyResponse.Body);
-
 
         Console.WriteLine("Searching for students who graduated in 2019......");
         var searchResponseLow = client.Search<StringResponse>("students",
@@ -471,4 +446,3 @@ internal class Program
     }
 }
 ```
-{% include copy.html %}

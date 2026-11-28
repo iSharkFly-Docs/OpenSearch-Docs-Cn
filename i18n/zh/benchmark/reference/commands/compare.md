@@ -1,10 +1,5 @@
 ---
-layout: default
 title: compare
-nav_order: 55
-parent: 命令参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/compare/
 ---
 
 <!-- vale off -->
@@ -16,7 +11,6 @@ redirect_from: /benchmark/commands/compare/
 ## 用法
 
 你可以使用 `TestExecution IDs` 比较两个不同的工作负载测试。要查找从特定工作负载运行的测试列表，请使用 `opensearch-benchmark list test_executions`。你应该收到类似以下的输出：
-
 
 ```
    ____                  _____                      __       ____                  __                         __
@@ -61,7 +55,6 @@ Comparing baseline
 with contender
   TestExecution ID: a33845cc-c2e5-4488-a2db-b0670741ff9b
   TestExecution timestamp: 2023-05-23 21:31:45
-
 
 ------------------------------------------------------
     _______             __   _____

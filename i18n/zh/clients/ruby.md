@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Ruby 客户端
-nav_order: 60
-has_children: false
 ---
 
 # Ruby 客户端
@@ -18,14 +15,12 @@ OpenSearch Ruby 客户端允许你通过 Ruby 方法与 OpenSearch 集群交互�
 ```bash
 gem install opensearch-ruby
 ```
-{% include copy.html %}
 
 要使用客户端，请将其作为模块导入：
 
 ```ruby
 require 'opensearch'
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -34,7 +29,6 @@ require 'opensearch'
 ```ruby
 client = OpenSearch::Client.new(host: 'http://localhost:9200')
 ```
-{% include copy.html %}
 
 以下示例创建一个具有自定义 URL 且 `log` 选项设置为 `true` 的客户端对象。它将 `retry_on_failure` 参数设置为在失败时重试请求五次，而不是默认的三次。最后，它通过将 `request_timeout` 参数设置为 120 秒来增加超时时间。然后返回基本的集群健康信息：
 
@@ -48,7 +42,6 @@ client = OpenSearch::Client.new(
 
 client.cluster.health
 ```
-{% include copy.html %}
 
 输出如下：
 
@@ -114,7 +107,6 @@ client.delete(index: index, id: '1')
 # 删除索引
 client.indices.delete(index: index)
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -154,8 +146,6 @@ client.delete(index: index, id: '1')
 # 删除索引
 client.indices.delete(index: index)
 ```
-{% include copy.html %}
-
 
 ## 创建索引
 
@@ -176,7 +166,6 @@ client.indices.create(
     body: index_body
 )
 ```
-{% include copy.html %}
 
 ## 映射
 
@@ -193,7 +182,6 @@ client.indices.put_mapping(
     }
 )
 ```
-{% include copy.html %}
 
 默认情况下，字符串字段被映射为 `text`，但在上面的映射中，`first_name` 和 `last_name` 字段被映射为 `keyword`。此映射向 OpenSearch 表明这些字段不应被分析，只应支持完全区分大小写的匹配。
 
@@ -202,7 +190,6 @@ client.indices.put_mapping(
 ```ruby
 response = client.indices.get_mapping(index: 'students')
 ```
-{% include copy.html %}
 
 如果你事先知道文档的映射并希望避免映射错误（例如，字段名拼写错误），你可以将 `dynamic` 参数设置为 `strict`：
 
@@ -220,7 +207,6 @@ client.indices.put_mapping(
     }
 )
 ```
-{% include copy.html %}
 
 使用严格映射，你可以索引缺少字段的文档，但不能索引具有新字段的文档。例如，索引以下拼写错误 `grad_yea` 字段的文档会失败：
 
@@ -239,7 +225,6 @@ client.index(
     refresh: true
 )
 ```
-{% include copy.html %}
 
 OpenSearch 返回映射错误：
 
@@ -266,7 +251,6 @@ client.index(
     refresh: true
 )
 ```
-{% include copy.html %}
 
 ## 更新文档
 
@@ -278,7 +262,6 @@ client.update(index: 'students',
               body: { doc: { gpa: 3.25 } }, 
               refresh: true)
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -291,7 +274,6 @@ client.delete(
     refresh: true
 )
 ```
-{% include copy.html %}
 
 ## 批量操作
 
@@ -308,7 +290,6 @@ actions = [
 ]
 client.bulk(body: actions, refresh: true)
 ```
-{% include copy.html %}
 
 你可以按以下方式删除多个文档：
 
@@ -320,7 +301,6 @@ actions = [
 ]
 client.bulk(body: actions, refresh: true)
 ```
-{% include copy.html %}
 
 你可以在使用 `bulk` 时执行不同的操作：
 
@@ -337,7 +317,6 @@ actions = [
 ]
 client.bulk(body: actions, refresh: true)
 ```
-{% include copy.html %}
 
 在上面的示例中，你将数据和头部一起传递，并使用 `data:` 键标记数据。
 
@@ -362,14 +341,12 @@ response = client.search(
   index: 'students'
 )
 ```
-{% include copy.html %}
 
 如果你在 `search` 方法中省略请求体，你的查询将变为 `match_all` 查询并返回索引中的所有文档：
 
 ```ruby
 client.search(index: 'students')
 ```
-{% include copy.html %}
 
 ## 布尔查询
 
@@ -396,7 +373,6 @@ query = {
 
 response = client.search(index: 'students', from: 0, size: 10, body: query)
 ```
-{% include copy.html %}
 
 ## 多重搜索
 
@@ -411,7 +387,6 @@ actions = [
 ]
 response = client.msearch(index: 'students', body: actions)
 ```
-{% include copy.html %}
 
 ## 滚动
 
@@ -426,7 +401,6 @@ while response['hits']['hits'].size.positive?
     response = client.scroll(scroll: '1m', body: { scroll_id: scroll_id })
 end
 ```
-{% include copy.html %}
 
 首先，你发出搜索查询，指定 `scroll` 和 `size` 参数。`scroll` 参数告诉 OpenSearch 保持搜索上下文的时间。在本例中，它设置为两分钟。`size` 参数指定每个请求中要返回多少文档。
 
@@ -439,7 +413,6 @@ end
 ```ruby
 response = client.indices.delete(index: index_name)
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -630,7 +603,6 @@ response = client.indices.delete(index: index_name)
 
 puts MultiJson.dump(response, pretty: "true")
 ```
-{% include copy.html %}
 
 # Ruby AWS Sigv4 客户端
 
@@ -653,4 +625,3 @@ client.transport.reload_connections!
 
 client.search q: 'test'
 ```
-{% include copy.html %}

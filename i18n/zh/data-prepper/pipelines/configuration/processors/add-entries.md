@@ -1,9 +1,5 @@
 ---
-layout: default
 title: add_entries
-parent: 处理器
-grand_parent: 管道
-nav_order: 40
 ---
 
 # add_entries
@@ -45,8 +41,6 @@ pipeline:
           add_when: '/some_key == "test"'
   sink:
 ```
-{% include copy.html %}
-
 
 例如，当你的源包含以下事件记录时：
 

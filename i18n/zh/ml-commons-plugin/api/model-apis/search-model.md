@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 搜索模型
-parent: 模型 API
-grand_parent: ML Commons API
-nav_order: 35
 ---
 
 # 搜索模型
@@ -16,7 +12,7 @@ nav_order: 35
 - 你是模型所有者的私有模型组
 - 与你的后端角色共享至少一个后端角色的模型组
 
-有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项](/ml-commons-plugin/api/model-apis/#model-access-control-considerations)。
 
 ## 路径和 HTTP 方法
 
@@ -36,7 +32,6 @@ POST /_plugins/_ml/models/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：搜索算法为 "FIT_RCF" 的模型
 
@@ -52,7 +47,6 @@ POST /_plugins/_ml/models/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例：排除模型块
 
@@ -77,7 +71,6 @@ GET /_plugins/_ml/models/_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例：搜索所有模型块
 
@@ -106,7 +99,6 @@ GET /_plugins/_ml/models/_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例：按描述搜索模型
 
@@ -132,7 +124,6 @@ GET _plugins/_ml/models/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

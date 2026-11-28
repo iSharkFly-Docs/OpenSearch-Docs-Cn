@@ -1,23 +1,18 @@
 ---
-layout: default
 title: Search Anomaly Results 工具
-has_children: false
-has_toc: false
-nav_order: 80
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # Search Anomaly Results 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`SearchAnomalyResultsTool` 检索异常检测器结果的信息。有关异常检测器的更多信息，请参阅[异常检测]({{site.url}}{{site.baseurl}}/observing-your-data/ad/index/)。
+`SearchAnomalyResultsTool` 检索异常检测器结果的信息。有关异常检测器的更多信息，请参阅[异常检测](/observing-your-data/ad/)。
 
 ## 步骤 1：注册将运行 SearchAnomalyResultsTool 的流程代理
 
@@ -41,7 +36,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -65,7 +59,6 @@ POST /_plugins/_ml/agents/HuJZYo0B9RaBCvhuUlpy/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回集群上设置的各个异常检测器的列表（每个结果包含检测器 ID、异常等级和置信度）以及找到的异常结果总数：
 

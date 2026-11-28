@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 更新文档
-parent: 文档 API
-nav_order: 10
-redirect_from: 
- - /opensearch/rest-api/document-apis/update-document/
 ---
 
 # 更新文档
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 如果你需要更新索引中文档的字段，可以使用更新文档 API 操作。你可以通过指定要在索引中的新数据或在请求正文中包含脚本来完成此操作，OpenSearch 运行该脚本来更新文档。默认情况下，更新操作仅更新索引中存在的文档。如果文档不存在，API 返回错误。要_更新插入_文档（更新存在的文档或索引新文档），请使用 [upsert](#upsert) 操作。
 
@@ -24,7 +18,6 @@ POST /sample-index1/_update/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 脚本示例
 
@@ -36,7 +29,6 @@ POST /test-index1/_update/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

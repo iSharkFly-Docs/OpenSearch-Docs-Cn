@@ -1,9 +1,5 @@
 ---
-layout: default
 title: convert_entry_type
-parent: 处理器
-grand_parent: 管道
-nav_order: 47
 ---
 
 # convert_entry_type
@@ -33,12 +29,10 @@ type-conv-pipeline:
         key: "response_status"
         type: "integer"
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 例如，在运行 `convert_entry_type` 处理器之前，如果 `logs_json.log` 文件包含以下事件记录：
-
 
 ```json
 {"message": "value", "response_status":"200"}

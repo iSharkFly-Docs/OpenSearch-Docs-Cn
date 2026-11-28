@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 刷新搜索分析器
-nav_order: 60
-redirect_from:
-  - /im-plugin/refresh-analyzer/
 ---
 
 # 刷新搜索分析器
@@ -15,9 +11,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -36,7 +29,6 @@ redirect_from:
 ```json
 POST my-index/_reload_search_analyzers
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -70,8 +62,9 @@ POST my-index/_reload_search_analyzers
 - 使用 `keep_words` 过滤器的自定义分析器，如果词从文件加载
 - 使用 `stop` 过滤器的自定义分析器，如果停用词从文件加载
 
+::: info NOTE
 注意：只有从文件加载资源的分析器才能刷新。如果你直接在索引设置中定义同义词或停用词，更改它们需要重新索引。
-{: .note }
+:::
 
 ## 示例工作流
 
@@ -121,10 +114,10 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 `updateable` 参数设置为 `true` 表示此过滤器可以被刷新。
-{: .note }
+:::
 
 ### 步骤 2：更新同义词文件
 
@@ -143,7 +136,6 @@ small,tiny,little
 ```json
 POST my-index/_reload_search_analyzers
 ```
-{% include copy-curl.html %}
 
 现在，使用 `my_synonym_analyzer` 的搜索将使用更新后的同义词列表。
 

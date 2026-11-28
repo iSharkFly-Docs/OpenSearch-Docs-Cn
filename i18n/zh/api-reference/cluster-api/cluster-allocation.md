@@ -1,21 +1,13 @@
 ---
-layout: default
 title: 集群分配解释
-nav_order: 10
-parent: 集群 API
-has_children: false
-redirect_from:
- - /opensearch/rest-api/cluster-allocation/
 ---
 
 # 集群分配解释
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 最基本的集群分配解释请求会查找未分配的分片并解释为什么它无法分配到节点。
 
 如果你添加一些选项，你可以获取特定分片的信息，包括 OpenSearch 为什么将其分配到当前节点。
-
 
 ## 示例
 
@@ -27,7 +19,6 @@ GET _cluster/allocation/explain?include_yes_decisions=true
   "primary": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -35,7 +26,6 @@ GET _cluster/allocation/explain?include_yes_decisions=true
 GET _cluster/allocation/explain
 POST _cluster/allocation/explain
 ```
-
 
 ## URL 参数
 
@@ -45,7 +35,6 @@ POST _cluster/allocation/explain
 :--- | :--- | :---
 include_yes_decisions | 布尔值 | OpenSearch 在尝试将分片分配到节点时会做出一系列是或否的决定。如果此参数为 true，OpenSearch 会在其响应中包含（通常更多的）"是"决定。默认为 false。
 include_disk_info | 布尔值 | 是否在响应中包含有关磁盘使用情况的信息。默认为 false。
-
 
 ## 请求正文
 
@@ -57,7 +46,6 @@ current_node | 字符串 | 如果你只想在分片恰好在特定节点上时�
 index | 字符串 | 分片的索引名称。
 primary | 布尔值 | 是否为主分片（true）或其第一个副本（false）提供解释，它们共享相同的分片 ID。
 shard | 整数 | 你想要解释的分片 ID。
-
 
 ## 响应
 

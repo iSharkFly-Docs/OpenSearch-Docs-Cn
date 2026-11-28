@@ -1,16 +1,12 @@
 ---
-layout: default
 title: ML Commons 集群设置
-has_children: false
-nav_order: 10
 ---
 
 # ML Commons 集群设置
 
-
 要为机器学习（ML）增强和自定义您的 OpenSearch 集群，您可以在 'opensearch.yml' 文件中为 ML Commons 插件添加和修改多个配置设置。
 
-要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## ML 节点
 
@@ -30,9 +26,9 @@ node.roles: [ ml ]
 
 我们建议在专用 ML 节点上运行 ML 工作负载，而不是在数据节点上。从 OpenSearch 2.5 开始，默认情况下 ML 任务仅在 ML 节点上运行。要在数据节点上测试模型，请将 `plugins.ml_commons.only_run_on_ml_node` 设置为 `false`。
 
+::: tip TIP
 我们建议在生产集群上将 `plugins.ml_commons.only_run_on_ml_node` 设置为 `true`。
-{: .tip}
-
+:::
 
 ### 设置
 
@@ -49,13 +45,11 @@ plugins.ml_commons.only_run_on_ml_node: true
 
 `round_robin` 使用轮询路由将 ML 任务分派到 ML 节点。`least_load` 从所有 ML 节点收集运行时信息，如 JVM 堆内存使用情况和正在运行的任务，然后将任务分派到负载最低的 ML 节点。
 
-
 ### 设置
 
 ```
 plugins.ml_commons.task_dispatch_policy: round_robin
 ```
-
 
 ### 值
 
@@ -94,8 +88,7 @@ plugins.ml_commons.max_model_on_node: 10
 
 ## 设置同步作业间隔
 
-当使用 [Profile API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/profile/) 返回运行时信息时，ML Commons 将运行一个定期作业来同步每个节点上新部署或取消部署的模型。当设置为 `0` 时，ML Commons 立即停止同步作业。
-
+当使用 [Profile API](/ml-commons-plugin/api/profile) 返回运行时信息时，ML Commons 将运行一个定期作业来同步每个节点上新部署或取消部署的模型。当设置为 `0` 时，ML Commons 立即停止同步作业。
 
 ### 设置
 
@@ -133,12 +126,10 @@ plugins.ml_commons.monitoring_request_count: 100
 plugins.ml_commons.max_register_model_tasks_per_node: 10
 ```
 
-
 ### 值
 
 - 默认值：`10`
 - 值范围：[0, 10]
-
 
 ## 每个节点的部署模型任务
 
@@ -157,7 +148,7 @@ plugins.ml_commons.max_deploy_model_tasks_per_node: 10
 
 ## 使用 URL 注册模型
 
-此设置使您能够使用 URL 注册模型。默认情况下，ML Commons 仅允许从 OpenSearch 模型仓库注册[预训练]({{site.url}}{{site.baseurl}}//ml-commons-plugin/pretrained-models/)模型。
+此设置使您能够使用 URL 注册模型。默认情况下，ML Commons 仅允许从 OpenSearch 模型仓库注册[预训练](//ml-commons-plugin/pretrained-models/)模型。
 
 ### 设置
 
@@ -172,7 +163,7 @@ plugins.ml_commons.allow_registering_model_via_url: false
 
 ## 使用本地文件注册模型
 
-此设置使您能够使用本地文件注册模型。默认情况下，ML Commons 仅允许从 OpenSearch 模型仓库注册[预训练]({{site.url}}{{site.baseurl}}//ml-commons-plugin/pretrained-models/)模型。
+此设置使您能够使用本地文件注册模型。默认情况下，ML Commons 仅允许从 OpenSearch 模型仓库注册[预训练](//ml-commons-plugin/pretrained-models/)模型。
 
 ### 设置
 
@@ -189,12 +180,11 @@ plugins.ml_commons.allow_registering_model_via_local_file: false
 
 默认值允许您从任何 http/https/ftp/本地文件注册模型文件。您可以更改此值以限制受信任的模型 URL。
 
-
 ### 设置
 
+::: danger WARNING
 此受信任 URL 设置的默认 URL 值不安全。为了安全起见，请使用您自己的正则表达式字符串指向包含您模型的受信任仓库，例如 `https://github.com/opensearch-project/ml-commons/blob/2.x/ml-algorithms/src/test/resources/org/opensearch/ml/engine/algorithms/text_embedding/*`。
-{: .warning }
-
+:::
 
 ```
 plugins.ml_commons.trusted_url_regex: <model-repository-url>
@@ -301,7 +291,7 @@ plugins.ml_commons.model_auto_redeploy_success_ratio: 0.8
 
 ## 运行基于 Python 的模型
 
-当设置为 `true` 时，此设置启用运行 OpenSearch 支持的基于 Python 的模型的能力，例如[指标关联]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms/#metrics-correlation)。
+当设置为 `true` 时，此设置启用运行 OpenSearch 支持的基于 Python 的模型的能力，例如[指标关联](/ml-commons-plugin/algorithms#metrics-correlation)。
 
 ### 设置
 

@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 索引文档
-parent: 文档 API
-nav_order: 1
-redirect_from: 
- - /opensearch/rest-api/document-apis/index-document/
 ---
 
 # 索引文档
-**1.0 版本引入**
-{: .label .label-purple}
+<Badge type="tip" text="1.0 版本引入" />
 
 在搜索数据之前，你必须先添加文档。此操作将单个文档添加到索引中。
 
@@ -21,7 +15,6 @@ PUT sample-index/_doc/1
   "Description": "To be or not to be, that is the question."
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

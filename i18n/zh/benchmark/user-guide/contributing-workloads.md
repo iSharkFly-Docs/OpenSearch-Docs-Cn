@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 分享自定义工作负载
-nav_order: 11
-parent: 用户指南
 ---
 
 # 分享自定义工作负载
@@ -36,7 +33,7 @@ parent: 用户指南
 - `test_procedures/default.json`
 - `operations/default.json`
 
-两个 `default.json` 文件名都可以自定义为描述性名称。工作负载可以包含可选的 `workload.py` 文件以添加更多动态功能。有关文件内容的更多信息，请访问[工作负载解析]({{site.url}}{{site.baseurl}}/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload/)。
+两个 `default.json` 文件名都可以自定义为描述性名称。工作负载可以包含可选的 `workload.py` 文件以添加更多动态功能。有关文件内容的更多信息，请访问[工作负载解析](/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload)。
 
 ## 测试工作负载
 

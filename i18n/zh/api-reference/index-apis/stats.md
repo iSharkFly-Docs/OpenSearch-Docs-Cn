@@ -1,18 +1,15 @@
 ---
-layout: default
 title: 统计
-parent: 索引 API
-nav_order: 72
 ---
 
 # 索引统计
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 索引统计 API 提供索引统计信息。对于数据流，API 提供流的后备索引的统计信息。默认情况下，返回的统计信息是索引级别的。要接收分片级别的统计信息，请将 `level` 参数设置为 `shards`。
 
+::: info NOTE
 当分片移动到不同节点时，分片的分片级别统计信息会被清除。虽然分片不再是节点的一部分，但节点会保留分片贡献的任何节点级别统计信息。
-{: .note}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -75,42 +72,36 @@ GET /<index_ids>/_stats/<metric>
 ```json
 GET /testindex/_stats
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：逗号分隔的索引列表
 
 ```json
 GET /testindex1,testindex2/_stats
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：通配符表达式
 
 ```json
 GET /testindex*/_stats
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：特定统计信息
 
 ```json
 GET /testindex/_stats/refresh,flush
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：扩展通配符
 
 ```json
 GET /testindex*/_stats?expand_wildcards=open,hidden
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：分片级别统计信息
 
 ```json
 GET /testindex/_stats?level=shards
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -120,7 +111,6 @@ GET /testindex/_stats?level=shards
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -263,4 +253,4 @@ GET /testindex/_stats?level=shards
 
 ## 响应字段
 
-有关响应字段的信息，请参阅[节点统计 API 响应字段]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/#indices)。
+有关响应字段的信息，请参阅[节点统计 API 响应字段](/api-reference/nodes-apis/nodes-stats#indices)。

@@ -1,19 +1,11 @@
 ---
-layout: default
 title: 别名
-parent: 索引 API
-nav_order: 5
-redirect_from: 
- - /opensearch/rest-api/alias/
- - /api-reference/alias/
 ---
 
 # 别名
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 别名是一个虚拟指针，你可以使用它来引用一个或多个索引。创建和更新别名是原子操作，因此你可以重新索引数据并将别名指向它而不会有任何停机时间。
-
 
 ## 示例
 
@@ -36,7 +28,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -83,4 +74,4 @@ search_routing | 字符串 | 仅为搜索操作分配自定义值到分片。 | 
 }
 ```
 
-有关更多别名 API 操作，请参阅[索引别名]({{site.url}}{{site.baseurl}}/opensearch/index-alias/)。
+有关更多别名 API 操作，请参阅[索引别名](/im-plugin/index-alias)。

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: indices
-parent: 工作负载参考
-grand_parent: OpenSearch Benchmark 参考
-nav_order: 65
-redirect_from: /benchmark/workloads/indices/
 ---
 
 <!-- vale off -->

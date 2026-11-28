@@ -1,9 +1,6 @@
 ---
-layout: default
 title: 搜索遥测
-nav_order: 140
 ---
-
 
 # 搜索遥测
 
@@ -11,8 +8,9 @@ nav_order: 140
 
 由于 OpenSearch Dashboards 有数千个并发搜索请求，大量流量可能会导致 OpenSearch 集群承受显著负载。
 
+::: tip TIP
 关闭搜索遥测后，OpenSearch 集群的性能会更好。
-{: .tip }
+:::
 
 ## 打开搜索遥测
 
@@ -20,8 +18,9 @@ nav_order: 140
 
 你可以在 GitHub 上的 opensearch-project 仓库中找到 [OpenSearch Dashboards YAML 文件](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/config/opensearch_dashboards.yml)。
 
+::: info NOTE
 在 `opensearch_dashboards.yml` 文件中打开遥测会覆盖[数据插件配置文件](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/src/plugins/data/config.ts)中搜索遥测的默认设置 `false`。
-{: .note }
+:::
 
 ### 打开或关闭搜索遥测
 

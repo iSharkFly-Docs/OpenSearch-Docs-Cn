@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Top N 查询
-parent: 查询洞察
-nav_order: 65
 ---
 
 # Top N 查询
@@ -11,15 +8,15 @@ nav_order: 65
 
 ## 入门
 
-要启用 Top N 查询监控，请配置以下[动态设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/#dynamic-settings)：
+要启用 Top N 查询监控，请配置以下[动态设置](/install-and-configure/configuring-opensearch/#dynamic-settings)：
 
 - `search.insights.top_queries.latency.enabled`：设置为 `true` 以[启用 Top N 查询监控](#启用-top-n-查询功能)。
 - `search.insights.top_queries.latency.window_size`：[配置窗口大小](#配置窗口大小)。
 - `search.insights.top_queries.latency.top_n_size`：[指定 N 的值](#配置-n-的值)。
 
+::: warning IMPORTANT
 启用此功能时务必谨慎，因为它可能会消耗系统资源。
-{: .important}
-
+:::
 
 有关启用和配置此功能的详细信息，请参阅以下部分。
 
@@ -35,7 +32,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置窗口大小
 
@@ -49,7 +45,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置 N 的值
 
@@ -63,7 +58,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 监控 Top N 查询
 
@@ -72,11 +66,9 @@ PUT _cluster/settings
 ```json
 GET /_insights/top_queries
 ```
-{% include copy-curl.html %}
 
 指定指标类型以按指标类型过滤响应（截至 2.12，延迟是唯一支持的类型）：
 
 ```json
 GET /_insights/top_queries?type=latency
 ```
-{% include copy-curl.html %}

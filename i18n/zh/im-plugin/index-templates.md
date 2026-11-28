@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 索引模板
-nav_order: 7
-has_children: true
-redirect_from:
-  - /opensearch/index-templates/
-  - /im-plugin/index-templates/
 ---
 
 # 索引模板
@@ -15,8 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
 
 ---
 
@@ -54,7 +46,6 @@ PUT _component_template/my_mappings
   }
 }
 ```
-{% include copy-curl.html %}
 
 组件模板作为独立实体没有任何效果。它必须包含在索引模板的 `composed_of` 列表中才能与索引关联。
 
@@ -78,7 +69,6 @@ PUT _component_template/my_mappings
   }
 }
 ```
-{% include copy-curl.html %}
 
 **my_settings**
 
@@ -93,7 +83,6 @@ PUT _component_template/my_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 你可以在索引模板中引用这些组件：
 
@@ -111,7 +100,6 @@ PUT _index_template/my_index_template
   "version": 1
 }
 ```
-{% include copy-curl.html %}
 
 匹配索引模式 `my-index-*` 的任何新创建的索引都将应用这些组件设置。
 
@@ -206,7 +194,6 @@ PUT _template/daily_logs
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 搜索模板
-nav_order: 80
-redirect_from:
-  - /opensearch/search-template/
-  - /search-plugins/search-template/
 ---
 
 # 搜索模板
@@ -15,16 +10,17 @@ redirect_from:
 
 当你编写代码将用户输入转换为 OpenSearch 查询时，可以使用搜索模板简化代码。如果需要向搜索查询添加字段，只需修改模板而无需更改代码。
 
+::: info NOTE
 搜索模板使用 Mustache 语言。有关所有语法选项的列表，请参阅 [Mustache 手册](https://mustache.github.io/mustache.5.html)。
-{: .note }
+:::
 
 ## 创建搜索模板
 
-搜索模板有两个组件：查询和参数。参数是用户输入的值，它们被放入变量中。变量在 Mustache 表示法中用双大括号表示。当在查询中遇到像 `{% raw %}{{var}}{% endraw %}` 这样的变量时，OpenSearch 会转到 `params` 部分，查找名为 `var` 的参数，并用指定的值替换它。
+搜索模板有两个组件：查询和参数。参数是用户输入的值，它们被放入变量中。变量在 Mustache 表示法中用双大括号表示。当在查询中遇到像 `{{var}}` 这样的变量时，OpenSearch 会转到 `params` 部分，查找名为 `var` 的参数，并用指定的值替换它。
 
 你可以编写应用程序代码，询问用户想要搜索什么，然后在运行时将该值插入 `params` 对象中。
 
-此命令定义了一个搜索模板，用于按名称查找剧本。查询中的 `{% raw %}{{play_name}}{% endraw %}` 被值 `Henry IV` 替换：
+此命令定义了一个搜索模板，用于按名称查找剧本。查询中的 `{{play_name}}` 被值 `Henry IV` 替换：
 
 ```json
 GET _search/template
@@ -32,7 +28,7 @@ GET _search/template
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -55,11 +51,11 @@ GET shakespeare/_search/template
 GET _search/template
 {
   "source": {
-    "from": "{% raw %}{{from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{% endraw %}",
+    "from": "{{from}}",
+    "size": "{{size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -76,7 +72,7 @@ GET _search/template
 为变量 `var` 定义默认值的语法如下：
 
 ```json
-{% raw %}{{var}}{{^var}}default value{{/var}}{% endraw %}
+{{var}}{{^var}}default value{{/var}}
 ```
 
 此命令将 `from` 的默认值设置为 10，`size` 的默认值设置为 10：
@@ -85,11 +81,11 @@ GET _search/template
 GET _search/template
 {
   "source": {
-    "from": "{% raw %}{{from}}{{^from}}10{{/from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+    "from": "{{from}}{{^from}}10{{/from}}",
+    "size": "{{size}}{{^size}}10{{/size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -98,7 +94,6 @@ GET _search/template
   }
 }
 ```
-
 
 ## 保存和执行搜索模板
 
@@ -112,8 +107,8 @@ POST _scripts/play_search_template
   "script": {
     "lang": "mustache",
     "source": {
-      "from": "{% raw %}{{from}}{{^from}}0{{/from}}{% endraw %}",
-      "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+      "from": "{{from}}{{^from}}0{{/from}}",
+      "size": "{{size}}{{^size}}10{{/size}}",
       "query": {
         "match": {
           "play_name": "{{play_name}}"
@@ -227,10 +222,10 @@ POST /_render/template/<id>
 在 Mustache 中使用 section 标签来表示条件：
 
 ```json
-{% raw %}{{#var}}var{{/var}}{% endraw %}
+{{#var}}var{{/var}}
 ```
 
-当 `var` 是布尔值时，此语法充当 `if` 条件。`{% raw %}{{#var}}{% endraw %}` 和 `{% raw %}{{/var}}{% endraw %}` 标签仅在 `var` 计算为 `true` 时才插入它们之间的值。
+当 `var` 是布尔值时，此语法充当 `if` 条件。`{{#var}}` 和 `{{/var}}` 标签仅在 `var` 计算为 `true` 时才插入它们之间的值。
 
 使用 section 标签会使你的 JSON 无效，因此你必须以字符串格式编写查询。
 
@@ -240,7 +235,7 @@ POST /_render/template/<id>
 ```json
 GET _search/template
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true,
@@ -255,7 +250,7 @@ GET _search/template
 ```json
 GET _search/template
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true
@@ -268,7 +263,7 @@ GET _search/template
 你还可以使用 section 标签来实现 for each 循环：
 
 ```
-{% raw %}{{#var}}{{.}}}{{/var}}{% endraw %}
+{{#var}}{{.}}}{{/var}}
 ```
 
 当 `var` 是数组时，搜索模板会遍历它并创建 `terms` 查询。
@@ -276,7 +271,7 @@ GET _search/template
 ```json
 GET _search/template
 {
-  "source": "{% raw %}{\"query\":{\"terms\":{\"play_name\":[\"{{#play_name}}\",\"{{.}}\",\"{{/play_name}}\"]}}}{% endraw %}",
+  "source": "{\"query\":{\"terms\":{\"play_name\":[\"{{#play_name}}\",\"{{.}}\",\"{{/play_name}}\"]}}}",
   "params": {
     "play_name": [
       "Henry IV",
@@ -314,7 +309,7 @@ GET _search/template
   "source": {
     "query": {
       "match": {
-        "text_entry": "{% raw %}{{#join}}{{text_entry}}{{/join}}{% endraw %}"
+        "text_entry": "{{#join}}{{text_entry}}{{/join}}"
       }
     }
   },
@@ -349,7 +344,7 @@ GET _search/template
 ```json
 GET _search/template
 {
-  "source": "{\"query\":{\"bool\":{\"must\":[{\"terms\": {\"text_entries\": {% raw %}{{#toJson}}text_entries{{/toJson}}{% endraw %} }}] }}}",
+  "source": "{\"query\":{\"bool\":{\"must\":[{\"terms\": {\"text_entries\": {{#toJson}}text_entries{{/toJson}} }}] }}}",
   "params": {
     "text_entries": [
         { "term": { "text_entry" : "love" } },

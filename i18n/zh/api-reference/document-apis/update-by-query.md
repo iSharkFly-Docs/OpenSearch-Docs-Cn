@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 按查询更新
-parent: 文档 API
-nav_order: 50
-redirect_from: 
- - /opensearch/rest-api/document-apis/update-by-query/
 ---
 
 # 按查询更新
-**1.0 版本引入**
-{: .label .label-purple}
+<Badge type="tip" text="1.0 版本引入" />
 
 你可以在更新请求中包含查询和脚本，以便 OpenSearch 可以运行脚本来更新与查询匹配的所有文档。
 
@@ -32,7 +26,6 @@ POST test-index1/_update_by_query
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -83,7 +76,7 @@ wait_for_completion | 布尔值 | 设置为 `false` 时，响应正文包含任�
 
 ## 请求正文
 
-要按查询更新索引和文档，你必须在请求正文中包含 OpenSearch 可以运行来更新文档的[查询]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/index)和脚本。如果你不指定查询，则索引中的每个文档都会被更新。
+要按查询更新索引和文档，你必须在请求正文中包含 OpenSearch 可以运行来更新文档的[查询](/query-dsl/)和脚本。如果你不指定查询，则索引中的每个文档都会被更新。
 
 ```json
 {

@@ -1,23 +1,18 @@
 ---
-layout: default
 title: Search Monitors 工具
-has_children: false
-has_toc: false
-nav_order: 100
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # Search Monitors 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`SearchMonitorsTool` 检索集群上设置的告警监控器的信息。有关告警监控器的更多信息，请参阅[监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)。
+`SearchMonitorsTool` 检索集群上设置的告警监控器的信息。有关告警监控器的更多信息，请参阅[监控器](/observing-your-data/alerting/monitors)。
 
 ## 步骤 1：注册将运行 SearchMonitorsTool 的流程代理
 
@@ -41,7 +36,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -65,7 +59,6 @@ POST /_plugins/_ml/agents/EuJYYo0B9RaBCvhuy1q8/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回集群上设置的告警监控器列表和告警监控器总数：
 

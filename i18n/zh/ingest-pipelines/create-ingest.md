@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 创建管道
-nav_order: 10
-redirect_from:
-  - /opensearch/rest-api/ingest-apis/create-update-ingest/
-  - /api-reference/ingest-apis/create-ingest/
 ---
 
 # 创建管道
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用创建管道 API 操作在 OpenSearch 中创建或更新管道。请注意，管道要求你定义至少一个指定如何更改文档的处理器。
 
@@ -51,9 +45,8 @@ PUT _ingest/pipeline/my-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
-要了解有关错误处理的更多信息，请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/pipeline-failures/)。
+要了解有关错误处理的更多信息，请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
 
 ## 请求正文字段
 
@@ -79,11 +72,11 @@ PUT _ingest/pipeline/my-pipeline
 
 ## 模板片段
 
-一些处理器参数支持 [Mustache](https://mustache.github.io/) 模板片段。要获取字段的值，请用三个大括号包围字段名称，例如 `{% raw %}{{{field-name}}}{% endraw %}`。
+一些处理器参数支持 [Mustache](https://mustache.github.io/) 模板片段。要获取字段的值，请用三个大括号包围字段名称，例如 `{{{field-name}}}`。
 
 #### 示例：使用 Mustache 模板片段的 `set` 摄取处理器
 
-以下示例使用值 `{% raw %}{{{tenure}}}{% endraw %}` 设置字段 `{% raw %}{{{role}}}{% endraw %}`：
+以下示例使用值 `{{{tenure}}}` 设置字段 `{{{role}}}`：
 
 ```json
 PUT _ingest/pipeline/my-pipeline
@@ -91,11 +84,10 @@ PUT _ingest/pipeline/my-pipeline
  "processors": [
     {
       "set": {
-        "field": "{% raw %}{{{role}}}{% endraw %}",
-        "value": "{% raw %}{{{tenure}}}{% endraw %}"
+        "field": "{{{role}}}",
+        "value": "{{{tenure}}}"
          }
     }
   ]
 }
 ```
-{% include copy-curl.html %}

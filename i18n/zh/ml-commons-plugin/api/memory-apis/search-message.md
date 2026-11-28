@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 搜索消息
-parent: 记忆 API
-grand_parent: ML Commons API
-nav_order: 60
 ---
 
 # 搜索消息
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-检索[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)的消息信息。您可以向 `_search` 端点发送查询以搜索记忆中的匹配消息。
+检索[对话式搜索](/search-plugins/conversational-search)的消息信息。您可以向 `_search` 端点发送查询以搜索记忆中的匹配消息。
 
+::: warning IMPORTANT
 启用安全插件后，所有记忆都处于 `private` 安全模式。只有创建记忆的用户才能与该记忆及其消息进行交互。
-{: .important}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -42,7 +38,6 @@ GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -91,4 +86,4 @@ GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
 
 ## 响应字段
 
-有关响应字段的信息，请参阅[创建消息请求字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/create-message#request-fields)。
+有关响应字段的信息，请参阅[创建消息请求字段](/ml-commons-plugin/api/memory-apis/create-message#request-fields)。

@@ -1,24 +1,18 @@
 ---
-layout: default
 title: 管理
-parent: 告警
-nav_order: 5
-redirect_from:
-  - /monitoring-plugins/alerting/settings/
 ---
 
 # 管理
 
-
 ## 告警索引
 
-告警功能创建多个索引和一个别名。安全插件演示脚本将它们配置为[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)以提供额外的保护层。不要删除这些索引或在不使用告警 API 的情况下修改其内容。
+告警功能创建多个索引和一个别名。安全插件演示脚本将它们配置为[系统索引](/security/configuration/system-indices)以提供额外的保护层。不要删除这些索引或在不使用告警 API 的情况下修改其内容。
 
 索引 | 用途
 :--- | :---
 `.opendistro-alerting-alerts` | 存储正在进行的告警。
 `.opendistro-alerting-alert-history-<date>` | 存储已完成告警的历史记录。
-`.opendistro-alerting-config` | 存储监控器、触发器和目的地。对此索引进行[快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore)以备份你的告警配置。
+`.opendistro-alerting-config` | 存储监控器、触发器和目的地。对此索引进行[快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore)以备份你的告警配置。
 `.opendistro-alerting-alert-history-write`（别名） | 为 `.opendistro-alerting-alert-history-<date>` 索引提供一致的 URI。
 
 默认情况下，所有告警索引都是隐藏的。要获取摘要，请发出以下请求：
@@ -27,12 +21,11 @@ redirect_from:
 GET _cat/indices?expand_wildcards=open,hidden
 ```
 
-
 ## 告警设置
 
 我们不建议更改这些设置；默认值应该适用于大多数用例。
 
-所有设置都可以使用 OpenSearch `_cluster/settings` API 获取。都不需要重启，所有设置都可以标记为 `persistent` 或 `transient`。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+所有设置都可以使用 OpenSearch `_cluster/settings` API 获取。都不需要重启，所有设置都可以标记为 `persistent` 或 `transient`。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 设置 | 默认值 | 描述
 :--- | :--- | :---
@@ -53,7 +46,7 @@ GET _cat/indices?expand_wildcards=open,hidden
 `plugins.alerting.alert_history_enabled` | true | 是否创建 `.opendistro-alerting-alert-history-<date>` 索引。
 `plugins.alerting.alert_history_retention_period` | 60d | 自动删除历史索引之前保留它们的时间量。
 `plugins.alerting.destination.allow_list` | ["chime", "slack", "custom_webhook", "email", "test_action"] | 允许的目的地列表。如果你不想允许用户使用某种类型的目的地，可以将其从此列表中删除，但我们建议保留此设置不变。
-`plugins.alerting.filter_by_backend_roles` | "false" | 按后端角色限制对监控器的访问。请参阅[告警安全]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/security/)。
+`plugins.alerting.filter_by_backend_roles` | "false" | 按后端角色限制对监控器的访问。请参阅[告警安全](/observing-your-data/alerting/security)。
 `plugins.alerting.remote_monitoring_enabled` | "false" | 切换集群指标监控器是否支持针对远程集群执行。
 `plugins.scheduled_jobs.sweeper.period` | 5m | 告警功能使用其"作业清扫器"组件定期检查新的或更新的作业。此设置是清扫器检查是否有任何作业（监控器）已更改并需要重新调度的频率。
 `plugins.scheduled_jobs.sweeper.page_size` | 100 | 清扫器的页面大小。你不应该需要更改此值。

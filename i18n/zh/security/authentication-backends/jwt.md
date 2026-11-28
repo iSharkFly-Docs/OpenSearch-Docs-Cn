@@ -1,11 +1,6 @@
 ---
-layout: default
 title: JSON Web Token
-parent: 身份验证后端
-nav_order: 47
-redirect_from:
 ---
-
 
 # JSON Web Token
 
@@ -22,7 +17,6 @@ JSON Web Token（JWT）是基于 JSON 的访问令牌，用于断言一个或多
 
 JWT 是自包含的，意味着它携带验证用户所需的所有信息。令牌是 base64 编码的签名 JSON 对象。
 
-
 ## JWT 元素
 
 JWT 由三部分组成：
@@ -30,7 +24,6 @@ JWT 由三部分组成：
 * 头部
 * 有效负载
 * 签名
-
 
 ### 头部
 
@@ -44,7 +37,6 @@ JWT 由三部分组成：
 ```
 
 在这种情况下，头部声明消息是使用哈希算法 HMAC-SHA256 签名的。
-
 
 ### 有效负载
 
@@ -84,11 +76,11 @@ jwt = encoded + "." + base64UrlEncode(signature)
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dnZWRJbkFzIjoiYWRtaW4iLCJpYXQiOjE0MjI3Nzk2Mzh9.gzSraSYS8EXBxLN_oWnFSRgCzcmJmMjLiuyu5CSpyHI
 ```
 
-
 ## 配置 JWT
 
-如果你将 JWT 用作唯一的身份验证方法，请通过将 `plugins.security.cache.ttl_minutes` 属性设置为 `0` 来禁用用户缓存。有关此属性的更多信息，请参阅 [opensearch.yml]({{site.url}}{{site.baseurl}}/security/configuration/yaml/#opensearchyml)。
-{: .important }
+::: warning IMPORTANT
+如果你将 JWT 用作唯一的身份验证方法，请通过将 `plugins.security.cache.ttl_minutes` 属性设置为 `0` 来禁用用户缓存。有关此属性的更多信息，请参阅 [opensearch.yml](/security/configuration/yaml#opensearchyml)。
+:::
 
 设置身份验证域并选择 `jwt` 作为 HTTP 身份验证类型。由于令牌已经包含验证请求所需的所有信息，`challenge` 必须设置为 `false`，`authentication_backend` 必须设置为 `noop`：
 
@@ -128,7 +120,6 @@ jwt_auth_domain:
 
 因为 JWT 是自包含的且用户在 HTTP 级别进行身份验证，所以不需要额外的 `authentication_backend`。将此值设置为 `noop`。
 
-
 ### 对称密钥算法：HMAC
 
 基于哈希的消息身份验证码（HMAC）是一组算法，提供了一种通过共享密钥签署消息的方法。密钥在身份验证服务器和 Security 插件之间共享。它必须作为 base64 编码的值在 `signing_key` 设置中配置：
@@ -140,7 +131,6 @@ jwt_auth_domain:
       signing_key: "a3M5MjEwamRqOTAxOTJqZDE="
       ...
 ```
-
 
 ### 非对称密钥算法：RSA 和 ECDSA
 
@@ -163,7 +153,6 @@ jwt_auth_domain:
 
 Security 插件自动检测算法（RSA/ECDSA）。如有必要，你可以将密钥分成多行。
 
-
 ### HTTP 请求的 Bearer 身份验证
 
 在 HTTP 请求中传输 JWT 最常见的方式是将其作为带有 bearer 身份验证模式的 HTTP 头添加：
@@ -175,7 +164,6 @@ Authorization: Bearer <JWT>
 头的默认名称是 `Authorization`。如果你的身份验证服务器或代理需要，你也可以使用 `jwt_header` 配置键使用不同的 HTTP 头名称。
 
 与 HTTP 基本身份验证一样，在 HTTP 请求中传输 JWT 时，你应该使用 HTTPS 而不是 HTTP。
-
 
 ### HTTP 请求的 URL 参数
 
@@ -191,7 +179,6 @@ Authorization: Bearer <JWT>
 
 与 HTTP 基本身份验证一样，你应该使用 HTTPS 而不是 HTTP。
 
-
 ### 经过验证的注册声明
 
 以下注册声明会自动验证：
@@ -199,7 +186,6 @@ Authorization: Bearer <JWT>
 * "iat"（签发时间）声明
 * "nbf"（不早于）声明
 * "exp"（过期时间）声明
-
 
 ### 支持的格式和算法
 
@@ -220,14 +206,13 @@ ES384: 使用 P-384 和 SHA-384 的 ECDSA
 ES512: 使用 P-521 和 SHA-512 的 ECDSA
 ```
 
-
 ## 使用 JWKS 端点验证 JWT
 
 验证签名 JWT 的签名是授予用户访问权限的最后一步。当客户端发送带有 REST 请求的 JWT 时，OpenSearch 验证签名。签名在每个身份验证请求中都会被验证。
 
 不是将用于验证的加密密钥存储在本地 `config.yml` 文件的 `authc` 部分，你可以指定一个 JSON Web Key Set（JWKS）端点从发行者服务器上的位置检索密钥。这种验证 JWT 的方法可以帮助简化公钥和证书的管理。
 
-在 OpenSearch 中，这种验证方法使用 [OpenID Connect 身份验证域配置]({{site.url}}{{site.baseurl}}/security/authentication-backends/openid-connect/#configure-openid-connect-integration)。要指定 JWKS 端点，请将配置中的 `openid_connect_url` 设置替换为 `jwks_uri` 设置，并将 URL 添加到设置中作为其值。如下例所示：
+在 OpenSearch 中，这种验证方法使用 [OpenID Connect 身份验证域配置](/security/authentication-backends/openid-connect#configure-openid-connect-integration)。要指定 JWKS 端点，请将配置中的 `openid_connect_url` 设置替换为 `jwks_uri` 设置，并将 URL 添加到设置中作为其值。如下例所示：
 
 ```yml
 openid_auth_domain:
@@ -247,16 +232,13 @@ openid_auth_domain:
 
 端点应由 JWT 发行者记录。你可以使用它来检索验证签名 JWT 所需的密钥。有关 JSON Web Key 的内容和格式的更多信息，请参阅 [JSON Web Key（JWK）格式](https://datatracker.ietf.org/doc/html/rfc7517#section-4)。
 
-
 ## 常见问题排查
 
 本节详细介绍如何排查安全配置的常见问题。
 
-
 ### 验证正确的声明
 
 确保 JWT 令牌包含正确的 `iat`（签发时间）、`nbf`（不早于）和 `exp`（过期）声明，所有这些声明 OpenSearch 都会自动验证。
-
 
 ### JWT URL 参数
 
@@ -281,7 +263,6 @@ openid_auth_domain:
 要更正此问题，请确保角色 `all_access` 直接映射到内部用户而不是后端角色。为此，导航到**安全 > 角色 > all_access** 并选择**已映射用户**选项卡。选择**管理映射**并将"admin"添加到**用户**部分。
 
 用户随后应出现在**已映射用户**选项卡上。
-
 
 ### OpenSearch Dashboards 配置
 

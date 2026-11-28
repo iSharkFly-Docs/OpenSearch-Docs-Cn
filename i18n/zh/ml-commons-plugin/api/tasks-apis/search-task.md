@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 搜索任务
-parent: 任务 API
-grand_parent: ML Commons API
-nav_order: 15
 ---
 
 # 搜索任务
@@ -34,7 +30,6 @@ GET /_plugins/_ml/tasks/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

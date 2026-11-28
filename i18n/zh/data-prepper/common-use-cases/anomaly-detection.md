@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 异常检测
-parent: 常见用例
-nav_order: 5
 ---
 
 # 异常检测
 
-你可以使用 Data Prepper 训练模型并在近实时对时间序列聚合事件生成异常。你可以在管道内生成的事件上生成异常，也可以在直接进入管道的事件（如 OpenTelemetry 指标）上生成异常。你可以将这些滚动窗口聚合的时间序列事件输入到 [`anomaly_detector` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/anomaly-detector/)，它会训练模型并生成带有等级分数的异常。然后你可以配置管道将异常写入单独的索引，以创建文档监控并触发快速告警。
+你可以使用 Data Prepper 训练模型并在近实时对时间序列聚合事件生成异常。你可以在管道内生成的事件上生成异常，也可以在直接进入管道的事件（如 OpenTelemetry 指标）上生成异常。你可以将这些滚动窗口聚合的时间序列事件输入到 [`anomaly_detector` processor](/data-prepper/pipelines/configuration/processors/anomaly-detector)，它会训练模型并生成带有等级分数的异常。然后你可以配置管道将异常写入单独的索引，以创建文档监控并触发快速告警。
 
 ## 来自日志的指标
 
@@ -74,7 +71,6 @@ log-to-metrics-anomaly-detector-pipeline:
         ...
         index: "log-metric-anomalies"
 ```
-{% include copy-curl.html %}
 
 ## 来自追踪的指标
 
@@ -82,7 +78,7 @@ log-to-metrics-anomaly-detector-pipeline:
 
 - `span-pipeline` -- 从追踪中提取原始 span。管道将原始 span 发送到任何以 `otel-v1-apm-span` 为前缀的 OpenSearch 索引。
 
-- `service-map-pipeline` -- 聚合和分析追踪以创建表示服务之间连接的文档。管道将这些文档发送到名为 `otel-v1-apm-service-map` 的 OpenSearch 索引。然后你可以通过 OpenSearch Dashboards 的 [Trace Analytics]({{site.url}}{{site.baseurl}}/observing-your-data/trace/index/) 插件查看服务映射的可视化。
+- `service-map-pipeline` -- 聚合和分析追踪以创建表示服务之间连接的文档。管道将这些文档发送到名为 `otel-v1-apm-service-map` 的 OpenSearch 索引。然后你可以通过 OpenSearch Dashboards 的 [Trace Analytics](/observing-your-data/trace/) 插件查看服务映射的可视化。
 
 - `trace-to-metrics-pipeline` -- 根据 `serviceName` 的值聚合和派生追踪的直方图指标。然后管道将派生的指标发送到名为 `metrics_for_traces` 的 OpenSearch 索引和 `trace-to-metrics-anomaly-detector-pipeline` 管道。
 
@@ -167,13 +163,12 @@ trace-to-metrics-anomaly-detector-pipeline:
         ...
         index: "trace-metric-anomalies"
 ```
-{% include copy-curl.html %}
 
 ## OpenTelemetry 指标
 
 你可以创建一个管道来接收 OpenTelemetry 指标并检测这些指标中的异常。在此示例中，`entry-pipeline` 从 OpenTelemetry Collector 接收指标。如果指标类型为 `GAUGE` 且指标名称为 `totalApiBytesSent`，processor 将其发送到 `ad-pipeline` 管道。
 
-`ad-pipeline` 管道从入口管道接收指标，并使用 [`anomaly_detector` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/anomaly-detector/) 对指标值执行异常检测。
+`ad-pipeline` 管道从入口管道接收指标，并使用 [`anomaly_detector` processor](/data-prepper/pipelines/configuration/processors/anomaly-detector) 对指标值执行异常检测。
 
 ```json
 entry-pipeline:
@@ -207,4 +202,3 @@ ad-pipeline:
         ...
         index: otel-metrics-anomalies                     
 ```
-{% include copy-curl.html %}

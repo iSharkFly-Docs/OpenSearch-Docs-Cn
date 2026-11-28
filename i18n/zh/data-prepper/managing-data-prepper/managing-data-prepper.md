@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 管理 Data Prepper
-has_children: true
-nav_order: 20
 ---
 
 # 管理 Data Prepper

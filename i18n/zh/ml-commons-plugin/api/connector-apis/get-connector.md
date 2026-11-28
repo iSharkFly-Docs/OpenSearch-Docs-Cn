@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 获取连接器
-parent: 连接器 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 获取连接器
@@ -21,7 +17,6 @@ GET /_plugins/_ml/connectors/<connector_id>
 ```json
 GET /_plugins/_ml/connectors/N8AE1osB0jLkkocYjz7D
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 创建连接器
-parent: 连接器 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 创建连接器
 
-创建独立连接器。有关更多信息，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+创建独立连接器。有关更多信息，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 ## 路径和 HTTP 方法
 
@@ -18,11 +14,11 @@ POST /_plugins/_ml/connectors/_create
 
 ## 请求字段
 
-有关请求字段列表，请参阅[蓝图配置参数]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints#configuration-parameters)。
+有关请求字段列表，请参阅[蓝图配置参数](/ml-commons-plugin/remote-models/blueprints#configuration-parameters)。
 
 #### 请求示例
 
-要创建独立连接器，请向 `connectors/_create` 端点发送请求，并提供[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)中描述的所有参数：
+要创建独立连接器，请向 `connectors/_create` 端点发送请求，并提供[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)中描述的所有参数：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -51,7 +47,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

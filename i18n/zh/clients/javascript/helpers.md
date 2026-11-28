@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 辅助方法
-parent: JavaScript 客户端
-nav_order: 2
 ---
 
 # 辅助方法
@@ -34,7 +31,6 @@ const result = await client.helpers.bulk({
 
 console.log(result)
 ```
-{% include copy.html %}
 
 批量辅助操作返回一个包含以下字段的对象：
 
@@ -86,7 +82,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 以下批量操作将文档索引到 `example-index` 并覆盖文档：
 
@@ -103,7 +98,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 #### 创建
 
@@ -121,7 +115,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 以下批量操作在 `example-index` 中创建文档并覆盖文档：
 
@@ -138,7 +131,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 #### 更新
 
@@ -161,7 +153,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 以下批量操作更新 `arrayOfDocuments` 中的文档并覆盖文档：
 
@@ -181,7 +172,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 #### 删除
 
@@ -199,7 +189,6 @@ client.helpers.bulk({
   }
 })
 ```
-{% include copy.html %}
 
 ## 相关文章
 https://github.com/opensearch-project/opensearch-js/tree/main/guides

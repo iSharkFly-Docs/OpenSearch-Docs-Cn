@@ -1,19 +1,13 @@
 ---
-layout: default
 title: PPL 工具
-has_children: false
-has_toc: false
-nav_order: 60
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 # PPL 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
 `PPLTool` 将自然语言转换为 PPL 查询。该工具提供一个 `execute` 标志来指定是否运行查询。如果将该标志设置为 `true`，`PPLTool` 将运行查询并返回查询和结果。
 
@@ -53,7 +47,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回连接器 ID：
 
@@ -63,7 +56,7 @@ OpenSearch 返回连接器 ID：
 }
 ```
 
-有关连接到 Anthropic Claude 模型或 OpenAI 模型的信息，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+有关连接到 Anthropic Claude 模型或 OpenAI 模型的信息，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 ## 步骤 2：注册并部署模型
 
@@ -78,7 +71,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   "connector_id": "eJATWo0BkIylWTeYToTn"
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回模型 ID：
 
@@ -119,7 +111,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -133,7 +124,7 @@ OpenSearch 返回代理 ID：
 
 ## 步骤 4：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -147,7 +138,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回 PPL 查询和查询结果：
 

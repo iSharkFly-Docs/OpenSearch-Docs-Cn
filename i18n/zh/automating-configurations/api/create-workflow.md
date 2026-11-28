@@ -1,14 +1,12 @@
 ---
-layout: default
 title: 创建或更新工作流
-parent: 工作流 API
-nav_order: 10
 ---
 
 # 创建或更新工作流
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/flow-framework/issues/475)。
-{: .warning}
+:::
 
 创建工作流会将工作流模板的内容添加到流程框架系统索引中。你可以以 JSON 格式（通过指定 `Content-Type: application/json`）或 YAML 格式（通过指定 `Content-Type: application/yaml`）提供工作流。默认情况下，工作流会被验证以帮助识别无效配置，包括：
 
@@ -17,14 +15,15 @@ nav_order: 10
 * 具有无效值的工作流步骤字段。
 * 包含循环或具有重复 ID 的工作流图（节点/边）配置。
 
-要获取工作流步骤的验证模板，请调用 [Get Workflow Steps API]({{site.url}}{{site.baseurl}}/automating-configurations/api/get-workflow-steps/)。
+要获取工作流步骤的验证模板，请调用 [Get Workflow Steps API](/automating-configurations/api/get-workflow-steps)。
 
 创建工作流后，将其 `workflow_id` 提供给其他 API。
 
 `POST` 方法创建新工作流。`PUT` 方法更新现有工作流。
 
+::: info NOTE
 你只能在工作流尚未预配时更新它。
-{: .note}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -48,16 +47,14 @@ PUT /_plugins/_flow_framework/workflow/<workflow_id>
 ```json
 POST /_plugins/_flow_framework/workflow?provision=true
 ```
-{% include copy-curl.html %}
 
-设置为 `true` 时，[Provision Workflow API]({{site.url}}{{site.baseurl}}/automating-configurations/api/provision-workflow/) 会在创建后立即执行。
+设置为 `true` 时，[Provision Workflow API](/automating-configurations/api/provision-workflow) 会在创建后立即执行。
 
 默认情况下，工作流在创建时会被验证，以确保语法有效且图不包含循环。可以使用 `validation` 查询参数控制此行为。如果 `validation` 设置为 `all`，OpenSearch 将执行完整的模板验证。`validation` 参数的任何其他值都会抑制验证，允许保存不完整/正在进行的模板。要禁用模板验证，请将 `validation` 设置为 `none`：
 
 ```json
 POST /_plugins/_flow_framework/workflow?validation=none
 ```
-{% include copy-curl.html %}
 
 下表列出了可用的查询参数。所有查询参数都是可选的。
 
@@ -86,8 +83,9 @@ POST /_plugins/_flow_framework/workflow?validation=none
 curl -XPOST "http://localhost:9200/_plugins/_flow_framework/workflow" -H 'Content-Type: application/yaml'
 ```
 
+::: tip TIP
 YAML 模板允许注释。
-{: .tip}
+:::
 
 以下是注册并部署外部托管模型的示例 YAML 模板：
 
@@ -156,7 +154,6 @@ workflows:
     - source: register_model_2
       dest: deploy_model_3
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：注册并部署远程模型（JSON）
 
@@ -240,7 +237,6 @@ curl -XPOST "http://localhost:9200/_plugins/_flow_framework/workflow" -H 'Conten
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

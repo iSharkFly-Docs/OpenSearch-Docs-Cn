@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 托管索引
-nav_order: 3
-parent: 索引状态管理
-has_children: false
-redirect_from: 
- - /im-plugin/ism/managedindices/
 ---
 
 # 托管索引

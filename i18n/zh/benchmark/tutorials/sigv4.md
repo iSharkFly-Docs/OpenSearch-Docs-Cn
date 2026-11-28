@@ -1,8 +1,5 @@
 ---
-layout: default
 title: AWS Signature Version 4 支持
-nav_order: 70
-parent: 教程
 ---
 
 # 使用 AWS Signature Version 4 运行 OpenSearch Benchmark
@@ -19,7 +16,6 @@ OpenSearch Benchmark 支持 AWS Signature Version 4 身份验证。要使用 Sig
    export OSB_REGION=<你的区域>
    export OSB_SERVICE=es
    ```
-   {% include copy.html %}
 
    如果你想设置 IAM 角色而不是 IAM 用户，请改用以下环境变量：
 
@@ -30,7 +26,6 @@ OpenSearch Benchmark 支持 AWS Signature Version 4 身份验证。要使用 Sig
    export OSB_REGION=<你的区域>
    export OSB_SERVICE=es
    ```
-   {% include copy.html %}
 
   如果你正在针对 Amazon OpenSearch Serverless 进行测试，请将 `OSB_SERVICE` 设置为 `aoss`。
 

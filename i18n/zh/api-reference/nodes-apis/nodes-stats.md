@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点统计
-parent: 节点 API
-nav_order: 20
 ---
 
 # 节点统计
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点统计 API 返回有关集群的统计信息。
 
@@ -28,7 +24,7 @@ GET /_nodes/<node_id>/stats/<metric>/<index_metric>
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-nodeId | String | 用于过滤结果的节点 ID 的逗号分隔列表。支持[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#node-filters)。默认为 `_all`。
+nodeId | String | 用于过滤结果的节点 ID 的逗号分隔列表。支持[节点过滤器](/api-reference/nodes-apis/#node-filters)。默认为 `_all`。
 metric | String | 响应中包含的指标组的逗号分隔列表。例如，`jvm,fs`。请参阅下面的所有索引指标列表。默认为所有指标。
 index_metric | String | 响应中包含的索引指标组的逗号分隔列表。例如，`docs,store`。请参阅下面的所有索引指标列表。默认为所有索引指标。
 
@@ -85,7 +81,6 @@ GET _nodes/stats/indices
 ```json
 GET _nodes/stats/indices/docs,search
 ```
-{% include copy-curl.html %}
 
 ## 查询参数
 
@@ -106,7 +101,6 @@ include_segment_file_sizes | Boolean | 如果请求段统计，此字段指定�
 ```json
 GET _nodes/stats/
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -116,7 +110,6 @@ GET _nodes/stats/
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -791,11 +784,11 @@ http.total_opened | Integer | 节点自启动以来打开的 HTTP 连接总数�
 [script_cache](#script-和-script_cache)| Object | 节点的脚本缓存统计信息。
 [discovery](#discovery) | Object | 节点的节点发现统计信息。
 [ingest](#ingest) | Object | 节点的摄取统计信息。
-[search_pipeline](#search_pipeline) | Object | 与[搜索管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)相关的统计信息。
+[search_pipeline](#search_pipeline) | Object | 与[搜索管道](/search-plugins/search-pipelines/)相关的统计信息。
 [adaptive_selection](#adaptive_selection) | Object | 有关节点自适应选择的统计信息。
 [indexing_pressure](#indexing_pressure) | Object | 与节点索引压力相关的统计信息。
 [shard_indexing_pressure](#shard_indexing_pressure) | Object | 与分片级别索引压力相关的统计信息。
-[search_backpressure]({{site.url}}{{site.baseurl}}/opensearch/search-backpressure#search-backpressure-stats-api) | Object | 与搜索背压相关的统计信息。
+[search_backpressure](/tuning-your-cluster/availability-and-recovery/search-backpressure#search-backpressure-stats-api) | Object | 与搜索背压相关的统计信息。
 [resource_usage_stats](#resource_usage_stats) | Object | 与节点资源使用相关的统计信息。
 [admission_control](#admission_control) | Object | 与节点准入控制相关的统计信息。
 
@@ -1179,7 +1172,7 @@ pipelines._id_.processors | 对象数组 | 摄取处理器的统计信息。包�
 
 ### `search_pipeline`
 
-`search_pipeline` 对象包含与[搜索管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)相关的统计信息并具有以下属性。
+`search_pipeline` 对象包含与[搜索管道](/search-plugins/search-pipelines/)相关的统计信息并具有以下属性。
 
 字段 | 字段类型 | 描述
 :--- | :--- | :---
@@ -1233,11 +1226,11 @@ memory.current.all_in_bytes | Integer | 协调、主或副本阶段索引请求�
 
 ### `shard_indexing_pressure`
 
-`shard_indexing_pressure` 对象包含[分片索引压力]({{site.url}}{{site.baseurl}}/opensearch/shard-indexing-backpressure)统计信息并具有以下属性。
+`shard_indexing_pressure` 对象包含[分片索引压力](/tuning-your-cluster/availability-and-recovery/shard-indexing-backpressure)统计信息并具有以下属性。
 
 字段 | 字段类型 | 描述
 :--- | :--- | :---
-[stats]({{site.url}}{{site.baseurl}}/opensearch/stats-api/) | Object | 有关分片索引压力的统计信息。
+[stats](/tuning-your-cluster/availability-and-recovery/stats-api) | Object | 有关分片索引压力的统计信息。
 total_rejections_breakup_shadow_mode | Object | 如果在影子模式下运行，`total_rejections_breakup_shadow_mode` 对象包含有关节点中所有分片的请求拒绝条件的统计信息。
 total_rejections_breakup_shadow_mode.node_limits | Integer | 由于节点内存限制而导致的拒绝总数。当所有分片都达到分配给节点的内存限制（例如，堆大小的 10%）时，分片无法在节点上接收更多流量，索引请求将被拒绝。
 total_rejections_breakup_shadow_mode.no_successful_request_limits | Integer | 当节点占用级别超过其软限制且分片有多个等待执行的待处理请求时的拒绝总数。在这种情况下，在系统恢复之前，附加索引请求将被拒绝。

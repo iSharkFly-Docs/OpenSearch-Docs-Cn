@@ -1,10 +1,5 @@
 ---
-layout: default
 title: API
-parent: 访问控制
-nav_order: 120
-redirect_from: 
- - /security-plugin/access-control/api/
 ---
 
 # API
@@ -14,9 +9,6 @@ Security 插件 REST API 允许你以编程方式创建和管理用户、角色�
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -27,21 +19,18 @@ Security 插件 REST API 允许你以编程方式创建和管理用户、角色�
 ```yml
 plugins.security.restapi.roles_enabled: ["<role>", ...]
 ```
-{% include copy.html %}
 
 如果你正在使用需要超级管理员访问权限的 `Distinguished names` 或 `Certificates` 管理 API，请在 `opensearch.yml` 文件中启用 REST API 管理员配置，如以下示例所示：
 
 ```yml
 plugins.security.restapi.admin.enabled: true
 ```
-{% include copy.html %}
 
 这些角色现在可以访问所有 API。要阻止对某些 API 的访问：
 
 ```yml
 plugins.security.restapi.endpoints_disabled.<role>.<endpoint>: ["<method>", ...]
 ```
-{% include copy.html %}
 
 角色还允许你控制对特定 REST API 的访问。你可以向角色添加单个或多个集群权限，并在用户映射到该角色时授予其访问关联 API 的权限。以下集群权限列表包含与 Security REST API 对应的端点：
 
@@ -56,8 +45,6 @@ plugins.security.restapi.endpoints_disabled.<role>.<endpoint>: ["<method>", ...]
 | restapi:admin/ssl/certs/info   | `/ssl/certs/info`                  | 查看当前传输层和 HTTP 证书的权限。                                                                                                                  |
 | restapi:admin/ssl/certs/reload | `/ssl/certs/reload`                | 查看和重新加载传输层和 HTTP 证书的权限。                                                                                                            |
 | restapi:admin/tenants          | `/tenants`                         | 获取、删除、创建和修补租户的权限。                                                                                                                  |
-
-
 
 `endpoint` 的可能值为：
 
@@ -86,15 +73,12 @@ plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access
 plugins.security.restapi.endpoints_disabled.test-role.ROLES: ["PUT", "POST", "DELETE", "PATCH"]
 plugins.security.restapi.endpoints_disabled.test-role.INTERNALUSERS: ["PUT", "POST", "DELETE", "PATCH"]
 ```
-{% include copy.html %}
 
 要对[配置 API](#配置) 使用 PUT 和 PATCH 方法，请将以下行添加到 `opensearch.yml`：
 
 ```yml
 plugins.security.unsupported.restapi.allow_securityconfig_modification: true
 ```
-{% include copy.html %}
-
 
 ## 保留和隐藏资源
 
@@ -106,7 +90,6 @@ plugins.security.unsupported.restapi.allow_securityconfig_modification: true
 kibana_user:
   reserved: true
 ```
-{% include copy.html %}
 
 同样，你可以将用户、角色、角色映射和操作组标记为隐藏。将此标志设置为 true 的资源不会被 REST API 返回，也不会在 OpenSearch Dashboards 中可见：
 
@@ -114,30 +97,25 @@ kibana_user:
 kibana_user:
   hidden: true
 ```
-{% include copy.html %}
 
 隐藏资源会自动被保留。
 
 要添加或删除这些标志，请修改 `config/opensearch-security/internal_users.yml` 并运行 `plugins/opensearch-security/tools/securityadmin.sh`。
-
 
 ---
 
 ## 账户
 
 ### 获取账户详情
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回当前用户的账户详情。例如，如果你以 `admin` 用户身份签署请求，响应将包含该用户的详情。
-
 
 #### 请求
 
 ```json
 GET _plugins/_security/api/account
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -164,10 +142,8 @@ GET _plugins/_security/api/account
 }
 ```
 
-
 ### 更改密码
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更改当前用户的密码。
 
@@ -176,7 +152,6 @@ GET _plugins/_security/api/account
 ```json
 PUT _plugins/_security/api/account
 ```
-{% include copy-curl.html %}
 
 #### 请求字段
 
@@ -194,8 +169,6 @@ PUT _plugins/_security/api/account
     "password": "new-password"
 }
 ```
-{% include copy-curl.html %}
-
 
 ##### 示例响应
 
@@ -213,28 +186,24 @@ PUT _plugins/_security/api/account
 | status   | String     | 操作的状态。         |
 | message  | String     | 描述性消息。         |
 
-
 ---
 
 ## 操作组
 
 ### 获取操作组
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索一个操作组。
 
 ```json
 GET _plugins/_security/api/actiongroups/<action-group>
 ```
-{% include copy-curl.html %}
 
 #### 请求
 
 ```json
 GET _plugins/_security/api/actiongroups/custom_action_group
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -254,20 +223,16 @@ GET _plugins/_security/api/actiongroups/custom_action_group
 }
 ```
 
-
 ### 获取操作组列表
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索所有操作组。
-
 
 #### 请求
 
 ```json
 GET _plugins/_security/api/actiongroups/
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -299,17 +264,14 @@ GET _plugins/_security/api/actiongroups/
 }
 ```
 
-
 ### 删除操作组
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 #### 请求
 
 ```json
 DELETE _plugins/_security/api/actiongroups/<action-group>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -320,10 +282,8 @@ DELETE _plugins/_security/api/actiongroups/<action-group>
 }
 ```
 
-
 ### 创建操作组
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或替换指定的操作组。
 
@@ -342,7 +302,6 @@ PUT _plugins/_security/api/actiongroups/<action-group>
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -353,10 +312,8 @@ PUT _plugins/_security/api/actiongroups/<action-group>
 }
 ```
 
-
 ### 修补操作组
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更新操作组的单个属性。
 
@@ -370,7 +327,6 @@ PATCH _plugins/_security/api/actiongroups/<action-group>
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -381,10 +337,8 @@ PATCH _plugins/_security/api/actiongroups/<action-group>
 }
 ```
 
-
 ### 批量修补操作组
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在单次调用中创建、更新或删除多个操作组。
 
@@ -401,7 +355,6 @@ PATCH _plugins/_security/api/actiongroups
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -412,25 +365,20 @@ PATCH _plugins/_security/api/actiongroups
 }
 ```
 
-
 ---
 
 ## 用户
 
 这些调用允许你创建、更新和删除内部用户。如果你使用外部身份验证后端，你可能不需要担心内部用户。
 
-
 ### 获取用户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 #### 请求
 
 ```json
 GET _plugins/_security/api/internalusers/<username>
 ```
-{% include copy-curl.html %}
-
 
 #### 示例响应
 
@@ -447,17 +395,14 @@ GET _plugins/_security/api/internalusers/<username>
 }
 ```
 
-
 ### 获取用户列表
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 #### 请求
 
 ```json
 GET _plugins/_security/api/internalusers/
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -474,17 +419,14 @@ GET _plugins/_security/api/internalusers/
 }
 ```
 
-
 ### 删除用户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 #### 请求
 
 ```json
 DELETE _plugins/_security/api/internalusers/<username>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -495,14 +437,12 @@ DELETE _plugins/_security/api/internalusers/<username>
 }
 ```
 
-
 ### 创建用户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或替换指定的用户。你必须指定 `password`（明文）或 `hash`（哈希后的用户密码）。如果你指定 `password`，Security 插件会在存储之前自动对密码进行哈希处理。
 
-请注意，你在 `opendistro_security_roles` 数组中提供的任何角色必须已经存在，Security 插件才能将用户映射到该角色。要查看预定义角色，请参阅[预定义角色列表]({{site.url}}{{site.baseurl}}/security/access-control/users-roles#predefined-roles)。有关如何创建角色的说明，请参阅[创建角色](#创建角色)。
+请注意，你在 `opendistro_security_roles` 数组中提供的任何角色必须已经存在，Security 插件才能将用户映射到该角色。要查看预定义角色，请参阅[预定义角色列表](/security/access-control/users-roles#predefined-roles)。有关如何创建角色的说明，请参阅[创建角色](#创建角色)。
 
 #### 请求
 
@@ -518,7 +458,6 @@ PUT _plugins/_security/api/internalusers/<username>
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -529,10 +468,8 @@ PUT _plugins/_security/api/internalusers/<username>
 }
 ```
 
-
 ### 修补用户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更新内部用户的单个属性。
 
@@ -552,7 +489,6 @@ PATCH _plugins/_security/api/internalusers/<username>
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -564,8 +500,7 @@ PATCH _plugins/_security/api/internalusers/<username>
 ```
 
 ### 批量修补用户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在单次调用中创建、更新或删除多个内部用户。
 
@@ -585,7 +520,6 @@ PATCH _plugins/_security/api/internalusers
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -596,15 +530,12 @@ PATCH _plugins/_security/api/internalusers
 }
 ```
 
-
 ---
 
 ## 角色
 
-
 ### 获取角色
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索一个角色。
 
@@ -613,7 +544,6 @@ PATCH _plugins/_security/api/internalusers
 ```json
 GET _plugins/_security/api/roles/<role>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -650,10 +580,8 @@ GET _plugins/_security/api/roles/<role>
 }
 ```
 
-
 ### 获取角色列表
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索所有角色。
 
@@ -662,7 +590,6 @@ GET _plugins/_security/api/roles/<role>
 ```json
 GET _plugins/_security/api/roles/
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -693,17 +620,14 @@ GET _plugins/_security/api/roles/
 }
 ```
 
-
 ### 删除角色
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 #### 请求
 
 ```json
 DELETE _plugins/_security/api/roles/<role>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -714,10 +638,8 @@ DELETE _plugins/_security/api/roles/<role>
 }
 ```
 
-
 ### 创建角色
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或替换指定的角色。
 
@@ -751,7 +673,6 @@ PUT _plugins/_security/api/roles/<role>
   }]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -762,19 +683,18 @@ PUT _plugins/_security/api/roles/<role>
 }
 ```
 
->由于与 Unicode 特殊字符相关的词边界，当包含这些特殊字符之一时，Unicode 标准分析器无法将[文本字段类型]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/text/)值作为整体值进行索引。因此，包含特殊字符的文本字段值会被标准分析器解析为由特殊字符分隔的多个值，有效地将其两侧的不同元素进行分词。
+::: danger WARNING
+>由于与 Unicode 特殊字符相关的词边界，当包含这些特殊字符之一时，Unicode 标准分析器无法将[文本字段类型](/field-types/supported-field-types/text)值作为整体值进行索引。因此，包含特殊字符的文本字段值会被标准分析器解析为由特殊字符分隔的多个值，有效地将其两侧的不同元素进行分词。
 >
 >例如，由于 ```"user.id": "User-1"``` 和 ```"user.id": "User-2"``` 字段中的值包含连字符/减号，此特殊字符将阻止分析器区分 `user.id` 的两个不同用户，并将它们解释为同一个。这可能导致无意的文档过滤，并可能危及对其访问的控制。
 >
->为避免这种情况，你可以使用自定义分析器或将字段映射为 `keyword`，它执行精确匹配搜索。后一个选项请参阅 [Keyword 字段类型]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/keyword/)。
+>为避免这种情况，你可以使用自定义分析器或将字段映射为 `keyword`，它执行精确匹配搜索。后一个选项请参阅 [Keyword 字段类型](/field-types/supported-field-types/keyword)。
 >
 >有关字段类型为 `text` 时应避免的字符列表，请参阅 [Word Boundaries](https://unicode.org/reports/tr29/#Word_Boundaries)。
-{: .warning}
-
+:::
 
 ### 修补角色
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更新角色的单个属性。
 
@@ -791,7 +711,6 @@ PATCH _plugins/_security/api/roles/<role>
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -802,10 +721,8 @@ PATCH _plugins/_security/api/roles/<role>
 }
 ```
 
-
 ### 批量修补角色
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在单次调用中创建、更新或删除多个角色。
 
@@ -825,7 +742,6 @@ PATCH _plugins/_security/api/roles
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -836,14 +752,12 @@ PATCH _plugins/_security/api/roles
 }
 ```
 
-
 ---
 
 ## 角色映射
 
 ### 获取角色映射
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索一个角色映射。
 
@@ -852,7 +766,6 @@ PATCH _plugins/_security/api/roles
 ```json
 GET _plugins/_security/api/rolesmapping/<role>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -866,10 +779,8 @@ GET _plugins/_security/api/rolesmapping/<role>
 }
 ```
 
-
 ### 获取角色映射列表
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索所有角色映射。
 
@@ -878,7 +789,6 @@ GET _plugins/_security/api/rolesmapping/<role>
 ```json
 GET _plugins/_security/api/rolesmapping
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -892,10 +802,8 @@ GET _plugins/_security/api/rolesmapping
 }
 ```
 
-
 ### 删除角色映射
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 删除指定的角色映射。
 
@@ -904,7 +812,6 @@ GET _plugins/_security/api/rolesmapping
 ```json
 DELETE _plugins/_security/api/rolesmapping/<role>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -915,10 +822,8 @@ DELETE _plugins/_security/api/rolesmapping/<role>
 }
 ```
 
-
 ### 创建角色映射
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或替换指定的角色映射。
 
@@ -932,7 +837,6 @@ PUT _plugins/_security/api/rolesmapping/<role>
   "users" : [ "worf" ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -943,10 +847,8 @@ PUT _plugins/_security/api/rolesmapping/<role>
 }
 ```
 
-
 ### 修补角色映射
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更新角色映射的单个属性。
 
@@ -963,7 +865,6 @@ PATCH _plugins/_security/api/rolesmapping/<role>
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -974,10 +875,8 @@ PATCH _plugins/_security/api/rolesmapping/<role>
 }
 ```
 
-
 ### 批量修补角色映射
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在单次调用中创建或更新多个角色映射。
 
@@ -994,7 +893,6 @@ PATCH _plugins/_security/api/rolesmapping
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1005,14 +903,12 @@ PATCH _plugins/_security/api/rolesmapping
 }
 ```
 
-
 ---
 
 ## 租户
 
 ### 获取租户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索一个租户。
 
@@ -1021,7 +917,6 @@ PATCH _plugins/_security/api/rolesmapping
 ```json
 GET _plugins/_security/api/tenants/<tenant>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1036,10 +931,8 @@ GET _plugins/_security/api/tenants/<tenant>
 }
 ```
 
-
 ### 获取租户列表
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索所有租户。
 
@@ -1048,7 +941,6 @@ GET _plugins/_security/api/tenants/<tenant>
 ```json
 GET _plugins/_security/api/tenants/
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1069,10 +961,8 @@ GET _plugins/_security/api/tenants/
 }
 ```
 
-
 ### 删除租户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 删除指定的租户。
 
@@ -1081,7 +971,6 @@ GET _plugins/_security/api/tenants/
 ```json
 DELETE _plugins/_security/api/tenants/<tenant>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1092,10 +981,8 @@ DELETE _plugins/_security/api/tenants/<tenant>
 }
 ```
 
-
 ### 创建租户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或替换指定的租户。
 
@@ -1107,7 +994,6 @@ PUT _plugins/_security/api/tenants/<tenant>
   "description": "A tenant for the human resources team."
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1118,10 +1004,8 @@ PUT _plugins/_security/api/tenants/<tenant>
 }
 ```
 
-
 ### 修补租户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 添加、删除或修改单个租户。
 
@@ -1135,7 +1019,6 @@ PATCH _plugins/_security/api/tenants/<tenant>
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1146,10 +1029,8 @@ PATCH _plugins/_security/api/tenants/<tenant>
 }
 ```
 
-
 ### 批量修补租户
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在单次调用中添加、删除或修改多个租户。
 
@@ -1172,7 +1053,6 @@ PATCH _plugins/_security/api/tenants/
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1185,12 +1065,10 @@ PATCH _plugins/_security/api/tenants/
 
 ---
 
-
 ## 配置
 
 ### 获取配置
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 以 JSON 格式检索当前 Security 插件配置。
 
@@ -1199,12 +1077,9 @@ PATCH _plugins/_security/api/tenants/
 ```json
 GET _plugins/_security/api/securityconfig
 ```
-{% include copy-curl.html %}
-
 
 ### 更新配置
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用 REST API 创建或更新现有配置。此操作可能会轻易破坏你现有的配置，因此我们建议改用 `securityadmin.sh`，它更安全得多。有关如何启用此操作，请参阅 [API 的访问控制](#api-的访问控制)。
 
@@ -1251,7 +1126,6 @@ PUT _plugins/_security/api/securityconfig/config
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1262,10 +1136,8 @@ PUT _plugins/_security/api/securityconfig/config
 }
 ```
 
-
 ### 修补配置
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用 REST API 更新现有配置。此操作可能会轻易破坏你现有的配置，因此我们建议改用 `securityadmin.sh`，它更安全得多。有关如何启用此操作，请参阅 [API 的访问控制](#api-的访问控制)。
 
@@ -1274,7 +1146,6 @@ PUT _plugins/_security/api/securityconfig/config
 ```yml
 plugins.security.unsupported.restapi.allow_securityconfig_modification: true
 ```
-{% include copy.html %}
 
 #### 请求
 
@@ -1286,7 +1157,6 @@ PATCH _plugins/_security/api/securityconfig
   }
 ]
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1308,8 +1178,6 @@ PATCH _plugins/_security/api/securityconfig
 ```yml
 plugins.security.nodes_dn_dynamic_config_enabled: true
 ```
-{% include copy.html %}
-
 
 ### 获取可分辨名称
 
@@ -1320,7 +1188,6 @@ plugins.security.nodes_dn_dynamic_config_enabled: true
 ```json
 GET _plugins/_security/api/nodesdn
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1341,7 +1208,6 @@ GET _plugins/_security/api/nodesdn
 ```json
 GET _plugins/_security/api/nodesdn/<cluster-name>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1354,7 +1220,6 @@ GET _plugins/_security/api/nodesdn/<cluster-name>
   }
 }
 ```
-
 
 ### 更新可分辨名称
 
@@ -1370,7 +1235,6 @@ PUT _plugins/_security/api/nodesdn/<cluster-name>
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1390,7 +1254,6 @@ PUT _plugins/_security/api/nodesdn/<cluster-name>
 ```json
 PATCH _plugins/_security/api/nodesdn
 ```
-{% include copy-curl.html %}
 
 #### 请求字段
 
@@ -1399,7 +1262,6 @@ PATCH _plugins/_security/api/nodesdn
 | op              | string     | 要对操作组执行的操作。可能的值：`remove`、`add`、`replace`、`move`、`copy`、`test`。                               | 是     |
 | path            | string     | 资源的路径。                                                                                                      | 是     |
 | value           | Array      | 用于更新的新值。                                                                                                  | 是     |
-
 
 ##### 示例请求
 
@@ -1413,7 +1275,6 @@ PATCH _plugins/_security/api/nodesdn
    }
 ]
 ```
-{% include copy-curl.html %}
 
 ##### 示例响应
 
@@ -1431,7 +1292,6 @@ PATCH _plugins/_security/api/nodesdn
 | status  | string    | 响应状态。     |
 | message | string    | 响应消息。     |
 
-
 ### 删除可分辨名称
 
 删除指定集群或节点允许列表中的所有可分辨名称。
@@ -1441,7 +1301,6 @@ PATCH _plugins/_security/api/nodesdn
 ```json
 DELETE _plugins/_security/api/nodesdn/<cluster-name>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1452,14 +1311,12 @@ DELETE _plugins/_security/api/nodesdn/<cluster-name>
 }
 ```
 
-
 ---
 
 ## 证书
 
 ### 获取证书
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索集群的安全证书。
 
@@ -1468,7 +1325,6 @@ DELETE _plugins/_security/api/nodesdn/<cluster-name>
 ```json
 GET _plugins/_security/api/ssl/certs
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1504,14 +1360,12 @@ GET _plugins/_security/api/ssl/certs
 ```json
 PUT /_plugins/_security/api/ssl/transport/reloadcerts
 ```
-{% include copy-curl.html %}
 
 ##### 示例请求
 
 ```bash
 curl -X PUT "https://your-opensearch-cluster/_plugins/_security/api/ssl/transport/reloadcerts"
 ```
-{% include copy-curl.html %}
 
 ##### 示例响应
 
@@ -1529,7 +1383,6 @@ curl -X PUT "https://your-opensearch-cluster/_plugins/_security/api/ssl/transpor
 | status  | String    | 表示操作的状态。可能的值："OK" 或错误消息。                                       |
 | message | String    | 有关操作的附加信息。                                                              |
 
-
 #### 重新加载 HTTP 证书
 
 重新加载 HTTP 层通信证书。这些 REST API 允许超级管理员（或具有足够权限访问此 API 的用户）重新加载 HTTP 层证书。
@@ -1539,15 +1392,12 @@ curl -X PUT "https://your-opensearch-cluster/_plugins/_security/api/ssl/transpor
 ```json
 PUT /_plugins/_security/api/ssl/http/reloadcerts
 ```
-{% include copy-curl.html %}
-
 
 ##### 示例请求
 
 ```
 curl -X PUT "https://your-opensearch-cluster/_plugins/_security/api/ssl/http/reloadcerts"
 ```
-{% include copy-curl.html %}
 
 ##### 示例响应
 
@@ -1570,19 +1420,15 @@ curl -X PUT "https://your-opensearch-cluster/_plugins/_security/api/ssl/http/rel
 ## 缓存
 
 ### 刷新缓存
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 刷新 Security 插件用户、身份验证和授权缓存。
-
 
 #### 请求
 
 ```json
 DELETE _plugins/_security/api/cache
 ```
-{% include copy-curl.html %}
-
 
 #### 示例响应
 
@@ -1593,25 +1439,20 @@ DELETE _plugins/_security/api/cache
 }
 ```
 
-
 ---
 
 ## 健康检查
 
 ### 健康检查
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检查 Security 插件是否正在运行。如果你在负载均衡器后面操作集群，此操作对于确定节点健康状态很有用，并且不需要签名请求。
-
 
 #### 请求
 
 ```json
 GET _plugins/_security/health
 ```
-{% include copy-curl.html %}
-
 
 #### 示例响应
 
@@ -1623,7 +1464,6 @@ GET _plugins/_security/health
 }
 ```
 
-
 ---
 
 ## 审计日志
@@ -1634,10 +1474,11 @@ GET _plugins/_security/health
 
 此 API 允许你启用或禁用审计日志记录，定义审计日志记录和合规性的配置，并对设置进行更新。
 
-有关使用审计日志跟踪对 OpenSearch 集群的访问的详细信息，以及有关进一步配置的信息，请参阅[审计日志]({{site.url}}{{site.baseurl}}/security/audit-logs/index/)。
+有关使用审计日志跟踪对 OpenSearch 集群的访问的详细信息，以及有关进一步配置的信息，请参阅[审计日志](/security/audit-logs/)。
 
+::: info NOTE
 你可以在 `opensearch-project/security/config` 目录中的 `audit.yml` 文件中进行审计日志记录的初始配置。之后，你可以使用 REST API 或 Dashboards 进一步更改配置。
-{: note.}
+:::
 
 #### 请求字段
 
@@ -1667,8 +1508,9 @@ GET _plugins/_security/health
 `compliance.external_config` | Boolean | 记录节点的外部配置文件。默认为 `false`。
 `compliance.internal_config` | Boolean | 记录内部安全更改的更新。默认为 `true`。
 
+::: info NOTE
 更改 `_readonly` 属性会导致 409 错误，如下面的响应所示。
-{: .note}
+:::
 
 ```json
 {
@@ -1689,7 +1531,6 @@ GET 调用检索审计配置。
 ```json
 GET /_opendistro/_security/api/audit
 ```
-{% include copy-curl.html %}
 
 **PUT**
 
@@ -1731,21 +1572,20 @@ PUT /_opendistro/_security/api/audit/config
   }
 }
 ```
-{% include copy-curl.html %}
 
 **PATCH**
 
 PATCH 调用用于更新审计配置中的指定字段。PATCH 方法需要操作、路径和值来完成有效请求。有关使用 PATCH 方法的详细信息，请参阅 Wikipedia 上的以下 [Patching resources](https://en.wikipedia.org/wiki/PATCH_%28HTTP%29#Patching_resources) 描述。
 
-使用 PATCH 方法还需要用户具有包含用于加密的管理员证书的安全配置。要了解有关这些证书的更多信息，请参阅[配置管理员证书]({{site.url}}{{site.baseurl}}/security/configuration/tls/#configuring-admin-certificates)。
+使用 PATCH 方法还需要用户具有包含用于加密的管理员证书的安全配置。要了解有关这些证书的更多信息，请参阅[配置管理员证书](/security/configuration/tls#configuring-admin-certificates)。
 
 ```bash
 curl -X PATCH -k -i --cert <admin_cert file name> --key <admin_cert_key file name> <domain>/_opendistro/_security/api/audit -H 'Content-Type: application/json' -d'[{"op":"add","path":"/config/enabled","value":"true"}]'
 ```
-{% include copy.html %}
 
+::: info NOTE
 OpenSearch Dashboards 开发工具目前不支持 PATCH 方法。你可以使用 [curl](https://curl.se/)、[Postman](https://www.postman.com/) 或其他替代流程来使用此方法更新配置。要关注 Dashboards 中 PATCH 方法支持的 GitHub issue，请参阅 [issue #2343](https://github.com/opensearch-project/OpenSearch-Dashboards/issues/2343)。
-{: .note}
+:::
 
 #### 示例响应
 

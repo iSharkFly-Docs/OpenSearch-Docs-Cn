@@ -1,21 +1,16 @@
 ---
-layout: default
 title: ML Model 工具
-has_children: false
-has_toc: false
-nav_order: 40
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # ML Model 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
 `MLModelTool` 运行机器学习 (ML) 模型并返回推理结果。
 
@@ -51,7 +46,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回连接器 ID：
 
@@ -74,7 +68,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   "connector_id": "eJATWo0BkIylWTeYToTn"
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回模型 ID：
 
@@ -108,7 +101,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -132,7 +124,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回推理结果：
 

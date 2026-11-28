@@ -1,24 +1,16 @@
 ---
-layout: default
 title: 数据流
-nav_order: 13
-redirect_from:
-  - /opensearch/data-streams/
-  - /im-plugin/data-streams/
 ---
 
 # 数据流
 
 如果你向 OpenSearch 摄取持续生成的时间序列数据，如日志、事件或指标，可以将数据存储在数据流中。数据流是索引的抽象层，简化了时间序列数据的管理，并增强了相关 API 的功能。
 
-数据流由多个后备索引组成。搜索请求被路由到所有后备索引，而索引请求被路由到最新的*写入索引*。后备索引的滚动可以通过[索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)策略或数据流 API 自动触发。
+数据流由多个后备索引组成。搜索请求被路由到所有后备索引，而索引请求被路由到最新的*写入索引*。后备索引的滚动可以通过[索引状态管理](/im-plugin/ism/)策略或数据流 API 自动触发。
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -46,7 +38,6 @@ PUT _index_template/my-data-stream-template
   }
 }
 ```
-{% include copy-curl.html %}
 
 在这个例子中，每个后备索引有两个主分片和一个副本。
 
@@ -57,7 +48,6 @@ PUT _index_template/my-data-stream-template
 ```json
 PUT _data_stream/my-data-stream-1
 ```
-{% include copy-curl.html %}
 
 ### 步骤 3：索引文档
 
@@ -73,7 +63,6 @@ POST my-data-stream-1/_doc
   "message": "Login successful"
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 4：搜索数据流
 
@@ -89,7 +78,6 @@ GET my-data-stream-1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -134,7 +122,6 @@ GET my-data-stream-1/_search
 ```json
 POST my-data-stream-1/_rollover
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -193,7 +180,6 @@ PUT _plugins/_ism/policies/delete_policy
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 7：删除数据流
 
@@ -202,7 +188,6 @@ PUT _plugins/_ism/policies/delete_policy
 ```json
 DELETE _data_stream/my-data-stream-1
 ```
-{% include copy-curl.html %}
 
 ## 数据流 API
 
@@ -213,28 +198,24 @@ DELETE _data_stream/my-data-stream-1
 ```json
 PUT _data_stream/<data_stream_name>
 ```
-{% include copy-curl.html %}
 
 ### 获取数据流
 
 ```json
 GET _data_stream/<data_stream_name>
 ```
-{% include copy-curl.html %}
 
 ### 删除数据流
 
 ```json
 DELETE _data_stream/<data_stream_name>
 ```
-{% include copy-curl.html %}
 
 ### 数据流统计信息
 
 ```json
 GET _data_stream/<data_stream_name>/_stats
 ```
-{% include copy-curl.html %}
 
 ## 数据流设置
 

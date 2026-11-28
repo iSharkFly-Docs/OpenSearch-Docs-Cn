@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 获取记忆
-parent: 记忆 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 获取记忆
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-使用此 API 检索[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)的对话记忆。
+使用此 API 检索[对话式搜索](/search-plugins/conversational-search)的对话记忆。
 
 要检索记忆信息，您可以：
 
@@ -19,11 +14,12 @@ nav_order: 20
 
 要检索记忆的消息信息，您可以：
 
-- [获取记忆中的所有消息]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/get-message#get-all-messages-within-a-memory)。
-- [搜索记忆中的消息]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/search-message/)。
+- [获取记忆中的所有消息](/ml-commons-plugin/api/memory-apis/get-message#get-all-messages-within-a-memory)。
+- [搜索记忆中的消息](/ml-commons-plugin/api/memory-apis/search-message)。
 
+::: warning IMPORTANT
 启用安全插件后，所有记忆都处于 `private` 安全模式。只有创建记忆的用户才能与该记忆及其消息进行交互。
-{: .important}
+:::
 
 ## 通过 ID 获取记忆
 
@@ -47,7 +43,6 @@ GET /_plugins/_ml/memory/<memory_id>
 ```json
 GET /_plugins/_ml/memory/N8AE1osB0jLkkocYjz7D
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -90,13 +85,11 @@ GET /_plugins/_ml/memory
 创建记忆            | ABCDEF | -
 获取记忆 (next_token = 3, max_results = 3) -> ABC[DEF] | DEF
 
-
 #### 请求示例：获取所有记忆
 
 ```json
 GET /_plugins/_ml/memory/
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：分页结果
 

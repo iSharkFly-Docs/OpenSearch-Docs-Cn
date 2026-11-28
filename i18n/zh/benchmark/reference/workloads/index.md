@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 工作负载参考
-nav_order: 60
-parent: OpenSearch Benchmark 参考
-has_children: true
-redirect_from: /benchmark/workloads/index/
 ---
 
 # OpenSearch Benchmark 工作负载参考
@@ -16,8 +11,7 @@ redirect_from: /benchmark/workloads/index/
 
 本节提供自定义或使用工作负载时可以使用的选项和示例列表。
 
-有关工作负载组成的更多信息，请参阅[工作负载解析](({{site.url}}{{site.baseurl}}/benchmark/understanding-workloads/anatomy-of-a-workload/)。
-
+有关工作负载组成的更多信息，请参阅[工作负载解析]((/benchmark/understanding-workloads/anatomy-of-a-workload/)。
 
 ## 工作负载示例
 
@@ -107,5 +101,5 @@ redirect_from: /benchmark/workloads/index/
 
 ## 后续步骤
 
-- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 - 有关 OpenSearch Benchmark 预打包工作负载的列表，请参阅 [opensearch-benchmark-workloads](https://github.com/opensearch-project/opensearch-benchmark-workloads) 仓库。

@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 快照
-nav_order: 5
-has_children: true
-parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/snapshots/
-  - /opensearch/snapshots/index/
-has_toc: false
 ---
 
 # 快照
@@ -24,7 +16,6 @@ has_toc: false
 
   例如，如果你从概念验证集群迁移到生产集群，你可能会获取前者的快照并在后者上恢复它。
 
+你可以使用[快照 API](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore) 获取和恢复快照。
 
-你可以使用[快照 API]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/) 获取和恢复快照。
-
-如果你需要自动创建快照，可以使用[快照管理]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-management/)功能。
+如果你需要自动创建快照，可以使用[快照管理](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-management)功能。

@@ -1,28 +1,23 @@
 ---
-layout: default
 title: 索引
-parent: 索引管理
-nav_order: 16
-redirect_from:
-  - /dashboards/admin-ui-index/index-management/
 ---
 
 # 索引
-引入于 2.5 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.5 版本" />
 
-在 **索引管理** 部分，你可以执行[索引 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index/) 中可用的操作。
+在 **索引管理** 部分，你可以执行[索引 API](/api-reference/index-apis/) 中可用的操作。
 
 ## 索引策略
 
-[策略]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/)是定义索引可能状态、索引进入给定状态时要执行的操作以及状态之间转换必须满足的条件的配置：
+[策略](/im-plugin/ism/policies)是定义索引可能状态、索引进入给定状态时要执行的操作以及状态之间转换必须满足的条件的配置：
 
-1. **状态**：索引的可能状态，包括新索引的默认状态。例如，你可以将状态命名为 `hot`、`warm` 或 `delete`。有关更多信息，请参阅[状态]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/#states)。
-2. **操作**：当索引进入给定状态时，你希望插件执行的任何操作，例如执行滚动更新。有关更多信息，请参阅[操作]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/#actions)。
-3. **转换**：索引移动到新状态必须满足的条件。例如，如果索引超过 8 周，你可能希望将其移动到 `delete` 状态。有关更多信息，请参阅[转换]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/#transitions)。
+1. **状态**：索引的可能状态，包括新索引的默认状态。例如，你可以将状态命名为 `hot`、`warm` 或 `delete`。有关更多信息，请参阅[状态](/im-plugin/ism/policies#states)。
+2. **操作**：当索引进入给定状态时，你希望插件执行的任何操作，例如执行滚动更新。有关更多信息，请参阅[操作](/im-plugin/ism/policies#actions)。
+3. **转换**：索引移动到新状态必须满足的条件。例如，如果索引超过 8 周，你可能希望将其移动到 `delete` 状态。有关更多信息，请参阅[转换](/im-plugin/ism/policies#transitions)。
 
+::: info NOTE
 你也可以上传 JSON 文档来指定索引策略。
-{: .note}
+:::
 
 你在设计策略时有完全的灵活性。你可以创建任何状态、转换到任何其他状态，并在每个状态中指定任意数量的操作。
 
@@ -33,13 +28,14 @@ redirect_from:
 3. 选择 **应用策略** 按钮。
 4. 从 **策略 ID** 菜单中，选择你创建的策略。
     查看策略预览。
-5. （可选）：如果你的策略包含滚动更新操作，请指定滚动更新别名。确保别名已存在。有关滚动更新操作的更多信息，请参阅[滚动更新]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies#rollover)。
+5. （可选）：如果你的策略包含滚动更新操作，请指定滚动更新别名。确保别名已存在。有关滚动更新操作的更多信息，请参阅[滚动更新](/im-plugin/ism/policies#rollover)。
 6. 选择 **应用** 按钮。
 
-将策略附加到索引后，索引状态管理 (ISM) 会创建一个默认每 5 分钟运行一次的作业，以执行策略操作、检查条件并将索引转换到不同状态。要更改此作业的默认时间间隔，请参阅[设置]({{site.url}}{{site.baseurl}}/im-plugin/ism/settings/)。
+将策略附加到索引后，索引状态管理 (ISM) 会创建一个默认每 5 分钟运行一次的作业，以执行策略操作、检查条件并将索引转换到不同状态。要更改此作业的默认时间间隔，请参阅[设置](/im-plugin/ism/settings)。
 
+::: info NOTE
 当集群状态为红色时，策略作业不会运行。
-{: .note}
+:::
 
 ## 托管索引
 
@@ -62,7 +58,7 @@ redirect_from:
 
 ### 创建索引
 
-虽然你可以[使用文档作为基础创建索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/create-index/)，但你也可以创建一个空索引供以后使用。
+虽然你可以[使用文档作为基础创建索引](/api-reference/index-apis/create-index)，但你也可以创建一个空索引供以后使用。
 
 要创建索引，请选择 **索引管理** 的 **索引** 部分下的 **创建索引** 按钮。然后通过设置以下参数来定义索引：
 
@@ -79,7 +75,7 @@ redirect_from:
 
 如果你分析时间序列数据，你可能希望优先处理新数据而不是旧数据。你可能会定期对旧索引执行某些操作，例如减少副本数量或删除它们。
 
-[ISM]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/) 是一个插件，它允许你通过根据索引年龄、索引大小或文档数量的变化触发这些定期管理操作来自动化它们。你可以定义策略来自动处理索引滚动更新或删除，以适应你的用例。
+[ISM](/im-plugin/ism/) 是一个插件，它允许你通过根据索引年龄、索引大小或文档数量的变化触发这些定期管理操作来自动化它们。你可以定义策略来自动处理索引滚动更新或删除，以适应你的用例。
 
 例如，你可以定义一个策略，在 30 天后将索引移动到 **read_only** 状态，然后在 90 天后删除它。你还可以设置策略在索引被删除时向你发送通知消息。
 
@@ -87,43 +83,43 @@ redirect_from:
 
 要应用策略，请从 **索引管理** 下的 **索引** 列表中选择要应用策略的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **应用策略**，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/apply-policy.PNG" alt="显示应用策略提示的用户界面">
+<img src="/images/admin-ui-index/apply-policy.PNG" alt="显示应用策略提示的用户界面">
 
 ### 关闭索引
 
-[关闭索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/close-index/)操作会关闭索引。索引关闭后，你无法向其添加数据或搜索其中的任何数据。
+[关闭索引](/api-reference/index-apis/close-index)操作会关闭索引。索引关闭后，你无法向其添加数据或搜索其中的任何数据。
 
 要关闭索引，请从 **索引管理** 下的 **索引** 列表中选择要关闭的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **关闭**。
 
 ### 打开索引
 
-[打开索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/open-index/)操作会打开已关闭的索引，使你可以向其添加数据或搜索其中的数据。
+[打开索引](/api-reference/index-apis/open-index)操作会打开已关闭的索引，使你可以向其添加数据或搜索其中的数据。
 
 要打开索引，请从 **索引管理** 下的 **索引** 列表中选择要打开的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **打开**。
 
 ### 重新索引
 
-[重新索引]({{site.url}}{{site.baseurl}}/api-reference/document-apis/reindex/)操作允许你将所有数据或数据子集从源索引复制到目标索引。
+[重新索引](/api-reference/document-apis/reindex)操作允许你将所有数据或数据子集从源索引复制到目标索引。
 
 要重新索引，请从 **索引管理** 下的 **索引** 列表中选择索引。然后选择 **操作** 按钮，并从下拉列表中选择 **重新索引**，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/reindex-expanded.png" alt="显示重新索引提示的用户界面">
+<img src="/images/admin-ui-index/reindex-expanded.png" alt="显示重新索引提示的用户界面">
 
 ### 收缩索引
 
-[收缩]({{site.url}}{{site.baseurl}}/api-reference/index-apis/shrink-index/)索引操作将现有索引中的所有数据复制到具有更少主分片的新索引中。
+[收缩](/api-reference/index-apis/shrink-index)索引操作将现有索引中的所有数据复制到具有更少主分片的新索引中。
 
 要收缩索引，请从 **索引管理** 下的 **索引** 列表中选择要收缩的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **收缩**，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/shrink.png" alt="显示收缩提示的用户界面">
+<img src="/images/admin-ui-index/shrink.png" alt="显示收缩提示的用户界面">
 
 ### 拆分索引
 
-[拆分索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/split/)操作将现有的只读索引拆分为新索引，将每个主分片拆分为新索引中的多个主分片。
+[拆分索引](/api-reference/index-apis/split)操作将现有的只读索引拆分为新索引，将每个主分片拆分为新索引中的多个主分片。
 
 要拆分索引，请从 **索引管理** 下的 **索引** 列表中选择要拆分的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **拆分**，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/split-expanded.png" alt="显示拆分页面的用户界面">
+<img src="/images/admin-ui-index/split-expanded.png" alt="显示拆分页面的用户界面">
 
 ### 刷新索引
 
@@ -147,7 +143,7 @@ redirect_from:
 
 ### 清除索引缓存
 
-[清除缓存操作]({{site.url}}{{site.baseurl}}/api-reference/index-apis/clear-index-cache/)只能应用于打开的索引。
+[清除缓存操作](/api-reference/index-apis/clear-index-cache)只能应用于打开的索引。
 
 要清除所有索引缓存，请从 **操作** 下拉列表中选择 **清除缓存**。
 
@@ -155,15 +151,15 @@ redirect_from:
 
 ### 删除索引
 
-如果你不再需要某个索引，可以使用[删除索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/delete-index/)操作将其删除。
+如果你不再需要某个索引，可以使用[删除索引](/api-reference/index-apis/delete-index)操作将其删除。
 
 要删除索引，请从 **索引管理** 下的 **索引** 列表中选择要删除的索引。然后选择 **操作** 按钮，并从下拉列表中选择 **删除**。
 
 ## 模板
 
-[索引模板]({{site.url}}{{site.baseurl}}/opensearch/index-templates/)允许你使用预定义的映射和设置初始化新索引。例如，如果你持续索引日志数据，你可以定义一个索引模板，使所有索引都具有相同数量的分片和副本，如下图所示。
+[索引模板](/im-plugin/index-templates)允许你使用预定义的映射和设置初始化新索引。例如，如果你持续索引日志数据，你可以定义一个索引模板，使所有索引都具有相同数量的分片和副本，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/templates.PNG" alt="显示模板页面的用户界面">
+<img src="/images/admin-ui-index/templates.PNG" alt="显示模板页面的用户界面">
 
 ### 创建模板
 
@@ -182,7 +178,7 @@ redirect_from:
 1. 使用可视化编辑器或 JSON 编辑器为索引映射添加字段和对象。
 1. 在 **高级设置** 下，你可以使用逗号分隔的列表指定高级索引设置，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/create-template-expanded.png" alt="显示创建模板页面的用户界面">
+<img src="/images/admin-ui-index/create-template-expanded.png" alt="显示创建模板页面的用户界面">
 
 ### 编辑模板
 
@@ -196,7 +192,7 @@ redirect_from:
 
 别名是可以指向一个或多个索引的虚拟索引名称。如果你的数据分散在多个索引中，与其跟踪要查询哪些索引，你可以创建一个别名并查询它，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/aliases.PNG" alt="显示别名页面的用户界面">
+<img src="/images/admin-ui-index/aliases.PNG" alt="显示别名页面的用户界面">
 
 ### 创建别名
 
@@ -207,7 +203,7 @@ redirect_from:
 3. 输入要包含在别名中的索引或索引模式。
 4. 选择 **创建别名**，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/admin-ui-index/create-alias.PNG" alt="显示创建别名页面的用户界面">
+<img src="/images/admin-ui-index/create-alias.PNG" alt="显示创建别名页面的用户界面">
 
 ### 编辑别名
 
@@ -243,7 +239,7 @@ redirect_from:
 
 ### 清除别名缓存
 
-[清除缓存操作]({{site.url}}{{site.baseurl}}/api-reference/index-apis/clear-index-cache/)只能应用于与指定别名关联的打开索引。
+[清除缓存操作](/api-reference/index-apis/clear-index-cache)只能应用于与指定别名关联的打开索引。
 
 要清除别名缓存，请从 **索引管理** 下的 **别名** 列表中选择该别名。然后从 **操作** 下拉列表中选择 **清除缓存**。
 
@@ -269,7 +265,7 @@ redirect_from:
 
 ## 转换作业
 
-你可以使用[转换]({{site.url}}{{site.baseurl}}/im-plugin/index-transforms/transforms-apis/)作业创建、启动、停止和完成操作。
+你可以使用[转换](/im-plugin/index-transforms/transforms-apis)作业创建、启动、停止和完成操作。
 
 要创建转换作业，请执行以下步骤：
 
@@ -294,7 +290,7 @@ redirect_from:
 
 ## 安全集成
 
-权限控制通过在 API 级别强制执行的现有[权限]({{site.url}}{{site.baseurl}}/security-plugin/access-control/permissions/)或操作组来管理。目前没有 UI 级别的权限控制。有权访问 ISM 插件的用户能够查看新页面。如果他们有权限运行相关 API，他们也可以进行更改。
+权限控制通过在 API 级别强制执行的现有[权限](/security/access-control/permissions)或操作组来管理。目前没有 UI 级别的权限控制。有权访问 ISM 插件的用户能够查看新页面。如果他们有权限运行相关 API，他们也可以进行更改。
 
 ## 错误处理
 

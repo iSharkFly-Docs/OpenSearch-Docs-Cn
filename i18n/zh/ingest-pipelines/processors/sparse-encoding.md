@@ -1,19 +1,15 @@
 ---
-layout: default
 title: Sparse encoding
-parent: 摄取处理器
-nav_order: 240
-redirect_from:
-   - /api-reference/ingest-apis/processors/sparse-encoding/
 ---
 
 # Sparse encoding 处理器
 
-`sparse_encoding` 处理器用于从文本字段生成稀疏向量/词元和权重，以使用稀疏检索进行[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
+`sparse_encoding` 处理器用于从文本字段生成稀疏向量/词元和权重，以使用稀疏检索进行[神经稀疏搜索](/search-plugins/neural-sparse-search)。
 
+::: info NOTE
 **前提条件**<br>
-在使用 `sparse_encoding` 处理器之前，你必须设置机器学习（ML）模型。有关更多信息，请参阅[选择模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#choosing-a-model)。
-{: .note}
+在使用 `sparse_encoding` 处理器之前，你必须设置机器学习（ML）模型。有关更多信息，请参阅[选择模型](/ml-commons-plugin/integrating-ml-models#choosing-a-model)。
+:::
 
 以下是 `sparse_encoding` 处理器的语法：
 
@@ -27,7 +23,6 @@ redirect_from:
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -35,7 +30,7 @@ redirect_from:
 
 | 参数  | 数据类型 | 必需/可选  | 描述  |
 |:---|:---|:---|:---|
-`model_id` | 字符串 | 必需 | 将用于生成嵌入的模型 ID。模型必须在 OpenSearch 中部署才能用于神经搜索。有关更多信息，请参阅[在 OpenSearch 中使用自定义模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)和[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
+`model_id` | 字符串 | 必需 | 将用于生成嵌入的模型 ID。模型必须在 OpenSearch 中部署才能用于神经搜索。有关更多信息，请参阅[在 OpenSearch 中使用自定义模型](/ml-commons-plugin/using-ml-models)和[神经稀疏搜索](/search-plugins/neural-sparse-search)。
 `field_map` | 对象 | 必需 | 包含指定文本字段到 `rank_features` 字段映射的键值对。
 `field_map.<input_field>` | 字符串 | 必需 | 用于获取文本以生成向量嵌入的字段名称。
 `field_map.<vector_field>`  | 字符串 | 必需 | 用于存储生成的向量嵌入的向量字段名称。
@@ -44,7 +39,7 @@ redirect_from:
 
 ## 使用处理器
 
-按照以下步骤在管道中使用处理器。创建处理器时必须提供模型 ID。有关更多信息，请参阅[在 OpenSearch 中使用自定义模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。
+按照以下步骤在管道中使用处理器。创建处理器时必须提供模型 ID。有关更多信息，请参阅[在 OpenSearch 中使用自定义模型](/ml-commons-plugin/using-ml-models)。
 
 **步骤 1：创建管道**
 
@@ -66,12 +61,12 @@ PUT /_ingest/pipeline/nlp-ingest-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -89,7 +84,6 @@ POST _ingest/pipeline/nlp-ingest-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应
 
@@ -140,13 +134,13 @@ POST _ingest/pipeline/nlp-ingest-pipeline/_simulate
 }
 ```
 
-创建摄取管道后，你需要为摄取创建索引并将文档摄取到索引中。要了解更多信息，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)中的[步骤 2：为摄取创建索引]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/#step-2-create-an-index-for-ingestion)和[步骤 3：将文档摄取到索引]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/#step-3-ingest-documents-into-the-index)。
+创建摄取管道后，你需要为摄取创建索引并将文档摄取到索引中。要了解更多信息，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)中的[步骤 2：为摄取创建索引](/search-plugins/neural-sparse-search#step-2-create-an-index-for-ingestion)和[步骤 3：将文档摄取到索引](/search-plugins/neural-sparse-search#step-3-ingest-documents-into-the-index)。
 
 ---
 
 ## 后续步骤
 
-- 要了解如何使用 `neural_sparse` 查询进行稀疏搜索，请参阅[神经稀疏查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural-sparse/)。
-- 要了解有关稀疏搜索的更多信息，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
-- 要了解有关在 OpenSearch 中使用模型的更多信息，请参阅[选择模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#choosing-a-model)。
-- 有关完整示例，请参阅[神经搜索教程]({{site.url}}{{site.baseurl}}/search-plugins/neural-search-tutorial/)。
+- 要了解如何使用 `neural_sparse` 查询进行稀疏搜索，请参阅[神经稀疏查询](/query-dsl/specialized/neural-sparse)。
+- 要了解有关稀疏搜索的更多信息，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)。
+- 要了解有关在 OpenSearch 中使用模型的更多信息，请参阅[选择模型](/ml-commons-plugin/integrating-ml-models#choosing-a-model)。
+- 有关完整示例，请参阅[神经搜索教程](/search-plugins/neural-search-tutorial)。

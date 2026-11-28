@@ -1,9 +1,5 @@
 ---
-layout: default
 title: kafka
-parent: Buffers
-grand_parent: 管道
-nav_order: 80
 ---
 
 # kafka
@@ -38,7 +34,6 @@ kafka-buffer-pipeline:
 
 将以下配置选项与 `kafka` buffer 一起使用。
 
-
 选项 | 是否必需 | 类型 | 描述
 --- | --- | --- | ---
 `bootstrap_servers` | 是 | 字符串列表 | 初始连接到 Kafka 集群的主机和端口。你可以使用每个代理的 IP 地址或端口号配置多个 Kafka 代理。当使用 [Amazon Managed Streaming for Apache Kafka (Amazon MSK)](https://aws.amazon.com/msk/) 作为 Kafka 集群时，bootstrap 服务器信息是使用配置中提供的 Amazon Resource Name (ARN) 从 Amazon MSK 获取的。
@@ -47,11 +42,9 @@ kafka-buffer-pipeline:
 `encryption` | 否 | [加密](#加密) | 传输中加密的加密配置。有关更多信息，请参阅[加密](#加密)。
 `aws` | 否 | [AWS](#aws) | AWS 配置。有关更多信息，请参阅 [aws](#aws)。
 
-
 ### 主题
 
 `topic` 选项配置单个 Kafka 主题，并告诉 `kafka` buffer 如何使用该主题。
-
 
 选项 | 是否必需 | 类型 | 描述
 :--- | :--- | :--- | :---
@@ -74,7 +67,6 @@ kafka-buffer-pipeline:
 `max_poll_interval` | 否 | 整数 | 通过 Kafka 的 `max.poll.interval.ms` 选项，使用组管理时 `poll()` 调用之间的最大延迟。默认为 `300s`。
 `consumer_max_poll_records` | 否 | 整数 | 通过 Kafka 的 `max.poll.records` 设置，单次 `poll()` 调用返回的最大记录数。默认为 `500`。
 
-
 ### kms
 
 使用 AWS KMS 时，AWS KMS 密钥可以解密 `encryption_key`，使其不以纯文本形式存储。要使用 `kafka` buffer 配置 AWS KMS，请使用以下选项。
@@ -86,7 +78,6 @@ kafka-buffer-pipeline:
 `sts_role_arn` | 否 | 字符串 | 用于访问 AWS KMS 密钥的 AWS Security Token Service (AWS STS) 角色 ARN。
 `encryption_context` | 否 | 映射 | 提供时，发送到主题的消息将包含此映射作为 AWS KMS 加密上下文。
 
-
 ### 身份验证
 
 以下选项在 `authentication` 对象内是必需的。
@@ -94,7 +85,6 @@ kafka-buffer-pipeline:
 选项 | 类型 | 描述
 :--- | :--- | :---
 `sasl` | JSON 对象 | 简单身份验证和安全层 (SASL) 身份验证配置。
-
 
 ### SASL
 
@@ -122,7 +112,6 @@ kafka-buffer-pipeline:
 :--- | :--- | :--- | :---
 `type` | 否 | 字符串 | 加密类型。使用 `none` 禁用加密。默认为 `ssl`。
 `insecure` | 否 | 布尔值 | 用于关闭 SSL 证书验证的布尔标志。如果设置为 `true`，则关闭证书颁发机构 (CA) 证书验证并发送不安全的 HTTP 请求。默认为 `false`。
-
 
 #### aws
 

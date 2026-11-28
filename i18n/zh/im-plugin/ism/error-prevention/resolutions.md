@@ -1,9 +1,5 @@
 ---
-layout: default
 title: ISM 错误预防解决方案
-parent: ISM 错误预防
-grand_parent: 索引状态管理
-nav_order: 5
 ---
 
 # ISM 错误预防解决方案
@@ -13,9 +9,6 @@ nav_order: 5
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -101,7 +94,7 @@ PUT <target_index>/_settings
 
 ## 此索引已成功滚动
 
-从索引中[移除滚动策略]({{site.url}}{{site.baseurl}}/im-plugin/ism/api/#remove-policy-from-index)以防止此错误再次发生。
+从索引中[移除滚动策略](/im-plugin/ism/api#remove-policy-from-index)以防止此错误再次发生。
 
 ## 滚动策略缺少 rollover_alias 索引设置
 
@@ -121,7 +114,7 @@ PUT _index_template/ism_rollover
 
 ## 数据过大并超过阈值
 
-检查 [JVM 信息]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-info/)并增加堆内存。
+检查 [JVM 信息](/api-reference/nodes-apis/nodes-info)并增加堆内存。
 
 ## 超过最大分片数
 
@@ -167,7 +160,7 @@ PUT <index>/_settings
 
 ## 索引是某个数据流的写入索引
 
-如果你仍然想删除该索引，请检查你的[数据流]({{site.url}}{{site.baseurl}}/opensearch/data-streams/)设置并更改写入索引。
+如果你仍然想删除该索引，请检查你的[数据流](/im-plugin/data-streams)设置并更改写入索引。
 
 ## 索引被阻止
 

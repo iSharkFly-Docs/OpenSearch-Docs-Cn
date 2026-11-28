@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 执行代理
-parent: 代理 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 执行代理
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想提供反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/ml-commons/issues/1161)。
-{: .warning}
+:::
 
 当执行代理时，它会运行配置的工具。
 
@@ -40,7 +36,6 @@ POST /_plugins/_ml/agents/879v9YwBjWKCe6Kg12Tx/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

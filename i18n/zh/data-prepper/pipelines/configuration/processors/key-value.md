@@ -1,13 +1,8 @@
 ---
-layout: default
 title: key_value
-parent: 处理器
-grand_parent: 管道
-nav_order: 56
 ---
 
 # key_value
-
 
 你可以使用 `key_value` 处理器将指定字段解析为键值对。你可以使用以下选项自定义 `key_value` 处理器以解析字段信息。以下每个选项的类型都是 `string`。
 
@@ -33,8 +28,6 @@ nav_order: 56
 | recursive | 指定是否递归地从值中获取额外的键值对。额外的键值对将存储为根键的子键。默认为 `false`。递归解析的级别必须由不同的括号定义每个级别：`[]`、`()` 和 `<>`，按此顺序。指定的任何其他配置将仅应用于最外层的键。<br />当 `recursive` 为 `true` 时：<br /> `remove_brackets` 不能同时为 `true`；<br />`skip_duplicate_values` 将始终为 `true`；<br />`whitespace` 将始终为 `"strict"`。 | 如果 `recursive` 为 true，`{"item1=[item1-subitem1=item1-subitem1-value&item1-subitem2=(item1-subitem2-subitem2A=item1-subitem2-subitem2A-value&item1-subitem2-subitem2B=item1-subitem2-subitem2B-value)]&item2=item2-value"}` 将解析为 `{"item1": {"item1-subitem1": "item1-subitem1-value", "item1-subitem2" {"item1-subitem2-subitem2A": "item1-subitem2-subitem2A-value", "item1-subitem2-subitem2B": "item1-subitem2-subitem2B-value"}}}`。 |
 | overwrite_if_destination_exists | 指定当将解析后的字段写入事件时是否覆盖存在键冲突的现有字段。默认为 `true`。 | 如果 `overwrite_if_destination_exists` 为 `true` 且 destination 为 `null`，`{"key1": "old_value", "message": "key1=new_value"}` 将解析为 `{"key1": "new_value", "message": "key1=new_value"}`。 |
 | tags_on_failure | 当 `kv` 操作在处理器内导致运行时异常时，操作会安全停止而不会使处理器崩溃，并且事件会被标记上提供的标签。 | 如果 `tags_on_failure` 设置为 `["keyvalueprocessor_failure"]`，在运行时异常的情况下，`{"tags": ["keyvalueprocessor_failure"]}` 将添加到事件的元数据中。 |
-
-
 
 <!--- ## Configuration
 

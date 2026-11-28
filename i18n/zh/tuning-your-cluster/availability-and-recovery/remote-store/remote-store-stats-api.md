@@ -1,19 +1,14 @@
 ---
-layout: default
 title: 远程存储统计 API
-nav_order: 20
-parent: 远程支持存储
-grand_parent: 可用性和恢复
 ---
 
 # 远程存储统计 API
 
-2.8 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.8 版本引入" />
 
 使用远程存储统计 API 监控分片级别的远程支持存储性能。
 
-此 API 返回的指标仅与存储在远程支持节点上的索引相关。要获取节点或集群级别索引的聚合输出，请使用[索引统计]({{site.url}}{{site.baseurl}}/api-reference/index-apis/stats/)、[节点统计]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/)或[集群统计]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-stats/) API。
+此 API 返回的指标仅与存储在远程支持节点上的索引相关。要获取节点或集群级别索引的聚合输出，请使用[索引统计](/api-reference/index-apis/stats)、[节点统计](/api-reference/nodes-apis/nodes-stats)或[集群统计](/api-reference/cluster-api/cluster-stats) API。
 
 ## 路径和 HTTP 方法
 
@@ -40,7 +35,6 @@ GET _remotestore/stats/<index_name>/<shard_id>
 ```json
 GET _remotestore/stats/<index_name>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -48,7 +42,6 @@ GET _remotestore/stats/<index_name>
   <summary>
     响应
   </summary>
-  {: .text-delta }
 
 ```json
 {
@@ -345,7 +338,6 @@ GET _remotestore/stats/<index_name>
 ```json
 GET _remotestore/stats/<index_name>/<shard_id>
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -353,7 +345,6 @@ GET _remotestore/stats/<index_name>/<shard_id>
   <summary>
     响应
   </summary>
-  {: .text-delta }
 
 ```json
 {
@@ -472,8 +463,6 @@ GET _remotestore/stats/<index_name>/<shard_id>
 
 如果你只想获取服务远程存储统计 API 请求的节点上存在的分片，请将 `local` 查询参数设置为 `true`，如以下示例请求所示：
 
-
 ```json
 GET _remotestore/stats/<index_name>?local=true
 ```
-{% include copy-curl.html %}

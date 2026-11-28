@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 自定义模型
-parent: 在 OpenSearch 中使用机器学习模型
-grand_parent: 集成机器学习模型
-nav_order: 120
 ---
 
 # 自定义本地模型
-**2.9 版本正式发布**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本正式发布" />
 
 要在本地使用自定义模型，您可以将其上传到 OpenSearch 集群。
 
@@ -20,8 +15,9 @@ nav_order: 120
 
 从 OpenSearch 2.12 开始，OpenSearch 支持本地交叉编码器模型。
 
+::: warning IMPORTANT
 在 CentOS 7 操作系统上运行本地模型不受支持。此外，并非所有本地模型都可以在所有硬件和操作系统上运行。
-{: .important}
+:::
 
 ## 准备模型
 
@@ -55,7 +51,7 @@ shasum -a 256 sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-onnx.zip
 
 此示例使用没有专用 ML 节点的简单设置，并允许在非 ML 节点上运行模型。
 
-在具有专用 ML 节点的集群上，指定 `"only_run_on_ml_node": "true"` 以获得更好的性能。更多信息，请参阅 [ML Commons 集群设置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
+在具有专用 ML 节点的集群上，指定 `"only_run_on_ml_node": "true"` 以获得更好的性能。更多信息，请参阅 [ML Commons 集群设置](/ml-commons-plugin/cluster-settings)。
 
 为确保此基本本地设置有效，请指定以下集群设置：
 
@@ -74,7 +70,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 1：注册模型组
 
@@ -92,7 +87,6 @@ POST /_plugins/_ml/model_groups/_register
   "description": "A model group for local models"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它来将模型注册到此模型组：
 
@@ -103,7 +97,7 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解有关模型组的更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解有关模型组的更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 步骤 2：注册本地模型
 
@@ -130,7 +124,6 @@ POST /_plugins/_ml/models/_register
   "url": "https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/msmarco-distilbert-base-tas-b/1.0.1/torch_script/sentence-transformers_msmarco-distilbert-base-tas-b-1.0.1-torch_script.zip"
 }
 ```
-{% include copy-curl.html %}
 
 请注意，在 OpenSearch Dashboards 中，使用三引号（`"""`）包装 `all_config` 字段内容会自动转义字段内的引号并提供更好的可读性：
 
@@ -155,9 +148,8 @@ POST /_plugins/_ml/models/_register
   "url": "https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/msmarco-distilbert-base-tas-b/1.0.1/torch_script/sentence-transformers_msmarco-distilbert-base-tas-b-1.0.1-torch_script.zip"
 }
 ```
-{% include copy.html %}
 
-有关注册 API 参数的描述，请参阅[注册模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)。`model_task_type` 对应于模型类型。对于文本嵌入模型，将此参数设置为 `TEXT_EMBEDDING`。对于稀疏编码模型，将此参数设置为 `SPARSE_ENCODING` 或 `SPARSE_TOKENIZE`。对于交叉编码器模型，将此参数设置为 `TEXT_SIMILARITY`。
+有关注册 API 参数的描述，请参阅[注册模型](/ml-commons-plugin/api/model-apis/register-model)。`model_task_type` 对应于模型类型。对于文本嵌入模型，将此参数设置为 `TEXT_EMBEDDING`。对于稀疏编码模型，将此参数设置为 `SPARSE_ENCODING` 或 `SPARSE_TOKENIZE`。对于交叉编码器模型，将此参数设置为 `TEXT_SIMILARITY`。
 
 OpenSearch 返回注册操作的任务 ID：
 
@@ -168,12 +160,11 @@ OpenSearch 返回注册操作的任务 ID：
 }
 ```
 
-要检查操作的状态，请将任务 ID 提供给[获取任务]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
+要检查操作的状态，请将任务 ID 提供给[获取任务](/ml-commons-plugin/api/tasks-apis/get-task)：
 
 ```bash
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -203,7 +194,6 @@ GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```bash
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```
-{% include copy-curl.html %}
 
 响应包含您可以用来检查部署操作状态的任务 ID：
 
@@ -219,7 +209,6 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```bash
 GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -238,12 +227,13 @@ GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 }
 ```
 
-如果集群或节点重新启动，则需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#enable-auto-redeploy)。
-{: .tip} 
+::: tip TIP
+如果集群或节点重新启动，则需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署](/ml-commons-plugin/cluster-settings#enable-auto-redeploy)。
+:::
 
 ## 步骤 4（可选）：测试模型
 
-使用[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 测试模型。
+使用[预测 API](/ml-commons-plugin/api/train-predict/predict) 测试模型。
 
 对于文本嵌入模型，发送以下请求：
 
@@ -255,7 +245,6 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
   "target_response": ["sentence_embedding"]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含提供的句子的文本嵌入：
 
@@ -291,7 +280,6 @@ POST /_plugins/_ml/_predict/sparse_encoding/cleMb4kBJ1eYAeTMFFg4
   "text_docs":[ "today is sunny"]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含标记和权重：
 
@@ -320,4 +308,4 @@ POST /_plugins/_ml/_predict/sparse_encoding/cleMb4kBJ1eYAeTMFFg4
 
 ## 步骤 5：使用模型进行搜索
 
-要了解如何使用模型进行向量搜索，请参阅[使用 ML 模型进行神经搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-search/#using-an-ml-model-for-neural-search)。
+要了解如何使用模型进行向量搜索，请参阅[使用 ML 模型进行神经搜索](/search-plugins/neural-search#using-an-ml-model-for-neural-search)。

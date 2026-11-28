@@ -1,17 +1,12 @@
 ---
-layout: default
 title: OpenSearch CLI
-nav_order: 70
-has_children: false
-redirect_from:
-  - /clients/cli/
 ---
 
 # OpenSearch CLI
 
 OpenSearch CLI 命令行界面（opensearch-cli）让你可以从命令行管理 OpenSearch 集群并自动化任务。
 
-目前，opensearch-cli 支持[异常检测]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/)和 [k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/) 插件，以及任意 REST API 路径。除此之外，你可以使用 opensearch-cli 创建和删除检测器、启动和停止检测器，以及检查 k-NN 统计信息。
+目前，opensearch-cli 支持[异常检测](/observing-your-data/ad/)和 [k-NN](/search-plugins/knn/) 插件，以及任意 REST API 路径。除此之外，你可以使用 opensearch-cli 创建和删除检测器、启动和停止检测器，以及检查 k-NN 统计信息。
 
 配置文件让你可以轻松访问不同的集群或使用不同的凭据签署请求。opensearch-cli 支持未认证请求、HTTP 基本签名和 Amazon Web Services 的 IAM 签名。
 
@@ -25,10 +20,9 @@ opensearch-cli ad stop ecommerce-count-quantity --profile staging
 opensearch-cli ad delete ecommerce-count-quantity --profile staging
 ```
 
-
 ## 安装
 
-1. [下载](https://opensearch.org/downloads.html){:target='\_blank'}并解压适合你计算机的安装包。
+1. [下载](https://opensearch.org/downloads.html)并解压适合你计算机的安装包。
 
 1. 使 `opensearch-cli` 文件可执行：
 
@@ -47,7 +41,6 @@ opensearch-cli ad delete ecommerce-count-quantity --profile staging
    ```bash
    opensearch-cli --version
    ```
-
 
 ## 配置文件
 
@@ -71,7 +64,6 @@ profiles:
         profile: ""
         service: es
 ```
-
 
 ## 用法
 

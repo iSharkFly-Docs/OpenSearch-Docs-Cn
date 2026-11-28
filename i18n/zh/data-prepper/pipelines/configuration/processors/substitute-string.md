@@ -1,9 +1,5 @@
 ---
-layout: default
 title: substitute_string
-parent: 处理器
-grand_parent: 管道
-nav_order: 110
 ---
 
 # substitute_string

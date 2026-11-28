@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 生成自签名证书
-parent: 配置
-nav_order: 20
-redirect_from:
-  - /security-plugin/configuration/generate-certificates/
 ---
 
 # 生成自签名证书
 
-如果你无法访问组织的证书颁发机构（CA）并希望将 OpenSearch 用于非演示目的，你可以使用 [OpenSSL](https://www.openssl.org/){:target='\_blank'} 生成自己的自签名证书。
+如果你无法访问组织的证书颁发机构（CA）并希望将 OpenSearch 用于非演示目的，你可以使用 [OpenSSL](https://www.openssl.org/) 生成自己的自签名证书。
 
 你可能可以在操作系统的包管理器中找到 OpenSSL。
 
@@ -19,12 +14,11 @@ redirect_from:
 sudo yum install openssl
 ```
 
-在 macOS 上，使用 [Homebrew](https://brew.sh/){:target='\_blank'}：
+在 macOS 上，使用 [Homebrew](https://brew.sh/)：
 
 ```bash
 brew install openssl
 ```
-
 
 ## 生成私钥
 
@@ -37,7 +31,6 @@ openssl genrsa -out root-ca-key.pem 2048
 ```
 
 你可以选择添加 `-aes256` 选项，使用 AES-256 标准加密密钥。此选项需要密码。
-
 
 ## 生成根证书
 
@@ -53,7 +46,6 @@ openssl req -new -x509 -sha256 -key root-ca-key.pem -out root-ca.pem -days 730
 - `-sha256` 选项将哈希算法设置为 SHA-256。SHA-256 是较新版本 OpenSSL 中的默认值，但较早版本可能使用 SHA-1。
 
 按照提示指定组织的详细信息。这些详细信息共同构成 CA 的可分辨名称（DN）。
-
 
 ## 生成管理员证书
 
@@ -75,11 +67,11 @@ openssl pkcs8 -inform PEM -outform PEM -in admin-key-temp.pem -topk8 -nocrypt -v
 openssl req -new -key admin-key.pem -out admin.csr
 ```
 
-按照提示填写详细信息。你不需要指定挑战密码。正如 [OpenSSL Cookbook](https://www.feistyduck.com/books/openssl-cookbook/){:target='\_blank'} 中所述，"拥有挑战密码不会以任何方式增加 CSR 的安全性。"
+按照提示填写详细信息。你不需要指定挑战密码。正如 [OpenSSL Cookbook](https://www.feistyduck.com/books/openssl-cookbook/) 中所述，"拥有挑战密码不会以任何方式增加 CSR 的安全性。"
 
 如果你生成 TLS 证书并通过将 `plugins.security.ssl.transport.enforce_hostname_verification` 设置为 `true`（默认）启用了主机名验证，请确保为每个证书签名请求（CSR）指定一个与预期节点的相应 DNS A 记录匹配的通用名称（CN）。
 
-如果你想在所有节点上使用相同的节点证书（不推荐），请将主机名验证设置为 `false`。有关更多信息，请参阅[配置 TLS 证书]({{site.url}}{{site.baseurl}}/security/configuration/tls/#advanced-hostname-verification-and-dns-lookup)。
+如果你想在所有节点上使用相同的节点证书（不推荐），请将主机名验证设置为 `false`。有关更多信息，请参阅[配置 TLS 证书](/security/configuration/tls#advanced-hostname-verification-and-dns-lookup)。
 
 现在私钥和签名请求已创建，生成证书：
 
@@ -88,7 +80,6 @@ openssl x509 -req -in admin.csr -CA root-ca.pem -CAkey root-ca-key.pem -CAcreate
 ```
 
 就像根证书一样，使用 `-days` 选项指定超过 30 天的到期日期。
-
 
 ## （可选）生成节点和客户端证书
 
@@ -112,8 +103,9 @@ openssl pkcs8 -inform PEM -outform PEM -in node1-key-temp.pem -topk8 -nocrypt -v
 openssl req -new -key node1-key.pem -out node1.csr
 ```
 
+::: info NOTE
 对于所有主机和客户端证书，你应该指定主题备用名称（SAN）以确保符合 [RFC 2818（HTTP Over TLS）](https://datatracker.ietf.org/doc/html/rfc2818)。SAN 应与相应的 CN 匹配，以便两者都引用相同的 DNS A 记录。
-{: .note }
+:::
 
 在生成签名证书之前，创建一个描述主机 DNS A 记录的 SAN 扩展文件：
 
@@ -126,7 +118,6 @@ echo 'subjectAltName=DNS:node1.dns.a-record' > node1.ext
 ```bash
 openssl x509 -req -in node1.csr -CA root-ca.pem -CAkey root-ca-key.pem -CAcreateserial -sha256 -out node1.pem -days 730 -extfile node1.ext
 ```
-
 
 ## 示例脚本
 
@@ -174,7 +165,6 @@ rm client.csr
 rm client.ext
 ```
 
-
 ## 将可分辨名称添加到 opensearch.yml
 
 你必须在所有节点的 `opensearch.yml` 中指定所有管理员和节点证书的可分辨名称（DN）。使用上述示例脚本中的证书，`opensearch.yml` 的部分内容可能如下所示：
@@ -201,7 +191,6 @@ openssl x509 -subject -nameopt RFC2253 -noout -in node.pem
 
 然后将输出复制并粘贴到 `opensearch.yml` 中。
 
-
 ## 将证书文件添加到 opensearch.yml
 
 此过程会生成许多文件，但这些是你需要添加到每个节点的文件：
@@ -212,7 +201,7 @@ openssl x509 -subject -nameopt RFC2253 -noout -in node.pem
 - （可选）`node1.pem`
 - （可选）`node1-key.pem`
 
-对于大多数用户，`admin.pem` 和 `admin-key.pem` 文件只需要添加到你计划运行 `securityadmin` 脚本或从中重新加载证书的节点。有关如何使用 `securityadmin` 脚本的信息，请参阅[应用配置文件更改]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/)。如果你打算直接从节点运行 `securityadmin` 脚本，该节点需要有 `admin.pem` 和 `admin-key.pem` 的副本。
+对于大多数用户，`admin.pem` 和 `admin-key.pem` 文件只需要添加到你计划运行 `securityadmin` 脚本或从中重新加载证书的节点。有关如何使用 `securityadmin` 脚本的信息，请参阅[应用配置文件更改](/security/configuration/security-admin)。如果你打算直接从节点运行 `securityadmin` 脚本，该节点需要有 `admin.pem` 和 `admin-key.pem` 的副本。
 
 在一个节点上，`opensearch.yml` 的安全配置部分可能如下所示：
 
@@ -232,8 +221,8 @@ plugins.security.nodes_dn:
   - 'CN=node2.dns.a-record,OU=UNIT,O=ORG,L=TORONTO,ST=ONTARIO,C=CA'
 ```
 
-有关在自己的设置中添加和使用这些证书的更多信息，请参阅 Docker 的[配置基本安全设置]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/#configuring-basic-security-settings)、[配置 TLS 证书]({{site.url}}{{site.baseurl}}/security/configuration/tls/)和[客户端证书身份验证]({{site.url}}{{site.baseurl}}/security/configuration/client-auth/)。
+有关在自己的设置中添加和使用这些证书的更多信息，请参阅 Docker 的[配置基本安全设置](/install-and-configure/install-opensearch/docker#configuring-basic-security-settings)、[配置 TLS 证书](/security/configuration/tls)和[客户端证书身份验证](/security/authentication-backends/client-auth)。
 
 ## OpenSearch Dashboards
 
-有关使用根 CA 和客户端证书为 OpenSearch Dashboards 启用 TLS 的信息，请参阅[为 OpenSearch Dashboards 配置 TLS]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/tls/)。
+有关使用根 CA 和客户端证书为 OpenSearch Dashboards 启用 TLS 的信息，请参阅[为 OpenSearch Dashboards 配置 TLS](/install-and-configure/install-dashboards/tls)。

@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 创建 OpenSearch Benchmark 工作负载
-nav_order: 10
-parent: 用户指南
-redirect_from: 
-  - /benchmark/creating-custom-workloads/
-  - /benchmark/user-guide/creating-custom-workloads
 ---
 
 # 创建自定义工作负载
@@ -33,7 +27,7 @@ OpenSearch Benchmark (OSB) 包含一组[工作负载](https://github.com/opensea
 在创建自定义 OSB 工作负载之前，请确保满足以下前提条件：
 
 - 一个 OpenSearch 集群，其索引包含 1000 个或更多文档。如果集群的索引不包含至少 1000 个文档，工作负载仍然可以运行测试，但是你无法使用 `--test-mode` 运行工作负载。
-- 你必须拥有访问 OpenSearch 集群的正确权限。有关集群权限的更多信息，请参阅[权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)。
+- 你必须拥有访问 OpenSearch 集群的正确权限。有关集群权限的更多信息，请参阅[权限](/security/access-control/permissions)。
 
 ### 自定义工作负载
 
@@ -249,8 +243,6 @@ corpora 部分引用第一步中创建的源文件 `movie-documents.json`，并�
    - 将 `workload.json` 中的数据语料库摄取到集群中。
    - 查询结果。
 
-
-
 对于创建的所有工作负载文件，通过运行测试来验证工作负载是否正常工作。要验证工作负载，请运行以下命令，将 `--workload-path` 替换为你的工作负载目录路径：
 
 ```
@@ -305,7 +297,6 @@ opensearch-benchmark execute_test \
 - `name`：测试过程的名称。
 - `default`：当设置为 `true` 时，如果没有指定其他测试过程，OpenSearch Benchmark 默认使用工作负载中指定为 `default` 的测试过程。
 - `schedule`：测试过程将运行的所有操作。
-
 
 ```json
 "test_procedures": [
@@ -376,15 +367,15 @@ opensearch-benchmark execute_test \
 
     ```json
     "operations": [
-        {% raw %}{{ benchmark.collect(parts="operations/*.json") }}{% endraw %}
+        {{ benchmark.collect(parts="operations/*.json") }}
     ]
     # 在 workload.json 中引用测试过程文件
     "test_procedures": [
-        {% raw %}{{ benchmark.collect(parts="test_procedures/*.json") }}{% endraw %}
+        {{ benchmark.collect(parts="test_procedures/*.json") }}
     ]
     ```
 
 ## 后续步骤
 
-- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 - 要查看 OpenSearch Benchmark 预打包工作负载列表，请参阅 [opensearch-benchmark-workloads](https://github.com/opensearch-project/opensearch-benchmark-workloads) 仓库。

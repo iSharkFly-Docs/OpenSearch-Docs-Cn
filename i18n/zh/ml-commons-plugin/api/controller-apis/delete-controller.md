@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 删除控制器
-parent: 控制器 API
-grand_parent: ML Commons API
-nav_order: 50
 ---
 
 # 删除控制器
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
 使用此 API 根据 `model_id` 删除模型的控制器。
 
@@ -31,7 +26,6 @@ DELETE /_plugins/_ml/controllers/<model_id>
 ```json
 DELETE /_plugins/_ml/controllers/MzcIJX8BA7mbufL6DOwl
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

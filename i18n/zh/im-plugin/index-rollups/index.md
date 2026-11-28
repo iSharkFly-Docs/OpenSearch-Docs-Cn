@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 索引滚动
-nav_order: 35
-has_children: true
-redirect_from: 
-  - /im-plugin/index-rollups/
 ---
 
 # 索引滚动
@@ -51,7 +46,7 @@ redirect_from:
 指定一个计划，以便在摄取数据时滚动索引。默认情况下启用索引滚动作业。
 
 1. 指定数据是否是连续的。
-3. 对于滚动执行频率，选择**按固定间隔定义**并指定**滚动间隔**和时间单位，或**按 cron 表达式定义**并添加 cron 表达式以选择间隔。要了解如何定义 cron 表达式，请参阅[告警]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/cron/)。
+3. 对于滚动执行频率，选择**按固定间隔定义**并指定**滚动间隔**和时间单位，或**按 cron 表达式定义**并添加 cron 表达式以选择间隔。要了解如何定义 cron 表达式，请参阅[告警](/observing-your-data/alerting/cron)。
 4. 指定每次执行过程的页数。较大的数字意味着更快的执行和更多的内存成本。
 5.（可选）为滚动执行添加延迟。这是作业等待数据摄取以适应任何处理时间的时间量。例如，如果你将此值设置为 10 分钟，则在下午 2 点执行的索引滚动（将下午 1 点到下午 2 点的数据滚动）将在下午 2:10 开始。
 6. 选择**下一步**。
@@ -93,7 +88,7 @@ GET target_index/_search
 
 ## 查询字符串查询
 
-要利用查询 DSL 中更短、更易于编写的字符串，你可以使用[查询字符串]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/full-text/query-string/)来简化滚动索引中的搜索查询。要使用查询字符串，请将以下字段添加到你的滚动搜索请求中：
+要利用查询 DSL 中更短、更易于编写的字符串，你可以使用[查询字符串](/query-dsl/full-text/query-string)来简化滚动索引中的搜索查询。要使用查询字符串，请将以下字段添加到你的滚动搜索请求中：
 
 ```json
 "query": {
@@ -105,18 +100,20 @@ GET target_index/_search
 
 ## 动态目标索引
 
-在 ISM 滚动中，`target_index` 字段可以包含一个模板，该模板在每次滚动索引时编译。例如，如果你将 `target_index` 字段指定为 <span style="white-space: nowrap">`{% raw %}rollup_ndx-{{ctx.source_index}}{% endraw %}`，</span>源索引 `log-000001` 将滚动到目标索引 `rollup_ndx-log-000001`。这允许你将数据滚动到多个基于时间的索引中，为每个源索引创建一个滚动作业。
+在 ISM 滚动中，`target_index` 字段可以包含一个模板，该模板在每次滚动索引时编译。例如，如果你将 `target_index` 字段指定为 <span style="white-space: nowrap">`rollup_ndx-{{ctx.source_index}}`，</span>源索引 `log-000001` 将滚动到目标索引 `rollup_ndx-log-000001`。这允许你将数据滚动到多个基于时间的索引中，为每个源索引创建一个滚动作业。
 
+::: info NOTE
 `{{ctx.source_index}}` 中的 `source_index` 参数不能包含通配符。
-{: .note}
+:::
 
 ## 搜索多个滚动索引
 
-当数据滚动到多个目标索引时，你可以在所有滚动索引上运行一次搜索。要搜索具有相同滚动的多个目标索引，请将索引名称指定为逗号分隔的列表或通配符模式。例如，如果 `target_index` 为 <span style="white-space: nowrap">`{% raw %}rollup_ndx-{{ctx.source_index}}{% endraw %}`</span> 且源索引以 `log` 开头，请指定 `rollup_ndx-log*` 模式。或者，要搜索滚动后的 log-000001 和 log-000002 索引，请指定 `rollup_ndx-log-000001,rollup_ndx-log-000002` 列表。
+当数据滚动到多个目标索引时，你可以在所有滚动索引上运行一次搜索。要搜索具有相同滚动的多个目标索引，请将索引名称指定为逗号分隔的列表或通配符模式。例如，如果 `target_index` 为 <span style="white-space: nowrap">`rollup_ndx-{{ctx.source_index}}`</span> 且源索引以 `log` 开头，请指定 `rollup_ndx-log*` 模式。或者，要搜索滚动后的 log-000001 和 log-000002 索引，请指定 `rollup_ndx-log-000001,rollup_ndx-log-000002` 列表。
 
+::: info NOTE
 你不能使用相同的查询搜索滚动和非滚动索引的混合。
-{: .note}
+:::
 
 ## 索引编解码器注意事项
 
-有关索引编解码器注意事项，请参阅[索引编解码器]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/#index-rollups-and-transforms)。
+有关索引编解码器注意事项，请参阅[索引编解码器](/im-plugin/index-codecs#index-rollups-and-transforms)。

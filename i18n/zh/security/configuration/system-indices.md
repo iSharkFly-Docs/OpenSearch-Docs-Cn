@@ -1,17 +1,12 @@
 ---
-layout: default
 title: 系统索引
-parent: 配置
-nav_order: 4
-redirect_from:
- - /security-plugin/configuration/system-indices/
 ---
 
 # 系统索引
 
-默认情况下，OpenSearch 有一个受保护的系统索引 `.opendistro_security`，用于存储 Security 配置 YAML 文件。你使用 [securityadmin.sh]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 创建此索引。即使用户账户具有所有索引的读取权限，你也无法直接访问此系统索引中的数据。
+默认情况下，OpenSearch 有一个受保护的系统索引 `.opendistro_security`，用于存储 Security 配置 YAML 文件。你使用 [securityadmin.sh](/security/configuration/security-admin) 创建此索引。即使用户账户具有所有索引的读取权限，你也无法直接访问此系统索引中的数据。
 
-相反，你首先需要使用[管理员证书]({{site.url}}{{site.baseurl}}/security/configuration/tls/#configuring-admin-certificates)进行身份验证才能获得访问权限：
+相反，你首先需要使用[管理员证书](/security/configuration/tls#configuring-admin-certificates)进行身份验证才能获得访问权限：
 
 ```bash
 curl -k --cert ./kirk.pem --key ./kirk-key.pem -XGET 'https://localhost:9200/.opendistro_security/_search'

@@ -1,11 +1,5 @@
 ---
-layout: default
 title: API 工具
-nav_order: 30
-has_children: true
-has_toc: false
-redirect_from:
-  - /security-analytics/api-tools/
 ---
 
 # API 工具
@@ -14,9 +8,9 @@ redirect_from:
 
 安全分析的 API 分为以下类别：
 
-* [检测器 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/detector-api/)
-* [��则 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/rule-api/)
-* [映射 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/mappings-api/)
-* [告警和发现结果 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/alert-finding-api/)
-* [关联引擎 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/correlation-eng/)
-* [日志类型 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/log-type-api/)
+* [检测器 API](/security-analytics/api-tools/detector-api)
+* [��则 API](/security-analytics/api-tools/rule-api)
+* [映射 API](/security-analytics/api-tools/mappings-api)
+* [告警和发现结果 API](/security-analytics/api-tools/alert-finding-api)
+* [关联引擎 API](/security-analytics/api-tools/correlation-eng)
+* [日志类型 API](/security-analytics/api-tools/log-type-api)

@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 悬空索引
-parent: 索引 API
-nav_order: 30
 ---
 
 # 悬空索引 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点加入集群后，如果节点本地目录中存在集群中尚不存在的任何分片，就会出现悬空索引。悬空索引可以被列出、删除或导入。
 
@@ -58,14 +54,12 @@ cluster_manager_timeout | 时间单位 | 等待连接到集群管理器的时间
 ````bash
 GET /_dangling
 ````
-{% include copy-curl.html %}
 
 #### 导入示例
 
 ````bash
 POST /_dangling/msdjernajxAT23RT-BupMB?accept_data_loss=true
 ````
-{% include copy-curl.html %}
  
 #### 删除示例
 

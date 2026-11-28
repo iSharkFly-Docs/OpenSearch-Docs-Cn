@@ -1,18 +1,14 @@
 ---
-layout: default
 title: otel_logs_source 
-parent: Sources
-grand_parent: 管道
-nav_order: 25
 ---
 
 # otel_logs_source
 
-
 `otel_logs_source` source 是一个 OpenTelemetry source，遵循 [OpenTelemetry Protocol Specification](https://github.com/open-telemetry/oteps/blob/master/text/0035-opentelemetry-protocol.md)，并以 `ExportLogsServiceRequest` 记录的形式从 OTel Collector 接收日志。
 
+::: info NOTE
 此 source 支持 `OTLP/gRPC` 协议。
-{: .note}
+:::
 
 ## 配置
 

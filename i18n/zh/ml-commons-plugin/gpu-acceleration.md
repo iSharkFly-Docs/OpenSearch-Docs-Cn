@@ -1,11 +1,6 @@
 ---
-layout: default
 title: GPU 加速
-parent: 在 OpenSearch 中使用机器学习模型
-grand_parent: 集成机器学习模型
-nav_order: 150
 ---
-
 
 # GPU 加速
 
@@ -73,7 +68,7 @@ fi
 
 根据在 AWS Inferentia 上运行的 Linux 操作系统，您可以使用以下命令和脚本配置 ML 节点并在集群内运行 OpenSearch。
 
-首先，[下载并安装 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/index/) 到您的集群上。
+首先，[下载并安装 OpenSearch](/install-and-configure/) 到您的集群上。
 
 然后导出 OpenSearch 并设置您的环境变量。此示例将 OpenSearch 导出到目录 `opensearch-2.5.0`，因此 `OPENSEARCH_HOME` = `opensearch-2.5.0`：
 
@@ -90,8 +85,9 @@ source ~/.bash_profile
 
 运行脚本后，退出当前终端并打开新终端以启动 OpenSearch。
 
+::: info NOTE
 GPU 加速仅在 Ubuntu 20.04 和 Amazon Linux 2 上进行了测试。但是，您可以使用其他 Linux 操作系统。
-{: .note}
+:::
 
 #### Ubuntu 20.04
 
@@ -244,7 +240,6 @@ OpenSearch 现在应该在您的 GPU 加速集群内运行。但是，如果在�
    ```
    PYTORCH_NEURON_LIB_PATH=~/pytorch_venv/lib/python3.7/site-packages/torch_neuron/lib/
 
-
    mkdir -p $OPENSEARCH_HOME/lib/torch_neuron; cp -r  $PYTORCH_NEURON_LIB_PATH/ $OPENSEARCH_HOME/lib/torch_neuron
    export PYTORCH_EXTRA_LIBRARY_PATH=$OPENSEARCH_HOME/lib/torch_neuron/lib/libtorchneuron.so
   ```
@@ -265,7 +260,6 @@ OpenSearch 现在应该在您的 GPU 加速集群内运行。但是，如果在�
    # Test Neuron tools
    neuron-top
    ```
-
 
 5. 为确保您有足够的内存来上传模型，请将 JVM 栈大小增加到 `>+2MB`：
 

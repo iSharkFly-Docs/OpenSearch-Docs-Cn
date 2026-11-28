@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 索引状态管理
-nav_order: 1
-has_children: true
-redirect_from:
-  - /im-plugin/ism/
-  - /im-plugin/ism/index/
 ---
 
 # 索引状态管理
@@ -22,14 +16,11 @@ redirect_from:
 
 这三个元素都在通过 API 或 OpenSearch Dashboards 定义的 ISM 策略中描述。
 
-ISM 插件的默认安装运行一个作业，每 5 分钟检查一次策略条件，检测索引并执行必要的操作。此作业在所有节点上运行。可以调整 ISM 在每次执行后等待的时间间隔。有关更多信息，请参阅[设置]({{site.url}}{{site.baseurl}}/im-plugin/ism/settings/)。
+ISM 插件的默认安装运行一个作业，每 5 分钟检查一次策略条件，检测索引并执行必要的操作。此作业在所有节点上运行。可以调整 ISM 在每次执行后等待的时间间隔。有关更多信息，请参阅[设置](/im-plugin/ism/settings)。
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 

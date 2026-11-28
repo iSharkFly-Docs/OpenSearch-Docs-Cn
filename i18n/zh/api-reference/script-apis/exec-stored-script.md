@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 执行 Painless 存储脚本
-parent: 脚本 API
-nav_order: 2
 ---
 
 # 执行 Painless 存储脚本
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 运行用 Painless 语言编写的存储脚本。
 
@@ -23,13 +19,13 @@ OpenSearch 提供多种运行脚本的方式；以下部分展示如何通过在
 
 #### 示例请求
 
-以下请求运行在[创建或更新存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/create-stored-script/)中创建的存储脚本。该脚本对每本书的评分求和并在输出的 `total_ratings` 字段中显示总和。
+以下请求运行在[创建或更新存储脚本](/api-reference/script-apis/create-stored-script)中创建的存储脚本。该脚本对每本书的评分求和并在输出的 `total_ratings` 字段中显示总和。
 
 * 脚本的目标是 `books` 索引。
 
 * `"match_all": {}` 属性值是一个空对象，表示处理索引中的每个文档。
 
-* `total_ratings` 字段值是 `my-first-script` 执行的结果。请参阅[创建或更新存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/create-stored-script/)。
+* `total_ratings` 字段值是 `my-first-script` 执行的结果。请参阅[创建或更新存储脚本](/api-reference/script-apis/create-stored-script)。
 
 ````json
 GET books/_search
@@ -46,7 +42,6 @@ GET books/_search
   }
 }
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -136,13 +131,13 @@ GET books/_search
 
 #### 示例
 
-以下请求运行在[创建或更新存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/create-stored-script/)中创建的存储脚本。该脚本对每本书的评分求和，将求和值乘以 `multiplier` 参数，并在输出中显示结果。
+以下请求运行在[创建或更新存储脚本](/api-reference/script-apis/create-stored-script)中创建的存储脚本。该脚本对每本书的评分求和，将求和值乘以 `multiplier` 参数，并在输出中显示结果。
 
 * 脚本的目标是 `books` 索引。
 
 * `"match_all": {}` 属性值是一个空对象，表示它处理索引中的每个文档。
 
-* `total_ratings` 字段值是 `multiplier-script` 执行的结果。请参阅[创建或更新带参数的存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/create-stored-script/)。
+* `total_ratings` 字段值是 `multiplier-script` 执行的结果。请参阅[创建或更新带参数的存储脚本](/api-reference/script-apis/create-stored-script)。
 
 * `params` 字段中的 `"multiplier": 2` 是传递给存储脚本 `multiplier-script` 的变量：
 
@@ -164,7 +159,6 @@ GET books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

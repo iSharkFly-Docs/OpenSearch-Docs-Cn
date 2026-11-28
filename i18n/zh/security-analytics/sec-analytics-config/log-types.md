@@ -1,10 +1,6 @@
 ---
-layout: default
 title: 支持的日志类型
-parent: 设置安全分析
-nav_order: 16
 ---
-
 
 # 支持的日志类型
 
@@ -12,7 +8,7 @@ nav_order: 16
 
 要导航到**日志类型**页面，请在**安全分析**导航菜单中的**检测器**下选择**日志类型**。该页面显示日志类型的名称、描述、类别，并标识它是标准 OpenSearch 定义的日志类型还是自定义日志类型。以下图像显示了**日志类型**登录页面，其中选择了"类别"列和可用于按类别筛选列表的**类别**筛选器。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/c-log-type.png" alt="日志类型登录页面。" width="85%">
+<img src="/images/Security/c-log-type.png" alt="日志类型登录页面。" width="85%">
 
 下表显示了安全分析当前支持的用于摄取、映射和监控的日志类型。
 
@@ -35,15 +31,14 @@ nav_order: 16
 | 系统活动 | `Windows` | Windows 日志，记录在操作系统、应用程序和其他 Windows 系统服务中发生的事件。|
 | 其他 | `Email` | 记录电子邮件活动的日志。|
 
-
 ## 页面操作
 
 以下列表描述了**日志类型**页面上的主要功能以及你可以执行的操作：
 
 * 选择日志类型**名称**以打开日志类型的详细信息页面。默认显示**详细信息**选项卡。此选项卡包括日志类型的 ID。你还可以选择**检测规则**选项卡以显示与日志类型关联的所有检测规则。
-* 在**操作**列中，你可以选择垃圾桶图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/alerting/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>{:/}) 来删除自定义日志类型（你无法删除标准 OpenSearch 定义的日志类型）。按照提示确认并安全地删除自定义日志类型。
+* 在**操作**列中，你可以选择垃圾桶图标 (<img src="/images/alerting/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>) 来删除自定义日志类型（你无法删除标准 OpenSearch 定义的日志类型）。按照提示确认并安全地删除自定义日志类型。
 * 选择屏幕右上角的**创建日志类型**开始创建自定义日志类型。**创建日志类型**页面将打开。继续按照以下部分中的步骤创建自定义日志类型。
 * 使用**类别**和**来源**下拉菜单，你可以分别按日志类型类别或来源进行排序。
 
 ## 相关文章
-[创建自定义日志类型]({{site.url}}{{site.baseurl}}/security-analytics/sec-analytics-config/custom-log-type/)
+[创建自定义日志类型](/security-analytics/sec-analytics-config/custom-log-type)

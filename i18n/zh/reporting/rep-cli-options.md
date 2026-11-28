@@ -1,11 +1,5 @@
 ---
-layout: default
 title: Reporting CLI 选项
-nav_order: 30
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-options/
 ---
 
 # Reporting CLI 选项

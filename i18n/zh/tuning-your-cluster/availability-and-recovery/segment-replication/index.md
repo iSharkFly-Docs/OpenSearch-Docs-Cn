@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 段复制
-nav_order: 70
-has_children: true
-parent: 可用性和恢复
-datatable: true
-redirect_from:
-  - /opensearch/segment-replication/
-  - /opensearch/segment-replication/index/
 ---
 
 # 段复制
@@ -32,7 +24,7 @@ redirect_from:
 
 从 OpenSearch 2.10 开始，你可以使用两种方法进行段复制：
 
-- **远程支持存储**，一种持久存储解决方案：主分片将段文件发送到远程支持存储，副本分片从同一存储获取副本。有关使用远程支持存储的更多信息，请参阅[远程支持存储]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/remote-store/index/)。
+- **远程支持存储**，一种持久存储解决方案：主分片将段文件发送到远程支持存储，副本分片从同一存储获取副本。有关使用远程支持存储的更多信息，请参阅[远程支持存储](/tuning-your-cluster/availability-and-recovery/remote-store/)。
 - 节点到节点通信：主分片使用节点到节点通信直接将段文件发送到副本分片。
 
 ## 段复制配置
@@ -53,15 +45,14 @@ PUT /my-index1
   }
 }
 ```
-{% include copy-curl.html %}
 
 如果你使用远程支持存储，请将 `remote_store` 属性添加到索引请求正文中。
 
-使用节点到节点复制时，主分片消耗更多网络带宽，因为它将段文件推送到所有副本分片。因此，在节点之间均匀分布主分片是有益的。要确保均衡的主分片分布，请将动态 `cluster.routing.allocation.balance.prefer_primary` 设置设为 `true`。有关更多信息，请参阅[集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/)。
+使用节点到节点复制时，主分片消耗更多网络带宽，因为它将段文件推送到所有副本分片。因此，在节点之间均匀分布主分片是有益的。要确保均衡的主分片分布，请将动态 `cluster.routing.allocation.balance.prefer_primary` 设置设为 `true`。有关更多信息，请参阅[集群设置](/api-reference/cluster-api/cluster-settings)。
 
 为了获得最佳性能，建议启用以下设置：
 
-1. [段复制背压]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/segment-replication/backpressure/)
+1. [段复制背压](/tuning-your-cluster/availability-and-recovery/segment-replication/backpressure)
 2. 均衡的主分片分配，使用以下命令：
 
 ```json
@@ -73,7 +64,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 为集群设置复制类型
 
@@ -82,8 +72,6 @@ PUT /_cluster/settings
 ```yaml
 cluster.indices.replication.strategy: 'SEGMENT'
 ```
-{% include copy.html %}
-
 
 ### 强制集群级别复制类型
 
@@ -94,7 +82,6 @@ cluster.indices.replication.strategy: 'SEGMENT'
 ```yaml
 cluster.index.restrict.replication.type: true
 ```
-{% include copy.html %}
 
 ### 创建使用文档复制的索引
 
@@ -110,7 +97,6 @@ PUT /my-index1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 注意事项
 
@@ -119,7 +105,7 @@ PUT /my-index1
 1. 为现有索引启用段复制需要[重新索引](https://github.com/opensearch-project/OpenSearch/issues/3685)。
 1. [跨集群复制](https://github.com/opensearch-project/OpenSearch/issues/4090)目前不使用段复制在集群之间复制。
 1. 使用节点到节点复制时，段复制会导致主分片上的网络拥塞增加，因为副本分片从主分片获取更新。使用远程支持存储时，主分片可以上传段到远程支持存储，副本可以从远程支持存储获取更新。这有助于将职责从主分片转移到远程支持存储。
-1. 写后读保证：段复制目前不支持将刷新策略设置为 `wait_for` 或 `true`。如果你将 `refresh` 查询参数设置为 `wait_for` 或 `true` 然后摄取文档，你只会在主节点刷新并使这些文档可搜索后才会收到响应。副本分片只会在写入其本地 translog 后响应。如果需要实时读取，请考虑使用 [`get`]({{site.url}}{{site.baseurl}}/api-reference/document-apis/get-documents/) 或 [`mget`]({{site.url}}{{site.baseurl}}/api-reference/document-apis/multi-get/) API 操作。
+1. 写后读保证：段复制目前不支持将刷新策略设置为 `wait_for` 或 `true`。如果你将 `refresh` 查询参数设置为 `wait_for` 或 `true` 然后摄取文档，你只会在主节点刷新并使这些文档可搜索后才会收到响应。副本分片只会在写入其本地 translog 后响应。如果需要实时读取，请考虑使用 [`get`](/api-reference/document-apis/get-documents) 或 [`mget`](/api-reference/document-apis/multi-get) API 操作。
 1. 从 OpenSearch 2.10 开始，系统索引支持段复制。
 1. Get、MultiGet、TermVector 和 MultiTermVector 请求通过将请求路由到主分片来提供强读取。将更多请求路由到主分片可能会降低性能，与在主分片和副本分片之间分配请求相比。要提高读取密集型集群的性能，我们建议在这些请求中将 `realtime` 参数设置为 `false`。有关更多信息，请参阅 [Issue #8700](https://github.com/opensearch-project/OpenSearch/issues/8700)。
 
@@ -127,7 +113,7 @@ PUT /my-index1
 
 在初始基准测试期间，段复制用户报告的吞吐量比使用相同集群设置的文档复制高 40%。
 
-以下基准测试是使用 [OpenSearch-benchmark]({{site.url}}{{site.baseurl}}/benchmark/index/) 和 [`stackoverflow`](https://www.kaggle.com/datasets/stackoverflow/stackoverflow) 和 [`nyc_taxi`](https://github.com/topics/nyc-taxi-dataset) 数据集收集的。
+以下基准测试是使用 [OpenSearch-benchmark](/benchmark/) 和 [`stackoverflow`](https://www.kaggle.com/datasets/stackoverflow/stackoverflow) 和 [`nyc_taxi`](https://github.com/topics/nyc-taxi-dataset) 数据集收集的。
 
 这些基准测试展示了以下配置对段复制的影响：
 
@@ -135,8 +121,9 @@ PUT /my-index1
 - [主分片数量](#增加主分片数量)
 - [副本数量](#增加副本数量)
 
+::: info NOTE
 你的结果可能因集群拓扑、使用的硬件、分片数量和合并设置而异。
-{: .note }
+:::
 
 ### 增加工作负载大小
 
@@ -216,7 +203,6 @@ PUT /my-index1
 
 下表列出了 `nyc_taxi` 数据集在 40 和 100 个主分片下的基准测试结果。
 
-{::nomarkdown}
 <table>
     <th colspan="2"></th>
     <th colspan="3">40 个主分片，1 个副本</th>
@@ -270,7 +256,6 @@ PUT /my-index1
         <td>0.00%</td>
     </tr>
 </table>
-{:/}
 
 随着主分片数量的增加，段复制相对于文档复制的优势减少。虽然段复制在更多主分片数量下仍然有益，但性能差异变得不那么明显，因为每个节点有更多的主分片必须跨集群复制段文件。
 
@@ -278,7 +263,6 @@ PUT /my-index1
 
 下表列出了 `stackoverflow` 数据集在 1 和 9 个副本下的基准测试结果。
 
-{::nomarkdown}
 <table>
     <th colspan="2"  ></th>
     <th colspan="3"  >10 个主分片，1 个副本</th>
@@ -397,11 +381,10 @@ PUT /my-index1
         <td>2.30%</td>
     </tr>
 </table>
-{:/}
 
 随着副本数量的增加，主分片保持副本最新所需的时间量（称为_复制延迟_）也会增加。这是因为段复制直接将段文件从主分片复制到副本。
 
-基准测试结果显示，随着副本数量的增加，错误率非零。错误率表明当副本无法跟上主分片时，会启动[段复制背压]({{site.urs}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/segment-replication/backpressure/)机制。但是，错误率被段复制提供的显著 CPU 和内存增益所抵消。
+基准测试结果显示，随着副本数量的增加，错误率非零。错误率表明当副本无法跟上主分片时，会启动[段复制背压]({{site.urs}}/tuning-your-cluster/availability-and-recovery/segment-replication/backpressure/)机制。但是，错误率被段复制提供的显著 CPU 和内存增益所抵消。
 
 ## 后续步骤
 

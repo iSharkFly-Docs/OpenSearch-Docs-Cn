@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 创建并请求可视化报告
-nav_order: 15
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-create/
 ---
 
 # 创建并请求可视化报告
@@ -16,7 +10,7 @@ redirect_from:
 
 打开要生成报告的可视化，然后选择 **Share > Permalinks > Generate link as Shapshot > Short URL > Copy link**，如下图所示。
 
-![复制链接]({{site.url}}{{site.baseurl}}/images/dashboards/dash-url.png)
+![复制链接](/images/dashboards/dash-url.png)
 
 在 CLI 中请求报告时，你需要使用 `-u` 参数添加 URL。
 
@@ -38,7 +32,7 @@ opensearch-reporting-cli -u https://localhost:5601/app/dashboards#/view/7adfa750
 
 成功后，文件将发送到指定的电子邮件地址。下图显示了一个 PDF 报告示例。
 
-![PDF 示例]({{site.url}}{{site.baseurl}}/images/dashboards/cli-pdf-report.png)
+![PDF 示例](/images/dashboards/cli-pdf-report.png)
 
 #### 示例：请求 CSV 文件
 

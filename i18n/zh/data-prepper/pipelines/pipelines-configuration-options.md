@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 管道选项
-parent: 管道
-nav_order: 11
 ---
 
 # 管道选项

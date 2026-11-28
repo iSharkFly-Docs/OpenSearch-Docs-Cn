@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Rust 客户端
-nav_order: 100
 ---
 
 # Rust 客户端
@@ -18,7 +16,6 @@ OpenSearch Rust 客户端允许你将 Rust 应用程序与 OpenSearch 集群中�
 [dependencies]
 opensearch = "1.0.0"
 ```
-{% include copy.html %}
 
 此外，你可能还想添加以下 `serde` 依赖项，它们有助于将类型序列化为 JSON 并反序列化 JSON 响应：
 
@@ -26,14 +23,12 @@ opensearch = "1.0.0"
 serde = "~1"
 serde_json = "~1"
 ```
-{% include copy.html %}
 
 Rust 客户端使用更高级别的 [`reqwest`](https://crates.io/crates/reqwest) HTTP 客户端库进行 HTTP 请求，reqwest 使用 [`tokio`](https://crates.io/crates/tokio) 平台来支持异步请求。如果你计划使用异步函数，需要将 `tokio` 依赖项添加到 Cargo.toml：
 
 ```rust
 tokio = { version = "*", features = ["full"] }
 ```
-{% include copy.html %}
 
 有关完整的 Cargo.toml 文件，请参阅[示例程序](#示例程序)部分。
 
@@ -42,7 +37,6 @@ tokio = { version = "*", features = ["full"] }
 ```rust
 use opensearch::OpenSearch;
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -51,7 +45,6 @@ use opensearch::OpenSearch;
 ```rust
 let client = OpenSearch::default();
 ```
-{% include copy.html %}
 
 要连接到运行在不同地址的 OpenSearch 主机，请创建一个具有指定地址的客户端：
 
@@ -59,7 +52,6 @@ let client = OpenSearch::default();
 let transport = Transport::single_node("http://localhost:9200")?;
 let client = OpenSearch::new(transport);
 ```
-{% include copy.html %}
 
 或者，你可以通过创建 `TransportBuilder` 结构体并将其传递给 `OpenSearch::new` 来自定义 URL 和使用连接池，以创建客户端的新实例：
 
@@ -69,7 +61,6 @@ let conn_pool = SingleNodeConnectionPool::new(url);
 let transport = TransportBuilder::new(conn_pool).disable_proxy().build()?;
 let client = OpenSearch::new(transport);
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -87,7 +78,6 @@ let transport = TransportBuilder::new(conn_pool)
     .build()?;
 let client = OpenSearch::new(transport);
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -105,8 +95,6 @@ let transport = TransportBuilder::new(conn_pool)
     .build()?;
 let client = OpenSearch::new(transport);
 ```
-{% include copy.html %}
-
 
 ## 创建索引
 
@@ -126,7 +114,6 @@ let response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -144,7 +131,6 @@ let response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 ## 执行批量操作
 
@@ -177,7 +163,6 @@ let response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -199,7 +184,6 @@ response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 然后你可以将响应体读取为 JSON 并遍历 `hits` 数组以读取所有 `_source` 文档：
 
@@ -210,7 +194,6 @@ for hit in response_body["hits"]["hits"].as_array().unwrap() {
     println!("{}", serde_json::to_string_pretty(&hit["_source"]).unwrap());
 }
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -222,7 +205,6 @@ let response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -235,7 +217,6 @@ let response = client
     .send()
     .await?;
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -255,7 +236,6 @@ tokio = { version = "*", features = ["full"] }
 serde = "~1"
 serde_json = "~1"
 ```
-{% include copy.html %}
 
 以下示例程序创建客户端、添加具有非默认映射的索引、插入文档、执行批量操作、搜索文档、删除文档，然后删除索引：
 
@@ -413,4 +393,3 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
-{% include copy.html %}

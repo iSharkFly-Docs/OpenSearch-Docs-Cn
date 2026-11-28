@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 理解工作负载
-nav_order: 7
-parent: 用户指南
-has_children: true
 ---
 
 # 理解工作负载

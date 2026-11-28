@@ -1,16 +1,10 @@
 ---
-layout: default
 title: 可搜索快照
-parent: 快照
-nav_order: 40
-grand_parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/snapshots/searchable_snapshot/
 ---
 
 # 可搜索快照
 
-可搜索快照索引在实时（搜索时）按需从[快照仓库]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/#register-repository)读取数据，而不是在恢复时将所有索引数据下载到集群存储。因为索引数据仍以快照格式保留在仓库中，所以可搜索快照索引本质上是只读的。任何尝试写入可搜索快照索引的操作都会导致错误。
+可搜索快照索引在实时（搜索时）按需从[快照仓库](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#register-repository)读取数据，而不是在恢复时将所有索引数据下载到集群存储。因为索引数据仍以快照格式保留在仓库中，所以可搜索快照索引本质上是只读的。任何尝试写入可搜索快照索引的操作都会导致错误。
 
 可搜索快照功能结合了诸如在集群节点中缓存常用数据段以及从集群节点中删除最少使用的数据段以为常用数据段腾出空间等技术。从块存储上的快照下载的数据段与集群节点的常规索引一起驻留。因此，集群节点的计算能力在索引、本地搜索和位于较低成本对象存储（如 Amazon Simple Storage Service (Amazon S3)）上的快照数据段之间共享。虽然集群节点资源的利用效率更高，但大量任务会导致快照搜索变慢和时间延长。节点的本地存储也用于缓存快照数据。
 
@@ -39,7 +33,7 @@ services:
 
 ## 创建可搜索快照索引
 
-可搜索快照索引是通过使用[恢复快照 API]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/#restore-snapshots) 指定 `remote_snapshot` 存储类型来创建的。
+可搜索快照索引是通过使用[恢复快照 API](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#restore-snapshots) 指定 `remote_snapshot` 存储类型来创建的。
 
 请求字段 | 描述
 :--- | :---
@@ -57,8 +51,7 @@ POST /_snapshot/my-repository/my-snapshot/_restore
 }
 ````
 
-与所有快照恢复请求类似，你可以包含或排除某些索引或指定其他快照设置。有关更多信息，请参阅[恢复快照 API]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/#restore-snapshots)。
-
+与所有快照恢复请求类似，你可以包含或排除某些索引或指定其他快照设置。有关更多信息，请参阅[恢复快照 API](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#restore-snapshots)。
 
 ## 列出索引
 

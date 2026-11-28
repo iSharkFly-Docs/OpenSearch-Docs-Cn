@@ -1,10 +1,5 @@
 ---
-layout: default
 title: corpora
-parent: 工作负载参考
-grand_parent: OpenSearch Benchmark 参考
-nav_order: 70
-redirect_from: /benchmark/workloads/corpora/
 ---
 
 <!-- vale off -->
@@ -41,7 +36,6 @@ redirect_from: /benchmark/workloads/corpora/
 `name` | 是 | 字符串 | 文档语料库的名称。由于 OpenSearch Benchmark 在其目录中使用此名称，请仅使用不带空格的小写名称。
 `documents` | 是 | JSON 数组 | 文档文件数组。
 `meta` | 否 | 字符串 | 包含语料库附加元数据的键值对映射。
-
 
 `documents` 数组中的每个条目包含以下选项。
 

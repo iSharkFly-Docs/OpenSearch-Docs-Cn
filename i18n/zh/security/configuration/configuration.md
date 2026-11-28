@@ -1,17 +1,12 @@
 ---
-layout: default
 title: 配置安全后端
-parent: 配置
-nav_order: 5
-redirect_from:
- - /security-plugin/configuration/configuration/
 ---
 
 # 配置安全后端
 
-设置 Security 插件时的第一步之一是决定使用哪个身份验证后端。后端在身份验证中扮演的角色在[身份验证流程的步骤 2 和 3]({{site.url}}{{site.baseurl}}/security/authentication-backends/authc-index/#authentication-flow) 中有所介绍。该插件有一个内部用户数据库，但许多人更喜欢使用现有的身份验证后端，例如 LDAP 服务器，或两者的某种组合。
+设置 Security 插件时的第一步之一是决定使用哪个身份验证后端。后端在身份验证中扮演的角色在[身份验证流程的步骤 2 和 3](/security/authentication-backends/authc-index#authentication-flow) 中有所介绍。该插件有一个内部用户数据库，但许多人更喜欢使用现有的身份验证后端，例如 LDAP 服务器，或两者的某种组合。
 
-用于配置身份验证和授权后端的主要文件是 `config/opensearch-security/config.yml`。此文件定义了 Security 插件如何检索用户凭据、如何验证凭据以及在所选的身份验证和授权后端支持此功能时如何获取额外角色。本主题提供了配置文件及其设置安全性要求的基本概述。有关配置特定后端的信息，请参阅[身份验证后端]({{site.url}}{{site.baseurl}}/security/authentication-backends/authc-index/)。
+用于配置身份验证和授权后端的主要文件是 `config/opensearch-security/config.yml`。此文件定义了 Security 插件如何检索用户凭据、如何验证凭据以及在所选的身份验证和授权后端支持此功能时如何获取额外角色。本主题提供了配置文件及其设置安全性要求的基本概述。有关配置特定后端的信息，请参阅[身份验证后端](/security/authentication-backends/authc-index)。
 
 `config.yml` 文件包含三个主要部分：
 
@@ -27,7 +22,6 @@ config:
 ```
 
 以下各节描述了 `config.yml` 文件各部分中的主要元素，并提供了其配置的基本示例。有关更详细的示例，请参阅 [GitHub 上的示例文件](https://github.com/opensearch-project/security/blob/main/config/config.yml)。
-
 
 ## HTTP
 
@@ -48,11 +42,12 @@ http:
 
 | 设置 | 描述 |
 | :--- |:---|
-| `anonymous_auth_enabled` | 启用或禁用匿名身份验证。当为 `true` 时，HTTP 身份验证器会尝试在 HTTP 请求中查找用户凭据。如果找到凭据，则用户通过身份验证。如果未找到，则用户作为_匿名_用户进行身份验证。此用户的用户名为 `anonymous`，角色为 `anonymous_backendrole`。启用匿名身份验证时，所有定义的 HTTP 身份验证器都是非挑战式的。有关更多信息，请参阅[挑战设置]({{site.url}}{{site.baseurl}}/security/authentication-backends/basic-authc/#the-challenge-setting)。 |
-| `xff` | 用于配置基于代理的身份验证。有关此后端的更多信息，请参阅[基于代理的身份验证]({{site.url}}{{site.baseurl}}/security/authentication-backends/proxy/)。 |
+| `anonymous_auth_enabled` | 启用或禁用匿名身份验证。当为 `true` 时，HTTP 身份验证器会尝试在 HTTP 请求中查找用户凭据。如果找到凭据，则用户通过身份验证。如果未找到，则用户作为_匿名_用户进行身份验证。此用户的用户名为 `anonymous`，角色为 `anonymous_backendrole`。启用匿名身份验证时，所有定义的 HTTP 身份验证器都是非挑战式的。有关更多信息，请参阅[挑战设置](/security/authentication-backends/basic-authc#the-challenge-setting)。 |
+| `xff` | 用于配置基于代理的身份验证。有关此后端的更多信息，请参阅[基于代理的身份验证](/security/authentication-backends/proxy)。 |
 
-有关如何配置匿名身份验证的说明，请参阅[匿名身份验证]({{site.url}}{{site.baseurl}}/security/access-control/anonymous-authentication/)。
-{: .important }
+::: warning IMPORTANT
+有关如何配置匿名身份验证的说明，请参阅[匿名身份验证](/security/access-control/anonymous-authentication)。
+:::
 
 ## 身份验证
 
@@ -118,8 +113,7 @@ authentication_backend:
 | :--- | :--- |
 | `noop` | 不针对任何后端系统执行进一步的身份验证。如果 HTTP 身份验证器已经完全验证了用户，例如 JWT 或客户端证书身份验证的情况，请使用 `noop`。 |
 | `internal` | 使用 `internal_users.yml` 中定义的用户和角色进行身份验证。 |
-| `ldap` | 针对 LDAP 服务器验证用户。此设置需要[其他 LDAP 特定配置设置]({{site.url}}{{site.baseurl}}/security/authentication-backends/ldap/)。 |
-
+| `ldap` | 针对 LDAP 服务器验证用户。此设置需要[其他 LDAP 特定配置设置](/security/authentication-backends/ldap)。 |
 
 ## 授权
 
@@ -143,22 +137,20 @@ authz:
 | 值 | 描述 |
 | :--- | :--- |
 | `noop` | 完全跳过授权配置步骤。 |
-| `ldap` | 从 LDAP 服务器获取其他角色。此设置需要[其他 LDAP 特定配置设置]({{site.url}}{{site.baseurl}}/security/authentication-backends/ldap/)。 |
-
+| `ldap` | 从 LDAP 服务器获取其他角色。此设置需要[其他 LDAP 特定配置设置](/security/authentication-backends/ldap)。 |
 
 ## 后端配置示例
 
 OpenSearch 发行版中包含的默认 `config/opensearch-security/config.yml` 文件包含许多配置示例。使用这些示例作为起点并根据你的需要进行自定义。
 
-
 ## 后续步骤
 
-要了解如何配置身份验证后端，请参阅[身份验证后端]({{site.url}}{{site.baseurl}}/security/authentication-backends/)文档。或者，你可以使用以下主题列表中的链接查看特定后端的文档：
+要了解如何配置身份验证后端，请参阅[身份验证后端](/security/authentication-backends/authc-index)文档。或者，你可以使用以下主题列表中的链接查看特定后端的文档：
 
-* [HTTP 基本身份验证]({{site.url}}{{site.baseurl}}/security/authentication-backends/basic-authc/)
-* [JSON Web Token]({{site.url}}{{site.baseurl}}/security/authentication-backends/jwt/)
-* [OpenID Connect]({{site.url}}{{site.baseurl}}/security/authentication-backends/openid-connect/)
-* [SAML]({{site.url}}{{site.baseurl}}/security/authentication-backends/saml/)
-* [Active Directory 和 LDAP]({{site.url}}{{site.baseurl}}/security/authentication-backends/ldap/)
-* [基于代理的身份验证]({{site.url}}{{site.baseurl}}/security/authentication-backends/proxy/)
-* [客户端证书身份验证]({{site.url}}{{site.baseurl}}/security/authentication-backends/client-auth/)
+* [HTTP 基本身份验证](/security/authentication-backends/basic-authc)
+* [JSON Web Token](/security/authentication-backends/jwt)
+* [OpenID Connect](/security/authentication-backends/openid-connect)
+* [SAML](/security/authentication-backends/saml)
+* [Active Directory 和 LDAP](/security/authentication-backends/ldap)
+* [基于代理的身份验证](/security/authentication-backends/proxy)
+* [客户端证书身份验证](/security/authentication-backends/client-auth)

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 指标参考
-parent: 性能分析器
-nav_order: 3
-redirect_from:
-  - /monitoring-plugins/pa/reference/
 ---
 
 # 指标参考
@@ -13,8 +8,9 @@ redirect_from:
 
 有关每个维度的信息，请参阅本主题后面的[维度参考](#维度参考)。
 
+::: tip TIP
 此列表很长。我们建议使用 Ctrl/Cmd + F 来查找你需要的内容。
-{: .tip }
+:::
 
 ## 相关维度：`ShardID`、`IndexName`、`Operation`、`ShardRole`
 
@@ -456,7 +452,6 @@ redirect_from:
    </tbody>
   </table>
 
-
 ## 相关维度：`ThreadPoolType`
 
  <table>
@@ -887,7 +882,6 @@ redirect_from:
   </tr>
  </tbody>
 </table> 
-
 
 ## 维度参考
 

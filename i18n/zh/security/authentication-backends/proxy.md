@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 基于代理的身份验证
-parent: 身份验证后端
-nav_order: 65
-redirect_from:
- - /security-plugin/configuration/proxy/
 ---
 
 # 基于代理的身份验证
@@ -14,7 +9,6 @@ redirect_from:
 大多数解决方案作为 OpenSearch 和 Security 插件前面的代理工作。如果代理身份验证成功，代理会在 HTTP 头字段中添加（已验证的）用户名及其（已验证的）角色。这些字段的名称取决于你拥有的 SSO 解决方案。
 
 Security 插件然后从请求中提取这些 HTTP 头字段并使用这些值来确定用户的权限。
-
 
 ## 启用代理检测
 
@@ -46,7 +40,6 @@ config:
 
 为了确定请求是否来自受信任的内部代理，Security 插件将 HTTP 请求的远程地址与配置的内部代理列表进行比较。如果远程地址不在列表中，插件将请求视为客户端请求。
 
-
 ## 启用代理身份验证
 
 在 `proxy` HTTP 身份验证器部分配置携带已验证用户名和角色的 HTTP 头字段名称：
@@ -72,7 +65,6 @@ proxy_auth_domain:
 `roles_header` | 包含以逗号分隔的已验证角色名称列表的 HTTP 头字段。Security 插件使用此头字段中找到的角色作为后端角色。默认为 `x-proxy-roles`。
 `roles_separator` | 角色的分隔符。默认为 `,`。
 
-
 ## 启用扩展代理身份验证
 
 Security 插件有一个扩展版本的 `proxy` 类型，允许你传递额外的用户属性以与文档级安全性一起使用。除了 `type: extended-proxy` 和 `attr_header_prefix` 之外，配置相同：
@@ -96,7 +88,6 @@ proxy_auth_domain:
 名称 | 描述
 :--- | :---
 `attr_header_prefix` | 代理用于提供用户属性的头前缀。例如，如果代理提供 `x-proxy-ext-namespace: my-namespace`，则在文档级安全查询中使用 `${attr.proxy.namespace}`。
-
 
 ## 示例
 
@@ -171,7 +162,6 @@ internalProxies: '172.16.0.203' # nginx 代理
 ```
 
 在这种情况下，`nginx.example.com` 运行在 `172.16.0.203` 上，因此将此 IP 添加到内部代理列表中。请确保将 `internalProxies` 设置为最小 IP 地址数，以便 Security 插件仅接受来自受信任 IP 的请求。
-
 
 ## OpenSearch Dashboards 代理身份验证
 

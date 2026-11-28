@@ -1,19 +1,12 @@
 ---
-layout: default
 title: 文档级安全
-parent: 访问控制
-nav_order: 85
-redirect_from:
- - /security/access-control/document-level-security/
- - /security-plugin/access-control/document-level-security/
 ---
 
 # 文档级安全（DLS）
 
 文档级安全允许你将角色限制为索引中文档的子集。开始使用文档级和字段级安全的最简单方法是打开 OpenSearch Dashboards 并选择 **Security**。然后选择 **Roles**，创建一个新角色，并查看 **Index permissions** 部分。
 
-![OpenSearch Dashboards 中的文档级和字段级安全屏幕]({{site.url}}{{site.baseurl}}/images/security-dls.png)
-
+![OpenSearch Dashboards 中的文档级和字段级安全屏幕](/images/security-dls.png)
 
 ## 简单角色
 
@@ -55,12 +48,13 @@ PUT _plugins/_security/api/roles/public_data
 }
 ```
 
+::: danger WARNING
 这些查询可以根据你的需要变得复杂，但我们建议保持简单，以最大限度地减少文档级安全功能对集群的性能影响。
-{: .warning }
+:::
 
 ### 关于文本字段中 Unicode 特殊字符的说明
 
-由于与 Unicode 特殊字符相关的词边界，当包含这些特殊字符之一时，Unicode 标准分析器无法将[文本字段类型]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/text/)值作为整体值进行索引。因此，包含特殊字符的文本字段值被标准分析器解析为由特殊字符分隔的多个值，有效地对其两侧的不同元素进行分词。这可能导致对文档的意外过滤，并可能危及对其访问的控制。
+由于与 Unicode 特殊字符相关的词边界，当包含这些特殊字符之一时，Unicode 标准分析器无法将[文本字段类型](/field-types/supported-field-types/text)值作为整体值进行索引。因此，包含特殊字符的文本字段值被标准分析器解析为由特殊字符分隔的多个值，有效地对其两侧的不同元素进行分词。这可能导致对文档的意外过滤，并可能危及对其访问的控制。
 
 以下示例说明了包含特殊字符的值将被标准分析器不正确解析。在此示例中，值中连字符/减号的存在阻止了分析器区分 `user.id` 的两个不同用户，并将它们解释为同一个：
 
@@ -88,10 +82,9 @@ PUT _plugins/_security/api/roles/public_data
 }
 ```
 
-为避免在使用查询 DSL 或 REST API 时出现这种情况，你可以使用自定义分析器或将字段映射为 `keyword`，后者执行精确匹配搜索。请参阅[关键字字段类型]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/keyword/)了解后一种选项。
+为避免在使用查询 DSL 或 REST API 时出现这种情况，你可以使用自定义分析器或将字段映射为 `keyword`，后者执行精确匹配搜索。请参阅[关键字字段类型](/field-types/supported-field-types/keyword)了解后一种选项。
 
 有关字段类型为 `text` 时应避免的字符列表，请参阅[词边界](https://unicode.org/reports/tr29/#Word_Boundaries)。
-
 
 ## 参数替换
 
@@ -125,7 +118,6 @@ PUT _plugins/_security/api/roles/user_data
 `${user.roles}` | 用户后端角色的逗号分隔、带引号列表。
 `${user.securityRoles}` | 用户安全角色的逗号分隔、带引号列表。
 `${attr.<TYPE>.<NAME>}` | 为用户定义的名为 `<NAME>` 的属性。`<TYPE>` 是 `internal`、`jwt`、`proxy` 或 `ldap`
-
 
 ## 基于属性的安全
 
@@ -168,7 +160,7 @@ PUT _plugins/_security/api/roles/abac
 
 默认情况下，Security 插件检测 DLS 查询是否包含 TLQ，并在运行时自动选择适当的模式。
 
-要了解有关 OpenSearch 查询的更多信息，请参阅[术语级查询]({{site.url}}{{site.baseurl}}/query-dsl/term/index/)。
+要了解有关 OpenSearch 查询的更多信息，请参阅[术语级查询](/query-dsl/term/)。
 
 ### 如何在 `opensearch.yml` 中设置 DLS 评估模式
 
@@ -194,14 +186,11 @@ OpenSearch 使用逻辑 `OR` 运算符组合所有 DLS 查询。但是，当使�
 
 何时启用 `plugins.security.dfm_empty_overrides_all` 设置取决于你是否要限制用户对没有 DLS 的文档的访问。
 
-
 为确保访问不受限制，你可以在 `opensearch.yml` 中设置以下配置：
 
 ```
 plugins.security.dfm_empty_overrides_all: true
 ```
-{% include copy.html %}
-
 
 以下示例显示了启用 DLS 的角色和未启用 DLS 的角色根据交互具有的访问级别。这些示例可以帮助你决定何时启用 `plugins.security.dfm_empty_overrides_all` 设置。
 
@@ -235,7 +224,6 @@ plugins.security.dfm_empty_overrides_all: true
   ]
 }
 ```
-{% include copy.html %}
 
 将 `plugins.security.dfm_empty_overrides_all` 设置为 `true` 可确保分配了角色 B 的管理员可以覆盖角色 A 施加的任何 DLS 限制。这允许特定的角色 B 用户访问所有文档，而不管角色 A 的 DLS 限制如何。
 
@@ -260,7 +248,6 @@ plugins.security.dfm_empty_overrides_all: true
   ]
 }
 ```
-{% include copy.html %}
 
 **不具有 DLS 的角色 B**，仅授予对搜索模板的访问权限：
 
@@ -274,7 +261,6 @@ plugins.security.dfm_empty_overrides_all: true
   ]
 }
 ```
-{% include copy.html %}
 
 当用户同时具有角色 A 和角色 B 权限时，查询结果将根据角色 A 的 DLS 进行过滤，即使角色 B 不使用 DLS。DLS 设置被保留，返回的访问被适当限制。
 

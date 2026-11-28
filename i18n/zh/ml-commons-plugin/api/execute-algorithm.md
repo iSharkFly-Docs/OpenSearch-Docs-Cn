@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 执行算法
-parent: ML Commons API
-nav_order: 30
 ---
 
 # 执行算法
 
-某些算法（如[定位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms#localization)）不需要训练模型。您可以使用 `execute` API 运行无模型算法。
+某些算法（如[定位](/ml-commons-plugin/algorithms#localization)）不需要训练模型。您可以使用 `execute` API 运行无模型算法。
 
 ## 路径和 HTTP 方法
 
@@ -42,7 +39,6 @@ POST /_plugins/_ml/_execute/anomaly_localization
   "num_outputs": 10
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

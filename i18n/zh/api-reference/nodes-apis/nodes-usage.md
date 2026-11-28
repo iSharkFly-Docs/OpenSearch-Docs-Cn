@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点使用情况
-parent: 节点 API
-nav_order: 40
 ---
 
 # 节点使用情况
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点使用情况端点返回有关节点上 REST 操作使用情况的低级信息。
 
@@ -26,7 +22,7 @@ GET _nodes/<nodeId>/usage/<metric>
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#节点过滤器)。默认为 `_all`。
+nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器](/api-reference/nodes-apis/#节点过滤器)。默认为 `_all`。
 metric | 字符串 | 将包含在响应中的指标。你可以将字符串设置为 `_all` 或 `rest_actions`。`rest_actions` 返回某个操作在节点上被调用的总次数。`_all` 返回节点的所有统计信息。默认为 `_all`。
 
 ## 查询参数
@@ -45,7 +41,6 @@ cluster_manager_timeout | 时间 | 设置集群管理器响应的时间限制。
 ```
 GET _nodes/usage
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

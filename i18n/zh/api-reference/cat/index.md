@@ -1,16 +1,10 @@
 ---
-layout: default
 title: CAT API
-nav_order: 10
-has_children: true
-redirect_from:
-  - /opensearch/catapis/
-  - /opensearch/rest-api/cat/index/
 ---
 
 # CAT API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
+
 你可以使用紧凑对齐文本（CAT）API 以易于理解的表格格式获取有关集群的基本统计信息。CAT API 是一个人类可读的接口，返回纯文本而不是传统的 JSON。
 
 使用 CAT API，你可以回答诸如哪个节点是选举的主节点、集群处于什么状态、每个索引有多少文档等问题。
@@ -22,7 +16,6 @@ redirect_from:
 ```
 GET _cat
 ```
-{% include copy-curl.html %}
 
 ## 可选查询参数
 
@@ -47,7 +40,6 @@ GET _cat
 ```json
 GET _cat/aliases?v
 ```
-{% include copy-curl.html %}
 
 响应提供更多详细信息，例如响应中每列的名称。
 
@@ -82,5 +74,6 @@ GET _cat/<operation_name>?h=<header_name_1>,<header_name_2>&v
 
 通常，对于任何操作，你可以使用 `help` 参数找出可用的标题，然后使用 `h` 参数将输出限制为你关心的标题。
 
+::: info NOTE
 如果你使用安全插件，请确保你有适当的权限。
-{: .note }
+:::

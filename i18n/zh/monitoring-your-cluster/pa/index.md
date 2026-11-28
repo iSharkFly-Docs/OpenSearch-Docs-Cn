@@ -1,19 +1,14 @@
 ---
-layout: default
 title: 性能分析器
-nav_order: 58
-has_children: true
-redirect_from:
-  - /monitoring-plugins/pa/
-  - /monitoring-plugins/pa/index/
 ---
 
 # 性能分析器
 
 性能分析器是一个插件，包含一个代理和 REST API，允许你查询众多集群性能指标，包括这些指标的聚合。
 
+::: info NOTE
 性能分析器插件在 OpenSearch 2.0 及更高版本中默认安装。如果你想使用禁用性能分析器的 OpenSearch 2.0 或更高版本，请参阅[禁用性能分析器](#禁用性能分析器)。
-{: .note }
+:::
 
 ## 先决条件
 
@@ -58,9 +53,9 @@ private-key-file-path = specify_path
 
 ## 安装性能分析器
 
-性能分析器插件包含在 [Docker]({{site.url}}{{site.baseurl}}/opensearch/install/docker/) 和 [tarball]({{site.url}}{{site.baseurl}}/opensearch/install/tar/) 安装中，但你也可以手动安装该插件。
+性能分析器插件包含在 [Docker](/install-and-configure/install-opensearch/docker) 和 [tarball](/install-and-configure/install-opensearch/tar) 安装中，但你也可以手动安装该插件。
 
-要手动安装性能分析器插件，请从 [Maven](https://search.maven.org/search?q=org.opensearch.plugin) 下载插件，并使用标准[插件安装]({{site.url}}{{site.baseurl}}/opensearch/install/plugins/)流程安装它。性能分析器在集群中的每个节点上运行。
+要手动安装性能分析器插件，请从 [Maven](https://search.maven.org/search?q=org.opensearch.plugin) 下载插件，并使用标准[插件安装](/install-and-configure/plugins)流程安装它。性能分析器在集群中的每个节点上运行。
 
 要在 tarball 安装上启动性能分析器根因分析（RCA）代理，请运行以下命令：
       
@@ -151,7 +146,6 @@ agent-stats-metadata = agent-stats-metadata
 OPENSEARCH_HOME=~/opensearch-2.2.1 OPENSEARCH_JAVA_HOME=~/opensearch-2.2.1/jdk OPENSEARCH_PATH_CONF=~/opensearch-2.2.1/bin ./performance-analyzer-agent-cli
 ````
 
-
 ## 为 RPM/YUM 安装启用性能分析器
 
 如果你从 RPM 发行版安装 OpenSearch，可以使用 `systemctl` 启动和停止性能分析器：
@@ -232,7 +226,7 @@ GET localhost:9600/_plugins/_performanceanalyzer/metrics/units
 
 ## 根因分析
 
-[根因分析]({{site.url}}{{site.baseurl}}/monitoring-plugins/pa/rca/index/)（RCA）框架使用来自性能分析器的信息，向管理员通知其集群可能遇到的性能和可用性问题的根本原因。
+[根因分析](/monitoring-your-cluster/pa/rca/)（RCA）框架使用来自性能分析器的信息，向管理员通知其集群可能遇到的性能和可用性问题的根本原因。
 
 ### 启用 RCA 框架
 
@@ -305,12 +299,11 @@ GET localhost:9600/_plugins/_performanceanalyzer/rca?name=HighHeapUsageClusterRC
 }
 ```
 
-
 ### 相关链接
 
 有关使用性能分析器和 RCA 的更多文档可以在以下链接找到：
 
-- [性能分析器 API]({{site.url}}{{site.baseurl}}/monitoring-your-cluster/pa/api/)
-- [根因分析]({{site.url}}{{site.baseurl}}/monitoring-your-cluster/pa/rca/index/)
-- [根因分析]({{site.url}}{{site.baseurl}}/monitoring-your-cluster/pa/rca/api/)
+- [性能分析器 API](/monitoring-your-cluster/pa/api)
+- [根因分析](/monitoring-your-cluster/pa/rca/)
+- [根因分析](/monitoring-your-cluster/pa/rca/api)
 - [RFC：根因分析](https://github.com/opensearch-project/performance-analyzer-rca/blob/main/docs/rfc-rca.pdf)

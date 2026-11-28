@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 获取快照
-parent: 快照 API
-nav_order: 6
 ---
 
 # 获取快照
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索有关快照的信息。
 
@@ -32,7 +28,6 @@ nav_order: 6
 ````json
 GET _snapshot/my-opensearch-repo/my-first-snapshot
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 

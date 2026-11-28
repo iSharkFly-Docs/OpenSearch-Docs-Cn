@@ -1,9 +1,5 @@
 ---
-layout: default
 title: dynamodb
-parent: Sources
-grand_parent: 管道
-nav_order: 3
 ---
 
 # dynamodb
@@ -43,7 +39,7 @@ cdc-pipeline:
 选项 | 是否必需 | 类型 | 描述
 :--- | :--- | :--- | :---
 `aws` | 是 | AWS | AWS 配置。有关更多信息，请参阅 [aws](#aws)。
-`acknowledgments` | 否 | 布尔值  | 当为 `true` 时，启用 `s3` source 在 OpenSearch sink 接收事件时接收[端到端确认]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments)。
+`acknowledgments` | 否 | 布尔值  | 当为 `true` 时，启用 `s3` source 在 OpenSearch sink 接收事件时接收[端到端确认](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments)。
 `shared_acknowledgement_timeout` | 否 | 持续时间 | 与确认一起使用时，从 DynamoDB 流读取的数据过期之前经过的时间量。默认为 10 分钟。
 `s3_data_file_acknowledgment_timeout` | 否 | 持续时间 | 与确认一起使用时，从 DynamoDB 导出读取的数据过期之前经过的时间量。默认为 5 分钟。
 `tables` | 是 | 列表 | DynamoDB 表的配置。有关更多信息，请参阅 [tables](#tables)。
@@ -57,7 +53,6 @@ cdc-pipeline:
 `region` | 否 | 字符串 | 用于凭证的 AWS 区域。默认为[确定区域的标准 SDK 行为](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html)。
 `sts_role_arn` | 否 | 字符串 | 用于 Amazon Simple Queue Service (Amazon SQS) 和 Amazon Simple Storage Service (Amazon S3) 请求的 AWS Security Token Service (AWS STS) 角色。默认为 `null`，它将使用[凭证的标准 SDK 行为](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials.html)。
 `aws_sts_header_overrides` | 否 | 映射 | AWS Identity and Access Management (IAM) 角色为 sink 插件假设的标头覆盖映射。
-
 
 ### tables
 

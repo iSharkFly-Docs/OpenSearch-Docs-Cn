@@ -1,14 +1,11 @@
 ---
-layout: default
 title: 排名评估
-nav_order: 60
 ---
 
 # 排名评估
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-[rank]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/rank/) eval 端点允许你评估排名搜索结果的质量。
+[rank](/field-types/supported-field-types/rank) eval 端点允许你评估排名搜索结果的质量。
 
 ## 路径和 HTTP 方法
 
@@ -74,7 +71,6 @@ GET shakespeare/_rank_eval
   ]
 }
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 

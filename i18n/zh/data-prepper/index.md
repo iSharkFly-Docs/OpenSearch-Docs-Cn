@@ -1,22 +1,12 @@
 ---
-layout: default
 title: Data Prepper 
-nav_order: 1
-has_children: false
-has_toc: false
-nav_exclude: true
-permalink: /data-prepper/
-redirect_from: 
-  - /clients/data-prepper/index/
-  - /monitoring-plugins/trace/data-prepper/
-  - /data-prepper/index/
 ---
 
 # Data Prepper
 
 Data Prepper 是一个服务器端数据收集器，能够对数据进行过滤、丰富、转换、规范化和聚合，以用于下游分析和可视化。
 
-Data Prepper 允许用户构建自定义管道以改善应用程序的运营视图。Data Prepper 的两个常见用途是链路追踪分析和日志分析。[链路追踪分析]({{site.url}}{{site.baseurl}}/observability-plugin/trace/index/)可以帮助你可视化事件流并识别性能问题，[日志分析]({{site.url}}{{site.baseurl}}/observability-plugin/log-analytics/)可以改善搜索、分析并提供对应用程序的洞察。
+Data Prepper 允许用户构建自定义管道以改善应用程序的运营视图。Data Prepper 的两个常见用途是链路追踪分析和日志分析。[链路追踪分析](/observing-your-data/trace/)可以帮助你可视化事件流并识别性能问题，[日志分析](/observing-your-data/log-ingestion)可以改善搜索、分析并提供对应用程序的洞察。
 
 ## 概念
 
@@ -90,4 +80,4 @@ sample-pipeline:
 
 ## 后续步骤
 
-要开始使用 Data Prepper 构建自己的自定义管道，请参阅[快速入门]({{site.url}}{{site.baseurl}}/clients/data-prepper/get-started/)。
+要开始使用 Data Prepper 构建自己的自定义管道，请参阅[快速入门](/data-prepper/getting-started)。

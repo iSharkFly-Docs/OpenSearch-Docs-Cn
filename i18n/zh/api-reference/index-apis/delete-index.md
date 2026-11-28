@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 删除索引
-parent: 索引 API
-nav_order: 35
-redirect_from:
-  - /opensearch/rest-api/index-apis/delete-index/
 ---
 
 # 删除索引
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 如果你不再需要某个索引，可以使用删除索引 API 操作来删除它。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 DELETE /sample-index
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -37,7 +30,6 @@ expand_wildcards | 字符串 | 将通配符表达式扩展到不同的索引。�
 ignore_unavailable | 布尔值 | 如果为 true，OpenSearch 不在响应中包含缺失或关闭的索引。
 cluster_manager_timeout | 时间 | 等待连接到集群管理器节点的时间。默认为 `30s`。
 timeout | 时间 | 等待响应返回的时间。默认为 `30s`。
-
 
 ## 响应
 ```json

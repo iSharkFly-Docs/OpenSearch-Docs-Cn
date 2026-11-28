@@ -1,13 +1,12 @@
 ---
-layout: default
 title: 分布式追踪
-parent: 链路追踪分析
-nav_order: 65
 ---
 
 # 分布式追踪
+
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/OpenSearch/issues/6750)。
-{: .warning}
+:::
 
 分布式追踪用于监控和调试分布式系统。你可以跟踪请求在系统中的流程并识别性能瓶颈和错误。_追踪_是请求流经分布式系统的完整端到端路径。它表示特定操作在分布式架构中穿越各种组件和服务的过程。在分布式追踪中，单个追踪包含一系列称为 _span_ 的带标签时间间隔。Span 有开始和结束时间，可能包括日志或标签等其他元数据来帮助分类发生的事情。
 
@@ -32,7 +31,7 @@ OpenSearch 通常被选为存储追踪数据的接收器。
 
 ## 链路追踪分析
 
-OpenSearch 提供了一个 `trace-analytics` 插件，用于实时可视化追踪数据。该插件包括用于分析追踪数据的预构建仪表板，如服务地图、延迟直方图和错误率。借助 OpenSearch 的分布式追踪管道，你可以快速识别应用程序中的瓶颈和错误。有关更多信息，请参阅[链路追踪分析]({{site.url}}{{site.baseurl}}/observing-your-data/trace/index/)文档。
+OpenSearch 提供了一个 `trace-analytics` 插件，用于实时可视化追踪数据。该插件包括用于分析追踪数据的预构建仪表板，如服务地图、延迟直方图和错误率。借助 OpenSearch 的分布式追踪管道，你可以快速识别应用程序中的瓶颈和错误。有关更多信息，请参阅[链路追踪分析](/observing-your-data/trace/)文档。
 
 ## 入门
 
@@ -56,7 +55,6 @@ cd \path\to\opensearch
 ```bash
 opensearch.experimental.feature.telemetry.enabled=true
 ```
-{% include copy.html %}
 
 4. 保存更改并关闭文件。
 
@@ -67,14 +65,12 @@ opensearch.experimental.feature.telemetry.enabled=true
 ```bash
 -Dopensearch.experimental.feature.telemetry.enabled=true
 ```
-{% include copy.html %}
 
 运行 OpenSearch：
 
 ```bash
 ./bin/opensearch
 ```
-{% include copy.html %}
 
 #### 选项 3：从环境变量启用
 
@@ -85,7 +81,6 @@ opensearch.experimental.feature.telemetry.enabled=true
 ```bash
 OPENSEARCH_JAVA_OPTS="-Dopensearch.experimental.feature.telemetry.enabled=true" ./opensearch-2.9.0/bin/opensearch
 ```
-{% include copy.html %}
 
 要在运行 OpenSearch 之前单独定义环境变量，请运行以下命令：
 
@@ -93,7 +88,6 @@ OPENSEARCH_JAVA_OPTS="-Dopensearch.experimental.feature.telemetry.enabled=true" 
 export OPENSEARCH_JAVA_OPTS="-Dopensearch.experimental.feature.telemetry.enabled=true"
  ./bin/opensearch
 ```
-{% include copy.html %}
 
 ### 使用 Docker 容器启用
 
@@ -102,7 +96,6 @@ export OPENSEARCH_JAVA_OPTS="-Dopensearch.experimental.feature.telemetry.enabled
 ```bash
 OPENSEARCH_JAVA_OPTS="-Dopensearch.experimental.feature.telemetry.enabled=true"
 ```
-{% include copy.html %}
 
 ### 为 OpenSearch 开发启用
 
@@ -120,7 +113,6 @@ testClusters {
     }
  }
  ```
- {% include copy.html %}
 
 ### 启用分布式追踪
 
@@ -129,7 +121,6 @@ testClusters {
 ```bash
 telemetry.tracer.enabled=true
 ```
-{% include copy.html %}
 
 ## 安装 OpenSearch OpenTelemetry 插件
 

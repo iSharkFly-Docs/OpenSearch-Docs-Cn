@@ -1,25 +1,18 @@
 ---
-layout: default
 title: 索引编解码器
-nav_order: 5
-redirect_from:
-  - /opensearch/index-codecs/
-  - /im-plugin/index-codecs/
 ---
 
 # 索引编解码器
 
 在 OpenSearch 中，*编解码器*决定了存储的字段如何被压缩和存储在磁盘上。对于大多数使用情况，默认的编解码器 `default` 已经足够，但如果你想针对存储效率或搜索速度进行优化，可以考虑其他编解码器。
 
+::: info NOTE
 编解码器设置影响分片级别的压缩。与段合并一样，这种压缩会改变分片的物理结构但不会改变其逻辑组织。
-{: .note }
+:::
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -49,7 +42,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用 zstd 编解码器
 
@@ -68,7 +60,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下示例创建一个使用 `zstd_no_dict` 编解码器并将压缩级别设置为 `4` 的索引：
 
@@ -83,7 +74,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 压缩级别
 
@@ -123,7 +113,6 @@ PUT _index_template/my-template
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 编解码器性能考虑
 
@@ -143,6 +132,5 @@ PUT _index_template/my-template
 ```json
 POST my-index/_forcemerge
 ```
-{% include copy-curl.html %}
 
-有关强制合并操作的更多信息，请参阅[强制合并 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/force-merge/)。
+有关强制合并操作的更多信息，请参阅[强制合并 API](/api-reference/index-apis/force-merge)。

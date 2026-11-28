@@ -1,11 +1,5 @@
 ---
-layout: default
 title: OpenSearch Dashboards 多租户
-nav_order: 140
-has_children: true
-has_toc: false
-redirect_from:
-  - /security/multi-tenancy/
 ---
 
 # OpenSearch Dashboards 多租户
@@ -32,6 +26,6 @@ http://<opensearch_dashboards_host>:5601/app/opensearch-dashboards?security_tena
 
 ## 后续步骤
 
-要开始使用租户，请参阅[多租户配置]({{site.url}}{{site.baseurl}}/security/multi-tenancy/multi-tenancy-config/)以获取有关启用多租户、添加租户和为租户分配角色的信息。
+要开始使用租户，请参阅[多租户配置](/security/multi-tenancy/multi-tenancy-config)以获取有关启用多租户、添加租户和为租户分配角色的信息。
 
-有关对多租户配置进行动态更改的信息，请参阅 [OpenSearch Dashboards 中的动态配置]({{site.url}}{{site.baseurl}}/security/multi-tenancy/dynamic-config/)。
+有关对多租户配置进行动态更改的信息，请参阅 [OpenSearch Dashboards 中的动态配置](/security/multi-tenancy/dynamic-config)。

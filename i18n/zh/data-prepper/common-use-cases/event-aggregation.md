@@ -1,19 +1,16 @@
 ---
-layout: default
 title: 事件聚合
-parent: 常见用例
-nav_order: 25
 ---
 
 # 事件聚合
 
-你可以使用 Data Prepper 在一段时间内聚合来自不同事件的数据。聚合事件可以帮助减少不必要的日志量，并管理像作为单独事件接收的多行日志这样的用例。[`aggregate` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/aggregate/) 是一个有状态的 processor，它根据一组指定标识键的值对事件进行分组，并对每个组执行可配置的操作。
+你可以使用 Data Prepper 在一段时间内聚合来自不同事件的数据。聚合事件可以帮助减少不必要的日志量，并管理像作为单独事件接收的多行日志这样的用例。[`aggregate` processor](/data-prepper/pipelines/configuration/processors/aggregate) 是一个有状态的 processor，它根据一组指定标识键的值对事件进行分组，并对每个组执行可配置的操作。
 
 `aggregate` processor 状态存储在内存中。例如，为了将四个事件组合成一个，processor 需要保留前三个事件的部分。事件聚合组的状态保持一段可配置的时间。根据你的日志、正在使用的聚合操作以及 processor 配置中的内存选项数量，聚合可能会在很长一段时间内进行。
 
 ## 基本用法
 
-以下示例管道使用 [`grok` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/grok/) 提取字段 `sourceIp`、`destinationIp` 和 `port`，然后使用 [`aggregate` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/aggregate/) 和 `put_all` 操作在 30 秒内对这些字段进行聚合。在 30 秒期限结束时，聚合的日志被发送到 OpenSearch sink。
+以下示例管道使用 [`grok` processor](/data-prepper/pipelines/configuration/processors/grok) 提取字段 `sourceIp`、`destinationIp` 和 `port`，然后使用 [`aggregate` processor](/data-prepper/pipelines/configuration/processors/aggregate) 和 `put_all` 操作在 30 秒内对这些字段进行聚合。在 30 秒期限结束时，聚合的日志被发送到 OpenSearch sink。
 
 ```json
 aggregate_pipeline:  
@@ -34,7 +31,6 @@ aggregate_pipeline:
          ...
          index: aggregated_logs
 ```
-{% include copy-curl.html %}
 
 例如，考虑以下批量日志：
 
@@ -43,7 +39,6 @@ aggregate_pipeline:
 { "log": "127.0.0.1 192.168.0.1 80", "bytes": 1000 }
 { "log": "127.0.0.1 192.168.0.1 80" "http_verb": "GET" }
 ```
-{% include copy-curl.html %}
 
 `grok` processor 将提取键，使日志事件看起来像以下示例。这些事件现在拥有 `aggregate` processor 对 `identification_keys` 所需的数据。
 
@@ -52,14 +47,12 @@ aggregate_pipeline:
 { "sourceIp": "127.0.0.1", "destinationIp": "192.168.0.1", "port": 80, "bytes": 1000 }
 { "sourceIp": "127.0.0.1", "destinationIp": "192.168.0.1", "port": 80, "http_verb": "GET" }
 ```
-{% include copy-curl.html %}
 
 30 秒后，`aggregate` processor 将以下聚合日志写入 sink：
 
 ```json
 { "sourceIp": "127.0.0.1", "destinationIp": "192.168.0.1", "port": 80, "status": 200, "bytes": 1000, "http_verb": "GET" }
 ```
-{% include copy-curl.html %}
 
 ## 删除重复项
 
@@ -70,21 +63,18 @@ aggregate_pipeline:
 ```json
 { "sourceIp": "127.0.0.1", "destinationIp": "192.168.0.1", "status": 200 }
 ```
-{% include copy-curl.html %}
 
 然后管道将丢弃以下事件，因为它具有相同的键：
 
 ```json
 { "sourceIp": "127.0.0.1", "destinationIp": "192.168.0.1", "bytes": 1000 }
 ```
-{% include copy-curl.html %}
 
 管道处理此事件并创建一个新组，因为 `sourceIp` 不同：
 
 ```json
 { "sourceIp": "127.0.0.2", "destinationIp": "192.168.0.1", "bytes": 1000 }
 ```
-{% include copy-curl.html %}
 
 ## 日志聚合和条件路由
 

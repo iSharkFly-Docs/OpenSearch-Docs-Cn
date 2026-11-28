@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Dissect
-parent: 摄取处理器
-nav_order: 60
 ---
 
 # Dissect
@@ -21,8 +18,6 @@ nav_order: 60
   }
 }
 ```
-{% include copy-curl.html %}
-
 
 ## 配置参数
 
@@ -62,12 +57,12 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -85,7 +80,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **响应**
 
@@ -127,7 +121,6 @@ PUT testindex1/_doc/1?pipeline=dissect-test
    "message": "192.168.1.10 - - [03/Nov/2023:15:20:45 +0000] \"POST /login HTTP/1.1\" 200 3456"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -136,7 +129,6 @@ PUT testindex1/_doc/1?pipeline=dissect-test
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 ## Dissect 模式
 
@@ -161,7 +153,7 @@ dissect 模式通过将字符串与一组规则进行匹配来工作。例如，
 
 ### 将匹配的值转换为非字符串数据类型
 
-默认情况下，所有匹配的值都表示为字符串数据类型。如果需要将值转换为不同的数据类型，可以使用 [`convert` 处理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/convert/)。
+默认情况下，所有匹配的值都表示为字符串数据类型。如果需要将值转换为不同的数据类型，可以使用 [`convert` 处理器](/ingest-pipelines/processors/convert)。
 
 ### 键修饰符
 
@@ -216,7 +208,6 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用以下示例管道测试管道：
 
@@ -234,7 +225,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你的响应应类似于以下内容：
 
@@ -258,7 +248,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 追加修饰符 (`+`)
 
@@ -283,7 +272,6 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用以下示例管道测试管道：
 
@@ -301,7 +289,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 子字符串被追加到 `address` 字段，如以下响应所示：
 
@@ -324,7 +311,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 带顺序追加修饰符 (`+` 和 `/n`)
 
@@ -349,7 +335,6 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用以下示例管道测试管道：
 
@@ -367,7 +352,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 子字符串以相反顺序追加到 `address` 字段，如以下响应所示：
 
@@ -390,7 +374,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 命名跳过键修饰符
 
@@ -414,7 +397,6 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用以下示例管道测试管道：
 
@@ -432,7 +414,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你的响应应类似于以下内容：
 
@@ -456,7 +437,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 引用键 (`*` 和 `&`)
 
@@ -480,7 +460,6 @@ PUT /_ingest/pipeline/dissect-test
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用以下示例管道测试管道：
 
@@ -498,7 +477,6 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 两个键值对被提取到字段中，如以下响应所示：
 
@@ -523,4 +501,3 @@ POST _ingest/pipeline/dissect-test/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}

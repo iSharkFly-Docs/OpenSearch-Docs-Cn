@@ -1,17 +1,9 @@
 ---
-layout: default
 title: 集群统计
-nav_order: 60
-parent: 集群 API
-has_children: false
-redirect_from:
-  - /api-reference/cluster-stats/
-  - /opensearch/rest-api/cluster-stats/
 ---
 
 # 集群统计
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 集群统计 API 操作返回有关集群的统计信息。
 
@@ -20,7 +12,6 @@ redirect_from:
 ```json
 GET _cluster/stats/nodes/_cluster_manager
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -35,11 +26,11 @@ GET _cluster/stats/nodes/<node-filters>
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-&lt;node-filters&gt; | 列表 | OpenSearch 用于过滤结果的[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#node-filters)的逗号分隔列表。
+&lt;node-filters&gt; | 列表 | OpenSearch 用于过滤结果的[节点过滤器](/api-reference/nodes-apis/#node-filters)的逗号分隔列表。
 
-
+   ::: info NOTE
   虽然 `master` 节点在 2.0 版本中现在称为 `cluster_manager`，但我们保留了 `master` 字段以实现向后兼容。如果你有一个具有 `master` 角色或 `cluster_manager` 角色的节点，这两个字段的 `count` 都会增加 1。要查看示例节点计数增加，请参阅响应示例。
-   {: .note }
+   :::
 
 ## 响应
 

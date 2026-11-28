@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 告警
-nav_order: 70
-has_children: true
-redirect_from:
-  - /monitoring-plugins/alerting/
-  - /monitoring-plugins/alerting/index/
 ---
 
 # 告警
@@ -23,10 +17,10 @@ redirect_from:
 术语 | 定义
 :--- | :---
 监控器 | 按定义的计划运行并查询 OpenSearch 索引的作业。这些查询的结果随后用作一个或多个触发器的输入。
-触发器 | 如果满足条件，则生成告���的条件。请参阅[触发器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/triggers/)。
+触发器 | 如果满足条件，则生成告���的条件。请参阅[触发器](/observing-your-data/alerting/triggers)。
 告警 | 与触发器关联的事件。当创建告警时，触发器执行操作，包括发送通知。
-操作 | 触发告警时执行的特定任务。请参阅[操作]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/actions/)。
-通知 | 触发告警时发送给用户的消息。请参阅[通知]({{site.url}}{{site.baseurl}}/notifications-plugin/index/)。
+操作 | 触发告警时执行的特定任务。请参阅[操作](/observing-your-data/alerting/actions)。
+通知 | 触发告警时发送给用户的消息。请参阅[通知](/observing-your-data/notifications/)。
 
 ## 告警状态
 
@@ -45,12 +39,12 @@ redirect_from:
 你可以按照以下基本步骤创建告警监控器：
 
 1. 在 **OpenSearch 插件** 主菜单中，选择 **告警**。
-1. 选择 **创建监控器**。有关监控器类型的更多信息，请参阅[监控器]({{site.url}}{{site.baseurl}}/observing-your-data/notifications/index/)。
+1. 选择 **创建监控器**。有关监控器类型的更多信息，请参阅[监控器](/observing-your-data/notifications/)。
 1. 输入 **监控器详情**，包括监控器类型、方法和计划。
 1. 从下拉列表中选择数据源。
 1. 在查询部分定义指标。
-1. 添加触发器。有关触发器的更多信息，请参阅[触发器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/triggers/)。
-1. 添加操作。有关操作的更多信息，请参阅[操作]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/actions/)。
+1. 添加触发器。有关触发器的更多信息，请参阅[触发器](/observing-your-data/alerting/triggers)。
+1. 添加操作。有关操作的更多信息，请参阅[操作](/observing-your-data/alerting/actions)。
 1. 选择 **创建**。
 
 在各自的文档中了解有关创建特定监控器类型的更多信息。

@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 事件分析
-nav_order: 20
-redirect_from:
-  - /observing-your-data/event-analytics/
 ---
 
 # 事件分析
 
-OpenSearch 可观测性中的事件分析允许你使用[管道处理语言]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/) (PPL) 查询创建数据可视化。
+OpenSearch 可观测性中的事件分析允许你使用[管道处理语言](/search-plugins/sql/ppl/) (PPL) 查询创建数据可视化。
 
 ## 事件分析入门
 
@@ -26,19 +22,21 @@ source = opensearch_dashboards_sample_data_logs | fields host | stats count()
 
 默认情况下，Dashboards 显示数据过去 15 分钟的结果。要查看不同时间范围的数据，请使用日期和时间选择器选择所需的设置。
 
-有关构建 PPL 查询的更多信息，请参阅[管道处理语言]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/)。
+有关构建 PPL 查询的更多信息，请参阅[管道处理语言](/search-plugins/sql/ppl/)。
 
 ### OpenSearch Dashboards 查询助手
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [OpenSearch 论坛帖子](https://forum.opensearch.org/t/feedback-opensearch-assistant/16741)。
-{: .warning}
+:::
 
+::: warning IMPORTANT
 请注意，机器学习模型是概率性的，有些模型可能比其他模型表现更好，因此 OpenSearch 助手可能偶尔会产生不准确的信息。我们建议根据你的用例适当评估输出的准确性，包括审查输出或将其与其他验证因素结合使用。
-{: .important}
+:::
 
 为了简化查询构建，**OpenSearch 助手** 工具包提供了一个将自然语言查询转换为 PPL 的助手。下图显示了一个截图。
 
-![OpenSearch 查询助手示例屏幕视图]({{site.url}}{{site.baseurl}}/images/log-explorer-query-assist.png)
+![OpenSearch 查询助手示例屏幕视图](/images/log-explorer-query-assist.png)
 
 #### 启用查询助手
 
@@ -63,12 +61,13 @@ observability.summarize.error_summary_agent_name: "Error summary agent"
 
 ## 保存可视化
 
-Dashboards 生成可视化后，如果你想重新访问它或将其包含在[操作面板]({{site.url}}{{site.baseurl}}/observing-your-data/operational-panels)中，请保存它。要保存可视化，请展开右上角的 **保存** 下拉菜单，输入可视化的名称，然后选择 **保存** 按钮。你可以在事件分析页面重新打开保存的可视化。
+Dashboards 生成可视化后，如果你想重新访问它或将其包含在[操作面板](/observing-your-data/operational-panels)中，请保存它。要保存可视化，请展开右上角的 **保存** 下拉菜单，输入可视化的名称，然后选择 **保存** 按钮。你可以在事件分析页面重新打开保存的可视化。
 
 ## 创建事件分析可视化并将其添加到仪表板
 
+::: info NOTE
 此功能在 OpenSearch Dashboards 2.7 及更高版本中可用。它适用于使用 PPL 从 OpenSearch 或联邦数据源（如 Prometheus）查询数据的新可视化。
-{: .note}
+:::
 
 要创建 PPL 可视化，请按照以下步骤操作：
 
@@ -89,11 +88,11 @@ Dashboards 生成可视化后，如果你想重新访问它或将其包含在[�
 
 以下演示概述了创建事件分析可视化并将其添加到仪表板的过程。
 
-![创建事件分析可视化并将其添加到仪表板的演示]({{site.url}}{{site.baseurl}}/images/dashboards/event-analytics-dashboard.gif)
+![创建事件分析可视化并将其添加到仪表板的演示](/images/dashboards/event-analytics-dashboard.gif)
 
 ### 事件分析可视化的限制
 
-事件分析可视化目前不支持 [Dashboards 查询语言 (DQL)]({{site.url}}{{site.baseurl}}/dashboards/discover/dql/) 或[查询领域特定语言 (DSL)]({{site.url}}{{site.baseurl}}/query-dsl/index/)，也不使用索引模式。请注意以下限制：
+事件分析可视化目前不支持 [Dashboards 查询语言 (DQL)](/dashboards/dql) 或[查询领域特定语言 (DSL)](/query-dsl/)，也不使用索引模式。请注意以下限制：
 
 - 事件分析可视化仅使用通过下拉界面创建的过滤器。如果仪表板中有 DQL 查询或 DSL 过滤器，可视化不会使用它们。
 - **仪表板** 过滤器下拉界面仅显示默认索引模式或同一仪表板中其他可视化使用的索引模式中的字段。
@@ -104,15 +103,15 @@ Dashboards 生成可视化后，如果你想重新访问它或将其包含在[�
 
 ### 关联日志和链路追踪
 
-如果你定期跨应用程序跟踪事件，可以关联日志和链路追踪。要查看关联，你必须根据 OpenTelemetry 标准索引链路追踪，类似于[链路追踪分析]({{site.url}}{{site.baseurl}}/observing-your-data/trace/index/)。将 `TraceId` 字段添加到日志后，你可以在事件浏览器日志详细信息中查看关联的链路追踪信息。此方法关联对应于相同执行上下文的日志和链路追踪。以下演示展示了此功能的实际效果。
+如果你定期跨应用程序跟踪事件，可以关联日志和链路追踪。要查看关联，你必须根据 OpenTelemetry 标准索引链路追踪，类似于[链路追踪分析](/observing-your-data/trace/)。将 `TraceId` 字段添加到日志后，你可以在事件浏览器日志详细信息中查看关联的链路追踪信息。此方法关联对应于相同执行上下文的日志和链路追踪。以下演示展示了此功能的实际效果。
 
-![链路追踪日志关联]({{site.url}}{{site.baseurl}}/images/trace_log_correlation.gif)
+![链路追踪日志关联](/images/trace_log_correlation.gif)
 
 ### 查看周围事件
 
 如果你需要有关日志事件的更多信息，可以选择 **查看周围事件** 以更全面地了解感兴趣时间点的上下文。以下演示展示了此功能的实际效果。
 
-![周围事件]({{site.url}}{{site.baseurl}}/images/surrounding_events.gif)
+![周围事件](/images/surrounding_events.gif)
 
 ### 实时流式日志
 
@@ -120,7 +119,7 @@ Dashboards 生成可视化后，如果你想重新访问它或将其包含在[�
 
 使用 Live Tail，你可以选择间隔并在它们之间无缝切换，以控制实时日志流的频率。此功能类似于 `tail -f` CLI 命令，因为它仅检索最新的实时日志，可能会消除大部分实时日志。Live Tail 显示实时流期间 OpenSearch 接收的实时日志总数，提供对传入流量模式的洞察。以下演示展示了此功能的实际效果。
 
-![Live Tail]({{site.url}}{{site.baseurl}}/images/live_tail.gif)
+![Live Tail](https://raw.githubusercontent.com/opensearch-project/documentation-website/main/images/live_tail.gif)
 
 ## 相关文章
 

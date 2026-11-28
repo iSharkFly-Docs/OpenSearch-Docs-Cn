@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 使用 CLI 生成报告
-nav_order: 10
-has_children: true
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-index/
 ---
 
 # 使用 CLI 生成报告
 
 你可以使用 Reporting CLI 以编程方式创建 PDF 或 PNG 格式的仪表板报告，而无需使用 OpenSearch Dashboards 或 Reporting 插件。这允许你在电子邮件工作流程中自动创建报告。
 
+::: info NOTE
 如果你想下载 CSV 文件，需要安装 Reporting 插件。
-{: .note }
+:::
 
 对于任何仪表板视图，你可以请求 PNG 或 PDF 格式的报告发送到电子邮件地址。这对于使用电子邮件别名向多个电子邮件收件人发送报告很有用。唯一支持创建 CSV 报告的仪表板应用程序是 **Discover**。
 

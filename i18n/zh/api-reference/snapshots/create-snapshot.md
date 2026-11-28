@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 创建快照
-parent: 快照 API
-nav_order: 5
 ---
 
 # 创建快照
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 在现有存储库中创建快照。
 
-* 要了解有关快照的更多信息，请参阅[快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/index)。
+* 要了解有关快照的更多信息，请参阅[快照](/tuning-your-cluster/availability-and-recovery/snapshots/)。
 
-* 要查看存储库列表，请参阅[获取快照存储库]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot-repository)。
+* 要查看存储库列表，请参阅[获取快照存储库](/api-reference/snapshots/get-snapshot-repository)。
 
 ## 路径和 HTTP 方法
 
@@ -55,7 +51,6 @@ wait_for_completion | 布尔值 | 是否等待快照创建完成后再继续。�
 ```json
 POST _snapshot/my-s3-repository/my-first-snapshot
 ```
-{% include copy-curl.html %}
 
 ##### 带请求正文的请求
 
@@ -70,7 +65,6 @@ PUT _snapshot/my-s3-repository/2
   "partial": false
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -84,8 +78,9 @@ PUT _snapshot/my-s3-repository/2
 }
 ```
 
-要验证快照已创建，请使用[获取快照]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot) API，将快照名称作为 `snapshot` 路径参数传递。
-{: .note}
+::: info NOTE
+要验证快照已创建，请使用[获取快照](/api-reference/snapshots/get-snapshot) API，将快照名称作为 `snapshot` 路径参数传递。
+:::
 
 ##### 包含 `wait_for_completion`
 

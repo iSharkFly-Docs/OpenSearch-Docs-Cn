@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 下载并安装 Reporting CLI 工具
-nav_order: 10
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-install/
 ---
 
 # 下载并安装 Reporting CLI 工具
@@ -32,7 +26,8 @@ npm i @opensearch-project/reporting-cli
 npm install -g opensearch-reporting-cli-1.0.0.tgz
 ```
 
+::: warning IMPORTANT
 为了更好地保护工件的安全性，我们建议你通过下载 [Reporting CLI 签名文件](https://artifacts.opensearch.org/reporting-cli/opensearch-reporting-cli-1.0.0.tgz.sig)来验证签名。
-{: .important }
+:::
 
 要了解更多关于验证签名的信息，请参阅[如何验证可下载工件的签名](https://opensearch.org/verify-signatures.html)。

@@ -1,26 +1,20 @@
 ---
-layout: default
 title: 摄取处理器
-nav_order: 30
-has_children: true
-has_toc: false
-redirect_from:
-   - /api-reference/ingest-apis/ingest-processors/
 ---
 
 # 摄取处理器
 
-摄取处理器是[摄取管道]({{site.url}}{{site.baseurl}}/ingest-pipelines/index/)的核心组件。它们在索引之前对文档进行预处理。例如，你可以移除字段、从文本中提取值、转换数据格式或附加额外信息。
+摄取处理器是[摄取管道](/ingest-pipelines/)的核心组件。它们在索引之前对文档进行预处理。例如，你可以移除字段、从文本中提取值、转换数据格式或附加额外信息。
 
-OpenSearch 在安装中提供了一套标准的[摄取处理器](#支持的处理器)。要获取 OpenSearch 中可用处理器的列表，请使用[节点信息]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-info/) API 操作：
+OpenSearch 在安装中提供了一套标准的[摄取处理器](#支持的处理器)。要获取 OpenSearch 中可用处理器的列表，请使用[节点信息](/api-reference/nodes-apis/nodes-info) API 操作：
 
 ```json
 GET /_nodes/ingest?filter_path=nodes.*.ingest.processors
 ```
-{% include copy-curl.html %}
 
-要设置和部署摄取处理器，请确保你拥有必要的权限和访问权限。请参阅[安全插件 REST API]({{site.url}}{{site.baseurl}}/security/access-control/api/) 了解更多信息。
-{:.note}
+::: info NOTE
+要设置和部署摄取处理器，请确保你拥有必要的权限和访问权限。请参阅[安全插件 REST API](/security/access-control/api) 了解更多信息。
+:::
 
 ## 支持的处理器
 

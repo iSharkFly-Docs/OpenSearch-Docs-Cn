@@ -1,9 +1,5 @@
 ---
-layout: default
 title: translate
-parent: 处理器
-grand_parent: 管道
-nav_order: 117
 ---
 
 # translate
@@ -83,7 +79,6 @@ processor:
 
 在顶层，指定 `mappings` 用于内联映射配置，或 `file` 从文件中提取映射配置。`mappings` 和 `file` 选项可以一起指定，处理器会考虑来自两个来源的映射进行翻译。在管道配置和文件映射共享重复 `source` 和 `target` 对的情况下，管道配置中指定的映射优先。
 
-
 ## 配置
 
 你可以使用以下选项配置 `translate` 处理器。
@@ -111,7 +106,7 @@ processor:
 | regex | 否 | 映射 | 定义翻译映射的键映射。有关更多选项，请参阅 [regex 选项](#regex-选项)。必须配置 `map` 和 `regex` 中的至少一个。 |
 | default | 否 | 字符串 | 翻译期间找不到匹配时使用的默认值。 |
 | type | 否 | 字符串 | 指定目标值的数据类型。 |
-| translate_when | 否 | 字符串 | 使用 [Data Prepper 表达式]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/)指定执行翻译的条件。指定时，表达式仅在满足条件时才会翻译。 |
+| translate_when | 否 | 字符串 | 使用 [Data Prepper 表达式](/data-prepper/pipelines/expression-syntax)指定执行翻译的条件。指定时，表达式仅在满足条件时才会翻译。 |
 
 #### map 选项
 

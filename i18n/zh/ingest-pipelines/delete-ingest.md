@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 删除管道
-nav_order: 13
-redirect_from:
-  - /opensearch/rest-api/ingest-apis/delete-ingest/
-  - /api-reference/ingest-apis/delete-ingest/
 ---
 
 # 删除管道
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用以下请求删除管道。
 
@@ -18,11 +12,9 @@ redirect_from:
 ```json
 DELETE /_ingest/pipeline/<pipeline-id>
 ```
-{% include copy-curl.html %}
 
 要删除集群中的所有管道，请使用通配符字符 (`*`)：
 
 ```json
 DELETE /_ingest/pipeline/*
 ```
-{% include copy-curl.html %}

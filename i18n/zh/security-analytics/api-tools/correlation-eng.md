@@ -1,10 +1,6 @@
 ---
-layout: default
 title: 关联引擎 API
-parent: API 工具
-nav_order: 55
 ---
-
 
 # 关联引擎 API
 
@@ -56,7 +52,6 @@ POST /_plugins/_security_analytics/correlation/rules
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -119,7 +114,6 @@ GET /_plugins/_security_analytics/correlations?start_timestamp=<start time in mi
 ```json
 GET /_plugins/_security_analytics/correlations?start_timestamp=1689289210000&end_timestamp=1689300010000
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -167,13 +161,11 @@ GET /_plugins/_security_analytics/findings/correlate?finding=425dce0b-f5ee-4889-
 | `nearby_findings` | 数字 | 相对于给定发现结果 ID 的附近发现结果数量。|
 | `time_window` | 字符串 | 设置一个时间窗口，所有关联必须在该时间窗口内一起发生。|
 
-
 #### 示例请求
 
 ```json
 GET /_plugins/_security_analytics/findings/correlate?finding=425dce0b-f5ee-4889-b0c0-7d15669f0871&detector_type=ad_ldap&nearby_findings=20&time_window=10m
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

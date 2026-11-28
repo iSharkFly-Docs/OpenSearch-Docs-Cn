@@ -1,10 +1,6 @@
 ---
-layout: default
 title: REST 层授权
-parent: 访问控制
-nav_order: 80
 ---
-
 
 # REST 层授权
 
@@ -16,9 +12,9 @@ REST 层授权通过为 REST 层上的授权检查提供机制，为插件和扩
 
 使用 REST 层进行授权的好处包括能够在 REST 层授权请求并过滤掉未授权的请求。因此，这减少了传输层的处理负担，同时允许对 API 访问进行精细控制。
 
+::: info NOTE
 你必须启用 Security 插件才能使用 REST 层授权。
-{: .note }
-
+:::
 
 ## NamedRoute
 
@@ -44,7 +40,6 @@ ad_role:
   cluster_permissions:
     - 'ad:detectors/profile'
 ```
-
 
 ## 映射用户和角色
 

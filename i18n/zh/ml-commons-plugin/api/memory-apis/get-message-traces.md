@@ -1,22 +1,17 @@
 ---
-layout: default
 title: 获取消息追踪
-parent: 记忆 API
-grand_parent: ML Commons API
-nav_order: 70
 ---
 
 # 获取消息追踪
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-使用此 API 检索[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)的消息追踪信息。这对于调试很有用。
+使用此 API 检索[对话式搜索](/search-plugins/conversational-search)的消息追踪信息。这对于调试很有用。
 
 对于每条消息，代理可能需要运行不同的工具。您可以使用获取追踪 API 获取消息的所有追踪数据。追踪数据包括消息执行的详细步骤。
 
+::: warning IMPORTANT
 启用安全插件后，所有记忆都处于 `private` 安全模式。只有创建记忆的用户才能与该记忆及其消息进行交互。
-{: .important}
-
+:::
 
 ## 路径和 HTTP 方法
 
@@ -37,7 +32,6 @@ GET /_plugins/_ml/memory/message/<message_id>/traces
 ```json
 GET /_plugins/_ml/memory/message/TAuCZY0BT2tRrkdmCPqZ/traces
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -139,4 +133,4 @@ green    open    .opendistro-job-scheduler-lock    XjgmXAVKQ4e8Y-ac54VBzg    1  
 
 ## 响应字段
 
-有关响应字段的信息，请参阅[创建消息请求字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/create-message#request-fields)。
+有关响应字段的信息，请参阅[创建消息请求字段](/ml-commons-plugin/api/memory-apis/create-message#request-fields)。

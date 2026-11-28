@@ -1,26 +1,20 @@
 ---
-layout: default
 title: 修改 YAML 文件
-parent: 配置
-nav_order: 10
-redirect_from: 
-  - /security-plugin/configuration/yaml/
 ---
 
 # 修改 YAML 文件
 
 Security 安装提供了许多 YAML 配置文件，用于存储定义 Security 插件管理用户、角色和集群内活动方式所需的设置。这些设置范围从身份验证后端的配置到允许的端点和 HTTP 请求列表。
 
-在运行 [`securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 将设置加载到 `.opendistro_security` 索引之前，请对 YAML 文件进行初始配置。这些文件可以在 `config/opensearch-security` 目录中找到。最好备份这些文件，以便你可以在其他集群中重用它们。
+在运行 [`securityadmin.sh`](/security/configuration/security-admin) 将设置加载到 `.opendistro_security` 索引之前，请对 YAML 文件进行初始配置。这些文件可以在 `config/opensearch-security` 目录中找到。最好备份这些文件，以便你可以在其他集群中重用它们。
 
-我们建议使用 YAML 文件的方法是首先配置[保留和隐藏资源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)，例如 `admin` 和 `kibanaserver` 用户。之后，你可以使用 OpenSearch Dashboards 或 REST API 创建其他用户、角色、映射、操作组和租户。
-
+我们建议使用 YAML 文件的方法是首先配置[保留和隐藏资源](/security/access-control/api#reserved-and-hidden-resources)，例如 `admin` 和 `kibanaserver` 用户。之后，你可以使用 OpenSearch Dashboards 或 REST API 创建其他用户、角色、映射、操作组和租户。
 
 ## internal_users.yml
 
 此文件包含你要添加到 Security 插件内部用户数据库的任何初始用户。
 
-文件格式需要哈希密码。要生成一个，请运行 `plugins/opensearch-security/tools/hash.sh -p <new-password>`。如果你决定保留任何演示用户，请*更改他们的密码*并重新运行 [securityadmin.sh]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 以应用新密码。
+文件格式需要哈希密码。要生成一个，请运行 `plugins/opensearch-security/tools/hash.sh -p <new-password>`。如果你决定保留任何演示用户，请*更改他们的密码*并重新运行 [securityadmin.sh](/security/configuration/security-admin) 以应用新密码。
 
 ```yml
 ---
@@ -120,8 +114,9 @@ plugins.security.system_indices.indices: [".opendistro-alerting-config", ".opend
 node.max_local_storage_nodes: 3
 ```
 
-有关 `opensearch.yml` Security 插件设置的完整列表，请参阅[安全设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/security-settings/)。
-{: .note}
+::: info NOTE
+有关 `opensearch.yml` Security 插件设置的完整列表，请参阅[安全设置](/install-and-configure/configuring-opensearch/security-settings)。
+:::
 
 ### 优化你的配置
 
@@ -139,7 +134,7 @@ plugins.security.cache.ttl_minutes: 60
 
 ### 启用用户对系统索引的访问
 
-将系统索引权限映射到用户允许该用户修改权限名称中指定的系统索引（唯一的例外是 Security 插件的[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)）。`plugins.security.system_indices.permissions.enabled` 设置为管理员提供了一种方式来使此权限对角色映射可用或隐藏。
+将系统索引权限映射到用户允许该用户修改权限名称中指定的系统索引（唯一的例外是 Security 插件的[系统索引](/security/configuration/system-indices)）。`plugins.security.system_indices.permissions.enabled` 设置为管理员提供了一种方式来使此权限对角色映射可用或隐藏。
 
 当设置为 `true` 时，该功能被启用，有权修改角色的用户可以创建包含授予系统索引访问权限的角色：
 
@@ -149,8 +144,7 @@ plugins.security.system_indices.permissions.enabled: true
 
 当设置为 `false` 时，该权限被禁用，只有具有管理员证书的管理员才能对系统索引进行更改。默认情况下，在新集群中该权限设置为 `false`。
 
-要了解有关系统索引权限的更多信息，请参阅[系统索引权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/#system-index-permissions)。
-
+要了解有关系统索引权限的更多信息，请参阅[系统索引权限](/security/access-control/permissions#system-index-permissions)。
 
 ### 密码设置
 
@@ -165,10 +159,11 @@ plugins.security.restapi.password_validation_error_message: "密码必须至少 
 
 此外，基于评分的密码强度估计器允许你在创建新内部用户或更新用户密码时设置密码强度阈值。此功能利用 [zxcvbn 库](https://github.com/dropbox/zxcvbn)来应用强调密码复杂性的策略，而不是满足大写字母、数字和特殊字符等传统标准的能力。
 
-有关创建用户的信息，请参阅[创建用户]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#create-users)。
+有关创建用户的信息，请参阅[创建用户](/security/access-control/users-roles#create-users)。
 
-此功能与指定为保留的用户不兼容。有关保留资源的信息，请参阅[保留和隐藏资源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)。
-{: .important }
+::: warning IMPORTANT
+此功能与指定为保留的用户不兼容。有关保留资源的信息，请参阅[保留和隐藏资源](/security/access-control/api#reserved-and-hidden-resources)。
+:::
 
 基于评分的密码强度需要两个设置来配置该功能。下表描述了这两个设置。
 
@@ -186,7 +181,7 @@ plugins.security.restapi.password_score_based_validation_strength: very_strong
 
 当你尝试创建密码未达到指定阈值的用户时，系统会生成"弱密码"警告，表明需要修改密码才能保存用户。
 
-以下示例显示了当密码较弱时[创建用户]({{site.url}}{{site.baseurl}}/security/access-control/api/#create-user) API 的响应：
+以下示例显示了当密码较弱时[创建用户](/security/access-control/api#create-user) API 的响应：
 
 ```json
 {
@@ -246,7 +241,6 @@ requests: # 只允许对 /sample-index1/_doc/1 和 /sample-index2/_doc/1 进行 
     - GET
 ```
 
-
 ## roles.yml
 
 此文件包含你要添加到 Security 插件的任何初始角色。除了一些元数据外，默认文件是空的，因为 Security 插件会自动添加许多静态角色。
@@ -280,7 +274,6 @@ _meta:
   type: "roles"
   config_version: 2
 ```
-
 
 ## roles_mapping.yml
 
@@ -359,7 +352,6 @@ kibana_server:
   and_backend_roles: []
 ```
 
-
 ## action_groups.yml
 
 此文件包含你要添加到 Security 插件的任何初始操作组。
@@ -386,9 +378,9 @@ _meta:
 
 ## tenants.yml
 
-你可以使用此文件指定和添加任意数量的 OpenSearch Dashboards 租户到你的 OpenSearch 集群。有关租户的更多信息，请参阅 [OpenSearch Dashboards 多租户]({{site.url}}{{site.baseurl}}/security/multi-tenancy/tenant-index)。
+你可以使用此文件指定和添加任意数量的 OpenSearch Dashboards 租户到你的 OpenSearch 集群。有关租户的更多信息，请参阅 [OpenSearch Dashboards 多租户](/security/multi-tenancy/tenant-index)。
 
-与所有其他 YAML 文件一样，我们建议你使用 `tenants.yml` 添加集群中必须有的任何租户，然后如果需要进一步配置或创建任何其他租户，请使用 OpenSearch Dashboards 或 [REST API]({{site.url}}{{site.baseurl}}/security/access-control/api/#tenants)。
+与所有其他 YAML 文件一样，我们建议你使用 `tenants.yml` 添加集群中必须有的任何租户，然后如果需要进一步配置或创建任何其他租户，请使用 OpenSearch Dashboards 或 [REST API](/security/access-control/api#tenants)。
 
 ```yml
 ---
@@ -402,9 +394,9 @@ admin_tenant:
 
 ## nodes_dn.yml
 
-`nodes_dn.yml` 允许你将证书的[可分辨名称（DN）]({{site.url}}{{site.baseurl}}/security/configuration/generate-certificates/#add-distinguished-names-to-opensearchyml)添加到允许列表中，以启用任意数量的节点和/或集群之间的通信。例如，在其允许列表中具有 DN `CN=node1.example.com` 的节点接受来自使用该 DN 的任何其他节点或证书的通信。
+`nodes_dn.yml` 允许你将证书的[可分辨名称（DN）](/security/configuration/generate-certificates#add-distinguished-names-to-opensearchyml)添加到允许列表中，以启用任意数量的节点和/或集群之间的通信。例如，在其允许列表中具有 DN `CN=node1.example.com` 的节点接受来自使用该 DN 的任何其他节点或证书的通信。
 
-DN 被索引到[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices)中，只有超级管理员或具有传输层安全（TLS）证书的管理员才能访问。如果你想以编程方式将 DN 添加到允许列表，请使用 [REST API]({{site.url}}{{site.baseurl}}/security/access-control/api/#distinguished-names)。
+DN 被索引到[系统索引](/security/configuration/system-indices)中，只有超级管理员或具有传输层安全（TLS）证书的管理员才能访问。如果你想以编程方式将 DN 添加到允许列表，请使用 [REST API](/security/access-control/api#distinguished-names)。
 
 ```yml
 ---

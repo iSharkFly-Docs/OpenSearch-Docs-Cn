@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 更新设置
-parent: 索引 API
-nav_order: 75
-redirect_from:
-  - /opensearch/rest-api/index-apis/update-settings/
 ---
 
 # 更新设置
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-你可以使用更新设置 API 操作来更新索引级别的设置。你可以随时更改动态索引设置，但静态设置在索引创建后无法更改。有关静态和动态索引设置的更多信息，请参阅[创建索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/create-index/)。
+你可以使用更新设置 API 操作来更新索引级别的设置。你可以随时更改动态索引设置，但静态设置在索引创建后无法更改。有关静态和动态索引设置的更多信息，请参阅[创建索引](/api-reference/index-apis/create-index)。
 
 除了静态和动态索引设置外，你还可以更新各个插件的设置。要获取可更新设置的完整列表，请运行 `GET <target-index>/_settings?include_defaults=true`。
 
@@ -26,7 +20,6 @@ PUT /sample-index1/_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

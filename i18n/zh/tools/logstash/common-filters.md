@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 常用过滤器插件
-parent: Logstash
-nav_order: 220
-redirect_from:
- - /clients/logstash/common-filters/
 ---
 
 # 常用过滤器插件

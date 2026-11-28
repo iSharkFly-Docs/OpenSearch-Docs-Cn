@@ -1,22 +1,17 @@
 ---
-layout: default
 title: 创建或更新存储脚本
-parent: 脚本 API
-nav_order: 1
 ---
 
 # 创建或更新存储脚本
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建或更新存储脚本或搜索模板。
 
 有关 Painless 脚本的更多信息，请参阅：
 
-* [k-NN Painless 脚本扩展]({{site.url}}{{site.baseurl}}/search-plugins/knn/painless-functions/)。
+* [k-NN Painless 脚本扩展](/search-plugins/knn/painless-functions)。
 
-* [k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/index/)。
-
+* [k-NN](/search-plugins/knn/)。
 
 ## 路径参数
 
@@ -45,7 +40,7 @@ nav_order: 1
 | 字段 | 数据类型 | 描述 | 
 :--- | :--- | :---
 | lang | 字符串 | 脚本语言。必需。 |
-| source | 字符串或对象 | 必需。<br /> <br /> 对于脚本，是包含脚本内容的字符串。<br /> <br /> 对于搜索模板，是定义搜索模板的对象。支持与[搜索]({{site.url}}{{site.baseurl}}/api-reference/search) API 请求正文相同的参数。搜索模板还支持 Mustache 变量。 |
+| source | 字符串或对象 | 必需。<br /> <br /> 对于脚本，是包含脚本内容的字符串。<br /> <br /> 对于搜索模板，是定义搜索模板的对象。支持与[搜索](/api-reference/search) API 请求正文相同的参数。搜索模板还支持 Mustache 变量。 |
 
 #### 示例请求
 
@@ -77,10 +72,10 @@ PUT _scripts/my-first-script
   }
 }
 ````
-{% include copy.html %}
 
+::: info NOTE
 上面的示例使用 OpenSearch Dashboards 中开发工具控制台的语法。你也可以使用 curl 请求。
-{: .note }
+:::
 
 以下 curl 请求等效于前面的 Dashboards 控制台示例：
 
@@ -93,8 +88,6 @@ curl -XPUT "http://opensearch:9200/_scripts/my-first-script" -H 'Content-Type: a
   }
 }'
 ````
-{% include copy.html %}
-
 
 以下请求创建 Painless 脚本 `my-first-script`，它对每本书的评分求和并在输出中显示总和：
 
@@ -113,9 +106,8 @@ PUT _scripts/my-first-script
   }
 }
 ````
-{% include copy-curl.html %}
 
-有关运行脚本的信息，请参阅[执行 Painless 存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/exec-stored-script/)。
+有关运行脚本的信息，请参阅[执行 Painless 存储脚本](/api-reference/script-apis/exec-stored-script)。
 
 #### 示例响应
 
@@ -127,8 +119,9 @@ PUT _scripts/my-first-script
 }
 ````
 
-要确定脚本是否成功创建，请使用[获取存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/get-stored-script/) API，将脚本名称作为 `script` 路径参数传递。
-{: .note}
+::: info NOTE
+要确定脚本是否成功创建，请使用[获取存储脚本](/api-reference/script-apis/get-stored-script) API，将脚本名称作为 `script` 路径参数传递。
+:::
 
 ### 响应字段
 
@@ -159,7 +152,6 @@ PUT _scripts/multiplier-script
   }
 }
 ````
-{% include copy-curl.html %}
 
 ### 示例响应
 

@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 使用 OpenSearch Dashboards 生成报告
-nav_order: 5
-redirect_from:
-  - /dashboards/reporting/
 ---
-
 
 # 使用 OpenSearch Dashboards 生成报告
 
-你可以使用 OpenSearch Dashboards 创建 PNG、PDF 和 CSV 报告。要创建报告，你必须拥有正确的权限。有关预定义角色及其授予的权限的摘要，请参阅[安全插件]({{site.url}}{{site.baseurl}}/security/access-control/users-roles#predefined-roles)。
+你可以使用 OpenSearch Dashboards 创建 PNG、PDF 和 CSV 报告。要创建报告，你必须拥有正确的权限。有关预定义角色及其授予的权限的摘要，请参阅[安全插件](/security/access-control/users-roles#predefined-roles)。
 
+::: tip TIP
 CSV 报告有不可配置的 10,000 行限制。它们没有明确的大小限制（例如 MB），但极大的文档可能会导致报告生成失败，并出现 V8 JavaScript 引擎的内存不足错误。
-{: .tip }
+:::
 
 ## 生成报告
 
@@ -21,11 +17,11 @@ CSV 报告有不可配置的 10,000 行限制。它们没有明确的大小限�
 1. 从导航面板中，选择 **Reporting**。
 2. 对于仪表板、可视化或笔记本，选择 **Download PDF** 或 **Download PNG**。如果你从 Discover 页面创建报告，请选择 **Generate CSV**。
 
+::: info NOTE
 报告在后台异步生成，可能需要几分钟，具体取决于报告的大小。当你的报告准备好下载时，会出现通知。
-{: .note}
+:::
 
 3. 要创建基于计划的报告，选择 **Create report definition**。然后继续[使用定义创建报告](#使用定义创建报告)。此选项根据你正在查看的可视化、仪表板或数据为你预填充许多字段。
-
 
 ## 使用定义创建报告
 
@@ -40,7 +36,7 @@ CSV 报告有不可配置的 10,000 行限制。它们没有明确的大小限�
 1. （可选）为报告添加页眉或页脚。页眉和页脚仅适用于仪表板、可视化和笔记本报告。
 1. 在 **Report trigger** 下，选择 **On demand** 或 **Schedule**。
 
-   对于计划报告，选择 **Recurring** 或 **Cron based**。你可以每天或按其他时间间隔接收报告，Cron 表达式为你提供更大的灵活性。有关更多信息，请参阅 [Cron 表达式参考]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/cron/)。
+   对于计划报告，选择 **Recurring** 或 **Cron based**。你可以每天或按其他时间间隔接收报告，Cron 表达式为你提供更大的灵活性。有关更多信息，请参阅 [Cron 表达式参考](/observing-your-data/alerting/cron)。
 
 2. 选择 **Create**。
 
@@ -52,7 +48,7 @@ CSV 报告有不可配置的 10,000 行限制。它们没有明确的大小限�
 
 在为仪表板或可视化创建报告时，你可能会看到以下错误：
 
-![OpenSearch Dashboards 报告弹出错误消息]({{site.url}}{{site.baseurl}}/images/reporting-error.png)
+![OpenSearch Dashboards 报告弹出错误消息](/images/reporting-error.png)
 
 此问题可能由两个原因造成：
 

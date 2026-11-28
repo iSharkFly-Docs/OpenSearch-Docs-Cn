@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 跨集群搜索
-nav_order: 140
 ---
 
 # 跨集群搜索

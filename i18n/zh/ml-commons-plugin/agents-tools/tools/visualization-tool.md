@@ -1,19 +1,13 @@
 ---
-layout: default
 title: Visualization 工具
-has_children: false
-has_toc: false
-nav_order: 120
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 # Visualization 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
 使用 `VisualizationTool` 查找与问题相关的可视化。
 
@@ -40,7 +34,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -54,7 +47,7 @@ OpenSearch 返回代理 ID：
 
 ## 步骤 2：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -66,7 +59,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 默认情况下，OpenSearch 返回前三个匹配的可视化。您可以使用 `size` 参数指定返回的结果数量。输出以 CSV 格式返回。输出包含两列：`Title`（OpenSearch Dashboards 中显示的可视化标题）和 `Id`（此可视化的唯一 ID）：
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 更新模型组
-parent: 模型组 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 更新模型组
@@ -16,7 +12,7 @@ nav_order: 20
 - 将 `access_mode` 更新为 `restricted` 时，你必须指定 `backend_roles` 或 `add_all_backend_roles`，但不能同时指定两者。
 - 更新 `name` 时，请确保名称在集群中全局唯一。
 
-有关更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+有关更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 路径和 HTTP 方法
 
@@ -38,7 +34,6 @@ PUT /_plugins/_ml/model_groups/<model_group_id>
     "add_all_backend_roles": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 在禁用模型访问控制的集群中更新模型组
 

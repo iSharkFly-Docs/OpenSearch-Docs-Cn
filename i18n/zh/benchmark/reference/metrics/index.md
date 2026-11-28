@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 指标参考
-nav_order: 25
-has_children: true
-parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/metrics/index/
 ---
 
 # 指标
@@ -56,8 +51,7 @@ datastore.number_of_shards =
 
 你可以在 OpenSearch Dashboards 中可视化这些索引中的数据。
 
-
 ## 后续步骤
 
-- 有关如何设计指标存储的更多信息，请参阅[指标记录]({{site.url}}{{site.baseurl}}/benchmark/metrics/metric-records/)。
-- 有关存储哪些指标的更多信息，请参阅[指标键]({{site.url}}{{site.baseurl}}/benchmark/metrics/metric-keys/)。
+- 有关如何设计指标存储的更多信息，请参阅[指标记录](/benchmark/reference/metrics/metric-records)。
+- 有关存储哪些指标的更多信息，请参阅[指标键](/benchmark/reference/metrics/metric-keys)。

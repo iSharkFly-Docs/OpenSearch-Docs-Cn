@@ -1,12 +1,5 @@
 ---
-layout: default
 title: Logstash
-nav_order: 150
-has_children: true
-has_toc: true
-redirect_from:
-  - /clients/logstash/
-  - /clients/logstash/index/
 ---
 
 # Logstash
@@ -299,13 +292,13 @@ output {
     }
     ```
 
-
 ## 自动重新加载管道配置
 
 你可以配置 Logstash 检测管道配置文件或输入日志文件的任何更改，并自动重新加载配置。
 
+::: info NOTE
 `stdin` 插件不支持自动重新加载。
-{: .note }
+:::
 
 1. 在输入插件中添加名为 `start_position` 且值为 `beginning` 的选项：
 

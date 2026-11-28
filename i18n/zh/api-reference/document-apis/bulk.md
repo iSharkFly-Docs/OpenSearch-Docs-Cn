@@ -1,21 +1,15 @@
 ---
-layout: default
 title: 批量
-parent: 文档 API
-nav_order: 20
-redirect_from:
- - /opensearch/rest-api/document-apis/bulk/
 ---
 
 # 批量
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 批量操作允许你在单个请求中添加、更新或删除多个文档。与单独的 OpenSearch 索引请求相比，批量操作具有显著的性能优势。只要可行，我们建议将索引操作批量处理为批量请求。
 
-
+::: info NOTE
 从 OpenSearch 2.9 开始，使用批量操作索引文档时，文档 `_id` 的大小必须为 512 字节或更少。
-{: .note}
+:::
 
 ## 示例
 
@@ -30,8 +24,6 @@ POST _bulk
 { "doc" : { "title": "World War Z" } }
 
 ```
-{% include copy-curl.html %}
-
 
 ## 路径和 HTTP 方法
 
@@ -40,11 +32,11 @@ POST _bulk
 POST <index>/_bulk
 ```
 
-在路径中指定索引意味着你不需要在[请求正文]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/#request-body)中包含它。
+在路径中指定索引意味着你不需要在[请求正文](/api-reference/document-apis/bulk#request-body)中包含它。
 
+::: info NOTE
 OpenSearch 也接受对 `_bulk` 路径的 PUT 请求，但我们强烈建议使用 POST。PUT 的公认用法——在给定路径上添加或替换单个资源——对批量请求没有意义。
-{: .note }
-
+:::
 
 ## URL 参数
 
@@ -59,7 +51,6 @@ routing | 字符串 | 将请求路由到指定的分片。
 timeout | 时间 | 等待请求返回的时间。默认为 `1m`。
 type | 字符串 | （已弃用）未指定类型的文档的默认文档类型。默认为 `_doc`。我们强烈建议忽略此参数并对所有索引使用 `_doc` 类型。
 wait_for_active_shards | 字符串 | 指定在 OpenSearch 处理批量请求之前必须可用的活动分片数。默认为 1（仅主分片）。设置为 `all` 或正整数。大于 1 的值需要副本。例如，如果你指定值为 3，则索引必须在两个额外节点上分布有两个副本才能使请求成功。
-
 
 ## 请求正文
 

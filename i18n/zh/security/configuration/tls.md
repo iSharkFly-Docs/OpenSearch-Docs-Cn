@@ -1,24 +1,18 @@
 ---
-layout: default
 title: 配置 TLS 证书
-parent: 配置
-nav_order: 15
-redirect_from:
-  - /security-plugin/configuration/tls/
 ---
 
 # 配置 TLS 证书
 
 TLS 在 `opensearch.yml` 中配置。证书用于保护传输层流量（集群内节点到节点的通信）和 REST 层流量（客户端与集群内节点之间的通信）。TLS 对 REST 层是可选的，对传输层是强制的。
 
+::: info NOTE
 你可以在 [GitHub](https://github.com/opensearch-project/security/blob/main/config/opensearch.yml.example) 上找到包含所有选项的示例配置模板。
-{: .note }
-
+:::
 
 ## X.509 PEM 证书和 PKCS \#8 密钥
 
 以下表格包含可用于配置 PEM 证书和私钥位置的设置。
-
 
 ### 传输层 TLS
 
@@ -28,7 +22,6 @@ TLS 在 `opensearch.yml` 中配置。证书用于保护传输层流量（集群�
 `plugins.security.ssl.transport.pemkey_password` | 密钥密码。如果密钥没有密码，请省略此设置。可选。
 `plugins.security.ssl.transport.pemcert_filepath` | X.509 节点证书链（PEM 格式）的路径，必须在 `config` 目录下，使用相对路径指定。必需。
 `plugins.security.ssl.transport.pemtrustedcas_filepath` | 根 CA（PEM 格式）的路径，必须在 `config` 目录下，使用相对路径指定。必需。
-
 
 ### REST 层 TLS
 
@@ -40,13 +33,11 @@ TLS 在 `opensearch.yml` 中配置。证书用于保护传输层流量（集群�
 `plugins.security.ssl.http.pemcert_filepath` | X.509 节点证书链（PEM 格式）的路径，必须在 `config` 目录下，使用相对路径指定。必需。
 `plugins.security.ssl.http.pemtrustedcas_filepath` | 根 CA（PEM 格式）的路径，必须在 `config` 目录下，使用相对路径指定。必需。
 
-
 ## 密钥库和信任库文件
 
 作为 PEM 格式证书和私钥的替代方案，你可以使用 JKS 或 PKCS12/PFX 格式的密钥库和信任库文件。要使 Security 插件运行，你需要证书和私钥。
 
 以下设置配置密钥库和信任库文件的位置和密码。如果你愿意，可以为 REST 层和传输层使用不同的密钥库和信任库文件。
-
 
 ### 传输层 TLS
 
@@ -60,7 +51,6 @@ TLS 在 `opensearch.yml` 中配置。证书用于保护传输层流量（集群�
 `plugins.security.ssl.transport.truststore_filepath` | 信任库文件的路径，必须在 `config` 目录下，使用相对路径指定。必需。
 `plugins.security.ssl.transport.truststore_alias` | 别名名称。可选。默认为所有证书。
 `plugins.security.ssl.transport.truststore_password` | 信任库密码。默认为 `changeit`。
-
 
 ### REST 层 TLS
 
@@ -76,7 +66,6 @@ TLS 在 `opensearch.yml` 中配置。证书用于保护传输层流量（集群�
 `plugins.security.ssl.http.truststore_alias` | 别名名称。可选。默认为所有证书。
 `plugins.security.ssl.http.truststore_password` | 信任库密码。默认为 `changeit`。
 
-
 ## 配置节点证书
 
 OpenSearch Security 需要识别集群中节点之间的请求。它使用节点证书来保护这些请求。配置节点证书最简单的方法是在 `opensearch.yml` 中列出这些证书的可分辨名称（DN）。所有 DN 必须在所有节点的 `opensearch.yml` 中都包含。请记住，Security 插件支持通配符和正则表达式：
@@ -91,10 +80,9 @@ plugins.security.nodes_dn:
 
 如果你的节点证书在 SAN 部分有对象 ID（OID）标识符，你可以省略此配置。
 
-
 ## 配置管理员证书
 
-管理员证书是具有提升权限的常规客户端证书，用于执行管理任务。你需要管理员证书才能使用 [`plugins/opensearch-security/tools/securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 或 REST API 更改 Security 插件配置。管理员证书在 `opensearch.yml` 中通过声明其 DN 来配置：
+管理员证书是具有提升权限的常规客户端证书，用于执行管理任务。你需要管理员证书才能使用 [`plugins/opensearch-security/tools/securityadmin.sh`](/security/configuration/security-admin) 或 REST API 更改 Security 插件配置。管理员证书在 `opensearch.yml` 中通过声明其 DN 来配置：
 
 ```yml
 plugins.security.authcz.admin_dn:
@@ -102,7 +90,6 @@ plugins.security.authcz.admin_dn:
 ```
 
 出于安全原因，此处不能使用通配符或正则表达式。
-
 
 ## （高级）OpenSSL
 
@@ -117,7 +104,6 @@ Security 插件支持 OpenSSL，但我们仅在使用 Java 8 时推荐使用。�
 `plugins.security.ssl.transport.enable_openssl_if_available` | 如果可用，在传输层启用 OpenSSL。可选。默认为 true。
 `plugins.security.ssl.http.enable_openssl_if_available` | 如果可用，在 REST 层启用 OpenSSL。可选。默认为 true。
 
-
 ## （高级）主机名验证和 DNS 查找
 
 除了根据根 CA 和/或中间 CA 验证 TLS 证书外，Security 插件还可以在传输层应用额外的检查。
@@ -131,12 +117,10 @@ Security 插件支持 OpenSSL，但我们仅在使用 Java 8 时推荐使用。�
 
 此外，当启用 `resolve_hostname` 时，Security 插件会根据你的 DNS 解析（已验证的）主机名。如果主机名无法解析，则会抛出错误：
 
-
 名称 | 描述
 :--- | :---
 `plugins.security.ssl.transport.enforce_hostname_verification` | 是否在传输层验证主机名。可选。默认为 true。
 `plugins.security.ssl.transport.resolve_hostname` | 是否在传输层根据 DNS 解析主机名。可选。默认为 true。仅当主机名验证也启用时才有效。
-
 
 ## （高级）客户端身份验证
 
@@ -159,7 +143,6 @@ TLS 客户端身份验证有三种模式：
 名称 | 描述
 :--- | :---
 plugins.security.ssl.http.clientauth_mode | 要使用的 TLS 客户端身份验证模式。可以是 `NONE`、`OPTIONAL`（默认）或 `REQUIRE` 之一。可选。
-
 
 ## （高级）启用的密码套件和协议
 
@@ -193,7 +176,6 @@ plugins.security.ssl.http.enabled_protocols:
   - "TLSv1.1"
   - "TLSv1.2"
 ```
-
 
 ## （高级）为 Java 8 禁用客户端发起的重新协商
 

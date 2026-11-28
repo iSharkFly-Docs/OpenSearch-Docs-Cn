@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 审计日志存储类型
-parent: 审计日志
-nav_order: 135
-redirect_from:
-  - /security/audit-logs/storage-types/
-  - /security-plugin/audit-logs/storage-types/
 ---
 
 # 审计日志存储类型
@@ -28,7 +22,6 @@ plugins.security.audit.type: <debug|internal_opensearch|external_opensearch|webh
 
 `external_opensearch`、`webhook` 和 `log4j` 都有额外的配置选项。详情如下。
 
-
 ## 外部 OpenSearch
 
 `external_opensearch` 存储类型需要一个或多个带有主机/IP 地址和端口的 OpenSearch 端点。可选地，提供索引名称和文档类型。
@@ -48,7 +41,6 @@ plugins.security.audit.config.http_endpoints: ['https://my-opensearch-cluster.co
 
 如果你使用 `external_opensearch` 且远程集群也使用 Security 插件，你必须提供一些额外的身份验证参数。这些参数取决于你为远程集群配置的身份验证类型。
 
-
 ### TLS 设置
 
 名称 | 数据类型 | 描述
@@ -64,7 +56,6 @@ plugins.security.audit.config.http_endpoints: ['https://my-opensearch-cluster.co
 `plugins.security.audit.config.pemkey_content` | 字符串 | 除了指定路径（`plugins.security.audit.config.pemkey_filepath`），你还可以直接配置 Base64 编码的证书内容。
 `plugins.security.audit.config.pemkey_password` | 字符串 | 私钥的密码。
 
-
 ### 基本身份验证设置
 
 如果你在接收集群上启用了 HTTP 基本身份验证，请使用以下设置指定用户名和密码：
@@ -73,7 +64,6 @@ plugins.security.audit.config.http_endpoints: ['https://my-opensearch-cluster.co
 plugins.security.audit.config.username: <用户名>
 plugins.security.audit.config.password: <密码>
 ```
-
 
 ## Webhook
 
@@ -87,7 +77,6 @@ plugins.security.audit.config.password: <密码>
 `plugins.security.audit.config.webhook.ssl.pemtrustedcas_content` | 字符串 | 与 `plugins.security.audit.config.webhook.ssl.pemtrustedcas_content` 相同，但你可以直接配置 base 64 编码的证书内容。
 `plugins.security.audit.config.webhook.format` | 字符串 | 记录审计日志消息的格式，可以是 `URL_PARAMETER_GET`、`URL_PARAMETER_POST`、`TEXT`、`JSON`、`SLACK` 之一。请参阅[格式](#格式)。
 
-
 ### 格式
 
 格式 | 描述
@@ -97,7 +86,6 @@ plugins.security.audit.config.password: <密码>
 `TEXT` | 使用 HTTP POST 将日志发送到 webhook URL。请求体包含纯文本格式的审计日志消息。
 `JSON` | 使用 HTTP POST 将日志发送到 webhook URL。请求体包含 JSON 格式的审计日志消息。
 `SLACK` | 使用 HTTP POST 将日志发送到 webhook URL。请求体包含适合 Slack 使用的 JSON 格式的审计日志消息。默认实现返回 `"text": "<AuditMessage#toText>"`。
-
 
 ## Log4j
 

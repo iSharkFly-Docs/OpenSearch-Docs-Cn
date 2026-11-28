@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 可观测性安全
-nav_order: 5
-has_children: false
-redirect_from:
-  - /observing-your-data/security/
 ---
 
 # 可观测性安全
@@ -13,7 +8,7 @@ redirect_from:
 
 ## 基本权限
 
-安全插件有两个内置角色，涵盖大多数可观测性用例：`observability_full_access` 和 `observability_read_access`。有关每个角色的描述，请参阅[预定义角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles#predefined-roles)。如果在 OpenSearch Dashboards 中看不到这些预定义角色，可以使用以下命令创建它们：
+安全插件有两个内置角色，涵盖大多数可观测性用例：`observability_full_access` 和 `observability_read_access`。有关每个角色的描述，请参阅[预定义角色](/security/access-control/users-roles#predefined-roles)。如果在 OpenSearch Dashboards 中看不到这些预定义角色，可以使用以下命令创建它们：
 
 ```json
 PUT _plugins/_security/api/roles/observability_read_access
@@ -33,7 +28,7 @@ PUT _plugins/_security/api/roles/observability_full_access
 }
 ```
 
-如果这些角色不能满足你的需求，可以混合搭配单个可观测性[权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)以满足你的用例。例如，`cluster:admin/opensearch/observability/create` 权限允许你创建可观测性对象（可视化、操作面板、笔记本等）。
+如果这些角色不能满足你的需求，可以混合搭配单个可观测性[权限](/security/access-control/permissions)以满足你的用例。例如，`cluster:admin/opensearch/observability/create` 权限允许你创建可观测性对象（可视化、操作面板、笔记本等）。
 
 以下是提供可观测性访问权限的示例角色：
 

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 训练和预测 API
-parent: ML Commons API
-has_children: true
-has_toc: false
-nav_order: 30
 ---
 
 # 训练和预测 API
@@ -19,6 +14,6 @@ ML Commons API 允许您同步和异步训练机器学习（ML）算法，使用
 
 ML Commons 支持以下训练和预测 API：
 
-- [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-- [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
-- [训练和预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train-and-predict/)
+- [训练](/ml-commons-plugin/api/train-predict/train)
+- [预测](/ml-commons-plugin/api/train-predict/predict)
+- [训练和预测](/ml-commons-plugin/api/train-predict/train-and-predict)

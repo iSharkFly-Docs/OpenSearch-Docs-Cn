@@ -1,10 +1,5 @@
 ---
-layout: default
 title: download
-nav_order: 60
-parent: 命令参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/download/
 ---
 
 <!-- vale off -->

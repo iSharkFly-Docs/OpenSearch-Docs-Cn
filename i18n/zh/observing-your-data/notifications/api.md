@@ -1,10 +1,5 @@
 ---
-layout: default
 title: API
-nav_order: 50
-parent: 通知
-redirect_from:
-  - /notifications-plugin/api/
 ---
 
 # 通知 API
@@ -14,8 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
 
 ---
 
@@ -244,7 +237,6 @@ POST /_plugins/_notifications/configs/
 }
 ```
 
-
 ## 获取渠道配置
 
 要通过 `config_id` 获取渠道配置，请发送 GET 请求并将 `config_id` 指定为路径参数。
@@ -281,7 +273,6 @@ GET _plugins/_notifications/configs/<config_id>
 }
 ```
 
-
 ## 更新渠道配置
 
 要更新渠道配置，请向 `configs` 资源发送 POST 请求并将渠道的 `config_id` 指定为路径参数。在请求体中指定新的配置详细信息。
@@ -310,7 +301,6 @@ PUT _plugins/_notifications/configs/<config_id>
   "config_id" : "<config_id>"
 }
 ```
-
 
 ## 删除渠道配置
 
@@ -351,7 +341,6 @@ DELETE /_plugins/_notifications/configs/?config_id_list=<config_id1>,<config_id2
   }
 }
 ```
-
 
 ## 发送测试通知
 

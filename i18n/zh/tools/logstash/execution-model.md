@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Logstash 执行模型
-parent: Logstash
-nav_order: 210
-redirect_from:
- - /clients/logstash/execution-model/
 ---
 
 # Logstash 执行模型

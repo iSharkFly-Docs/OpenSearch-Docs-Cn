@@ -1,21 +1,13 @@
 ---
-layout: default
 title: 创建或更新映射
-parent: 索引 API
-nav_order: 27
-redirect_from:
-  - /opensearch/rest-api/index-apis/update-mapping/
-  - /opensearch/rest-api/update-mapping/
 ---
 
 # 创建或更新映射
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 如果你想为索引创建或添加映射和字段，可以使用 put mapping API 操作。对于现有映射，此操作会更新映射。
 
-你不能使用此操作来更新已映射到索引中现有数据的映射。你必须首先使用所需的映射创建新索引，然后使用[重新索引 API 操作]({{site.url}}{{site.baseurl}}/opensearch/reindex-data)将所有文档从旧索引映射到新索引。如果你不希望在重新索引期间有任何停机时间，可以使用[别名]({{site.url}}{{site.baseurl}}/opensearch/index-alias)。
-
+你不能使用此操作来更新已映射到索引中现有数据的映射。你必须首先使用所需的映射创建新索引，然后使用[重新索引 API 操作](/im-plugin/reindex-data)将所有文档从旧索引映射到新索引。如果你不希望在重新索引期间有任何停机时间，可以使用[别名](/im-plugin/index-alias)。
 
 ## 必需路径参数
 
@@ -98,7 +90,6 @@ PUT /sample-index/_mapping
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

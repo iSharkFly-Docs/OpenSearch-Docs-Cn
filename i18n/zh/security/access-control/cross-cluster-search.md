@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 跨集群搜索
-parent: 访问控制
-nav_order: 105
-redirect_from:
- - /security/access-control/cross-cluster-search/
- - /security-plugin/access-control/cross-cluster-search/
 ---
 
 # 跨集群搜索
@@ -15,9 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -32,7 +23,6 @@ redirect_from:
 
 你可以在远程和协调集群上具有不同的身份验证和授权配置，但我们建议在两者上使用相同的设置。
 
-
 ## 权限
 
 要查询远程集群上的索引，用户需要具有 `READ` 或 `SEARCH` 权限。此外，当搜索请求包含查询参数 `ccs_minimize_roundtrips=false`（告诉 OpenSearch 不要最小化到远程集群的传出和传入请求）时，用户需要为索引具有以下额外权限：
@@ -41,7 +31,7 @@ redirect_from:
 indices:admin/shards/search_shards
 ```
 
-有关 `ccs_minimize_roundtrips` 参数的更多信息，请参阅搜索 API 的 [URL 参数]({{site.url}}{{site.baseurl}}/api-reference/search/#url-parameters)列表。
+有关 `ccs_minimize_roundtrips` 参数的更多信息，请参阅搜索 API 的 [URL 参数](/api-reference/search#url-parameters)列表。
 
 #### 示例 roles.yml 配置
 
@@ -56,11 +46,9 @@ humanresources:
         - indices:admin/shards/search_shards # 当搜索请求包含参数设置 'ccs_minimize_roundtrips=false' 时需要。
 ```
 
-
 #### OpenSearch Dashboards 中的示例角色
 
-![用于创建跨集群搜索角色的 OpenSearch Dashboards UI]({{site.url}}{{site.baseurl}}/images/security-ccs.png)
-
+![用于创建跨集群搜索角色的 OpenSearch Dashboards UI](/images/security-ccs.png)
 
 ## 演练
 
@@ -70,7 +58,7 @@ humanresources:
 version: '3'
 services:
   opensearch-ccs-node1:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: opensearch-ccs-node1
     environment:
       - cluster.name=opensearch-ccs-cluster1
@@ -91,7 +79,7 @@ services:
       - opensearch-net
 
   opensearch-ccs-node2:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: opensearch-ccs-node2
     environment:
       - cluster.name=opensearch-ccs-cluster2
@@ -142,14 +130,14 @@ curl -XGET -u 'admin:<custom-admin-password>' -k 'https://localhost:9250'
 ```bash
 docker ps
 CONTAINER ID    IMAGE                                       PORTS                                                      NAMES
-6fe89ebc5a8e    opensearchproject/opensearch:{{site.opensearch_version}}   0.0.0.0:9200->9200/tcp, 0.0.0.0:9600->9600/tcp, 9300/tcp   opensearch-ccs-node1
-2da08b6c54d8    opensearchproject/opensearch:{{site.opensearch_version}}   9300/tcp, 0.0.0.0:9250->9200/tcp, 0.0.0.0:9700->9600/tcp   opensearch-ccs-node2
+6fe89ebc5a8e    opensearchproject/opensearch:2.12.0   0.0.0.0:9200->9200/tcp, 0.0.0.0:9600->9600/tcp, 9300/tcp   opensearch-ccs-node1
+2da08b6c54d8    opensearchproject/opensearch:2.12.0   9300/tcp, 0.0.0.0:9250->9200/tcp, 0.0.0.0:9700->9600/tcp   opensearch-ccs-node2
 ```
 
 然后获取该容器的 IP 地址：
 
 ```bash
-docker inspect --format='{% raw %}{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}{% endraw %}' 6fe89ebc5a8e
+docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 6fe89ebc5a8e
 172.31.0.3
 ```
 
@@ -224,8 +212,9 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' -H 'Content-Type: application/j
 curl -XPUT -k -u 'admin:<custom-admin-password>' -H 'Content-Type: application/json' 'https://localhost:9200/_plugins/_security/api/rolesmapping/booksrole' -d '{"users" : ["booksuser"]}'
 ```
 
+::: tip TIP
 两个集群都必须有该用户，但只有远程集群需要角色和映射；在这种情况下，协调集群处理身份验证（即"此请求是否包含有效的用户凭据？"），而远程集群处理授权（即"此用户是否可以访问此数据？"）。
-{: .tip }
+:::
 
 最后，重复搜索：
 

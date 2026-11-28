@@ -1,30 +1,23 @@
 ---
-layout: default
 title: 创建 PerfTop 仪表板
-parent: 性能分析器
-nav_order: 2
-redirect_from:
-  - /monitoring-plugins/pa/dashboards/
 ---
 
 # PerfTop 仪表板
 
 你可以在 PerfTop 仪表板中查看从性能分析器派生的指标。PerfTop 仪表板是用于显示指标的命令行界面（CLI）。PerfTop 仪表板由三个主要元素组成：表格、折线图和条形图。使用 JSON，你可以定义一个行和列的网格，然后将元素放置在该网格中，每个元素可以跨越你指定的行数和列数。
 
+::: tip TIP
 开始构建自定义仪表板的最佳方式是复制并修改 `dashboards` 目录中的现有 JSON 文件之一。
-{: .tip }
+:::
 
 下图显示了一个示例仪表板。
-![PerfTop 仪表板]({{site.url}}{{site.baseurl}}/images/perftop.jpg)
+![PerfTop 仪表板](/images/perftop.jpg)
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
 
 ---
-
 
 ## 元素摘要
 
@@ -32,12 +25,11 @@ redirect_from:
 - 条形图在集群级别聚合，除非你向仪表板添加 `nodeName`。请参阅[所有元素的选项](#所有元素)。
 - 折线图为每个节点聚合。每条线代表一个节点。
 
-
 ## 定位元素
 
 PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 
-![仪表板网格]({{site.url}}{{site.baseurl}}/images/perftop-grid.png)
+![仪表板网格](/images/perftop-grid.png)
 
 网格的左上角代表第 0 行、第 0 列，因此三个框的起始位置是：
 
@@ -97,10 +89,9 @@ PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 
 但是，此时 JSON 只是定义了三个表格的大小和位置。要用数据填充元素，你需要指定查询。
 
-
 ## 添加查询
 
-查询使用与 [REST API]({{site.url}}{{site.baseurl}}/monitoring-plugins/pa/api/) 相同的元素，只是用 JSON 形式：
+查询使用与 [REST API](/monitoring-your-cluster/pa/api) 相同的元素，只是用 JSON 形式：
 
 ```json
 {
@@ -113,16 +104,15 @@ PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 }
 ```
 
-有关可用指标的详细信息，请参阅[指标参考]({{site.url}}{{site.baseurl}}/monitoring-plugins/pa/reference/)。
-
+有关可用指标的详细信息，请参阅[指标参考](/monitoring-your-cluster/pa/reference)。
 
 ## 添加选项
 
 选项包括标签、颜色和刷新间隔。不同的元素类型有不同的选项。
 
+::: info NOTE
 仪表板支持 16 种 ANSI 颜色：black、red、green、yellow、blue、magenta、cyan 和 white。对于这些颜色的"亮色"变体，使用数字 8--15。如果你的终端支持 256 色，你还可以使用十六进制代码（例如 `#6D40ED`）。
-{: .note }
-
+:::
 
 ### 所有元素
 
@@ -133,7 +123,6 @@ PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 `refreshInterval` | Integer | 调用性能分析器 API 获取新数据之间的毫秒数。最小值为 5000。
 `dimensionFilters` | String array | 要为图表显示的维度值。例如，如果你查询 `metric=Net_Throughput&agg=sum&dim=Direction`，可能的维度值是 `in` 和 `out`，你可以定义 `dimensionFilters: ["in"]` 以仅显示 `in` 维度的指标数据
 `nodeName` | String | 如果非空，让你可以将元素限制为单个节点。你可以在仪表板文件中直接指定节点名称，但更好的方法是在仪表板中使用 `"nodeName": "#nodeName"` 并在启动 PerfTop 时包含 `--nodename <node_name>` 参数。
-
 
 ### 表格
 
@@ -146,7 +135,6 @@ PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 `columnSpacing` | Integer | 列之间的空间量（以字符为单位）。
 `keys` | Boolean | 目前没有影响。
 
-
 ### 条形图
 
 选项 | 类型 | 描述
@@ -154,7 +142,6 @@ PerfTop 在网格中定位元素。例如，考虑这个 12 * 12 的网格。
 `barWidth` | Integer | 图表中每个条形的宽度（以字符为单位）。
 `xOffset` | Integer | y 轴和图表中第一个条形之间的空间量（以字符为单位）。
 `maxHeight` | Integer | 图表中每个条形的最大高度（以字符为单位）。
-
 
 ### 折线图
 

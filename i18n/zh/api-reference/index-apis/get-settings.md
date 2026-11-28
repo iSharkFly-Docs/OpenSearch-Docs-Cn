@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取设置
-parent: 索引 API
-nav_order: 45
-redirect_from:
-  - /opensearch/rest-api/index-apis/get-index/
 ---
 
 # 获取设置
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 获取设置 API 操作返回索引中的所有设置。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 GET /sample-index1/_settings
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

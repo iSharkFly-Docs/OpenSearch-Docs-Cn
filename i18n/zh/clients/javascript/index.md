@@ -1,10 +1,5 @@
 ---
-layout: default
 title: JavaScript 客户端
-has_children: true
-nav_order: 40
-redirect_from:
-  - /clients/javascript/
 ---
 
 # JavaScript 客户端
@@ -13,7 +8,7 @@ OpenSearch JavaScript (JS) 客户端提供了一种更安全、更简单的方�
 
 该客户端包含一个 API 库，让你可以在集群上执行不同的操作并返回标准响应体。这里的示例演示了一些基本操作，如创建索引、添加文档和搜索数据。
 
-你可以使用辅助方法简化复杂 API 任务的使用。有关更多信息，请参阅[辅助方法]({{site.url}}{{site.baseurl}}/clients/javascript/helpers/)。有关更高级的索引操作，请参阅 GitHub 上的 [`opensearch-js` 指南](https://github.com/opensearch-project/opensearch-js/tree/main/guides)。
+你可以使用辅助方法简化复杂 API 任务的使用。有关更多信息，请参阅[辅助方法](/clients/javascript/helpers)。有关更高级的索引操作，请参阅 GitHub 上的 [`opensearch-js` 指南](https://github.com/opensearch-project/opensearch-js/tree/main/guides)。
 
 ## 设置
 
@@ -22,14 +17,12 @@ OpenSearch JavaScript (JS) 客户端提供了一种更安全、更简单的方�
 ```bash
 npm install @opensearch-project/opensearch
 ```
-{% include copy.html %}
 
 要安装客户端的特定主要版本，请运行以下命令：
 
 ```bash
 npm install @opensearch-project/opensearch@<version>
 ```
-{% include copy.html %}
 
 如果你更喜欢手动添加客户端或只想查看源代码，请参阅 GitHub 上的 [`opensearch-js`](https://github.com/opensearch-project/opensearch-js)。
 
@@ -38,7 +31,6 @@ npm install @opensearch-project/opensearch@<version>
 ```javascript
 const { Client } = require("@opensearch-project/opensearch");
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -68,7 +60,6 @@ var client = new Client({
   },
 });
 ```
-{% include copy.html %}
 
 如果你不使用安全插件，请创建一个地址为 `http://localhost:9200` 的客户端对象：
 
@@ -83,7 +74,6 @@ var client = new Client({
   node: protocol + "://" + host + ":" + port
 });
 ```
-{% include copy.html %}
 
 ## 使用 Amazon OpenSearch Service 进行身份验证���AWS 签名版本 4
 
@@ -119,7 +109,6 @@ const client = new Client({
   node: 'https://search-xxx.region.es.amazonaws.com', // OpenSearch 域 URL
 });
 ```
-{% include copy.html %}
 
 使用以下代码使用 AWS V2 SDK 对 Amazon OpenSearch Serverless 进行身份验证：
 
@@ -153,7 +142,6 @@ const client = new Client({
   node: "https://xxx.region.aoss.amazonaws.com" // OpenSearch 域 URL
 });
 ```
-{% include copy.html %}
 
 使用以下代码使用 AWS V3 SDK 进行身份验证：
 
@@ -182,7 +170,6 @@ const client = new Client({
   // node: "https://xxx.region.aoss.amazonaws.com" 用于 OpenSearch Serverless
 });
 ```
-{% include copy.html %}
 
 使用以下代码使用 AWS V3 SDK 对 Amazon OpenSearch Serverless 进行身份验证：
 
@@ -210,7 +197,6 @@ const client = new Client({
   node: "https://xxx.region.aoss.amazonaws.com" // OpenSearch 域 URL
 });
 ```
-{% include copy.html %}
 
 ### 从 AWS Lambda 函数内部进行身份验证
 
@@ -265,8 +251,6 @@ export const handler = async (event, context) => {
 
 };
 ```
-{% include copy.html %}
-
 
 ## 创建索引
 
@@ -289,7 +273,6 @@ var response = await client.indices.create({
   body: settings,
 });
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -312,7 +295,6 @@ var response = await client.index({
   refresh: true,
 });
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -334,7 +316,6 @@ var response = await client.search({
   body: query,
 });
 ```
-{% include copy.html %}
 
 ## 更新文档
 
@@ -354,7 +335,6 @@ var response = await client.update({
   }
 });
 ```
-{% include copy.html %}
 
 例如，以下代码更新由 `id` 指定的文档的 `genre` 字段并添加 `tv_adapted` 字段：
 
@@ -371,7 +351,6 @@ var response = await client.update({
     refresh: true
   });
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -383,7 +362,6 @@ var response = await client.delete({
   id: id,
 });
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -394,7 +372,6 @@ var response = await client.indices.delete({
   index: index_name,
 });
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -538,7 +515,6 @@ async function search() {
 
 search().catch(console.log);
 ```
-{% include copy.html %}
 
 ## 熔断器
 
@@ -559,4 +535,3 @@ var client = new Client({
   },
 });
 ```
-{% include copy.html %}

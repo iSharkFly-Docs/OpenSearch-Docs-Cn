@@ -1,17 +1,10 @@
 ---
-layout: default
 title: 配置 Data Prepper
-parent: 管理 Data Prepper
-nav_order: 5
-redirect_from:
- - /clients/data-prepper/data-prepper-reference/
- - /monitoring-plugins/trace/data-prepper-reference/
 ---
 
 # 配置 Data Prepper
 
 你可以通过编辑 Data Prepper 安装中的 `data-prepper-config.yaml` 文件来自定义 Data Prepper 配置。以下配置选项独立于管道配置选项。
-
 
 ## Data Prepper 配置
 
@@ -85,11 +78,9 @@ Data Prepper 提供断路器来帮助防止 Java 内存耗尽。当管道具有�
 
 当断路器跳闸时，Data Prepper 拒绝路由到缓冲区的传入数据。
 
-
 选项 | 是否必需 | 类型 | 描述
 :--- | :--- |:---| :---
 heap | 否 | [heap](#堆断路器) | 启用堆断路器。默认情况下未启用。
-
 
 #### 堆断路器
 
@@ -103,7 +94,7 @@ check_interval | 否 | 持续时间 | 指定堆大小检查之间的时间。默
 
 ### 扩展插件
 
-从 Data Prepper 2.5 开始，Data Prepper 提供对用户可配置扩展插件的支持。扩展插件是在管道插件之间共享的通用配置，例如 [sources、buffers、processors 和 sinks]({{site.url}}{{site.baseurl}}/data-prepper/index/#concepts)。
+从 Data Prepper 2.5 开始，Data Prepper 提供对用户可配置扩展插件的支持。扩展插件是在管道插件之间共享的通用配置，例如 [sources、buffers、processors 和 sinks](/data-prepper/#concepts)。
 
 ### AWS 扩展插件
 
@@ -140,7 +131,6 @@ secrets | 否  | 对象 | AWS Secrets Manager 扩展插件配置。有关更多�
 
 在 `secrets` 扩展设置下使用以下设置。
 
-
 选项 | 是否必需 | 类型 | 描述
 :--- |:---|:---| :---
 secret_id  | 是 | 字符串 | AWS 密钥名称或 ARN。                                                                                                                                                                                              |
@@ -152,8 +142,8 @@ refresh_interval | 否 | 持续时间 | AWS secrets 扩展插件轮询新密钥�
 
 在 `pipelines.yaml` 中，可以使用以下格式在管道插件中引用密钥值：
 
-* 纯文本：`{% raw %}${{aws_secrets:<YOUR_SECRET_CONFIG_ID>}}{% endraw %}`。
-* JSON（键值对）：`{% raw %}${{aws_secrets:<YOUR_SECRET_CONFIG_ID>:<YOUR_KEY>}}{% endraw %}`
+* 纯文本：`${{aws_secrets:<YOUR_SECRET_CONFIG_ID>}}`。
+* JSON（键值对）：`${{aws_secrets:<YOUR_SECRET_CONFIG_ID>:<YOUR_KEY>}}`
 
  
 将 `<YOUR_SECRET_CONFIG_ID>` 替换为 `/extensions/aws/secrets` 下对应的密钥配置 ID。将 `<YOUR_KEY>` 替换为密钥 JSON 值中的所需键。密钥值引用字符串格式可以解释为以下插件设置数据类型：
@@ -169,7 +159,6 @@ refresh_interval | 否 | 持续时间 | AWS secrets 扩展插件轮询新密钥�
 * Character
 
 以下 `data-prepper-config.yaml` 示例部分命名了两个密钥配置 ID，`host-secret-config` 和 `credential-secret-config`：
-
 
 ```json
 extensions:
@@ -192,12 +181,11 @@ extensions:
 ```
 sink:
     - opensearch:
-        hosts: [ {% raw %}"${{aws_secrets:host-secret-config}}"{% endraw %} ]
-        username: {% raw %}"${{aws_secrets:credential-secret-config:username}}"{% endraw %}
-        password: {% raw %}"${{aws_secrets:credential-secret-config:password}}"{% endraw %}
+        hosts: [ "${{aws_secrets:host-secret-config}}" ]
+        username: "${{aws_secrets:credential-secret-config:username}}"
+        password: "${{aws_secrets:credential-secret-config:password}}"
         index: "test-migration"
 ```
-
 
 #### 自动刷新密钥
 

@@ -1,13 +1,10 @@
 ---
-layout: default
 title: Peer forwarder
-nav_order: 12
-parent: 管理 Data Prepper
 ---
 
 # Peer forwarder
 
-Peer forwarder 是一个 HTTP 服务，用于在 Data Prepper 节点之间执行 `event` 的对等转发以进行聚合。此 HTTP 服务使用哈希环方法来聚合事件，并在重新路由到该节点之前确定应由哪个 Data Prepper 节点处理给定的追踪。目前，peer forwarder 由 `aggregate`、`service_map_stateful` 和 `otel_traces_raw` [processors]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/processors/) 支持。
+Peer forwarder 是一个 HTTP 服务，用于在 Data Prepper 节点之间执行 `event` 的对等转发以进行聚合。此 HTTP 服务使用哈希环方法来聚合事件，并在重新路由到该节点之前确定应由哪个 Data Prepper 节点处理给定的追踪。目前，peer forwarder 由 `aggregate`、`service_map_stateful` 和 `otel_traces_raw` [processors](/data-prepper/pipelines/configuration/processors/processors) 支持。
 
 Peer Forwarder 根据支持的 processor 提供的标识键对事件进行分组。对于 `service_map_stateful` 和 `otel_traces_raw`，默认标识键为 `traceId`，不可配置。`aggregate` processor 使用 `identification_keys` 配置选项进行配置。从这里，你可以指定 Peer Forwarder 要使用的键。有关标识键的更多信息，请参阅 [Aggregate Processor 页面](https://github.com/opensearch-project/data-prepper/tree/main/data-prepper-plugins/aggregate-processor#identification_keys)。
 
@@ -84,11 +81,9 @@ Data Prepper 还必须以必要的权限运行。以下 AWS Identity and Access 
 }
 ```
 
-
 ## 配置
 
 下表提供了可选的配置值。
-
 
 | 值 | 类型 | 描述 |
 | ----  | --- |  ----------- |

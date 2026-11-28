@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 变更字符串
-parent: 处理器
-grand_parent: 管道
-nav_order: 70
 ---
 
 # 变更字符串处理器
@@ -51,9 +47,8 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为你的文件路径。有关更多详细信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为你的文件路径。有关更多详细信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 在运行 Data Prepper 之前，源以以下格式显示：
 
@@ -103,9 +98,8 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为你的文件路径。有关更多详细信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为你的文件路径。有关更多详细信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 在运行 Data Prepper 之前，源以以下格式显示：
 
@@ -148,9 +142,8 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 在运行 Data Prepper 之前，源以以下格式显示：
 
@@ -193,9 +186,8 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 在运行 Data Prepper 之前，源以以下格式显示：
 
@@ -239,9 +231,8 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件。之后，将 `pipeline.yaml` 文件中文件源的 `path` 替换为正确的文件路径。有关更多详细信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 在运行 Data Prepper 之前，源以以下格式显示：
 

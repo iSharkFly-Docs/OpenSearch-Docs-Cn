@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 多重获取文档
-parent: 文档 API
-nav_order: 30
-redirect_from: 
- - /opensearch/rest-api/document-apis/multi-get/
 ---
 
 # 多重获取文档
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 多重获取操作允许你在一个请求中运行多个 GET 操作，因此你可以获取所有符合条件的文档。
 
@@ -53,7 +47,6 @@ _source.includes | 数组 | 指定要在查询响应中包含哪些字段。例�
 _source.excludes | 数组 | 指定要在查询响应中排除哪些字段。例如，`"_source": { "exclude": ["Director"] }` 从查询响应中排除 `Director`。 | 否
 ids | 数组 | 要检索的文档的 ID。仅当在 URL 中指定索引时才允许。 | 否
 
-
 #### 未在 URL 中指定索引的示例
 
 ```json
@@ -74,7 +67,6 @@ GET _mget
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 在 URL 中指定索引的示例
 
@@ -93,7 +85,6 @@ GET sample-index1/_mget
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 ```json

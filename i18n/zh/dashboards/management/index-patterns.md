@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 索引模式
-parent: Dashboards 管理
-nav_order: 10
 ---
 
 # 索引模式
@@ -15,13 +12,14 @@ nav_order: 10
 
 在本教程中，你将学习创建索引模式。
 
-{::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/alert-icon.png" class="inline-icon" alt="警告图标" size="m"/>{:/}**注意**<br>
-要创建或修改索引模式，你必须拥有创建、管理和删除权限。请联系你的管理员获取支持。有关更多信息，请参阅[多租户配置]({{site.url}}{{site.baseurl}}/security/multi-tenancy/multi-tenancy-config/#give-roles-access-to-tenants)。
-{: .note}
+::: info NOTE
+<img src="/images/icons/alert-icon.png" class="inline-icon" alt="警告图标" size="m"/>**注意**<br>
+要创建或修改索引模式，你必须拥有创建、管理和删除权限。请联系你的管理员获取支持。有关更多信息，请参阅[多租户配置](/security/multi-tenancy/multi-tenancy-config#give-roles-access-to-tenants)。
+:::
 
 ## 前提条件
 
-在创建索引模式之前，你的数据必须已被索引。要了解如何在 OpenSearch 中索引数据，请参阅[管理索引]({{site.url}}{{site.baseurl}}/im-plugin/index/)。
+在创建索引模式之前，你的数据必须已被索引。要了解如何在 OpenSearch 中索引数据，请参阅[管理索引](/im-plugin/)。
 
 ## 最佳实践
 
@@ -44,7 +42,7 @@ nav_order: 10
 
 以下图像显示了步骤 1 的示例。请注意，索引模式 `security*` 匹配三个索引。通过使用通配符 `*` 定义模式，你可以查询和可视化索引中的所有数据。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/index-patterns-step1.png" alt="索引模式步骤 1 UI" width="700"/>
+<img src="/images/dashboards/index-patterns-step1.png" alt="索引模式步骤 1 UI" width="700"/>
 
 ### 步骤 2：配置设置
 
@@ -52,13 +50,13 @@ nav_order: 10
 
 2. 选择 **创建索引模式**。示例如下图所示。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/dashboards/index-pattern-step2.png" alt="索引模式步骤 2 UI" width="700"/>
+    <img src="/images/dashboards/index-pattern-step2.png" alt="索引模式步骤 2 UI" width="700"/>
 
 创建索引模式后，你可以查看匹配索引的映射。在表中，你可以看到字段列表及其数据类型和属性。示例如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}//images/dashboards/index-pattern-table.png" alt="索引模式表 UI" width="700"/>
+<img src="//images/dashboards/index-pattern-table.png" alt="索引模式表 UI" width="700"/>
 
 ## 后续步骤
 
-- [通过可视化了解你的数据]({{site.url}}{{site.baseurl}}/dashboards/visualize/viz-index/)。
-- [深入挖掘你的数据]({{site.url}}{{site.baseurl}}/dashboards/discover/index-discover/)。
+- [通过可视化了解你的数据](/dashboards/visualize/viz-index)。
+- [深入挖掘你的数据](/dashboards/discover/index-discover)。

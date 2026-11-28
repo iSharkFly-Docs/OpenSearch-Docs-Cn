@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 获取任务
-parent: 任务 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 获取任务
@@ -21,7 +17,6 @@ GET /_plugins/_ml/tasks/<task_id>
 ```json
 GET /_plugins/_ml/tasks/MsBi1YsB0jLkkocYjD5f
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 节点信息
-parent: 节点 API
-nav_order: 10
 ---
 
 # 节点信息
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 节点信息 API 表示有关集群节点的大部分静态信息，包括但不限于：
 
@@ -25,14 +21,12 @@ nav_order: 10
 ```json
 GET /_nodes
 ```
-{% include copy-curl.html %}
 
 要仅获取集群管理器节点的线程池信息，请使用以下查询：
 
 ```json
 GET /_nodes/master:true/thread_pool
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -51,14 +45,14 @@ GET /_nodes/<nodeId>/info/<metrics>
 
 参数 | 类型 | 描述
 :--- |:-------| :---
-nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#节点过滤器)。默认为 `_all`。
+nodeId | 字符串 | 用于过滤结果的 nodeId 的逗号分隔列表。支持[节点过滤器](/api-reference/nodes-apis/#节点过滤器)。默认为 `_all`。
 metrics | 字符串 | 将包含在响应中的指标组的逗号分隔列表。例如，`jvm,thread_pool`。默认为所有指标。
 
 下表列出了所有可用的指标组。
 
 指标 | 描述
 :--- |:----
-settings | 节点的设置。这是默认设置、来自[配置文件]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/#configuration-file)的自定义设置以及动态[更新设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/#updating-cluster-settings-using-the-api)的组合。
+settings | 节点的设置。这是默认设置、来自[配置文件](/install-and-configure/configuring-opensearch/#configuration-file)的自定义设置以及动态[更新设置](/install-and-configure/configuring-opensearch/#updating-cluster-settings-using-the-api)的组合。
 os | 有关主机操作系统的静态信息，包括版本、处理器架构以及可用/分配的处理器。
 process | 包含进程 ID。
 jvm | 有关正在运行的 JVM 的详细静态信息，包括参数。
@@ -67,7 +61,7 @@ transport | 有关传输层的大部分静态信息。
 http | 有关 HTTP 层的大部分静态信息。
 plugins | 有关已安装插件和模块的信息。
 ingest | 有关摄取管道和可用摄取处理器的信息。
-aggregations | 有关可用[聚合]({{site.url}}{{site.baseurl}}/opensearch/aggregations)的信息。
+aggregations | 有关可用[聚合](/aggregations/)的信息。
 indices | 在节点级别配置的静态索引设置。
 
 ## 查询参数
@@ -86,7 +80,6 @@ timeout | 时间 | 设置节点响应的时间限制。默认值为 `30s`。
 ```json
 GET /_nodes/cluster_manager:true/process,transport
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -162,7 +155,6 @@ plugins | 有关已安装插件的信息，包括名称、版本、OpenSearch �
 modules | 有关模块的信息，包括名称、版本、OpenSearch 版本、Java 版本、描述、类名、自定义文件夹名、扩展插件列表和 `has_native_controller`，它指定插件是否有原生控制器进程。模块与插件不同，因为模块自动加载到 OpenSearch 中，而插件必须手动安装。
 ingest | 有关摄取管道和处理器的信息。
 aggregations | 有关可用聚合类型的信息。
-
 
 ## 所需权限
 

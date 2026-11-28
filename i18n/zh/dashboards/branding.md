@@ -1,12 +1,9 @@
 ---
-layout: default
 title: 自定义品牌
-nav_order: 130
 ---
 
 # 自定义品牌
-引入于 1.2 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 1.2 版本" />
 
 默认情况下，OpenSearch Dashboards 使用 OpenSearch 徽标，但如果你想使用自定义品牌元素（如网站图标或主 Dashboards 徽标），可以通过编辑 `opensearch_dashboards.yml` 或在启动 OpenSearch 集群时包含自定义的 `opensearch_dashboards.yml` 文件来实现。
 
@@ -17,7 +14,7 @@ volumes:
   - ./opensearch_dashboards.yml:/usr/share/opensearch-dashboards/config/opensearch_dashboards.yml
 ```
 
-这样做会将 Docker 镜像的默认 `opensearch_dashboards.yml` 替换为你自定义的 `opensearch_dashboards.yml` 文件，因此请确保同时包含你所需的设置。例如，如果你想为 OpenSearch Dashboards 配置 TLS，请参阅[为 OpenSearch Dashboards 配置 TLS]({{site.url}}{{site.baseurl}}/dashboards/install/tls)。
+这样做会将 Docker 镜像的默认 `opensearch_dashboards.yml` 替换为你自定义的 `opensearch_dashboards.yml` 文件，因此请确保同时包含你所需的设置。例如，如果你想为 OpenSearch Dashboards 配置 TLS，请参阅[为 OpenSearch Dashboards 配置 TLS](/install-and-configure/install-dashboards/tls)。
 
 重新启动 OpenSearch Dashboards，OpenSearch Dashboards 现在将使用你的自定义元素。
 
@@ -25,7 +22,7 @@ volumes:
 
 OpenSearch Dashboards 中可自定义以下元素：
 
-![OpenSearch 可自定义品牌元素]({{site.url}}{{site.baseurl}}/images/dashboards-branding-labels.png)
+![OpenSearch 可自定义品牌元素](/images/dashboards-branding-labels.png)
 
 设置 | 对应的品牌元素
 :--- | :---
@@ -35,8 +32,9 @@ loadingLogo | OpenSearch Dashboards 启动时使用的加载徽标。见图中�
 faviconUrl | 网站图标。加载在应用程序标题旁边。见图中的 #4。
 applicationTitle | 应用程序标题。见图中的 #5。
 
+::: info NOTE
 要整合导航控件并减少页眉占用的页面空间，请参阅[精简页眉](#精简页眉)。
-{: .note}
+:::
 
 要开始在 OpenSearch Dashboards 中使用你自己的品牌元素，首先取消注释 `opensearch_dashboards.yml` 中的以下部分：
 
@@ -115,12 +113,13 @@ applicationTitle: "My custom application"
   useExpandedHeader: false
 ```
 
+::: info NOTE
 在未来的版本中，默认行为将变为 `useExpandedHeader: false`。如果你想在后续版本中保留默认视图，可以提前将属性明确设置为 `true`。或者，你也可以在升级时这样做。
-{: .note }
+:::
 
 精简视图页眉如下例所示。
 
-![精简页眉]({{site.url}}{{site.baseurl}}/images/DBs-Condensed.jpeg)
+![精简页眉](/images/DBs-Condensed.jpeg)
 
 页眉元素 | 描述
 :--- | :---
@@ -129,7 +128,7 @@ OpenSearch 徽标 | 见 #1。用作主页按钮。
 
 默认视图与传统视图保持接近，只有细微变化。
 
-![默认页眉]({{site.url}}{{site.baseurl}}/images/DBs-Traditional.jpeg)
+![默认页眉](/images/DBs-Traditional.jpeg)
 
 页眉元素 | 描述
 :--- | :---
@@ -143,7 +142,6 @@ OpenSearch 徽标 | 见 #1。用作主页按钮。
 1. 将属性 `coreStart.chrome.navControls.registerRight(...)` 替换为 `coreStart.chrome.navControls.registerExpandedRight(...)`，然后将属性 `coreStart.chrome.navControls.registerCenter(...)` 替换为 `coreStart.chrome.navControls.registerExpandedCenter(...)`
 
 2. 确保配置属性 `useExpandedHeader` 明确设置为 `true`。
-
 
 ## 示例配置
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 日志摄取
-nav_order: 30
-redirect_from:
-  - /observability-plugin/log-analytics/
 ---
 
 # 日志摄取
@@ -12,17 +8,17 @@ redirect_from:
 
 ## 日志摄取入门
 
-OpenSearch 日志摄取由三个组件组成——[Data Prepper]({{site.url}}{{site.baseurl}}/clients/data-prepper/index/)、[OpenSearch]({{site.url}}{{site.baseurl}}/quickstart/) 和 [OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/dashboards/index/)。Data Prepper 仓库包含多个[示例应用程序](https://github.com/opensearch-project/data-prepper/tree/main/examples)，你可以用来入门。
+OpenSearch 日志摄取由三个组件组成——[Data Prepper](/data-prepper/)、[OpenSearch](/quickstart) 和 [OpenSearch Dashboards](/dashboards/)。Data Prepper 仓库包含多个[示例应用程序](https://github.com/opensearch-project/data-prepper/tree/main/examples)，你可以用来入门。
 
 ### 数据的基本流程
 
-![从分布式应用程序到 OpenSearch 的日志数据流程图]({{site.url}}{{site.baseurl}}/images/la.png)
+![从分布式应用程序到 OpenSearch 的日志数据流程图](/images/la.png)
 
 1. 日志摄取依赖于你在应用程序环境中添加日志收集功能来收集和发送日志数据。
 
    （在下面的[示例](#示例)中，使用 [FluentBit](https://docs.fluentbit.io/manual/) 作为日志收集器，从文件收集日志数据并将日志数据发送到 Data Prepper）。
 
-2. [Data Prepper]({{site.url}}{{site.baseurl}}/clients/data-prepper/index/) 接收日志数据，将数据转换为结构化格式，并在 OpenSearch 集群上进行索引。
+2. [Data Prepper](/data-prepper/) 接收日志数据，将数据转换为结构化格式，并在 OpenSearch 集群上进行索引。
 
 3. 然后可以通过 OpenSearch 搜索查询或 OpenSearch Dashboards 中的 **Discover** 页面来探索数据。
 

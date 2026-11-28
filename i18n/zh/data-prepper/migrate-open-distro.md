@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 从 Open Distro 迁移
-nav_order: 30
 ---
 
 # 从 Open Distro 迁移
@@ -12,8 +10,9 @@ nav_order: 30
 
 `elasticsearch` sink 已更改为 `opensearch`。因此，请更改你现有的管道以使用 `opensearch` 插件而不是 `elasticsearch`。
 
+::: info NOTE
 虽然 Data Prepper 插件名为 `opensearch`，但它仍然兼容 Open Distro 和 ElasticSearch 7.x。
-{: .note}
+:::
 
 ## 更新 Docker 镜像
 
@@ -21,4 +20,4 @@ nav_order: 30
 
 ## 后续步骤
 
-有关 Data Prepper 配置的更多信息，请参阅 [Data Prepper 快速入门]({{site.url}}{{site.baseurl}}/clients/data-prepper/get-started/)。
+有关 Data Prepper 配置的更多信息，请参阅 [Data Prepper 快速入门](/data-prepper/getting-started)。

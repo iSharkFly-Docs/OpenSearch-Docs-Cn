@@ -1,10 +1,5 @@
 ---
-layout: default
 title: API
-nav_order: 50
-parent: 跨集群复制
-redirect_from:
-  - /replication-plugin/api/
 ---
 
 # 跨集群复制 API
@@ -13,14 +8,11 @@ redirect_from:
 
 #### 目录
 - TOC
-{:toc}
 
 ## 启动复制
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 启动从领导者集群到跟随者集群的索引复制。将此请求发送到跟随者集群。
-
 
 #### 请求
 
@@ -40,9 +32,9 @@ PUT /_plugins/_replication/<follower-index>/_start
 
 选项 | 描述 | 类型 | 必需
 :--- | :--- |:--- |:--- |
-`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接]({{site.url}}{{site.baseurl}}/replication-plugin/get-started/#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
+`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接](/tuning-your-cluster/replication-plugin/getting-started#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
 `leader_index` | 你想要复制的领导者集群上的索引。 | `string` | 是
-`use_roles` | 用于索引之间所有后续后端复制任务的角色。指定 `leader_cluster_role` 和 `follower_cluster_role`。请参阅[映射领导者和跟随者集群角色]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/#map-the-leader-and-follower-cluster-roles)。 | `string` | 如果启用了安全插件
+`use_roles` | 用于索引之间所有后续后端复制任务的角色。指定 `leader_cluster_role` 和 `follower_cluster_role`。请参阅[映射领导者和跟随者集群角色](/tuning-your-cluster/replication-plugin/permissions#map-the-leader-and-follower-cluster-roles)。 | `string` | 如果启用了安全插件
 
 #### 示例响应
 
@@ -53,8 +45,7 @@ PUT /_plugins/_replication/<follower-index>/_start
 ```
 
 ## 停止复制
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 终止复制并将跟随者索引转换为标准索引。将此请求发送到跟随者集群。
 
@@ -74,8 +65,7 @@ POST /_plugins/_replication/<follower-index>/_stop
 ```
 
 ## 暂停复制
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 暂停领导者索引的复制。将此请求发送到跟随者集群。
 
@@ -86,7 +76,7 @@ POST /_plugins/_replication/<follower-index>/_pause
 {}
 ```
 
-复制暂停超过 12 小时后无法恢复。你必须[停止复制]({{site.url}}{{site.baseurl}}/replication-plugin/api/#stop-replication)、删除跟随者索引并重新启动领导者的复制。
+复制暂停超过 12 小时后无法恢复。你必须[停止复制](/tuning-your-cluster/replication-plugin/api#stop-replication)、删除跟随者索引并重新启动领导者的复制。
 
 #### 示例响应
 
@@ -97,8 +87,7 @@ POST /_plugins/_replication/<follower-index>/_pause
 ```
 
 ## 恢复复制
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 恢复领导者索引的复制。将此请求发送到跟随者集群。
 
@@ -118,8 +107,7 @@ POST /_plugins/_replication/<follower-index>/_resume
 ```
 
 ## 获取复制状态
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 获取索引复制的状态。可能的状态包括 `SYNCING`、`BOOTSTRAPING`、`PAUSED` 和 `REPLICATION NOT IN PROGRESS`。使用同步详细信息来测量复制延迟。将此请求发送到跟随者集群。
 
@@ -150,8 +138,7 @@ GET /_plugins/_replication/<follower-index>/_status
 领导者和跟随者检查点值以负整数开始，反映分片数量（一个分片为 -1，五个分片为 -5，依此类推）。这些值随着每次更改而向正整数递增。例如，当你在领导者索引上进行更改时，`leader_checkpoint` 变为 `0`。`follower_checkpoint` 最初仍然是 `-1`，直到跟随者索引从领导者拉取更改，此时它递增到 `0`。如果值相同，则表示索引已完全同步。
 
 ## 获取领导者集群统计信息
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 获取有关指定集群上复制的领导者索引的信息。
 
@@ -197,8 +184,7 @@ GET /_plugins/_replication/leader_stats
 ```
 
 ## 获取跟随者集群统计信息
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 获取有关指定集群上跟随者（同步）索引的信息。
 
@@ -255,8 +241,7 @@ GET /_plugins/_replication/follower_stats
 ```
 
 ## 获取自动跟随统计信息
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 获取有关自动跟随活动以及在指定集群上配置的任何复制规则的信息。
 
@@ -292,8 +277,7 @@ GET /_plugins/_replication/autofollow_stats
 ```
 
 ## 更新设置
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 更新跟随者索引上的设置。
 
@@ -318,15 +302,15 @@ PUT /_plugins/_replication/<follower-index>/_update
 ```
 
 ## 创建复制规则
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 自动开始复制与指定模式匹配的索引。如果领导者集群上的新索引与该模式匹配，OpenSearch 会自动创建一个跟随者索引并开始复制。你也可以使用此 API 更新现有复制规则。
 
 将此请求发送到跟随者集群。
 
+::: tip TIP
 确保在创建后记录所有自动跟随模式的名称。复制插件目前不包括检索现有模式列表的 API 操作。
-{: .tip }
+:::
 
 #### 请求
 
@@ -347,10 +331,10 @@ POST /_plugins/_replication/_autofollow
 
 选项 | 描述 | 类型 | 必需
 :--- | :--- |:--- |:--- |
-`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接]({{site.url}}{{site.baseurl}}/replication-plugin/get-started/#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
+`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接](/tuning-your-cluster/replication-plugin/getting-started#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
 `name` | 自动跟随模式的名称。 | `string` | 是
 `pattern` | 用于匹配指定领导者集群中索引的索引模式数组。支持通配符字符。例如，`leader-*`。 | `string` | 是
-`use_roles` | 用于索引之间所有后续后端复制任务的角色。指定 `leader_cluster_role` 和 `follower_cluster_role`。请参阅[映射领导者和跟随者集群角色]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/#map-the-leader-and-follower-cluster-roles)。 | `string` | 如果启用了安全插件
+`use_roles` | 用于索引之间所有后续后端复制任务的角色。指定 `leader_cluster_role` 和 `follower_cluster_role`。请参阅[映射领导者和跟随者集群角色](/tuning-your-cluster/replication-plugin/permissions#map-the-leader-and-follower-cluster-roles)。 | `string` | 如果启用了安全插件
 
 #### 示例响应
 
@@ -361,8 +345,7 @@ POST /_plugins/_replication/_autofollow
 ```
 
 ## 删除复制规则
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 删除指定的复制规则。此操作会阻止任何新索引被复制，但不会停止规则已启动的现有复制。复制的索引仍然是只读的，直到你停止复制。
 
@@ -382,7 +365,7 @@ DELETE /_plugins/_replication/_autofollow
 
 选项 | 描述 | 类型 | 必需
 :--- | :--- |:--- |:--- |
-`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接]({{site.url}}{{site.baseurl}}/replication-plugin/get-started/#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
+`leader_alias` | 跨集群连接的名称。你在[设置跨集群连接](/tuning-your-cluster/replication-plugin/getting-started#set-up-a-cross-cluster-connection)时定义此别名。 | `string` | 是
 `name` | 模式的名称。 | `string` | 是
 
 #### 示例响应

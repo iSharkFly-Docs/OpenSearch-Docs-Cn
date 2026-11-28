@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 自动跟随
-nav_order: 20
-parent: 跨集群复制
-redirect_from:
-  - /replication-plugin/auto-follow/
 ---
 
 # 跨集群复制的自动跟随
@@ -15,11 +10,11 @@ redirect_from:
 
 ## 前提条件
 
-你需要在两个集群之间[设置跨集群连接]({{site.url}}{{site.baseurl}}/replication-plugin/get-started/#set-up-a-cross-cluster-connection)才能启用自动跟随。
+你需要在两个集群之间[设置跨集群连接](/tuning-your-cluster/replication-plugin/getting-started#set-up-a-cross-cluster-connection)才能启用自动跟随。
 
 ## 权限
 
-如果启用了安全插件，请确保非管理员用户映射到适当的权限，以便他们可以执行复制操作。有关索引和集群级别的权限要求，请参阅[跨集群复制权限]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/)。
+如果启用了安全插件，请确保非管理员用户映射到适当的权限，以便他们可以执行复制操作。有关索引和集群级别的权限要求，请参阅[跨集群复制权限](/tuning-your-cluster/replication-plugin/permissions)。
 
 ## 自动跟随入门
 
@@ -40,8 +35,9 @@ curl -XPOST -k -H 'Content-Type: application/json' -u 'admin:<custom-admin-passw
 }'
 ```
 
-如果禁用了安全插件，可以省略 `use_roles` 参数。但是，如果启用了安全插件，你需要指定 OpenSearch 用于验证请求的领导者和跟随者集群角色。此示例为简单起见使用 `all_access`，但我们建议在每个集群上创建复制用户并[进行相应映射]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/#map-the-leader-and-follower-cluster-roles)。
-{: .tip }
+::: tip TIP
+如果禁用了安全插件，可以省略 `use_roles` 参数。但是，如果启用了安全插件，你需要指定 OpenSearch 用于验证请求的领导者和跟随者集群角色。此示例为简单起见使用 `all_access`，但我们建议在每个集群上创建复制用户并[进行相应映射](/tuning-your-cluster/replication-plugin/permissions#map-the-leader-and-follower-cluster-roles)。
+:::
 
 要测试规则，请在领导者集群上创建一个匹配的索引：
 
@@ -103,4 +99,4 @@ curl -XDELETE -k -H 'Content-Type: application/json' -u 'admin:<custom-admin-pas
 }'
 ```
 
-删除复制规则时，OpenSearch 会停止复制与该模式匹配的*新*索引，但规则先前创建的现有索引仍然是只读的并继续复制。如果你需要停止现有的复制活动并打开索引以进行写入，请使用[停止复制 API 操作]({{site.url}}{{site.baseurl}}/replication-plugin/api/#stop-replication)。
+删除复制规则时，OpenSearch 会停止复制与该模式匹配的*新*索引，但规则先前创建的现有索引仍然是只读的并继续复制。如果你需要停止现有的复制活动并打开索引以进行写入，请使用[停止复制 API 操作](/tuning-your-cluster/replication-plugin/api#stop-replication)。

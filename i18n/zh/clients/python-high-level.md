@@ -1,11 +1,10 @@
 ---
-layout: default
 title: Python 高级客户端
-nav_order: 5
 ---
 
-OpenSearch Python 高级客户端（`opensearch-dsl-py`）将在 2.1.0 版本后弃用。我们建议切换到 [Python 客户端（`opensearch-py`）]({{site.url}}{{site.baseurl}}/clients/python-low-level/)，它现在包含了 `opensearch-dsl-py` 的功能。
-{: .warning}
+::: danger WARNING
+OpenSearch Python 高级客户端（`opensearch-dsl-py`）将在 2.1.0 版本后弃用。我们建议切换到 [Python 客户端（`opensearch-py`）](/clients/python-low-level)，它现在包含了 `opensearch-dsl-py` 的功能。
+:::
 
 # Python 高级客户端
 
@@ -20,7 +19,6 @@ OpenSearch Python 高级客户端（`opensearch-dsl-py`）为常见的 OpenSearc
 ```bash
 pip install opensearch-dsl
 ```
-{% include copy.html %}
 
 安装客户端后，你可以像导入任何其他模块一样导入它：
 
@@ -28,7 +26,6 @@ pip install opensearch-dsl
 from opensearchpy import OpenSearch
 from opensearch_dsl import Search
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -52,7 +49,6 @@ client = OpenSearch(
     ca_certs = ca_certs_path
 )
 ```
-{% include copy.html %}
 
 如果你有自己的客户端证书，请在 `client_cert_path` 和 `client_key_path` 参数中指定它们：
 
@@ -80,7 +76,6 @@ client = OpenSearch(
     ca_certs = ca_certs_path
 )
 ```
-{% include copy.html %}
 
 如果你不使用安全插件，请创建一个禁用 SSL 的客户端对象：
 
@@ -98,7 +93,6 @@ client = OpenSearch(
     ssl_show_warn = False
 )
 ```
-{% include copy.html %}
 
 ## 创建索引
 
@@ -116,7 +110,6 @@ index_body = {
 
 response = client.indices.create(index_name, body=index_body)
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -134,7 +127,6 @@ class Movie(Document):
     def save(self, ** kwargs):
         return super(Movie, self).save(** kwargs)
 ```
-{% include copy.html %}
 
 要索引文档，请创建新类的对象并调用其 `save()` 方法：
 
@@ -144,7 +136,6 @@ Movie.init(using=client)
 doc = Movie(meta={'id': 1}, title='Moneyball', director='Bennett Miller', year='2011')
 response = doc.save(using=client)
 ```
-{% include copy.html %}
 
 ## 执行批量操作
 
@@ -155,7 +146,6 @@ movies = '{ "index" : { "_index" : "my-dsl-index", "_id" : "2" } } \n { "title" 
 
 client.bulk(movies)
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -168,7 +158,6 @@ s = Search(using=client, index=index_name) \
 
 response = s.execute()
 ```
-{% include copy.html %}
 
 上述查询等同于以下 OpenSearch 领域特定语言（DSL）查询：
 
@@ -202,7 +191,6 @@ response = client.delete(
     id = '1'
 )
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -213,7 +201,6 @@ response = client.indices.delete(
     index = 'my-dsl-index'
 )
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -303,4 +290,3 @@ response = client.indices.delete(
 print('\nDeleting index:')
 print(response)
 ```
-{% include copy.html %}

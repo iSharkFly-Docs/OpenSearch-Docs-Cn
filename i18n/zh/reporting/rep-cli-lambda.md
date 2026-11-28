@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 使用 AWS Lambda 调度报告
-nav_order: 30
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-lambda/
 ---
 
 # 使用 AWS Lambda 调度报告
@@ -124,9 +118,10 @@ docker build -t opensearch-reporting-cli .
 
 1. 接下来，通过提供 JSON 格式的值或提供 AWS Lambda 环境变量来测试函数。
 
+::: info NOTE
 - 如果函数包含固定值（如电子邮件地址），则不需要 JSON 文件。你可以在 AWS Lambda 中指定环境变量。
 - 如果函数采用变量键值对，则需要在 JSON 中使用与命令选项相同的命名约定指定值，例如 `--credentials` 选项需要用户名和密码。
-{: .note }
+:::
 
  以下示例显示了为发件人和收件人电子邮件地址提供的固定值：
 

@@ -1,18 +1,12 @@
 ---
-layout: default
 title: 管道
-has_children: true
-nav_order: 10
-redirect_from:
-  - /data-prepper/pipelines/
-  - /clients/data-prepper/pipelines/
 ---
 
 # 管道
 
 以下图片说明了管道的工作原理。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper-pipeline.png" alt="Data Prepper pipeline">{: .img-fluid}
+<img src="/images/data-prepper-pipeline.png" alt="Data Prepper pipeline">
 
 要使用 Data Prepper，你需要在配置 YAML 文件中定义管道。每个管道是 source、buffer、零个或多个 processor 以及一个或多个 sink 的组合。例如：
 
@@ -45,8 +39,9 @@ simple-sample-pipeline:
 
 - Sink 定义数据的去向。在这种情况下，sink 是 stdout。
 
+::: info NOTE
 从 Data Prepper 2.0 开始，你可以在多个配置 YAML 文件中定义管道，其中每个文件包含一个或多个管道的配置。这使你可以更自由地组织和链接复杂的管道配置。要让 Data Prepper 正确加载你的管道配置，请将配置 YAML 文件放在应用程序主目录下的 `pipelines` 文件夹中（例如 `/usr/share/data-prepper`）。
-{: .note }
+:::
 
 ## 端到端确认
 
@@ -55,7 +50,6 @@ Data Prepper 通过端到端（E2E）确认来确保从 source 写入并传递�
 或者，当事件因任何原因无法传递到 sink 时，source 会发送否定确认。
 
 当管道的任何组件失败且无法发送事件时，source 不会收到确认。在失败的情况下，管道的 source 会超时。这使你能够采取任何必要的措施来解决 source 故障，包括重新运行管道或记录故障。
-
 
 ## 条件路由
 
@@ -85,22 +79,20 @@ conditional-routing-sample-pipeline:
         index: all_logs
 ```
 
-
 ## 示例
 
 本节提供一些管道示例，你可以用它们开始创建自己的管道。有关更多管道配置，请从以下每个组件的选项中选择：
 
-- [Buffers]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/buffers/)
-- [Processors]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/processors/)
-- [Sinks]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/sinks/)
-- [Sources]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/sources/)
+- [Buffers](/data-prepper/pipelines/configuration/buffers/buffers)
+- [Processors](/data-prepper/pipelines/configuration/processors/processors)
+- [Sinks](/data-prepper/pipelines/configuration/sinks/sinks)
+- [Sources](/data-prepper/pipelines/configuration/sources/sources)
 
 Data Prepper 仓库有几个[示例应用程序](https://github.com/opensearch-project/data-prepper/tree/main/examples)可以帮助你入门。
 
 ### 日志摄取管道
 
 以下示例 `pipeline.yaml` 文件为 `http-source` 启用了 SSL 和基本身份验证，演示如何使用 HTTP Source 和 Grok Prepper 插件来处理非结构化日志数据：
-
 
 ```yaml
 log-pipeline:
@@ -135,12 +127,13 @@ log-pipeline:
         index: apache_logs
 ```
 
+::: info NOTE
 此示例使用弱安全性。我们强烈建议在生产环境中保护所有打开外部端口的插件。
-{: .note}
+:::
 
 ### 链路追踪分析管道
 
-以下示例演示如何构建支持[链路追踪分析 OpenSearch Dashboards 插件]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)的管道。此管道从 OpenTelemetry Collector 获取数据，并使用另外两个管道作为 sink。这两个独立的管道为仪表板插件索引追踪和服务映射文档。
+以下示例演示如何构建支持[链路追踪分析 OpenSearch Dashboards 插件](/observing-your-data/trace/ta-dashboards)的管道。此管道从 OpenTelemetry Collector 获取数据，并使用另外两个管道作为 sink。这两个独立的管道为仪表板插件索引追踪和服务映射文档。
 
 从 Data Prepper 2.0 开始，由于 Data Prepper 内部数据模型的演变，Data Prepper 不再支持 `otel_trace_raw_prepper` processor。
 用户应该改用 `otel_trace_raw`。
@@ -197,8 +190,9 @@ service-map-pipeline:
         index_type: trace-analytics-service-map
 ```
 
+::: tip TIP
 要保持相似的摄取吞吐量和延迟，请根据客户端请求负载中估计的最大批处理大小来调整 `buffer_size` 和 `batch_size`。
-{: .tip}
+:::
 
 ### 指标管道
 
@@ -257,7 +251,6 @@ log-pipeline:
     - date:
         from_time_received: true
         destination: "@timestamp"
-
 
   sink:
     - opensearch:
@@ -324,11 +317,10 @@ peer_forwarder:
     mutual_tls:
 ```
 
-
 ## 管道配置
 
 从 Data Prepper 2.5 开始，当所有管道在单个管道配置 YAML 文件中定义时，共享管道组件可以在保留的 `pipeline_configurations` 部分下配置。
-共享管道配置可以包含[扩展插件]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#extension-plugins)中的某些组件，如以下示例所示，该示例引用 `opensearch` sink 的密钥配置：
+共享管道配置可以包含[扩展插件](/data-prepper/managing-data-prepper/configuring-data-prepper#extension-plugins)中的某些组件，如以下示例所示，该示例引用 `opensearch` sink 的密钥配置：
 
 ```json
 pipeline_configurations:
@@ -342,10 +334,10 @@ simple-sample-pipeline:
   ...
   sink:
     - opensearch:
-        hosts: [ {% raw %}"${{aws_secrets:host-secret-config}}"{% endraw %} ]
-        username: {% raw %}"${{aws_secrets:credential-secret-config:username}}"{% endraw %}
-        password: {% raw %}"${{aws_secrets:credential-secret-config:password}}"{% endraw %}
+        hosts: [ "${{aws_secrets:host-secret-config}}" ]
+        username: "${{aws_secrets:credential-secret-config:username}}"
+        password: "${{aws_secrets:credential-secret-config:password}}"
         index: "test-migration"
 ```
 
-当同一组件同时在 `pipelines.yaml` 和 `data-prepper-config.yaml` 中定义时，`pipelines.yaml` 中的定义将覆盖 `data-prepper-config.yaml` 中的对应项。有关共享管道组件的更多信息，请参阅 [AWS secrets 扩展插件]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#aws-secrets-extension-plugin)获取详细信息。
+当同一组件同时在 `pipelines.yaml` 和 `data-prepper-config.yaml` 中定义时，`pipelines.yaml` 中的定义将覆盖 `data-prepper-config.yaml` 中的对应项。有关共享管道组件的更多信息，请参阅 [AWS secrets 扩展插件](/data-prepper/managing-data-prepper/configuring-data-prepper#aws-secrets-extension-plugin)获取详细信息。

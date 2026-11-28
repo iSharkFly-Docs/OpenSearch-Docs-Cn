@@ -1,13 +1,8 @@
 ---
-layout: default
 title: split_string
-parent: 处理器
-grand_parent: 管道
-nav_order: 100
 ---
 
 # split_string
-
 
 `split_string` 处理器使用分隔符将字段拆分为数组，是一个[变更字符串](https://github.com/opensearch-project/data-prepper/tree/main/data-prepper-plugins/mutate-string-processors#mutate-string-processors)处理器。下表描述了可用于配置 `split_string` 处理器的选项。
 

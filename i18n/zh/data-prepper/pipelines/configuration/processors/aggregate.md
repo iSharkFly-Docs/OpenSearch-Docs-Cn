@@ -1,15 +1,10 @@
 ---
-layout: default
 title: aggregate
-parent: 处理器
-grand_parent: 管道
-nav_order: 41
 ---
 
 # aggregate
 
 `aggregate` 处理器根据 `identification_keys` 的值对事件进行分组。然后，处理器对每个组执行操作，帮助减少不必要的日志量并随时间创建聚合日志。你可以使用现有操作或使用 Java 代码创建自己的自定义聚合。
-
 
 ## 配置
 
@@ -53,7 +48,6 @@ group_duration | 否 | 字符串 | 组在自动结束之前应存在的时间量
 
 `count` 事件计算属于同一组的事件，并生成一个包含 `identification_keys` 值和计数（表示新事件数量）的新事件。你可以使用以下配置选项自定义处理器：
 
-
  * `count_key`：用于存储计数的键。默认名称为 `aggr._count`。
 * `start_time_key`：用于存储开始时间的键。默认名称为 `aggr._start_time`。
 * `output_format`：聚合事件的格式。
@@ -88,7 +82,6 @@ group_duration | 否 | 字符串 | 组在自动结束之前应存在的时间量
 * `output_format`：聚合事件的格式。
     * `otel_metrics`：默认输出格式。以 OTel 指标 SUM 类型输出，计数作为值。
     * `raw`：生成一个 JSON 对象，`count_key` 字段的值为计数，`start_time_key` 字段的值为聚合开始时间。
-
 
 例如，当使用 `identification_keys: ["sourceIp", "destination_ip", "request"]`、`key: latency` 和 `buckets: [0.0, 0.25, 0.5]` 时，`histogram` 操作处理以下事件：
 
@@ -161,7 +154,6 @@ group_duration | 否 | 字符串 | 组在自动结束之前应存在的时间量
 | `recordsIn` | 计数器 | 表示进入管道组件的记录的指标。 |
 | `recordsOut` | 计数器 | 表示从管道组件输出的记录的指标。 |
 | `timeElapsed` | 计时器 | 表示管道组件执行期间经过时间的指标。 |
-
 
 `aggregate` 处理器包括以下自定义指标。
 

@@ -1,12 +1,8 @@
 ---
-layout: default
 title: OpenSearch Kubernetes 操作器
-nav_order: 80
-has_children: false
 ---
 
 OpenSearch Kubernetes 操作器是一个开源 Kubernetes 操作器，可帮助在容器化环境中自动部署和配置 OpenSearch 和 OpenSearch Dashboards。该操作器可以管理多个 OpenSearch 集群，并可根据你的需求进行扩展和缩减。
-
 
 ## 安装
 
@@ -32,7 +28,6 @@ helm repo list | grep opensearch
 ```
 
 `opensearch` 和 `opensearch-operator` 仓库都会出现在仓库列表中。
-
 
 安装管理 OpenSearch Kubernetes 操作器所有操作的管理器。
 

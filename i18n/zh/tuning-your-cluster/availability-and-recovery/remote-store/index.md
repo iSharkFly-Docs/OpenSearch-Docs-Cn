@@ -1,21 +1,12 @@
 ---
-layout: default
 title: 远程支持存储
-nav_order: 40
-has_children: true
-parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/remote/
-  - /tuning-your-cluster/availability-and-recovery/remote/
 ---
 
 # 远程支持存储
 
-2.10 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.10 版本引入" />
 
-
-远程支持存储为 OpenSearch 用户提供了一种新的数据丢失保护方式，通过自动创建所有索引事务的备份并将其发送到远程存储。为了使用此功能，还必须启用段复制。有关更多信息，请参阅[段复制]({{site.url}}{{site.baseurl}}/opensearch/segment-replication/)。
+远程支持存储为 OpenSearch 用户提供了一种新的数据丢失保护方式，通过自动创建所有索引事务的备份并将其发送到远程存储。为了使用此功能，还必须启用段复制。有关更多信息，请参阅[段复制](/tuning-your-cluster/availability-and-recovery/segment-replication/)。
 
 使用远程支持存储时，当写入请求到达主分片时，请求仅在主分片上索引到 Lucene。然后相应的 translog 被上传到远程存储。OpenSearch 不会将写入请求发送到副本，而是执行主任期验证以确认请求发起分片仍然是主分片。主任期验证确保如果当前的主分片被隔离且不知道集群管理器选举了新的主分片，则该主分片会失败。
 
@@ -27,8 +18,9 @@ redirect_from:
 
 与配置的远程集群的通信在 Repository 插件接口中进行。所有现有的 Repository 插件实现，如 Azure Blob Storage、Google Cloud Storage 和 Amazon Simple Storage Service (Amazon S3)，都与远程支持存储兼容。
 
+::: info NOTE
 确保远程存储设置在集群中的所有节点上配置相同。如果不同，属性与选举的集群管理器节点不同的节点将引导失败。
-{: .note}
+:::
 
 要为给定集群启用远程支持存储，请在 `opensearch.yml` 中将远程存储仓库详细信息作为节点属性提供，如以下示例所示：
 
@@ -50,9 +42,8 @@ node.attr.remote_store.repository.my-repo-2.settings.base_path: <Bucket Base Pat
 node.attr.remote_store.repository.my-repo-2.settings.region: us-east-1
 
 ```
-{% include copy-curl.html %}
 
-有关配置远程集群状态设置的更多信息，请参阅[远程集群状态]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/remote-store/remote-cluster-state/)。这是使集群元数据持久化到远程存储所必需的。
+有关配置远程集群状态设置的更多信息，请参阅[远程集群状态](/tuning-your-cluster/availability-and-recovery/remote-store/remote-cluster-state)。这是使集群元数据持久化到远程存储所必需的。
 
 你不必为段、translog 和状态使用三个不同的远程存储仓库。这三个存储可以共享同一个仓库。
 
@@ -60,14 +51,13 @@ node.attr.remote_store.repository.my-repo-2.settings.region: us-east-1
 
 ## 相关集群设置
 
-你可以使用以下[集群设置]({{site.url}}{{site.baseurl}}//api-reference/cluster-api/cluster-settings/)来调整远程支持集群处理每个工作负载的方式。
+你可以使用以下[集群设置](//api-reference/cluster-api/cluster-settings/)来调整远程支持集群处理每个工作负载的方式。
 
 | 字段 | 数据类型 | 描述 |
 | :--- | :--- | :--- |
 | cluster.default.index.refresh_interval | 时间单位 | 当未提供 `index.refresh_interval` 设置时，设置刷新间隔。当你想在集群中的所有索引上设置默认刷新间隔并同时支持 `searchIdle` 设置时，此设置很有用。你不能将间隔设置为低于 `cluster.minimum.index.refresh_interval` 设置的值。 |
 | cluster.minimum.index.refresh_interval | 时间单位 | 设置最小刷新间隔并将其应用于集群中的所有索引。`cluster.default.index.refresh_interval` 设置应高于此设置的值。如果在创建索引时，`index.refresh_interval` 设置低于最小值，则索引创建失败。 |
 | cluster.remote_store.translog.buffer_interval | 时间单位 | 执行定期 translog 更新时使用的 translog 缓冲间隔的默认值。此设置仅在索引设置 `index.remote_store.translog.buffer_interval` 不存在时有效。 |
-
 
 ## 从备份恢复
 
@@ -93,8 +83,9 @@ curl -X POST "https://localhost:9200/_remotestore/_restore?restore_all_shards=tr
 '
 ```
 
-如果启用了安全插件，用户必须具有 `cluster:admin/remotestore/restore` 权限。有关配置用户权限的信息，请参阅[访问控制](/security-plugin/access-control/index/)。
-{: .note}
+::: info NOTE
+如果启用了安全插件，用户必须具有 `cluster:admin/remotestore/restore` 权限。有关配置用户权限的信息，请参阅[访问控制](/security/access-control/)。
+:::
 
 ## 潜在用例
 

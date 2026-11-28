@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 高级配置
-parent: Logstash
-nav_order: 230
-redirect_from:
- - /clients/logstash/advanced-config/
 ---
 
 # 高级配置
@@ -15,7 +10,6 @@ redirect_from:
 
 要访问字段，使用 `- field` 语法。
 你也可以用方括号括住字段名 `- [field]`，这样更明确地表示你正在引用一个字段。
-
 
 例如，如果你有以下事件：
 
@@ -41,7 +35,6 @@ redirect_from:
 例如，你可以使文件名动态化并包含处理事件的类型——`access` 或 `error`。`type` 选项主要用于根据处理的事件类型有条件地应用过滤器插件。
 
 让我们添加一个 `type` 选项并指定 `access` 值。
-
 
 ```yml
 input {
@@ -135,7 +128,6 @@ if [type] == "access" or [type] == "error" {
   ...
 }
 ```
-
 
 ## 格式化日期
 

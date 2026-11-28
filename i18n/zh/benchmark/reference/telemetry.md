@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 遥测设备
-nav_order: 45
-parent: OpenSearch Benchmark 参考
 ---
 
 # 遥测设备
@@ -22,7 +19,6 @@ parent: OpenSearch Benchmark 参考
 要启用 `jfr`，请使用命令 `opensearch-benchmark workload --workload=pmc --telemetry jfr` 调用 **Workload**。然后 `jfr` 将写入一个可以在 Java Mission Control 中打开的飞行记录文件。OpenSearch Benchmark 在命令行上打印飞行记录文件的位置。
 
 `jfr` 设备支持以下参数：
-
 
 - `recording-template`：自定义飞行记录模板的名称。你有责任在每台目标机器上正确安装这些记录模板。如果未指定，将使用默认的 JFR 记录模板。
 - `jfr-delay`：开始记录前等待的时间。可选。
@@ -52,7 +48,7 @@ parent: OpenSearch Benchmark 参考
 ## node-stats
 <!-- vale on -->
 
-`node-stats` 遥测设备定期调用集群 [Node Stats API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/) 并记录以下统计信息及其关联键的指标：
+`node-stats` 遥测设备定期调用集群 [Node Stats API](/api-reference/nodes-apis/nodes-stats) 并记录以下统计信息及其关联键的指标：
 
 - 索引统计：`indices`
 - 线程池统计：`thread_pool`
@@ -84,7 +80,7 @@ parent: OpenSearch Benchmark 参考
 ## recovery-stats
 <!-- vale on -->
 
-`recovery-stats` 遥测设备定期调用 [CAT Recovery API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-recovery/) 并为每个分片记录一个指标文档。
+`recovery-stats` 遥测设备定期调用 [CAT Recovery API](/api-reference/cat/cat-recovery) 并为每个分片记录一个指标文档。
 
 此遥测设备支持以下参数：
 
@@ -95,7 +91,7 @@ parent: OpenSearch Benchmark 参考
 ## shard-stats
 <!-- vale on -->
 
-`shard-stats` 遥测设备使用 `level=shard` 集群参数定期调用集群 [Node Stats API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/) 并为每个分片记录一个指标文档。
+`shard-stats` 遥测设备使用 `level=shard` 集群参数定期调用集群 [Node Stats API](/api-reference/nodes-apis/nodes-stats) 并为每个分片记录一个指标文档。
 
 此设备支持 `shard-stats-sample-interval` 参数，定义采样间隔（以秒为单位）。默认为 `60`。
 
@@ -103,7 +99,7 @@ parent: OpenSearch Benchmark 参考
 ## data-stream-stats
 <!-- vale on -->
 
-`data-stream-stats` 遥测设备定期调用 [Data Stream Stats API]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/#step-2-create-a-data-stream) 并为集群级别统计（`_all`）记录一个指标文档，为每个数据流记录一个指标文档。
+`data-stream-stats` 遥测设备定期调用 [Data Stream Stats API](/im-plugin/data-streams#step-2-create-a-data-stream) 并为集群级别统计（`_all`）记录一个指标文档，为每个数据流记录一个指标文档。
 
 以下是给定集群中两个数据流的记录文档示例：
 
@@ -155,7 +151,6 @@ parent: OpenSearch Benchmark 参考
 - 每个节点各自统计的一个指标文档：`ingest_pipeline_node_count`、`ingest_pipeline_node_time`、`ingest_pipeline_node_failed`
 - 每个管道各自统计的一个指标文档：`ingest_pipeline_pipeline_count`、`ingest_pipeline_pipeline_time`、`ingest_pipeline_pipeline_failed`
 - 每个管道处理器各自统计的一个指标文档：`ingest_pipeline_processor_count`、`ingest_pipeline_processor_time`、`ingest_pipeline_processor_failed`
-
 
 以下示例显示了给定单个集群、单个节点和单个管道的每个文档记录：
 

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Uppercase
-parent: 摄取处理器
-nav_order: 310
-redirect_from:
-   - /api-reference/ingest-apis/processors/uppercase/
 ---
 
 # Uppercase 处理器
@@ -22,7 +17,6 @@ redirect_from:
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -30,7 +24,7 @@ redirect_from:
 
 | 参数  | 必需/可选  | 描述  |
 |---|---|---|
-`field`  | 必需  | 包含要追加数据的字段名称。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。
+`field`  | 必需  | 包含要追加数据的字段名称。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)。
 `description`  | 可选  | 处理器的简要描述。
 `if` | 可选 | 运行处理器的条件。
 `ignore_failure` | 可选 | 指定处理器在遇到错误时是否继续执行。如果设置为 `true`，则忽略失败。默认为 `false`。
@@ -59,13 +53,12 @@ PUT _ingest/pipeline/uppercase
   ]
 }
 ```
-{% include copy-curl.html %}
-
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -83,7 +76,6 @@ POST _ingest/pipeline/uppercase/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **响应**
 
@@ -118,7 +110,6 @@ PUT testindex1/_doc/1?pipeline=uppercase
   "name": "John"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -127,4 +118,3 @@ PUT testindex1/_doc/1?pipeline=uppercase
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}

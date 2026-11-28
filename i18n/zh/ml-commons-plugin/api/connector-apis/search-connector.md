@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 搜索连接器
-parent: 连接器 API
-grand_parent: ML Commons API
-nav_order: 25
 ---
 
 # 搜索连接器
@@ -28,7 +24,6 @@ POST /_plugins/_ml/connectors/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -161,4 +156,3 @@ POST /_plugins/_ml/connectors/_search
   }
 }
 ```
-

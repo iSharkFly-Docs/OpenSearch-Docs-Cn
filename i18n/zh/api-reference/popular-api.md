@@ -1,24 +1,15 @@
 ---
-layout: default
 title: 常用 API
-nav_order: 96
-redirect_from:
-  - /opensearch/popular-api/
 ---
 
 # 常用 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 本页包含常用 OpenSearch 操作的示例请求。
-
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -44,7 +35,6 @@ PUT my-logs
 }
 ```
 
-
 ## 使用随机 ID 索引文档
 
 ```json
@@ -55,7 +45,6 @@ POST my-logs/_doc
 }
 ```
 
-
 ## 使用特定 ID 索引文档
 
 ```json
@@ -65,7 +54,6 @@ PUT my-logs/_doc/1
   "year": "2019"
 }
 ```
-
 
 ## 一次索引多个文档
 
@@ -80,13 +68,11 @@ POST _bulk
 
 ```
 
-
 ## 列出所有索引
 
 ```
 GET _cat/indices?v&expand_wildcards=all
 ```
-
 
 ## 打开或关闭与模式匹配的所有索引
 
@@ -95,13 +81,11 @@ POST my-logs*/_open
 POST my-logs*/_close
 ```
 
-
 ## 删除与模式匹配的所有索引
 
 ```
 DELETE my-logs*
 ```
-
 
 ## 创建索引别名
 
@@ -111,13 +95,11 @@ DELETE my-logs*
 PUT my-logs-2019-11-13/_alias/my-logs-today
 ```
 
-
 ## 列出所有别名
 
 ```
 GET _cat/aliases?v
 ```
-
 
 ## 搜索索引或与模式匹配的所有索引
 
@@ -126,13 +108,11 @@ GET my-logs/_search?q=test
 GET my-logs*/_search?q=test
 ```
 
-
 ## 获取集群设置，包括默认值
 
 ```
 GET _cluster/settings?include_defaults=true
 ```
-
 
 ## 更改磁盘水位线（或其他集群设置）
 
@@ -146,13 +126,11 @@ PUT _cluster/settings
 }
 ```
 
-
 ## 获取集群健康状况
 
 ```
 GET _cluster/health
 ```
-
 
 ## 列出集群中的节点
 
@@ -160,13 +138,11 @@ GET _cluster/health
 GET _cat/nodes?v
 ```
 
-
 ## 获取节点统计信息
 
 ```
 GET _nodes/stats
 ```
-
 
 ## 获取仓库中的快照
 
@@ -174,13 +150,11 @@ GET _nodes/stats
 GET _snapshot/my-repository/_all
 ```
 
-
 ## 创建快照
 
 ```
 PUT _snapshot/my-repository/my-snapshot
 ```
-
 
 ## 恢复快照
 

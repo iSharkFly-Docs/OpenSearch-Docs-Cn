@@ -1,26 +1,19 @@
 ---
-layout: default
 title: 数据流
-parent: 索引管理
-nav_order: 20
-redirect_from:
-  - /dashboards/admin-ui-index/datastream/
-  - /opensearch/data-streams/
 ---
 
 # 数据流
-引入于 2.6 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.6 版本" />
 
-在 OpenSearch Dashboards 中，**索引管理** 应用程序允许你查看和管理[数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)，如下图所示。
+在 OpenSearch Dashboards 中，**索引管理** 应用程序允许你查看和管理[数据流](/im-plugin/data-streams)，如下图所示。
 
-![数据流]({{site.url}}{{site.baseurl}}/images/admin-ui-index/datastreams1.png)
+![数据流](/images/admin-ui-index/datastreams1.png)
 
 ## 查看数据流
 
 要查看数据流及其健康状态，请在 **索引管理** 下选择 **数据流**，如下图所示。
 
-![数据流]({{site.url}}{{site.baseurl}}/images/admin-ui-index/datastreams5.png)
+![数据流](/images/admin-ui-index/datastreams5.png)
 
 以下是三种数据流健康状态：
 
@@ -40,13 +33,13 @@ redirect_from:
 
 1. 确保你有匹配的索引模板。这将填充在 **匹配的索引模板** 下，如下图所示。
 
-    ![数据流]({{site.url}}{{site.baseurl}}/images/admin-ui-index/datastreams3.png)
+    ![数据流](/images/admin-ui-index/datastreams3.png)
 
 1. **从模板继承的设置** 和 **索引别名** 部分是只读的，显示数据流中包含的后备索引。
 
 1. 主分片数量、副本数量和刷新间隔从模板继承，如下图所示。
 
-    ![数据流]({{site.url}}{{site.baseurl}}/images/admin-ui-index/datastreams4.png)
+    ![数据流](/images/admin-ui-index/datastreams4.png)
 
 1. 选择 **创建数据流**。
 
@@ -68,13 +61,13 @@ redirect_from:
 
 1. 选择 **操作**，然后选择 **滚动更新**，如下图所示。
 
-    ![滚动更新]({{site.url}}{{site.baseurl}}/images/admin-ui-index/rollover1.png)
+    ![滚动更新](/images/admin-ui-index/rollover1.png)
 
 1. 在 **配置源** 下，选择要执行滚动更新操作的源数据流。
 
 1. 选择 **滚动更新**，如下图所示。
 
-    ![滚动更新]({{site.url}}{{site.baseurl}}/images/admin-ui-index/rollover3.png)
+    ![滚动更新](/images/admin-ui-index/rollover3.png)
 
 ## 强制合并数据流
 
@@ -90,7 +83,7 @@ redirect_from:
 
 1. 可选地，在 **高级设置** 下，你可以选择 **冲刷索引** 或 **仅清除删除**，然后指定要合并到的 **最大段数**，如下图所示。
 
-    ![强制合并]({{site.url}}{{site.baseurl}}/images/admin-ui-index/forcemerge2.png)
+    ![强制合并](/images/admin-ui-index/forcemerge2.png)
 
 ## 刷新数据流
 
@@ -110,6 +103,6 @@ redirect_from:
 
 ## 清除数据流缓存
 
-[清除缓存操作]({{site.url}}{{site.baseurl}}/api-reference/index-apis/clear-index-cache/)只能应用于与指定数据流关联的打开索引。
+[清除缓存操作](/api-reference/index-apis/clear-index-cache)只能应用于与指定数据流关联的打开索引。
 
 要清除数据流缓存，请从 **索引管理** 下的 **索引** 列表中选择该索引。然后从 **操作** 下拉列表中选择 **清除缓存**。

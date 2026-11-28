@@ -1,19 +1,15 @@
 ---
-layout: default
 title: CAT 段复制
-parent: CAT API
-nav_order: 53
-has_children: false
 ---
 
 # CAT 段复制
-**2.7 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.7 版本引入" />
 
-CAT 段复制操作返回有关每个副本分片上活动和上次完成的[段复制]({{site.url}}{{site.baseurl}}/opensearch/segment-replication/index)事件的信息，包括相关的分片级别指标。这些指标提供有关副本落后主分片多远的信息。
+CAT 段复制操作返回有关每个副本分片上活动和上次完成的[段复制](/tuning-your-cluster/availability-and-recovery/segment-replication/)事件的信息，包括相关的分片级别指标。这些指标提供有关副本落后主分片多远的信息。
 
+::: info NOTE
 仅对启用了段复制的索引调用 CAT 段复制 API。
-{: .note}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -39,11 +35,11 @@ CAT 段复制 API 操作支持以下可选查询参数。
 `active_only` | 布尔值 | 如果为 `true`，响应仅包含活动的段复制。默认为 `false`。
 [`detailed`](#其他详细响应指标) | 字符串 | 如果为 `true`，响应包含段复制事件每个阶段的其他指标。默认为 `false`。
 `shards` | 字符串 | 要显示的分片的逗号分隔列表。
-`bytes` | 字节单位 | 用于显示字节大小值的[单位]({{site.url}}{{site.baseurl}}/opensearch/units/)。
+`bytes` | 字节单位 | 用于显示字节大小值的[单位](/api-reference/units)。
 `format` | 字符串 | HTTP accept 标头的简短版本。有效值包括 `JSON` 和 `YAML`。
 `h` | 字符串 | 要显示的列名的逗号分隔列表。
 `help` | 布尔值 | 如果为 `true`，响应包含帮助信息。默认为 `false`。
-`time` | 时间单位 | 用于显示时间值的[单位]({{site.url}}{{site.baseurl}}/opensearch/units/)。
+`time` | 时间单位 | 用于显示时间值的[单位](/api-reference/units)。
 `v` | 布尔值 | 如果为 `true`，响应包含列标题。默认为 `false`。
 `s` | 字符串 | 指定对结果进行排序。例如，`s=shardId:desc` 按 shardId 降序排序。
 
@@ -58,7 +54,6 @@ CAT 段复制 API 操作支持以下可选查询参数。
 ```json
 GET /_cat/segment_replication?v=true
 ```
-{% include copy-curl.html %}
 
 响应包含上述请求的指标：
 
@@ -74,7 +69,6 @@ shardId target_node target_host checkpoints_behind bytes_behind current_lag last
 ```json
 GET /_cat/segment_replication/index1,index2?v=true&shards=0
 ```
-{% include copy-curl.html %}
 
 响应包含上述请求的指标。列标题对应于指标名称：
 
@@ -91,7 +85,6 @@ shardId target_node target_host checkpoints_behind bytes_behind current_lag last
 ```json
 GET /_cat/segment_replication?v=true&detailed=true
 ```
-{% include copy-curl.html %}
 
 响应包含有关段复制事件的文件和阶段的其他指标：
 
@@ -108,7 +101,6 @@ shardId target_node target_host checkpoints_behind bytes_behind current_lag last
 ```json
 GET /_cat/segment_replication?v&s=shardId:desc
 ```
-{% include copy-curl.html %}
 
 响应包含排序后的结果：
 
@@ -125,7 +117,6 @@ shardId    target_node  target_host checkpoints_behind bytes_behind current_lag 
 ```json
 GET /_cat/segment_replication?v&s=s:desc
 ```
-{% include copy-curl.html %}
 
 ## 响应指标
 

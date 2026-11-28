@@ -1,9 +1,5 @@
 ---
-layout: default
 title: .NET 客户端注意事项
-nav_order: 20
-has_children: false
-parent: .NET 客户端
 ---
 
 # .NET 客户端注意事项和最佳实践
@@ -30,13 +26,13 @@ parent: .NET 客户端
 var uri = new Uri("http://example.org/opensearch");
 var node = new Node(uri);
 ```
-{% include copy.html %}
 
 首次创建时，节点符合主节点资格，其 `HoldsData` 属性设置为 true。
 上面创建的节点的 `AbsolutePath` 属性是 `"/opensearch/"`：附加了尾部斜杠以便路径可以轻松组合。如果未指定，默认 `Port` 为 80。
 
+::: info NOTE
 如果节点具有相同的端点，则被视为相等。检查节点是否相等时不考虑元数据。
-{: .note}
+:::
 
 ## 连接池
 
@@ -77,7 +73,6 @@ var node = new Node(uri);
 ```cs
 var settings = new ConnectionSettings(connectionPool).MaximumRetries(5);
 ```
-{% include copy.html %}
 
 你还可以设置 `RequestTimeout` 来指定单个请求的超时时间，以及 `MaxRetryTimeout` 来指定所有重试尝试的时间限制。在下面的示例中，`RequestTimeout` 设置为 4 秒，`MaxRetryTimeout` 设置为 12 秒，因此查询的最大尝试次数为 3。
 
@@ -86,7 +81,6 @@ var settings = new ConnectionSettings(connectionPool)
             .RequestTimeout(TimeSpan.FromSeconds(4))
             .MaxRetryTimeout(TimeSpan.FromSeconds(12));
 ```
-{% include copy.html %}
 
 ## 故障转移
 

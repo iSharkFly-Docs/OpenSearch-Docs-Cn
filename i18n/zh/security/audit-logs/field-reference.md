@@ -1,17 +1,10 @@
 ---
-layout: default
 title: 审计日志字段参考
-parent: 审计日志
-nav_order: 130
-redirect_from:
-  - /security/audit-logs/field-reference/
-  - /security-plugin/audit-logs/field-reference/
 ---
 
 # 审计日志字段参考
 
 本页包含所有审计日志字段的描述。
-
 
 ## 通用属性
 
@@ -29,7 +22,6 @@ redirect_from:
 `audit_request_origin` | 事件来源的层，TRANSPORT 或 REST。
 `audit_request_effective_user_is_admin` | 如果请求是使用 TLS 管理员证书发出的，则为 True，否则为 false。
 
-
 ## REST FAILED_LOGIN 属性
 
 名称 | 描述
@@ -40,7 +32,6 @@ redirect_from:
 `audit_rest_request_headers` | HTTP 头（如果有）。
 `audit_request_initiating_user` | 发起请求的用户。仅当与有效用户不同时才记录。
 `audit_request_body` | HTTP 请求体（如果有，且启用了请求体记录）。
-
 
 ## REST AUTHENTICATED 属性
 
@@ -53,13 +44,11 @@ redirect_from:
 `audit_rest_request_headers` | HTTP 头（如果有）。
 `audit_request_body` | HTTP 请求体（如果有，且启用了请求体记录）。
 
-
 ## REST SSL_EXCEPTION 属性
 
 名称 | 描述
 :--- | :---
 `audit_request_exception_stacktrace` | SSL 异常的堆栈跟踪。
-
 
 ## REST BAD_HEADERS 属性
 
@@ -69,7 +58,6 @@ redirect_from:
 `audit_rest_request_params` | HTTP 请求参数（如果有）。
 `audit_rest_request_headers` | HTTP 头（如果有）。
 `audit_request_body` | HTTP 请求体（如果有，且启用了请求体记录）。
-
 
 ## Transport FAILED_LOGIN 属性
 
@@ -85,7 +73,6 @@ redirect_from:
 `audit_trace_resolved_indices` | 受请求影响的解析后的索引名称。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_doc_types` | 受请求影响的文档类型。仅当 `resolve_indices` 为 true 时记录。
 
-
 ## Transport AUTHENTICATED 属性
 
 名称 | 描述
@@ -99,7 +86,6 @@ redirect_from:
 `audit_trace_indices` | 请求中包含的索引名称。可以包含通配符、日期模式和别名。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_resolved_indices` | 受请求影响的解析后的索引名称。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_doc_types` | 受请求影响的文档类型。仅当 `resolve_indices` 为 true 时记录。
-
 
 ## Transport MISSING_PRIVILEGES 属性
 
@@ -117,7 +103,6 @@ redirect_from:
 `audit_trace_resolved_indices` | 受请求影响的解析后的索引名称。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_doc_types` | 受请求影响的文档类型。仅当 `resolve_indices` 为 true 时记录。
 
-
 ## Transport GRANTED_PRIVILEGES 属性
 
 名称 | 描述
@@ -134,13 +119,11 @@ redirect_from:
 `audit_trace_resolved_indices` | 受请求影响的解析后的索引名称。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_doc_types` | 受请求影响的文档类型。仅当 `resolve_indices` 为 true 时记录。
 
-
 ## Transport SSL_EXCEPTION 属性
 
 名称 | 描述
 :--- | :---
 `audit_request_exception_stacktrace` | SSL 异常的堆栈跟踪。
-
 
 ## Transport BAD_HEADERS 属性
 
@@ -156,7 +139,6 @@ redirect_from:
 `audit_trace_indices` | 请求中包含的索引名称。可以包含通配符、日期模式和别名。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_resolved_indices` | 受请求影响的解析后的索引名称。仅当 `resolve_indices` 为 true 时记录。
 `audit_trace_doc_types` | 受请求影响的文档类型。仅当 `resolve_indices` 为 true 时记录。
-
 
 ## Transport opensearch_SECURITY_INDEX_ATTEMPT 属性
 

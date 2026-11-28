@@ -1,17 +1,9 @@
 ---
-layout: default
 title: CAT 插件
-parent: CAT API
-
-nav_order: 50
-has_children: false
-redirect_from:
-- /opensearch/rest-api/cat/cat-plugins/
 ---
 
 # CAT 插件
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 CAT 插件操作列出已安装插件的名称、组件和版本。
 
@@ -20,7 +12,6 @@ CAT 插件操作列出已安装插件的名称、组件和版本。
 ```
 GET _cat/plugins?v
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -32,7 +23,7 @@ GET _cat/plugins
 
 所有 CAT 插件 URL 参数都是可选的。
 
-除了[通用 URL 参数]({{site.url}}{{site.baseurl}}/api-reference/cat/index)外，你还可以指定以下参数：
+除了[通用 URL 参数](/api-reference/cat/)外，你还可以指定以下参数：
 
 参数 | 类型 | 描述
 :--- | :--- | :---

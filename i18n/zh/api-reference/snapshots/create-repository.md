@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 注册快照存储库
-parent: 快照 API
-nav_order: 1
 ---
 
 # 注册或更新快照存储库
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 你可以使用快照 API 注册新的存储库来存储快照或更新现有存储库的信息。
 
 有两种类型的快照存储库：
 
-* 文件系统（`fs`）：有关创建 `fs` 存储库的说明，请参阅[注册存储库共享文件系统]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#shared-file-system)。
+* 文件系统（`fs`）：有关创建 `fs` 存储库的说明，请参阅[注册存储库共享文件系统](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#shared-file-system)。
 
-* Amazon Simple Storage Service（Amazon S3）存储桶（`s3`）：有关创建 `s3` 存储库的说明，请参阅[注册存储库 Amazon S3]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3)。
+* Amazon Simple Storage Service（Amazon S3）存储桶（`s3`）：有关创建 `s3` 存储库的说明，请参阅[注册存储库 Amazon S3](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#amazon-s3)。
 
-有关创建存储库的说明，请参阅[注册存储库]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore#register-repository)。
+有关创建存储库的说明，请参阅[注册存储库](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#register-repository)。
 
 ## 路径和 HTTP 方法
 
@@ -61,7 +57,6 @@ PUT /_snapshot/my-fs-repository
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### s3 存储库
 
@@ -82,8 +77,9 @@ PUT /_snapshot/my-fs-repository
 `server_side_encryption` | 是否加密 S3 存储桶中的快照文件。此设置使用带有 S3 管理密钥的 AES-256。请参阅[使用服务器端加密保护数据](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)。默认为 false。可选。
 `storage_class` | 指定快照文件的 [S3 存储类](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html)。默认为 `standard`。不要使用 `glacier` 和 `deep_archive` 存储类。可选。
 
+::: info NOTE
 对于 `base_path` 参数，输入 S3 存储桶详细信息时不要输入 `s3://` 前缀。只需要存储桶名称。
-{: .note}
+:::
 
 #### 示例请求
 
@@ -99,7 +95,6 @@ PUT /_snapshot/my-opensearch-repo
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -111,5 +106,6 @@ PUT /_snapshot/my-opensearch-repo
 }
 ```
 
-要验证存储库已注册，请使用[获取快照存储库]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot-repository) API，将存储库名称作为 `repository` 路径参数传递。
-{: .note}
+::: info NOTE
+要验证存储库已注册，请使用[获取快照存储库](/api-reference/snapshots/get-snapshot-repository) API，将存储库名称作为 `repository` 路径参数传递。
+:::

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: otel_metrics_source
-parent: Sources
-grand_parent: 管道
-nav_order: 10
 ---
 
 # otel_metrics_source

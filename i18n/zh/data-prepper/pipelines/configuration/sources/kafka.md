@@ -1,9 +1,5 @@
 ---
-layout: default
 title: kafka
-parent: Sources
-grand_parent: 管道
-nav_order: 6
 ---
 
 # kafka
@@ -39,7 +35,7 @@ kafka-pipeline:
 `authentication` | 否 | JSON 对象 | 设置管道和 Kafka 的身份验证选项。有关更多信息，请参阅[身份验证](#身份验证)。
 `encryption` | 否 | JSON 对象 | 加密配置。有关更多信息，请参阅[加密](#加密)。
 `aws` | 否 | JSON 对象 | AWS 配置。有关更多信息，请参阅 [aws](#aws)。
-`acknowledgments` | 否 | 布尔值 | 如果为 `true`，则启用 `kafka` source 在 OpenSearch sink 接收事件时接收[端到端确认]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines/#end-to-end-acknowledgments)。默认为 `false`。
+`acknowledgments` | 否 | 布尔值 | 如果为 `true`，则启用 `kafka` source 在 OpenSearch sink 接收事件时接收[端到端确认](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments)。默认为 `false`。
 `client_dns_lookup` | 是，当使用 DNS 别名时。 | 字符串 | 设置 Kafka 的 `client.dns.lookup` 选项。默认为 `default`。
 
 ### 主题
@@ -96,13 +92,10 @@ kafka-pipeline:
 
 配置 SASL 身份验证时使用以下选项之一。
 
-
 选项 | 类型 | 描述
 :--- | :--- | :---
 `plaintext` | JSON 对象 | [PLAINTEXT](#sasl-plaintext) 身份验证配置。
 `aws_msk_iam` | 字符串 | Amazon MSK AWS Identity and Access Management (IAM) 配置。如果设置为 `role`，则使用 `aws` 配置中设置的 `sts_role_arm`。默认为 `default`。
-
-
 
 #### SASL PLAINTEXT
 
@@ -121,7 +114,6 @@ kafka-pipeline:
 :--- | :--- | :--- | :---
 `type` | 否 | 字符串 | 加密类型。使用 `none` 禁用加密。默认为 `ssl`。
 `Insecure` | 否 | 布尔值 | 用于关闭 SSL 证书验证的布尔标志。如果设置为 `true`，则关闭证书颁发机构 (CA) 证书验证并发送不安全的 HTTP 请求。默认为 `false`。
-
 
 #### AWS
 

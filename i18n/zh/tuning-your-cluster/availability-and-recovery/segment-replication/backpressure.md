@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 段复制背压
-nav_order: 75
-parent: 段复制
-has_children: false
-grand_parent: 可用性和恢复
 ---
 
 # 段复制背压
@@ -15,7 +10,7 @@ grand_parent: 可用性和恢复
 
 ## 请求字段
 
-段复制背压默认禁用。要启用它，请将 `segrep.pressure.enabled` 设置为 `true`。你可以使用[集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/) API 端点更新以下动态集群设置。
+段复制背压默认禁用。要启用它，请将 `segrep.pressure.enabled` 设置为 `true`。你可以使用[集群设置](/api-reference/cluster-api/cluster-settings) API 端点更新以下动态集群设置。
 
 字段 | 数据类型 | 描述
 :--- | :--- | :---
@@ -31,7 +26,6 @@ grand_parent: 可用性和恢复
 ```bash
 GET _cat/segment_replication
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
