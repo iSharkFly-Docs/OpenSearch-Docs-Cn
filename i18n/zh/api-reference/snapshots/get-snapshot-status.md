@@ -1,20 +1,17 @@
 ---
-layout: default
 title: 获取快照状态
-parent: 快照 API
-nav_order: 8
 ---
 
 # 获取快照状态
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回快照创建期间和之后快照状态的详细信息。
 
-要了解快照创建，请参阅[创建快照]({{site.url}}{{site.baseurl}}/api-reference/snapshots/create-snapshot)。
+要了解快照创建，请参阅[创建快照](/api-reference/snapshots/create-snapshot)。
 
+::: info NOTE
 如果你使用安全插件，则必须拥有 `monitor_snapshot`、`create_snapshot` 或 `manage cluster` 权限。
-{: .note}
+:::
 
 ## 路径参数
 
@@ -33,8 +30,9 @@ nav_order: 8
 
 * `GET _snapshot/<repository>/<snapshot>/_status` 返回指定存储库中所有快照的状态，无论它们是否正在运行。
 
+::: danger WARNING
 使用 API 返回非当前运行快照的状态可能非常昂贵：(1) 对机器资源而言，(2) 如果在云中运行则对处理时间而言。对于每个快照，每个请求都会导致从快照的所有分片读取文件。
-{: .warning}
+:::
 
 ## 请求字段
 
@@ -52,7 +50,6 @@ GET _snapshot/my-opensearch-repo/my-first-snapshot/_status
    "ignore_unavailable": true 
 }
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -388,7 +385,7 @@ GET _snapshot/my-opensearch-repo/my-first-snapshot/_status
 :--- | :--- |
 | FAILED | 快照因错误终止，未存储任何数据。 |
 | IN_PROGRESS | 快照当前正在运行。 |
-| PARTIAL | 全局集群状态已存储，但至少一个分片的数据未存储。[创建快照]({{site.url}}{{site.baseurl}}/api-reference/snapshots/create-snapshot)响应的 `failures` 属性包含附加详细信息。 |
+| PARTIAL | 全局集群状态已存储，但至少一个分片的数据未存储。[创建快照](/api-reference/snapshots/create-snapshot)响应的 `failures` 属性包含附加详细信息。 |
 | SUCCESS | 快照完成，所有分片都已成功存储。 |
 
 ##### 分片统计

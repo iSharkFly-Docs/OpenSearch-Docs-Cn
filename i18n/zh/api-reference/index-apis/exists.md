@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 索引存在
-parent: 索引 API
-nav_order: 50
-redirect_from:
-  - /opensearch/rest-api/index-apis/exists/
 ---
 
 # 索引存在
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 索引存在 API 操作返回索引是否已存在。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 HEAD /sample-index
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -38,7 +31,6 @@ flat_settings | 布尔值 | 是否以平面形式返回设置，这可以提高�
 include_defaults | 布尔值 | 是否将默认设置作为响应的一部分包含。此参数对于识别要更新的设置的名称和当前值很有用。
 ignore_unavailable | 布尔值 | 如果为 true，OpenSearch 不搜索缺失或关闭的索引。默认为 false。
 local | 布尔值 | 是否仅从本地节点而不是从集群管理器节点返回信息。默认为 false。
-
 
 ## 响应
 

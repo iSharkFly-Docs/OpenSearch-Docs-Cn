@@ -1,22 +1,17 @@
 ---
-layout: default
 title: 解释
-nav_order: 30
-redirect_from: 
- - /opensearch/rest-api/explain/
 ---
 
 # 解释
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 想知道为什么某个特定文档在查询中排名更高（或更低）？你可以使用解释 API 来获取每个结果的相关性分数（`_score`）是如何计算的说明。
 
-OpenSearch 使用名为 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 的概率排名框架来计算相关性分数。Okapi BM25 基于 Apache Lucene 使用的原始 [TF/IDF](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/package-summary.html#scoring) 框架。
+OpenSearch 使用名为 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 的概率排名框架来计算相关性分数。Okapi BM25 基于 Apache Lucene 使用的原始 [TF/IDF](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/package-summary.html#scoring) 框架。
 
+::: danger WARNING
 解释 API 在资源和时间方面都是昂贵的操作。在生产集群上，我们建议仅在故障排除时谨慎使用它。
-{: .warning }
-
+:::
 
 ## 示例
 
@@ -32,7 +27,6 @@ POST opensearch_dashboards_sample_data_ecommerce/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 更常见的情况是，你想要单个文档的输出。在这种情况下，请在 URL 中指定文档 ID：
 
@@ -46,7 +40,6 @@ POST opensearch_dashboards_sample_data_ecommerce/_explain/EVz1Q3sBgg5eWQP6RSte
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

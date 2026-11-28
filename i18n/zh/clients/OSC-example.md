@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 高级 .NET 客户端的更多高级功能
-nav_order: 12
-has_children: false
-parent: .NET 客户端
 ---
 
 # 高级 .NET 客户端的更多高级功能 (OpenSearch.Client)
 
-以下示例说明了 OpenSearch.Client 的更多高级功能。有关简单示例，请参阅[入门指南]({{site.url}}{{site.baseurl}}/clients/OSC-dot-net/)。此示例使用以下 Student 类。
+以下示例说明了 OpenSearch.Client 的更多高级功能。有关简单示例，请参阅[入门指南](/clients/OSC-dot-net)。此示例使用以下 Student 类。
 
 ```cs
 public class Student
@@ -20,7 +16,6 @@ public class Student
     public double Gpa { get; init; }
 }
 ```
-{% include copy.html %}
 
 ## 映射
 
@@ -32,7 +27,6 @@ OpenSearch 使用动态映射来推断被索引文档的字段类型。但是，
 var createResponse = await osClient.Indices.CreateAsync("students",
     c => c.Map(m => m.AutoMap<Student>()));
 ```
-{% include copy.html %}
 
 如果使用自动映射，Id 和 GradYear 被映射为整数，Gpa 被映射为双精度浮点数，FirstName 和 LastName 被映射为带有 keyword 子字段的文本。如果你想搜索 FirstName 和 LastName 并且只允许区分大小写的完全匹配，你可以通过将这些字段映射为仅 keyword 来抑制分析。在 Query DSL 中，你可以使用以下查询来完成此操作：
 
@@ -61,7 +55,6 @@ var createResponse = await osClient.Indices.CreateAsync(index,
                 .Keyword(k => k.Name(f => f.FirstName))
                 .Keyword(k => k.Name(f => f.LastName)))));
 ```
-{% include copy.html %}
 
 ## 设置
 
@@ -97,7 +90,6 @@ var createResponse = await osClient.Indices.CreateAsync(index,
                             .Keyword(k => k.Name(f => f.LastName))))
                             .Settings(s => s.NumberOfShards(1).NumberOfReplicas(2)));
 ```
-{% include copy.html %}
 
 ## 使用 Bulk API 索引多个文档
 
@@ -105,8 +97,9 @@ var createResponse = await osClient.Indices.CreateAsync(index,
 
 在以下示例中，`BulkAll` 配置了索引名称、退避重试次数和退避时间。此外，最大并行度设置控制包含数据的并行 HTTP 请求数。最后，size 参数指示在一个 HTTP 请求中发送多少文档。
 
+::: tip TIP
 我们建议在生产环境中将 size 设置为 100–1000 个文档。
-{: .tip}
+:::
 
 `BulkAll` 接受数据流并返回一个 Observable，你可以使用它来观察后台操作。
 
@@ -118,7 +111,6 @@ var bulkAll = osClient.BulkAll(ReadData(), r => r
             .MaxDegreeOfParallelism(4)
             .Size(100));
 ```
-{% include copy.html %}
 
 ## 使用布尔查询搜索
 
@@ -136,7 +128,6 @@ var gradResponse = await osClient.SearchAsync<Student>(s => s
                         .Term(t => t.Field(fld => fld.GradYear).Value(2022)))))
                         .Sort(srt => srt.Ascending(f => f.LastName)));
 ```
-{% include copy.html %}
 
 响应包含 Documents 属性，其中包含来自 OpenSearch 的匹配文档。数据以 Student 类型的反序列化 JSON 对象的形式存在，因此你可以以强类型的方式访问它们的属性。所有序列化和反序列化都由 OpenSearch.Client 处理。
 
@@ -144,8 +135,9 @@ var gradResponse = await osClient.SearchAsync<Student>(s => s
 
 OpenSearch.Client 包含完整的 OpenSearch 查询功能，包括聚合。除了将搜索结果分组到桶中（例如，按 GPA 范围分组学生）之外，你还可以计算总和或平均值等指标。以下查询计算索引中所有学生的平均 GPA。
 
+::: tip TIP
 将 Size 设置为 0 意味着 OpenSearch 只返回聚合，不返回实际文档。
-{: .tip}
+:::
 
 ```cs
 var aggResponse = await osClient.SearchAsync<Student>(s => s
@@ -155,7 +147,6 @@ var aggResponse = await osClient.SearchAsync<Student>(s => s
                                 .Average("average gpa", 
                                             avg => avg.Field(fld => fld.Gpa))));
 ```
-{% include copy.html %}
 
 ## 创建索引和索引数据的示例程序
 
@@ -222,7 +213,6 @@ internal class Program
     }
 }
 ```
-{% include copy.html %}
 
 ## 搜索的示例程序
 
@@ -288,7 +278,6 @@ internal class Program
                                 .Sort(srt => srt.Ascending(f => f.LastName))
                                 .Size(10));
 
-
         if (!gradResponse.IsValid)
         {
             throw new Exception("Grad date query response is not valid.");
@@ -325,4 +314,3 @@ internal class Program
     }
 }
 ```
-{% include copy.html %}

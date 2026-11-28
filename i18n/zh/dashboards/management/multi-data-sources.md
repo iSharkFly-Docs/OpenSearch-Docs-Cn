@@ -1,18 +1,12 @@
 ---
-layout: default
 title: 配置和使用多个数据源
-parent: 数据源
-nav_order: 10
-redirect_from: 
-  - /dashboards/discover/multi-data-sources/
 ---
 
 # 配置和使用多个数据源
 
 你可以在 OpenSearch Dashboards 中摄取、处理和分析来自多个数据源的数据。你可以在 **Dashboards 管理** > **数据源** 应用程序中配置数据源，如下图所示。
 
-
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/data-sources-management.png" alt="Dashboards 管理数据源主屏幕" width="700">
+<img src="/images/dashboards/data-sources-management.png" alt="Dashboards 管理数据源主屏幕" width="700">
 
 ## 入门
 
@@ -27,7 +21,7 @@ redirect_from:
 3. 重新启动 OpenSearch Dashboards 容器。
 4. 通过连接到 OpenSearch Dashboards 并查看 **Dashboards 管理** 导航菜单来验证配置设置是否正确配置。**数据源** 出现在侧边栏中。你将看到类似于以下图像的视图。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/dashboards/multidatasources.png" alt="Dashboards 管理中侧边栏中的数据源" width="700">
+    <img src="/images/dashboards/multidatasources.png" alt="Dashboards 管理中侧边栏中的数据源" width="700">
 
 ### 步骤 2：创建新的数据源连接
 
@@ -46,8 +40,10 @@ redirect_from:
       - **AWS SigV4**：使用 AWS Signature Version 4 身份验证请求连接到数据源。AWS Signature Version 4 需要访问密钥和秘密密钥。
             - 对于 AWS Signature Version 4 身份验证，首先指定 **区域**。接下来，在 **服务名称** 列表中选择 OpenSearch 服务。选项包括 **Amazon OpenSearch Service** 和 **Amazon OpenSearch Serverless**。最后，输入用于授权的 **访问密钥** 和 **秘密密钥**。
       
+
+      ::: info NOTE
       有关 AWS 账户可用 AWS 区域的信息，请参阅[可用区域](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions)。有关 AWS Signature Version 4 身份验证请求的更多信息，请参阅[身份验证请求 (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html)。
-      {: .note}
+      :::
 
     - 在所有必填字段中输入适当的详细信息后，**测试连接** 和 **创建数据源** 按钮将变为活动状态。你可以选择 **测试连接** 以确认连接有效。
 
@@ -63,19 +59,19 @@ redirect_from:
 
         - 当 **AWS SigV4** 是所选的身份验证方法时，你可以通过选择 **更新存储的 AWS 凭据** 来更新凭据。在弹出窗口中，在第一个字段中输入新的访问密钥，在第二个字段中输入新的秘密密钥。在弹出窗口中选择 **更新存储的 AWS 凭据**。新凭据已保存。选择屏幕右上角的 **测试连接** 以确认连接有效。
 
-5. 通过选中标题左侧的复选框然后选择 **删除 1 个连接** 来删除数据源连接。支持选择多个复选框以删除多个连接。或者，选择垃圾桶图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>{:/})。
+5. 通过选中标题左侧的复选框然后选择 **删除 1 个连接** 来删除数据源连接。支持选择多个复选框以删除多个连接。或者，选择垃圾桶图标 (<img src="/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>)。
 
 示例数据源连接屏幕如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/data-source-connection.png" alt="数据源连接屏幕" width="700">
+<img src="/images/dashboards/data-source-connection.png" alt="数据源连接屏幕" width="700">
 
 ### 通过开发工具控制台选择多个数据源
 
-或者，你可以通过[开发工具]({{site.url}}{{site.baseurl}}/dashboards/dev-tools/index-dev/)控制台选择多个数据源。此选项提供了处理更广泛数据范围并深入了解代码和应用程序的能力。
+或者，你可以通过[开发工具](/dashboards/dev-tools/index-dev)控制台选择多个数据源。此选项提供了处理更广泛数据范围并深入了解代码和应用程序的能力。
 
 观看以下 10 秒视频了解其实际操作。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/multidata-dev-tools.gif" alt="开发工具中的多个数据源演示">{: .img-fluid}
+<img src="/images/dashboards/multidata-dev-tools.gif" alt="开发工具中的多个数据源演示">
 
 要通过开发工具控制台选择数据源，请按照以下步骤操作：
 
@@ -87,7 +83,6 @@ redirect_from:
     ```json
     GET /_cat/indices
     ```
-    {% include copy-curl.html %}
 
 5. 从 **数据源** 下拉菜单中选择一个数据源，然后查询该源。
 6. 对你要选择的每个数据源重复上述步骤。
@@ -95,8 +90,7 @@ redirect_from:
 ### 从连接的数据源将保存的对象上传到仪表板
 要将保存的对象从连接的数据源上传到具有多个数据源的仪表板，请从数据源的 **保存的对象管理** 页面将它们导出为 NDJSON 文件。然后将该文件上传到仪表板的 **保存的对象管理** 页面。这种方法可以更容易地在仪表板之间传输保存的对象。以下 20 秒视频显示了此功能的实际操作。
 
-
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/import_saved_objects_with_file_upload.gif" alt="保存的对象管理中的多个数据源">{: .img-fluid}
+<img src="/images/dashboards/import_saved_objects_with_file_upload.gif" alt="保存的对象管理中的多个数据源">
 
 按照以下步骤从连接的数据源导入保存的对象：
 
@@ -110,10 +104,10 @@ redirect_from:
 
 配置好多个数据源后，你可以开始探索这些数据。请参阅以下资源了解更多信息：
 
-- 了解如何通过 OpenSearch Dashboards [管理索引模式]({{site.url}}{{site.baseurl}}/dashboards/management/index-patterns/)。
-- 了解如何通过 OpenSearch Dashboards [使用索引管理进行数据索引]({{site.url}}{{site.baseurl}}/dashboards/im-dashboards/index/)。
-- 了解如何[通过 OpenSearch Dashboards 连接 OpenSearch 和 Amazon S3]({{site.url}}{{site.baseurl}}/dashboards/management/S3-data-source/)。
-- 了解[集成工具]({{site.url}}{{site.baseurl}}/integrations/index/)，它使你能够灵活地使用各种数据摄取方法并从 Dashboards UI 连接数据。
+- 了解如何通过 OpenSearch Dashboards [管理索引模式](/dashboards/management/index-patterns)。
+- 了解如何通过 OpenSearch Dashboards [使用索引管理进行数据索引](/dashboards/im-dashboards/)。
+- 了解如何[通过 OpenSearch Dashboards 连接 OpenSearch 和 Amazon S3](/dashboards/management/S3-data-source)。
+- 了解[集成工具](/integrations/)，它使你能够灵活地使用各种数据摄取方法并从 Dashboards UI 连接数据。
 
 ## 限制
 

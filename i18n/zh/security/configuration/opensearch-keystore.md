@@ -1,8 +1,5 @@
 ---
-layout: default
 title: OpenSearch 密钥库
-parent: 配置
-nav_order: 50
 ---
 
 # OpenSearch 密钥库
@@ -18,7 +15,6 @@ nav_order: 50
 ```
 opensearch-keystore [command] [options]
 ```
-{% include copy.html %}
 
 ## 命令
 
@@ -53,7 +49,6 @@ opensearch-keystore [command] [options]
 ```bash
 ./bin/opensearch-keystore create
 ```
-{% include copy.html %}
 
 如果密钥库已存在，脚本将询问你是否要覆盖现有密钥库。
    
@@ -72,7 +67,6 @@ Created opensearch keystore in $OPENSEARCH_HOME/config/opensearch.keystore
 ```bash
 ./bin/opensearch-keystore list
 ```
-{% include copy.html %}
 
 **响应**
 
@@ -88,7 +82,6 @@ plugins.security.ssl.http.pemkey_password_secure
 ```bash
 ./bin/opensearch-keystore add plugins.security.ssl.http.pemkey_password_secure
 ```
-{% include copy.html %}
 
 **响应**
 
@@ -101,7 +94,6 @@ plugins.security.ssl.http.pemkey_password_secure
 ```bash
 ./bin/opensearch-keystore remove plugins.security.ssl.http.pemkey_password_secure
 ```
-{% include copy.html %}
 
 **响应**
 

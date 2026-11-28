@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 索引管理安全性
-nav_order: 40
-redirect_from:
-  - /im-plugin/security/
 ---
 
 # 索引管理安全性
@@ -13,9 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -110,7 +103,6 @@ PUT _plugins/_security/api/roles/ism_admin
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例创建一个具有只读 ISM 权限的角色：
 
@@ -133,7 +125,6 @@ PUT _plugins/_security/api/roles/ism_read_only
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 将角色映射到用户
 
@@ -146,6 +137,5 @@ PUT _plugins/_security/api/rolesmapping/ism_admin
   "backend_roles": ["ism_admin_group"]
 }
 ```
-{% include copy-curl.html %}
 
-有关安全设置的更多信息，请参阅[安全]({{site.url}}{{site.baseurl}}/security/index/)文档。
+有关安全设置的更多信息，请参阅[安全](/security/)文档。

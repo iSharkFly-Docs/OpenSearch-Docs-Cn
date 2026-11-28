@@ -1,10 +1,7 @@
 ---
-layout: default
 title: 监控
-parent: 管理 Data Prepper
-nav_order: 25
 ---
- 
+
 # 使用指标监控 Data Prepper
 
 你可以使用 [Micrometer](https://micrometer.io/) 通过指标监控 Data Prepper。有两种类型的指标：JVM/系统指标和插件指标。[Prometheus](https://prometheus.io/) 用作默认的指标后端。
@@ -24,7 +21,6 @@ JVM 和系统指标遵循 [Micrometer](https://micrometer.io/?/docs/concepts#_na
 ## 插件指标
 
 插件报告自己的指标。Data Prepper 使用命名约定来帮助保持指标的一致性。插件指标不使用维度。
-
 
 1. AbstractBuffer
     - Counter

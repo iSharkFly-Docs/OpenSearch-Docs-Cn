@@ -1,8 +1,5 @@
 ---
-layout: default
 title: OpenSearch Benchmark 参考
-nav_order: 25
-has_children: true
 ---
 
 # OpenSearch Benchmark 参考

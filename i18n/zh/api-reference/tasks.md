@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 任务
-nav_order: 85
-redirect_from:
- - /opensearch/rest-api/tasks/
 ---
 
 # 任务
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 任务是你在集群中运行的任何操作。例如，在你的书籍数据集中搜索标题或作者名就是一个任务。当你运行 OpenSearch 时，会自动创建一个任务来监控集群的健康状况和性能。有关集群中当前执行的所有任务的更多信息，你可以使用 `tasks` API 操作。
 
@@ -17,16 +12,14 @@ redirect_from:
 ```
 GET _tasks
 ```
-{% include copy-curl.html %}
 
 通过包含任务 ID，你可以获取特定任务的信息。请注意，任务 ID 由节点的标识字符串和任务的数字 ID 组成。例如，如果你的节点的标识字符串是 `nodestring`，任务的数字 ID 是 `1234`，那么你的任务 ID 是 `nodestring:1234`。你可以通过运行 `tasks` 操作来找到此信息：
 
 ```
 GET _tasks/<task_id>
 ```
-{% include copy-curl.html %}
 
-请注意，如果任务已完成运行，它不会作为请求的一部分返回。对于需要更长时间才能完成的任务示例，你可以在较大的文档上运行 [`_reindex`]({{site.url}}{{site.baseurl}}/opensearch/reindex-data) API 操作，然后运行 `tasks`。
+请注意，如果任务已完成运行，它不会作为请求的一部分返回。对于需要更长时间才能完成的任务示例，你可以在较大的文档上运行 [`_reindex`](/im-plugin/reindex-data) API 操作，然后运行 `tasks`。
 
 #### 示例响应
 ```json
@@ -102,7 +95,6 @@ GET _tasks/<task_id>
 ```json
 GET /_tasks?nodes=opensearch-node1
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -155,7 +147,6 @@ GET /_tasks?nodes=opensearch-node1
 ```bash
 curl -XGET "localhost:9200/_tasks?actions=*search&detailed
 ```
-{% include copy.html %}
 
 #### 示例响应
 
@@ -242,7 +233,6 @@ curl -XGET "localhost:9200/_tasks?actions=*search&detailed
 ```
 POST _tasks/_cancel
 ```
-{% include copy-curl.html %}
 
 请注意，并非所有任务都是可取消的。要查看任务是否可取消，请参阅 `tasks` API 请求响应中的 `cancellable` 字段。
 
@@ -251,14 +241,12 @@ POST _tasks/_cancel
 ```
 POST _tasks/<task_id>/_cancel
 ```
-{% include copy-curl.html %}
 
 `cancel` 操作支持与 `tasks` 操作相同的参数。以下示例显示如何取消多个节点上的所有可取消任务。
 
 ```
 POST _tasks/_cancel?nodes=opensearch-node1,opensearch-node2
 ```
-{% include copy-curl.html %}
 
 ## 将标头附加到任务
 
@@ -269,7 +257,6 @@ POST _tasks/_cancel?nodes=opensearch-node1,opensearch-node2
 ```bash
 curl -i -H "X-Opaque-Id: 111111" "https://localhost:9200/_tasks" -u 'admin:<custom-admin-password>' --insecure
 ```
-{% include copy.html %}
 
 `_tasks` 操作返回以下结果。
 
@@ -328,4 +315,3 @@ content-length: 768
 ```bash
 curl -i -H "X-Opaque-Id: 123456" "https://localhost:9200/_tasks?nodes=opensearch-node1" -u 'admin:<custom-admin-password>' --insecure
 ```
-{% include copy.html %}

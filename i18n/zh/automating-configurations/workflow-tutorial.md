@@ -1,15 +1,14 @@
 ---
-layout: default
 title: 工作流教程
-nav_order: 20
 ---
 
 # 工作流教程
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/flow-framework/issues/475)。
-{: .warning}
+:::
 
-你可以使用 Chain-of-Thought（CoT）代理自动化常见用例（如对话聊天）的设置。_代理_编排并运行 ML 模型和工具。_工具_执行一组特定任务。本页面提供了设置 CoT 代理的完整示例。有关代理和工具的更多信息，请参阅[代理和工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/)。
+你可以使用 Chain-of-Thought（CoT）代理自动化常见用例（如对话聊天）的设置。_代理_编排并运行 ML 模型和工具。_工具_执行一组特定任务。本页面提供了设置 CoT 代理的完整示例。有关代理和工具的更多信息，请参阅[代理和工具](/ml-commons-plugin/)。
 
 设置需要以下 API 请求序列，已预配的资源将用于后续请求。以下列表概述了此工作流所需的步骤。步骤名称对应于模板中的名称：
 
@@ -33,7 +32,7 @@ nav_order: 20
 
 前一部分描述的工作流被组织成一个[模板](#完整-yaml-工作流模板)。请注意，你可以按多种方式排序步骤。在示例模板中，`ml_model_tool` 步骤指定在 `root_agent` 步骤之前，但你可以在 `deploy_model_3` 步骤之后和 `root_agent` 步骤之前的任何时刻指定它。下图显示了 OpenSearch 为模板中按指定顺序排列的所有步骤创建的有向无环图（DAG）。
 
-![示例工作流步骤图]({{site.url}}{{site.baseurl}}/images/automatic-workflow-dag.png){:style="width: 100%; max-width: 600px;" class="img-centered"}
+![示例工作流步骤图](/images/automatic-workflow-dag.png)
 
 ## 1. 在集群上部署模型
 
@@ -43,7 +42,7 @@ nav_order: 20
 ### create_connector_1
 <!-- vale on -->
 
-工作流的第一步是创建到外部托管模型的连接器（在以下示例中，此步骤称为 `create_connector_1`）。`user_inputs` 字段的内容与 ML Commons [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/) 完全匹配：
+工作流的第一步是创建到外部托管模型的连接器（在以下示例中，此步骤称为 `create_connector_1`）。`user_inputs` 字段的内容与 ML Commons [Create Connector API](/ml-commons-plugin/api/connector-apis/create-connector) 完全匹配：
 
 ```yaml
 nodes:
@@ -71,7 +70,7 @@ nodes:
 ### register_model_2
 <!-- vale on -->
 
-注册模型时，`previous_node_inputs` 字段告诉 OpenSearch 从 `create_connector_1` 步骤的输出中获取所需的 `connector_id`。[Register Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/) 所需的其他输入包含在 `user_inputs` 字段中：
+注册模型时，`previous_node_inputs` 字段告诉 OpenSearch 从 `create_connector_1` 步骤的输出中获取所需的 `connector_id`。[Register Model API](/ml-commons-plugin/api/model-apis/register-model) 所需的其他输入包含在 `user_inputs` 字段中：
 
 ```yaml
 - id: register_model_2
@@ -90,7 +89,7 @@ nodes:
 ### deploy_model_3
 <!-- vale on -->
 
-[Deploy Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/deploy-model/) 需要上一步的 `model_id`，如 `previous_node_inputs` 字段中所指定：
+[Deploy Model API](/ml-commons-plugin/api/model-apis/deploy-model) 需要上一步的 `model_id`，如 `previous_node_inputs` 字段中所指定：
 
 ```yaml
 - id: deploy_model_3
@@ -114,12 +113,13 @@ edges:
   dest: deploy_model_3
 ```
 
+::: info NOTE
 如果你定义了 `previous_node_inputs`，则定义边是可选的。
-{: .note}
+:::
 
 ## 2. 使用已部署的模型进行推理
 
-CoT 代理可以在工具中使用已部署的模型。此步骤并不严格对应于 API，而是代表 [Register Agent API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/) 所需正文的一个组件。这简化了注册请求并允许在多个代理中重用相同的工具。有关代理和工具的更多信息，请参阅[代理和工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/)。
+CoT 代理可以在工具中使用已部署的模型。此步骤并不严格对应于 API，而是代表 [Register Agent API](/ml-commons-plugin/) 所需正文的一个组件。这简化了注册请求并允许在多个代理中重用相同的工具。有关代理和工具的更多信息，请参阅[代理和工具](/ml-commons-plugin/)。
 
 <!-- vale off -->
 ### cat_index_tool
@@ -276,7 +276,6 @@ OpenSearch 自动为 `previous_node_input` 源创建边：
   <summary>
     YAML 模板
   </summary>
-  {: .text-delta}
 
 ```yaml
 # 此模板演示了为 Chain-of-Thought 聊天机器人预配资源
@@ -421,7 +420,6 @@ workflows:
   <summary>
     JSON 模板
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -619,4 +617,4 @@ workflows:
 
 ## 后续步骤
 
-要了解更多关于代理和工具的信息，请参阅[代理和工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/)。
+要了解更多关于代理和工具的信息，请参阅[代理和工具](/ml-commons-plugin/)。

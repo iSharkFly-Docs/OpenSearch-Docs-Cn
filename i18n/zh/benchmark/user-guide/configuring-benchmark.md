@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 配置 OpenSearch Benchmark
-nav_order: 7
-parent: 用户指南
-redirect_from: /benchmark/configuring-benchmark/
 ---
 
 # 配置 OpenSearch Benchmark
@@ -98,8 +94,8 @@ OpenSearch Benchmark 配置数据存储在 `~/.benchmark/benchmark.ini` 中，�
 | `datastore.user` | 用户名 | 设置指标存储的用户名 |
 | `datastore.password` | 字符串 | 设置指标存储的密码。或者，可以使用 `OSB_DATASTORE_PASSWORD` 环境变量配置此密码，这样可以避免在纯文本文件中存储凭据。如果两者都定义了密码，则环境变量优先于配置文件。 |
 | `datastore.probe.cluster_version` | 字符串 | 启用指标存储版本的自动检测。默认为 `true`。 |
-| `datastore.number_of_shards` | 整数 | `opensearch-*` 索引应具有的主分片数。初始索引创建后对此设置的任何更新仅适用于新的 `opensearch-*` 索引。默认为 [OpenSearch 静态索引值]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#static-index-level-index-settings)。 |
-| `datastore.number_of_replicas` | 整数 | 数据存储中每个主分片包含的副本数。初始索引创建后对此设置的任何更新仅适用于新的 `opensearch-*` 索引。默认为 [OpenSearch 静态索引值]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#static-index-level-index-settings)。 |
+| `datastore.number_of_shards` | 整数 | `opensearch-*` 索引应具有的主分片数。初始索引创建后对此设置的任何更新仅适用于新的 `opensearch-*` 索引。默认为 [OpenSearch 静态索引值](/install-and-configure/configuring-opensearch/index-settings#static-index-level-index-settings)。 |
+| `datastore.number_of_replicas` | 整数 | 数据存储中每个主分片包含的副本数。初始索引创建后对此设置的任何更新仅适用于新的 `opensearch-*` 索引。默认为 [OpenSearch 静态索引值](/install-and-configure/configuring-opensearch/index-settings#static-index-level-index-settings)。 |
 
 ### 示例
 
@@ -164,11 +160,11 @@ OpenSearch 自动为你下载所有必要的代理数据，包括：
 - OpenSearch 源代码，当你指定 Git 修订号时，例如 `--revision=1e04b2w`。
 - 从 [OpenSearch GitHub 仓库](https://github.com/opensearch-project/OpenSearch)跟踪的任何元数据。
 
+::: danger WARNING
 从 OpenSearch Benchmark 0.5.0 开始，仅支持 `http_proxy`。
-{: .warning}
+:::
 
 你可以使用 `http_proxy` 将 OpenSearch Benchmark 连接到特定代理，并将代理连接到基准测试工作负载。要添加代理：
-
 
 1. 将你的代理 URL 添加到 shell 配置文件：
 

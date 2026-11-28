@@ -1,20 +1,17 @@
 ---
-layout: default
 title: 获取快照存储库
-parent: 快照 API
-nav_order: 2
 ---
 
 # 获取快照存储库
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索有关快照存储库的信息。
 
-要了解有关存储库的更多信息，请参阅[注册存储库]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore#register-repository)。
+要了解有关存储库的更多信息，请参阅[注册存储库](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#register-repository)。
 
-你还可以在快照创建期间和之后获取快照的详细信息。请参阅[获取快照状态]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot-status/)。
-{: .note}
+::: info NOTE
+你还可以在快照创建期间和之后获取快照的详细信息。请参阅[获取快照状态](/api-reference/snapshots/get-snapshot-status)。
+:::
 
 ## 路径参数
 
@@ -36,7 +33,6 @@ nav_order: 2
 ````json
 GET /_snapshot/my-opensearch-repo
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 

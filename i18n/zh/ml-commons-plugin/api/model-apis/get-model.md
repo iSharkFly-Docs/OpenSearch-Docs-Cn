@@ -1,16 +1,12 @@
 ---
-layout: default
 title: 获取模型
-parent: 模型 API
-grand_parent: ML Commons API
-nav_order: 30
 ---
 
 # 获取模型
 
 你可以使用 `model_id` 检索模型信息。
 
-有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项](/ml-commons-plugin/api/model-apis/#model-access-control-considerations)。
 
 ## 路径和 HTTP 方法
 
@@ -31,7 +27,6 @@ GET /_plugins/_ml/models/<model_id>
 ```json
 GET /_plugins/_ml/models/N8AE1osB0jLkkocYjz7D
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

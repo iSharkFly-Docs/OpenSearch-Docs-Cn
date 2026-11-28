@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 索引转换
-nav_order: 20
-has_children: true
-redirect_from: /im-plugin/index-transforms/
-has_toc: false
 ---
 
 # 索引转换
@@ -29,7 +24,7 @@ OpenSearch Dashboards 提供了你创建的作业及其相关信息的详细摘�
 ### 步骤 1：选择索引
 
 1. 在**作业名称和描述**部分，为你的作业指定一个名称和一个可选描述。
-2. 在**索引**部分，选择源索引和目标索引。你可以选择现有的目标索引，也可以通过输入新索引的名称来创建新索引。如果你只想转换源索引的子集，请选择**编辑数据过滤器**，并使用 OpenSearch 查询 DSL 指定源索引的子集。有关 OpenSearch 查询 DSL 的更多信息，请参阅[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/)。
+2. 在**索引**部分，选择源索引和目标索引。你可以选择现有的目标索引，也可以通过输入新索引的名称来创建新索引。如果你只想转换源索引的子集，请选择**编辑数据过滤器**，并使用 OpenSearch 查询 DSL 指定源索引的子集。有关 OpenSearch 查询 DSL 的更多信息，请参阅[查询 DSL](/query-dsl/)。
 3. 选择**下一步**。
 
 ### 步骤 2：选择要转换的字段
@@ -42,7 +37,7 @@ OpenSearch Dashboards 提供了你创建的作业及其相关信息的详细摘�
 
 1. 在数据表中，选择要转换的字段，并展开列标题内的下拉菜单以选择要使用的分组或聚合。
 
-    目前，转换作业支持 histogram、date_histogram 和 terms 分组。有关分组的更多信息，请参阅[桶聚合]({{site.url}}{{site.baseurl}}/opensearch/bucket-agg/)。在聚合方面，你可以从 `sum`、`avg`、`max`、`min`、`value_count`、`percentiles` 和 `scripted_metric` 中选择。有关聚合的更多信息，请参阅[指标聚合]({{site.url}}{{site.baseurl}}/opensearch/metric-agg/)。
+    目前，转换作业支持 histogram、date_histogram 和 terms 分组。有关分组的更多信息，请参阅[桶聚合](/aggregations/bucket/)。在聚合方面，你可以从 `sum`、`avg`、`max`、`min`、`value_count`、`percentiles` 和 `scripted_metric` 中选择。有关聚合的更多信息，请参阅[指标聚合](/aggregations/metric/)。
 
 1. 对你要转换的任何其他字段重复步骤 1。
 1. 选择要转换的字段并验证转换后，选择**下一步**。
@@ -121,4 +116,4 @@ GET finished_flight_job/_search
 
 ## 索引编解码器注意事项
 
-有关索引编解码器注意事项，请参阅[索引编解码器]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/#index-rollups-and-transforms)。
+有关索引编解码器注意事项，请参阅[索引编解码器](/im-plugin/index-codecs#index-rollups-and-transforms)。

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: list_to_map 
-parent: 处理器
-grand_parent: 管道
-nav_order: 58
 ---
 
 # list_to_map
@@ -32,7 +28,6 @@ nav_order: 58
 ```json
 {"mylist":[{"name":"a","value":"val-a"},{"name":"b","value":"val-b1"},{"name":"b",  "value":"val-b2"},{"name":"c","value":"val-c"}]}
 ```
-{% include copy.html %}
 
 接下来，创建一个 `pipeline.yaml` 文件，通过指向 `.log` 文件的正确路径，使用 `logs_json.log` 文件作为 `source`：
 
@@ -52,7 +47,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 运行管道。如果成功，处理器返回生成的映射，其中对象根据其 `value_key` 进行映射。与原始源类似（包含一行因此一个事件），处理器返回以下 JSON 作为一行。为了可读性，以下示例和所有后续 JSON 示例已调整为跨多行：
 
@@ -103,7 +97,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 生成的映射显示在目标键下：
 
@@ -154,7 +147,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 生成映射的值显示为来自 `.log` 源的原始对象，如以下示例响应所示：
 
@@ -215,7 +207,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 处理器将对象 `b` 映射到值 `val-b2`，因为 `val-b2` 是对象 `b` 中的最后一个元素，如以下输出所示：
 
@@ -245,7 +236,6 @@ pipeline:
 }
 ```
 
-
 ### 示例：`flatten` 设置为 false
 
 以下示例 `pipeline.yaml` 文件将 `flatten` 设置为 `false`，导致处理器将生成映射的值输出为列表：
@@ -267,7 +257,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 响应中的某些对象的值可能有多个元素，如以下响应所示：
 

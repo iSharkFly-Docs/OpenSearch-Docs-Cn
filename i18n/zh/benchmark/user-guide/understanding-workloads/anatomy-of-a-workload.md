@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 工作负载解析
-nav_order: 15
-grand_parent: 用户指南
-parent: 理解工作负载
 ---
 
 # 工作负载解析
@@ -84,14 +80,14 @@ parent: 理解工作负载
 
 工作负载通常包括以下元素：
 
-- [indices]({{site.url}}{{site.baseurl}}/benchmark/workloads/indices/)：定义工作负载使用的相关索引和索引模板。
-- [corpora]({{site.url}}{{site.baseurl}}/benchmark/workloads/corpora/)：定义工作负载使用的所有文档语料库。
+- [indices](/benchmark/reference/workloads/indices)：定义工作负载使用的相关索引和索引模板。
+- [corpora](/benchmark/reference/workloads/corpora)：定义工作负载使用的所有文档语料库。
 - `schedule`：定义操作及其内联运行的顺序。或者，你可以使用 `operations` 对操作进行分组，并使用 `test_procedures` 参数指定操作顺序。
 - `operations`：**可选**。描述工作负载可用的操作以及它们的参数化方式。
 
 ### Indices
 
-要创建索引，请指定其 `name`。要向索引添加定义，请使用 `body` 选项并将其指向包含索引定义的 JSON 文件。有关更多信息，请参阅 [Indices]({{site.url}}{{site.baseurl}}/benchmark/workloads/indices/)。
+要创建索引，请指定其 `name`。要向索引添加定义，请使用 `body` 选项并将其指向包含索引定义的 JSON 文件。有关更多信息，请参阅 [Indices](/benchmark/reference/workloads/indices)。
 
 ### Corpora
 
@@ -171,14 +167,14 @@ parent: 理解工作负载
 ```json
 {
   "settings": {
-    "index.number_of_shards": {% raw %}{{number_of_shards | default(1)}}{% endraw %},
-    "index.number_of_replicas": {% raw %}{{number_of_replicas | default(0)}}{% endraw %},
-    "index.queries.cache.enabled": {% raw %}{{query_cache_enabled | default(false) | tojson}}{% endraw %},
-    "index.requests.cache.enable": {% raw %}{{requests_cache_enabled | default(false) | tojson}}{% endraw %}
+    "index.number_of_shards": {{number_of_shards | default(1)}},
+    "index.number_of_replicas": {{number_of_replicas | default(0)}},
+    "index.queries.cache.enabled": {{query_cache_enabled | default(false) | tojson}},
+    "index.requests.cache.enable": {{requests_cache_enabled | default(false) | tojson}}
   },
   "mappings": {
     "_source": {
-      "enabled": {% raw %}{{ source_enabled | default(true) | tojson }}{% endraw %}
+      "enabled": {{ source_enabled | default(true) | tojson }}
     },
     "properties": {
       "surcharge": {
@@ -251,10 +247,10 @@ parent: 理解工作负载
         "scaling_factor": 100,
         "type": "scaled_float"
       },
-      "trip_distance": {% raw %}{%- if trip_distance_mapping is defined %} {{ trip_distance_mapping | tojson }} {%- else %}{% endraw %} {
+      "trip_distance": {%- if trip_distance_mapping is defined %} {{ trip_distance_mapping | tojson }} {%- else %} {
         "scaling_factor": 100,
         "type": "scaled_float"
-      }{% raw %}{%- endif %}{% endraw %},
+      }{%- endif %},
       "pickup_location": {
         "type": "geo_point"
       }
@@ -278,18 +274,18 @@ parent: 理解工作负载
     {
       "name": "index",
       "operation-type": "bulk",
-      "bulk-size": {% raw %}{{bulk_size | default(10000)}}{% endraw %},
-      "ingest-percentage": {% raw %}{{ingest_percentage | default(100)}}{% endraw %}
+      "bulk-size": {{bulk_size | default(10000)}},
+      "ingest-percentage": {{ingest_percentage | default(100)}}
     },
     {
       "name": "update",
       "operation-type": "bulk",
-      "bulk-size": {% raw %}{{bulk_size | default(10000)}},
+      "bulk-size": {{bulk_size | default(10000)}},
       "ingest-percentage": {{ingest_percentage | default(100)}},
       "conflicts": "{{conflicts | default('random')}}",
       "on-conflict": "{{on_conflict | default('update')}}",
       "conflict-probability": {{conflict_probability | default(25)}},
-      "recency": {{recency | default(0)}}{% endraw %}
+      "recency": {{recency | default(0)}}
     },
     {
       "name": "wait-until-merges-finish",
@@ -375,11 +371,11 @@ parent: 理解工作负载
         {
           "operation": {
             "operation-type": "create-index",
-            "settings": {% raw %}{%- if index_settings is defined %} {{ index_settings | tojson }} {%- else %}{
+            "settings": {%- if index_settings is defined %} {{ index_settings | tojson }} {%- else %}{
               "index.codec": "best_compression",
               "index.refresh_interval": "30s",
               "index.translog.flush_threshold_size": "4g"
-            }{%- endif %}{% endraw %}
+            }{%- endif %}
           }
         },
         ...
@@ -389,4 +385,4 @@ parent: 理解工作负载
 
 ## 后续步骤
 
-现在你已经熟悉了工作负载的结构，请参阅[选择工作负载]({{site.url}}{{site.baseurl}}/benchmark/user-guide/understanding-workloads/choosing-a-workload/)的标准。
+现在你已经熟悉了工作负载的结构，请参阅[选择工作负载](/benchmark/user-guide/understanding-workloads/choosing-a-workload)的标准。

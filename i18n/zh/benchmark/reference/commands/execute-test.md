@@ -1,17 +1,12 @@
 ---
-layout: default
 title: execute-test
-nav_order: 65
-parent: 命令参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/execute-test/
 ---
 
 <!-- vale off -->
 # execute-test
 <!-- vale on -->
 
-无论你使用的是包含的 [OpenSearch Benchmark 工作负载](https://github.com/opensearch-project/opensearch-benchmark-workloads)还是[自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)，都可以使用 `execute-test` 命令根据所选工作负载收集有关 OpenSearch 集群性能的数据。
+无论你使用的是包含的 [OpenSearch Benchmark 工作负载](https://github.com/opensearch-project/opensearch-benchmark-workloads)还是[自定义工作负载](/benchmark/user-guide/creating-osb-workloads)，都可以使用 `execute-test` 命令根据所选工作负载收集有关 OpenSearch 集群性能的数据。
 
 ## 用法
 
@@ -65,7 +60,6 @@ opensearch-benchmark execute-test --workload=geonames --test-mode
 - `--results-file`：当提供文件路径时，将比较结果写入路径中指定的文件。
 - `--show-in-results`：确定是否在结果文件中包含比较。
 
-
 ### 发行版
 
 以下选项设置基准测试使用的 OpenSearch 和 OpenSearch 插件版本：
@@ -76,7 +70,7 @@ opensearch-benchmark execute-test --workload=geonames --test-mode
    - `current`：根据你的 OpenSearch 发行版使用源代码树的当前修订版。
    - `latest`：从源代码树的主分支获取最新修订版。
    - 你也可以使用源代码树中的时间戳或提交 ID。使用时间戳时，指定 `@ts`，其中 "ts" 是有效的 ISO 8601 时间戳，例如 `@2013-07-27T10:37:00Z`。
--  `--opensearch-plugins`：定义要安装的 [OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。默认情况下，不安装任何插件。
+-  `--opensearch-plugins`：定义要安装的 [OpenSearch 插件](/install-and-configure/plugins)。默认情况下，不安装任何插件。
 - `--plugin-params:`：定义逗号分隔的 key:value 对列表，这些对会原样注入到所有插件作为变量。
 - `--runtime-jdk`：要使用的 JDK 主版本。
 - `--client-options`：定义逗号分隔的客户端列表。所有选项都传递给 OpenSearch Python 客户端。默认为 `timeout:60`。
@@ -86,7 +80,6 @@ opensearch-benchmark execute-test --workload=geonames --test-mode
 以下选项与基准测试的目标集群相关。
 
 - `--target-hosts`：如果使用 `benchmark-only` 管道，则定义逗号分隔的 host-port 对列表作为目标。默认为 `localhost:9200`。
-
 
 ### 分布式工作负载生成
 
@@ -104,7 +97,6 @@ opensearch-benchmark execute-test --workload=geonames --test-mode
 - `--provision-config-revision`：定义 OpenSearch Benchmark 应该使用的 `provision-config` 中的特定 Git 修订版。
 - `--provision-config-instance`：定义要使用的 `--provision-config-instance`。你可以使用命令 `opensearch-benchmark list provision-config-instances` 查看可能的配置实例。
 - `--provision-config-instance-params`：逗号分隔的键值对列表，原样注入为 `provision-config-instance` 的变量。
-
 
 ### 工作负载
 
@@ -129,14 +121,12 @@ opensearch-benchmark execute-test --workload=geonames --test-mode
 
 `--pipeline` 选项选择要运行的管道。你可以通过运行 `opensearch-benchmark list pipelines` 找到 OpenSearch Benchmark 支持的管道列表。
 
-
 ### 遥测
 
 以下选项在 OpenSearch Benchmark 上启用遥测设备：
 
 - `--telemetry`：当使用逗号分隔的列表提供设备时启用提供的遥测设备。你可以使用 `opensearch-benchmark list telemetry` 找到可能的遥测设备列表。
 - `--telemetry-params`：定义逗号分隔的键值对列表，原样注入到遥测设备作为参数。
-
 
 ### 错误
 

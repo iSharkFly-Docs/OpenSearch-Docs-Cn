@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 索引别名
-nav_order: 10
-has_children: false
-redirect_from:
-  - /opensearch/index-alias/
-  - /im-plugin/index-alias/
 ---
 
 # 索引别名
@@ -20,9 +14,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -38,7 +29,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 这创建了一个名为 `my-alias` 的别名，指向索引 `my-index`。
 
@@ -57,7 +47,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 查看别名
 
@@ -66,7 +55,6 @@ POST _aliases
 ```json
 GET my-index/_alias
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -85,7 +73,6 @@ GET my-index/_alias
 ```json
 GET _alias/my-alias
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -116,7 +103,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 修改别名
 
@@ -141,7 +127,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 这个请求原子地将 `my-alias` 从 `my-index` 更新到 `my-index-2`。
 
@@ -169,7 +154,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 路由
 
@@ -189,7 +173,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以使用 `search_routing` 和 `index_routing` 为搜索和索引操作指定不同的路由值：
 
@@ -208,7 +191,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 写入索引
 
@@ -234,7 +216,6 @@ POST _aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 隐藏索引
 
@@ -243,7 +224,6 @@ POST _aliases
 ```json
 GET my-alias/_search?expand_wildcards=open
 ```
-{% include copy-curl.html %}
 
 ## 别名 API 参数
 

@@ -1,12 +1,9 @@
 ---
-layout: default
 title: Profile
-nav_order: 55
 ---
 
 # Profile
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 Profile API 提供有关搜索请求各个组件执行的时间信息。使用 Profile API，你可以调试慢查询并了解如何提高其性能。Profile API 不测量以下内容：
 
@@ -15,12 +12,13 @@ Profile API 提供有关搜索请求各个组件执行的时间信息。使用 P
 - 请求在队列中花费的时间
 - 在协调节点上合并分片响应时的空闲时间
 
+::: danger WARNING
 Profile API 是一种资源消耗型操作，会给搜索操作增加开销。
-{: .warning}
+:::
 
 ## 并发段搜索
 
-从 OpenSearch 2.12 开始，[并发段搜索]({{site.url}}{{site.baseurl}}/search-plugins/concurrent-segment-search/)允许每个分片级请求在查询阶段并行搜索段。Profile API 响应包含几个关于_切片_统计信息的附加字段。
+从 OpenSearch 2.12 开始，[并发段搜索](/search-plugins/concurrent-segment-search)允许每个分片级请求在查询阶段并行搜索段。Profile API 响应包含几个关于_切片_统计信息的附加字段。
 
 切片是可由线程执行的工作单元。每个查询可以分成多个切片，每个切片包含一个或多个段。所有切片可以并行执行或按某种顺序执行，具体取决于池中的可用线程。
 
@@ -39,7 +37,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 要开启人类可读格式，请在请求中包含 `?human=true` 查询参数：
 
@@ -52,7 +49,6 @@ GET /testindex/_search?human=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含一个带有人类可读单位的附加 `time` 字段，例如：
 
@@ -67,8 +63,9 @@ GET /testindex/_search?human=true
 ]
 ```
 
+::: tip TIP
 Profile API 响应非常详细，因此如果你通过 `curl` 命令运行请求，请包含 `?pretty` 查询参数以使响应更易于理解。
-{: .tip}
+:::
 
 #### 示例响应
 
@@ -78,7 +75,6 @@ Profile API 响应非常详细，因此如果你通过 `curl` 命令运行请求
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -229,7 +225,6 @@ Profile API 响应非常详细，因此如果你通过 `curl` 命令运行请求
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -504,8 +499,9 @@ Profile API 响应非常详细，因此如果你通过 `curl` 命令运行请求
 `slice_count`	|此查询的总切片数。仅在启用并发段搜索时包含此字段。
 `reduce_time_in_nanos`	|减少所有切片收集器结果所花费的时间，以纳秒为单位。仅在启用并发段搜索时包含此字段。
 
+::: info NOTE
 收集器时间是独立计算、组合和标准化的，因此它们与查询时间无关。
-{: .note}
+:::
 
 #### 收集器原因
 
@@ -547,7 +543,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应：全局聚合
 
@@ -557,7 +552,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -819,7 +813,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应：非全局聚合
 
@@ -829,7 +822,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

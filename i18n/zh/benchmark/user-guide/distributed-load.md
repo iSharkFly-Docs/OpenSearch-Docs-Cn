@@ -1,12 +1,8 @@
 ---
-layout: default
 title: 运行分布式负载
-nav_order: 15
-parent: 用户指南
 ---
 
 # 运行分布式负载
-
 
 OpenSearch Benchmark 负载始终在启动基准测试的同一台机器上运行。但是，你可以使用多个负载驱动程序来生成额外的基准测试负载，特别是对于多台机器上的大型集群。本教程介绍如何在单个集群中跨多台机器分布基准测试负载。
 
@@ -17,7 +13,7 @@ OpenSearch Benchmark 负载始终在启动基准测试的同一台机器上运�
 - **节点 1**：节点 1 充当_协调节点_，负责在其他两个节点之间进行分发和通信。
 - **节点 2** 和 **节点 3**：集群中的其余节点用于生成基准测试的负载。
 
-必须在所有节点上安装 OpenSearch Benchmark。有关安装说明，请参阅[安装 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/user-guide/installing-benchmark/)。
+必须在所有节点上安装 OpenSearch Benchmark。有关安装说明，请参阅[安装 OpenSearch Benchmark](/benchmark/user-guide/installing-benchmark)。
 
 记录每个节点的 IP 地址。本教程使用以下 IP 地址：
 

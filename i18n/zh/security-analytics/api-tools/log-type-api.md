@@ -1,19 +1,14 @@
 ---
-layout: default
 title: 日志类型 API
-parent: API 工具
-nav_order: 56
 ---
 
 # 日志类型 API
 
 日志类型 API 允许你创建自定义日志类型、搜索自定义日志类型、更新自定义日志类型和删除自定义日志类型。
 
-
 ## 创建日志类型
 
 创建新的自定义日志类型需要输入名称和描述，并将来源指定为 `Custom`。
-
 
 ### 示例请求
 
@@ -25,8 +20,6 @@ POST /_plugins/_security_analytics/logtype
   "source": "Custom"
 }
 ```
-{% include copy-curl.html %}
-
 
 ### 示例响应
 
@@ -45,11 +38,9 @@ POST /_plugins/_security_analytics/logtype
 }
 ```
 
-
 ## 搜索自定义日志类型
 
 此 API 允许你搜索系统中的日志类型。
-
 
 ### 示例请求
 
@@ -61,8 +52,6 @@ POST /_plugins/_security_analytics/logtype/_search
     }
 }
 ```
-{% include copy-curl.html %}
-
 
 ### 示例响应
 
@@ -164,7 +153,6 @@ POST /_plugins/_security_analytics/logtype/_search
 }
 ```
 
-
 ## 更新自定义日志类型
 
 此 API 允许你更新现有的自定义日志类型。在路由中使用日志类型的 ID 来指定日志类型，如以下示例所示：
@@ -172,7 +160,6 @@ POST /_plugins/_security_analytics/logtype/_search
 ```json
 PUT /_plugins/_security_analytics/logtype/<log_type_id>
 ```
-
 
 ### 示例请求
 
@@ -184,8 +171,6 @@ PUT /_plugins/_security_analytics/logtype/m98uk4kBlb9cbROIpEj2
   "source": "Custom"
 }
 ```
-{% include copy-curl.html %}
-
 
 ### 示例响应
 
@@ -204,7 +189,6 @@ PUT /_plugins/_security_analytics/logtype/m98uk4kBlb9cbROIpEj2
 }
 ```
 
-
 ## 删除自定义日志类型
 
 此 API 用于删除自定义日志类型。在路由中指定日志类型的 ID 来运行操作：
@@ -213,14 +197,11 @@ PUT /_plugins/_security_analytics/logtype/m98uk4kBlb9cbROIpEj2
 DELETE /_plugins/_security_analytics/logtype/<log_type_id>
 ```
 
-
 ### 示例请求
 
 ```json
 DELETE /_plugins/_security_analytics/logtype/m98uk4kBlb9cbROIpEj2
 ```
-{% include copy-curl.html %}
-
 
 ### 示例响应
 
@@ -232,5 +213,6 @@ DELETE /_plugins/_security_analytics/logtype/m98uk4kBlb9cbROIpEj2
 }
 ```
 
+::: info NOTE
 只能删除自定义日志类型。尝试删除标准 OpenSearch 定义的日志类型会导致错误。
-{: .note }
+:::

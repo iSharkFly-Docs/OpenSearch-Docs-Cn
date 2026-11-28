@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 运行工作负载
-nav_order: 9
-parent: 用户指南
 ---
 
 # 运行工作负载
 
-一旦你完全理解了 OpenSearch Benchmark [工作负载]({{site.url}}{{site.baseurl}}/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload/)的各个组件，就可以运行你的第一个工作负载了。
+一旦你完全理解了 OpenSearch Benchmark [工作负载](/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload)的各个组件，就可以运行你的第一个工作负载了。
 
 ## 步骤 1：查找工作负载名称
 
@@ -16,7 +13,6 @@ parent: 用户指南
 ```
 opensearch-benchmark list workloads 
 ```
-{% include copy.html %}
 
 将显示 OpenSearch Benchmark 支持的所有工作负载列表。查看列表并选择与你的集群用例最相似的工作负载。
 
@@ -29,8 +25,6 @@ opensearch-benchmark list workloads
 ```bash
 opensearch-benchmark execute-test --pipeline=benchmark-only --workload=nyc_taxis --target-host=https://localhost:9200 --client-options=basic_auth_user:admin,basic_auth_password:admin,verify_certs:false
 ```
-{% include copy.html %}
-
 
 测试结果显示在 `execute-test` 命令中 `--output-path` 选项设置的目录中。
 
@@ -141,14 +135,10 @@ opensearch-benchmark execute-test --pipeline=benchmark-only --workload=nyc_taxis
 |                                  100th percentile service time | percolator_no_score_with_content_ignore_me |      11.316 |     ms |
 |                                                     error rate | percolator_no_score_with_content_ignore_me |           0 |      % |
 
-
-
 --------------------------------
 [INFO] SUCCESS (took 18 seconds)
 --------------------------------
 ```
-
-
 
 ## 在外部集群上运行工作负载
 
@@ -165,4 +155,3 @@ opensearch-benchmark execute-test --pipeline=benchmark-only --workload=nyc_taxis
 ```bash
 opensearch-benchmark execute-test --pipeline=benchmark-only --workload=nyc_taxis --target-host=<OpenSearch Cluster Endpoint> --client-options=basic_auth_user:admin,basic_auth_password:admin
 ```
-{% include copy.html %}

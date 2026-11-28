@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 查询洞察
-nav_order: 40
-has_children: true
-has_toc: false
 ---
 
 # 查询洞察
@@ -21,7 +17,6 @@ has_toc: false
 * _处理器_：对收集器收集的数据执行轻量级聚合和处理。
 * _导出器_：将数据导出到不同的接收器。
 
-
 ## 安装 Query Insights 插件
 
 你需要安装 `query-insights` 插件才能启用查询洞察功能。要安装插件，请运行以下命令：
@@ -29,10 +24,10 @@ has_toc: false
 ```bash
 bin/opensearch-plugin install query-insights
 ```
-有关安装插件的信息，请参阅[安装插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
+有关安装插件的信息，请参阅[安装插件](/install-and-configure/plugins)。
 
 ## 查询洞察设置
 
 查询洞察功能支持以下设置：
 
-- [Top N 查询]({{site.url}}{{site.baseurl}}/observing-your-data/query-insights/top-n-queries/)
+- [Top N 查询](/observing-your-data/query-insights/top-n-queries)

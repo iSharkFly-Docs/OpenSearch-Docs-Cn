@@ -1,9 +1,5 @@
 ---
-layout: default
 title: http_source
-parent: Sources
-grand_parent: 管道
-nav_order: 5
 ---
 
 # http_source

@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Java 客户端
-nav_order: 30
 ---
 
 # Java 客户端
@@ -27,7 +25,6 @@ OpenSearch Java 客户端允许你通过 Java 方法和数据结构与 OpenSearc
   <version>5.2.1</version>
 </dependency>
 ```
-{% include copy.html %}
 
 如果你使用 Gradle，请将以下依赖项添加到你的项目中：
 
@@ -37,7 +34,6 @@ dependencies {
   implementation 'org.apache.httpcomponents.client5:httpclient5:5.2.1'
 }
 ```
-{% include copy.html %}
 
 现在你可以启动 OpenSearch 集群了。
 
@@ -49,7 +45,7 @@ dependencies {
 <dependency>
   <groupId>org.opensearch.client</groupId>
   <artifactId>opensearch-rest-client</artifactId>
-  <version>{{site.opensearch_version}}</version>
+  <version>2.12.0</version>
 </dependency>
 
 <dependency>
@@ -58,17 +54,15 @@ dependencies {
   <version>2.6.0</version>
 </dependency>
 ```
-{% include copy.html %}
 
 如果你使用 Gradle，请将以下依赖项添加到你的项目中：
 
 ```
 dependencies {
-  implementation 'org.opensearch.client:opensearch-rest-client:{{site.opensearch_version}}'
+  implementation 'org.opensearch.client:opensearch-rest-client:2.12.0'
   implementation 'org.opensearch.client:opensearch-java:2.6.0'
 }
 ```
-{% include copy.html %}
 
 现在你可以启动 OpenSearch 集群了。
 
@@ -81,11 +75,10 @@ dependencies {
 ```bash
 keytool -import <path-to-cert> -alias <alias-to-call-cert> -keystore <truststore-name>
 ```
-{% include copy.html %}
 
 现在你可以将 Java 客户端指向信任库，并设置可以访问安全集群的基本身份验证凭据（请参阅下面的示例代码了解如何操作）。
 
-如果在配置安全性时遇到问题，请参阅[常见问题]({{site.url}}{{site.baseurl}}/troubleshoot/index)和 [TLS 故障排除]({{site.url}}{{site.baseurl}}/troubleshoot/tls)。
+如果在配置安全性时遇到问题，请参阅[常见问题](/troubleshoot/)和 [TLS 故障排除](/troubleshoot/tls)。
 
 ## 示例数据
 
@@ -125,14 +118,12 @@ static class IndexData {
   }
 }
 ```
-{% include copy.html %}
 
 ## 使用 Apache HttpClient 5 Transport 初始化启用 SSL 和 TLS 的客户端
 
 此代码示例使用 OpenSearch 默认配置附带的基本凭据。如果你在自己的 OpenSearch 集群中使用 Java 客户端，请确保更改代码以使用你自己的凭据。
 
 以下示例代码初始化启用了 SSL 和 TLS 的客户端：
-
 
 ```java
 import javax.net.ssl.SSLContext;
@@ -241,7 +232,6 @@ public class OpenSearchClientExample {
   }
 }
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -265,7 +255,6 @@ System.out.println(info.version().distribution() + ": " + info.version().number(
 
 httpClient.close();
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -289,8 +278,6 @@ System.out.println(info.version().distribution() + ": " + info.version().number(
 
 httpClient.close();
 ```
-{% include copy.html %}
-
 
 ## 创建索引
 
@@ -305,7 +292,6 @@ IndexSettings indexSettings = new IndexSettings.Builder().autoExpandReplicas("0-
 PutIndicesSettingsRequest putIndicesSettingsRequest = new PutIndicesSettingsRequest.Builder().index(index).value(indexSettings).build();
 client.indices().putSettings(putIndicesSettingsRequest);
 ```
-{% include copy.html %}
 
 ## 索引数据
 
@@ -316,7 +302,6 @@ IndexData indexData = new IndexData("first_name", "Bruce");
 IndexRequest<IndexData> indexRequest = new IndexRequest.Builder<IndexData>().index(index).id("1").document(indexData).build();
 client.index(indexRequest);
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -328,7 +313,6 @@ for (int i = 0; i< searchResponse.hits().hits().size(); i++) {
   System.out.println(searchResponse.hits().hits().get(i).source());
 }
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -337,7 +321,6 @@ for (int i = 0; i< searchResponse.hits().hits().size(); i++) {
 ```java
 client.delete(b -> b.index(index).id("1"));
 ```
-{% include copy.html %}
 
 ### 删除索引
 
@@ -347,7 +330,6 @@ client.delete(b -> b.index(index).id("1"));
 DeleteIndexRequest deleteIndexRequest = new DeleteIndexRequest.Builder().index(index).build();
 DeleteIndexResponse deleteIndexResponse = client.indices().delete(deleteIndexRequest);
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -439,4 +421,3 @@ public class OpenSearchClientExample {
   }
 }
 ```
-{% include copy.html %}

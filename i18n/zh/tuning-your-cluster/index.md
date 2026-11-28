@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 创建集群
-nav_order: 1
-nav_exclude: true
-permalink: /tuning-your-cluster/
-redirect_from: 
-  - /opensearch/cluster/
-  - /tuning-your-cluster/cluster/
-  - /tuning-your-cluster/index/
 ---
 
 # 创建集群
@@ -20,10 +12,11 @@ OpenSearch 可以作为单节点或多节点集群运行。配置两者的步骤
 
 有很多方法可以设计集群。下图展示了一个基本架构，包括一个四节点集群，其中有一个专用的集群管理器节点、一个专用的协调节点和两个数据节点，这两个数据节点具有集群管理器资格，同时也用于摄取数据。
 
+   ::: info NOTE
   主节点的命名现在称为集群管理器节点。
-   {: .note }
+   :::
 
-![多节点集群架构图]({{site.url}}{{site.baseurl}}/images/cluster.png)
+![多节点集群架构图](/images/cluster.png)
 
 ### 节点
 
@@ -37,7 +30,7 @@ OpenSearch 可以作为单节点或多节点集群运行。配置两者的步骤
 摄取 | 在将数据存储到集群之前对其进行预处理。运行摄取管道，在将数据添加到索引之前对其进行转换。| 如果你计划摄取大量数据并运行复杂的摄取管道，我们建议你使用专用的摄取节点。你还可以选择将索引从数据节点卸载，以便数据节点专门用于搜索和聚合。
 协调 | 将客户端请求委托给数据节点上的分片，收集并聚合结果为一个最终结果，然后将此结果发送回客户端。| 对于搜索密集型工作负载，几个专用的协调节点可以防止瓶颈。我们建议使用尽可能多核心的 CPU。
 动态 | 为自定义工作（如机器学习 (ML) 任务）分配特定节点，防止消耗数据节点的资源，因此不会影响任何 OpenSearch 功能。
-搜索 | 提供对[可搜索快照]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/searchable_snapshot/)的访问。采用诸如频繁缓存使用的段和删除最少使用的数据段等技术来访问可搜索快照索引（存储在远程长期存储源中，例如 Amazon S3 或 Google Cloud Storage）。| 搜索节点包含作为快照缓存分配的索引。因此，我们建议专用节点的设置具有更多的计算能力（CPU 和内存）而不是存储容量（硬盘）。
+搜索 | 提供对[可搜索快照](/tuning-your-cluster/availability-and-recovery/snapshots/searchable_snapshot)的访问。采用诸如频繁缓存使用的段和删除最少使用的数据段等技术来访问可搜索快照索引（存储在远程长期存储源中，例如 Amazon S3 或 Google Cloud Storage）。| 搜索节点包含作为快照缓存分配的索引。因此，我们建议专用节点的设置具有更多的计算能力（CPU 和内存）而不是存储容量（硬盘）。
 
 默认情况下，每个节点都是集群管理器候选、数据、摄取和协调节点。决定节点数量、分配节点类型以及为每种节点类型选择硬件取决于你的用例。你必须考虑诸如数据保留时间、文档的平均大小、典型工作负载（索引、搜索、聚合）、预期的性价比、风险承受能力等因素。
 
@@ -47,7 +40,7 @@ OpenSearch 可以作为单节点或多节点集群运行。配置两者的步骤
 
 ## 先决条件
 
-在开始之前，你必须在所有节点上安装和配置 OpenSearch。有关可用选项的信息，请参阅[安装和配置 OpenSearch]({{site.url}}{{site.baseurl}}/opensearch/install/)。
+在开始之前，你必须在所有节点上安装和配置 OpenSearch。有关可用选项的信息，请参阅[安装和配置 OpenSearch](/install-and-configure/install-opensearch/)。
 
 完成后，使用 SSH 连接到每个节点，然后打开 `config/opensearch.yml` 文件。你可以在此文件中设置集群的所有配置。
 
@@ -165,8 +158,9 @@ discovery.seed_hosts: ["<private IP of opensearch-d1>", "<private IP of opensear
 sudo systemctl start opensearch.service
 ```
 
-从 tar 存档安装 OpenSearch 不会自动使用 `systemd` 创建服务。有关如何创建和启动服务的说明，请参阅[使用 systemd 将 OpenSearch 作为服务运行]({{site.url}}{{site.baseurl}}/opensearch/install/tar/#run-opensearch-as-a-service-with-systemd)，如果你收到类似 `Failed to start opensearch.service: Unit not found.` 的错误。
-{: .tip}
+::: tip TIP
+从 tar 存档安装 OpenSearch 不会自动使用 `systemd` 创建服务。有关如何创建和启动服务的说明，请参阅[使用 systemd 将 OpenSearch 作为服务运行](/install-and-configure/install-opensearch/tar#run-opensearch-as-a-service-with-systemd)，如果你收到类似 `Failed to start opensearch.service: Unit not found.` 的错误。
+:::
 
 然后转到日志文件查看集群的形成：
 
@@ -188,7 +182,7 @@ x.x.x.x           34          38   0    0.12    0.07     0.06 md        -      o
 x.x.x.x           23          38   0    0.12    0.07     0.06 md        -      opensearch-c1
 ```
 
-要更好地了解和监控你的集群，请使用 [CAT API]({{site.url}}{{site.baseurl}}/opensearch/catapis/)。
+要更好地了解和监控你的集群，请使用 [CAT API](/api-reference/cat/)。
 
 ## （高级）步骤 6：配置分片分配感知或强制感知
 
@@ -263,8 +257,9 @@ PUT _cluster/settings
 
 `routing.allocation.awareness.balance` 设置默认为 false。当设置为 `true` 时，索引的分片总数必须是任何感知属性最高计数的倍数。例如，考虑一个具有两个感知属性的配置——区域和机架 ID。假设有两个区域和三个机架 ID。区域数量或机架 ID 数量的最高计数是三。因此，分片数量必须是三的倍数。如果不是，OpenSearch 会抛出验证异常。
 
+::: info NOTE
 `routing.allocation.awareness.balance` 仅在设置了 `cluster.routing.allocation.awareness.attributes` 和 `cluster.routing.allocation.awareness.force.zone.values` 时生效。
-{: .note}
+:::
 
 `routing.allocation.awareness.balance` 适用于创建或更新索引的所有操作。例如，假设你正在运行一个具有三个节点和三个区域的区域感知设置的集群。如果你尝试创建一个具有一个副本的索引或将索引的设置更新为一个副本，该尝试将因验证异常而失败，因为分片数量必须是三的倍数。同样，如果你尝试创建一个具有一个分片且没有副本的索引模板，该尝试也会因同样的原因而失败。但是，在所有这些操作中，如果你将分片数量设置为一个，副本数量设置为两个，则分片总数为三，尝试将成功。
 
@@ -348,10 +343,10 @@ old_index 0     r      UNASSIGNED
 
 在这种情况下，所有主分片都分配给 `opensearch-d2`。同样，所有副本分片都未分配，因为我们只有一个温节点。
 
-一种流行的方法是配置你的[索引模板]({{site.url}}{{site.baseurl}}/opensearch/index-templates/)将 `index.routing.allocation.require.temp` 值设置为 `hot`。这样，OpenSearch 将你最新的数据存储在热节点上。
+一种流行的方法是配置你的[索引模板](/im-plugin/index-templates)将 `index.routing.allocation.require.temp` 值设置为 `hot`。这样，OpenSearch 将你最新的数据存储在热节点上。
 
-然后，你可以使用[索引状态管理 (ISM)]({{site.url}}{{site.baseurl}}/im-plugin/) 插件定期检查索引的年龄并指定要对其执行的操作。例如，当索引达到特定年龄时，将 `index.routing.allocation.require.temp` 设置更改为 `warm`，以自动将你的数据从热节点移动到温节点。
+然后，你可以使用[索引状态管理 (ISM)](/im-plugin/) 插件定期检查索引的年龄并指定要对其执行的操作。例如，当索引达到特定年龄时，将 `index.routing.allocation.require.temp` 设置更改为 `warm`，以自动将你的数据从热节点移动到温节点。
 
 ## 下一步
 
-如果你正在使用安全插件，之前对 `_cat/nodes?v` 的请求可能因初始化错误而失败。有关使用安全插件的完整指导，请参阅[安全配置]({{site.url}}{{site.baseurl}}/security/configuration/index/)。
+如果你正在使用安全插件，之前对 `_cat/nodes?v` 的请求可能因初始化错误而失败。有关使用安全插件的完整指导，请参阅[安全配置](/security/configuration/)。

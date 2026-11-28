@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 采样
-parent: 常见用例
-nav_order: 45
 ---
 
 # 采样
@@ -15,7 +12,7 @@ Data Prepper 提供以下采样功能：
 
 ## 时间采样
 
-你可以在 [`aggregate` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/aggregate/) 中使用 `rate_limiter` 操作来限制每秒可处理的事件数量。你可以选择丢弃多余的事件或将它们延续到下一个时间段。
+你可以在 [`aggregate` processor](/data-prepper/pipelines/configuration/processors/aggregate) 中使用 `rate_limiter` 操作来限制每秒可处理的事件数量。你可以选择丢弃多余的事件或将它们延续到下一个时间段。
 
 在以下示例中，每秒只有 100 个来自给定 IP 地址且状态码为 `200` 的事件被发送到 sink。`when_exceeds` 选项设置为 `drop`，这意味着配置的时间窗口中的所有多余事件都将被丢弃。
 

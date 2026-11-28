@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Remove
-parent: 摄取处理器
-nav_order: 230
-redirect_from:
-   - /api-reference/ingest-apis/processors/remove/
 ---
 
 # Remove 处理器
@@ -22,7 +17,6 @@ redirect_from:
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -30,8 +24,8 @@ redirect_from:
 
 | 参数  | 必需/可选  | 描述  |
 |---|---|---|
-`field`  | 可选  | 包含要移除数据的字段名称。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。元数据字段 `_index`、`_version`、`_version_type` 和 `_id` 无法移除。如果指定了 `version`，则无法从摄取的文档中移除 `_id`。
-`exclude_field`  | 可选  | 要保留的字段名称。除元数据字段外的所有其他字段都将被移除。`exclude_field` 和 `field` 选项是互斥的。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。
+`field`  | 可选  | 包含要移除数据的字段名称。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)。元数据字段 `_index`、`_version`、`_version_type` 和 `_id` 无法移除。如果指定了 `version`，则无法从摄取的文档中移除 `_id`。
+`exclude_field`  | 可选  | 要保留的字段名称。除元数据字段外的所有其他字段都将被移除。`exclude_field` 和 `field` 选项是互斥的。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)。
 `description`  | 可选  | 处理器的简要描述。
 `if` | 可选 | 运行处理器的条件。
 `ignore_failure` | 可选 | 指定处理器在遇到错误时是否继续执行。如果设置为 `true`，则忽略失败。默认为 `false`。
@@ -59,12 +53,12 @@ PUT /_ingest/pipeline/remove_ip
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -83,7 +77,6 @@ POST _ingest/pipeline/remove_ip/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **响应**
 
@@ -119,7 +112,6 @@ PUT testindex1/_doc/1?pipeline=remove_ip
   "name": "John Doe"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -128,4 +120,3 @@ PUT testindex1/_doc/1?pipeline=remove_ip
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}

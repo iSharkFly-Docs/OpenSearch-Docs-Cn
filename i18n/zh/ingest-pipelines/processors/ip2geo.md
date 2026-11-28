@@ -1,28 +1,23 @@
 ---
-layout: default
 title: IP2Geo
-parent: 摄取处理器
-nav_order: 130
-redirect_from:
-   - /api-reference/ingest-apis/processors/ip2geo/
 ---
 
 # IP2Geo 处理器
-**2.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.10 版本引入" />
 
 `ip2geo` 处理器添加有关 IPv4 或 IPv6 地址地理位置的信息。`ip2geo` 处理器使用来自外部端点的 IP 地理位置（GeoIP）数据，因此需要一个额外的组件 `datasource`，该组件定义从何处下载 GeoIP 数据以及更新数据的频率。
 
-{::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/info-icon.png" class="inline-icon" alt="info icon"/>{:/} **注意**<br>`ip2geo` 处理器在系统索引中维护 GeoIP 数据映射。在数据摄取期间，从这些索引中检索 GeoIP 映射，以对传入数据执行 IP 到地理位置的转换。为了获得最佳性能，最好有一个同时具有摄取和数据角色的节点，因为这种配置可以避免节点间调用从而减少延迟。此外，由于 `ip2geo` 处理器从索引中搜索 GeoIP 映射数据，搜索性能会受到影响。
-{: .note}
+::: info NOTE
+<img src="/images/icons/info-icon.png" class="inline-icon" alt="info icon"/> **注意**<br>`ip2geo` 处理器在系统索引中维护 GeoIP 数据映射。在数据摄取期间，从这些索引中检索 GeoIP 映射，以对传入数据执行 IP 到地理位置的转换。为了获得最佳性能，最好有一个同时具有摄取和数据角色的节点，因为这种配置可以避免节点间调用从而减少延迟。此外，由于 `ip2geo` 处理器从索引中搜索 GeoIP 映射数据，搜索性能会受到影响。
+:::
 
 ## 入门
 
-要开始使用 `ip2geo` 处理器，必须安装 `opensearch-geospatial` 插件。请参阅[安装插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)了解更多信息。
+要开始使用 `ip2geo` 处理器，必须安装 `opensearch-geospatial` 插件。请参阅[安装插件](/install-and-configure/plugins)了解更多信息。
 
 ## 集群设置
 
-IP2Geo 数据源和 `ip2geo` 处理器节点设置列在下表中。此表中的所有设置都是动态的。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+IP2Geo 数据源和 `ip2geo` 处理器节点设置列在下表中。此表中的所有设置都是动态的。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 | 键 | 描述 | 默认值 |
 |--------------------|-------------|---------|
@@ -62,7 +57,6 @@ PUT /_plugins/geospatial/ip2geo/datasource/my-datasource
     "update_interval_in_days" : 3
 }
 ```
-{% include copy-curl.html %}
 
 `true` 响应表示请求成功，服务器能够处理请求。`false` 响应表示你应该检查请求以确保其有效，检查 URL 以确保其正确，或再试一次。
 
@@ -73,7 +67,6 @@ PUT /_plugins/geospatial/ip2geo/datasource/my-datasource
 ```json
 GET /_plugins/geospatial/ip2geo/datasource/my-datasource
 ```
-{% include copy-curl.html %}
 
 你将收到以下响应：
 
@@ -126,7 +119,6 @@ PUT /_plugins/geospatial/ip2geo/datasource/my-datasource/_settings
     "update_interval_in_days": 10
 }
 ```
-{% include copy-curl.html %}
 
 ### 删除 IP2Geo 数据源
 
@@ -137,7 +129,6 @@ PUT /_plugins/geospatial/ip2geo/datasource/my-datasource/_settings
 ```json
 DELETE /_plugins/geospatial/ip2geo/datasource/my-datasource
 ```
-{% include copy-curl.html %}
 
 ## 创建管道
 
@@ -155,7 +146,6 @@ DELETE /_plugins/geospatial/ip2geo/datasource/my-datasource
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -191,12 +181,12 @@ PUT /_ingest/pipeline/my-pipeline
    ] 
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
-{::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/info-icon.png" class="inline-icon" alt="info icon"/>{:/} **注意**<br>建议在摄取文档之前测试管道。
-{: .note}
+::: info NOTE
+<img src="/images/icons/info-icon.png" class="inline-icon" alt="info icon"/> **注意**<br>建议在摄取文档之前测试管道。
+:::
 
 要测试管道，请运行以下查询：
 
@@ -242,7 +232,6 @@ POST _ingest/pipeline/my-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 3：摄取文档**
 
@@ -254,7 +243,6 @@ PUT /my-index/_doc/my-id?pipeline=ip2geo
   "ip": "172.0.0.1"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -263,4 +251,3 @@ PUT /my-index/_doc/my-id?pipeline=ip2geo
 ```json
 GET /my-index/_doc/my-id
 ```
-{% include copy-curl.html %}

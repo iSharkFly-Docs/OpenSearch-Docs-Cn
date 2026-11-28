@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 链路追踪分析
-parent: 常见用例
-nav_order: 60
 ---
 
 # 链路追踪分析
@@ -15,7 +12,7 @@ nav_order: 60
 
 以下流程图说明了链路追踪分析工作流程，从运行 OpenTelemetry Collector 到使用 OpenSearch Dashboards 进行可视化。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper/trace-analytics/trace-analytics-components.jpg" alt="Trace analytics component overview">{: .img-fluid}
+<img src="/images/data-prepper/trace-analytics/trace-analytics-components.jpg" alt="Trace analytics component overview">
 
 要监控链路追踪分析，你需要在服务环境中设置以下组件：
 - 向应用程序添加**检测**，以便它可以生成遥测数据并将其发送到 OpenTelemetry collector。
@@ -27,36 +24,34 @@ nav_order: 60
 
 要在 Data Prepper 中监控链路追踪分析，我们提供三个管道：`entry-pipeline`、`raw-trace-pipeline` 和 `service-map-pipeline`。以下图片概述了这些管道如何协同工作以监控链路追踪分析。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper/trace-analytics/trace-analytics-pipeline.jpg" alt="Trace analytics pipeline overview">{: .img-fluid}
-
+<img src="/images/data-prepper/trace-analytics/trace-analytics-pipeline.jpg" alt="Trace analytics pipeline overview">
 
 ### OpenTelemetry trace source
  
-[OpenTelemetry source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/otel-trace-raw/) 接受来自 OpenTelemetry Collector 的追踪数据。该 source 遵循 [OpenTelemetry Protocol](https://github.com/open-telemetry/opentelemetry-specification/tree/master/specification/protocol) 并正式支持通过 gRPC 传输和使用行业标准加密（TLS/HTTPS）。
+[OpenTelemetry source](/data-prepper/pipelines/configuration/processors/otel-trace-raw) 接受来自 OpenTelemetry Collector 的追踪数据。该 source 遵循 [OpenTelemetry Protocol](https://github.com/open-telemetry/opentelemetry-specification/tree/master/specification/protocol) 并正式支持通过 gRPC 传输和使用行业标准加密（TLS/HTTPS）。
 
 ### Processor
 
 链路追踪分析功能有三个 processor：
 
-* *otel_traces_raw* - *otel_traces_raw* processor 从 [*otel-trace-source*]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace/) 接收 [span](https://github.com/opensearch-project/data-prepper/blob/fa65e9efb3f8d6a404a1ab1875f21ce85e5c5a6d/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java) 记录的集合，并执行有状态处理、提取和完成与 trace-group 相关的字段。
+* *otel_traces_raw* - *otel_traces_raw* processor 从 [*otel-trace-source*](/data-prepper/pipelines/configuration/sources/otel-trace) 接收 [span](https://github.com/opensearch-project/data-prepper/blob/fa65e9efb3f8d6a404a1ab1875f21ce85e5c5a6d/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java) 记录的集合，并执行有状态处理、提取和完成与 trace-group 相关的字段。
 * *otel_traces_group* - *otel_traces_group* processor 通过查找 OpenSearch 后端来填充 [span](https://github.com/opensearch-project/data-prepper/blob/298e7931aa3b26130048ac3bde260e066857df54/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java) 记录集合中缺失的与 trace-group 相关的字段。
 * *service_map_stateful* – *service_map_stateful* processor 对追踪数据执行所需的预处理并构建元数据以显示 `service-map` 仪表板。
 
-
 ### OpenSearch sink
 
-OpenSearch 提供了一个通用的 sink，将数据写入 OpenSearch 作为目标。[OpenSearch sink]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/) 具有与 OpenSearch 集群相关的配置选项，如端点、SSL、用户名/密码、索引名称、索引模板和索引状态管理。
+OpenSearch 提供了一个通用的 sink，将数据写入 OpenSearch 作为目标。[OpenSearch sink](/data-prepper/pipelines/configuration/sinks/opensearch) 具有与 OpenSearch 集群相关的配置选项，如端点、SSL、用户名/密码、索引名称、索引模板和索引状态管理。
 
 该 sink 为链路追踪分析功能提供特定配置。这些配置允许 sink 使用特定于链路追踪分析的索引和索引模板。以下 OpenSearch 索引特定于链路追踪分析：
 
-* *otel-v1-apm-span* – *otel-v1-apm-span* 索引存储来自 [otel_traces_raw]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/otel-trace-raw/) processor 的输出。
-* *otel-v1-apm-service-map* – *otel-v1-apm-service-map* 索引存储来自 [service_map_stateful]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/service-map-stateful/) processor 的输出。
+* *otel-v1-apm-span* – *otel-v1-apm-span* 索引存储来自 [otel_traces_raw](/data-prepper/pipelines/configuration/processors/otel-trace-raw) processor 的输出。
+* *otel-v1-apm-service-map* – *otel-v1-apm-service-map* 索引存储来自 [service_map_stateful](/data-prepper/pipelines/configuration/processors/service-map-stateful) processor 的输出。
 
 ## 追踪调优
 
 从 0.8.x 版本开始，Data Prepper 支持链路追踪分析的垂直和水平扩展。你可以调整单个 Data Prepper 实例的大小以满足工作负载的需求并进行垂直扩展。
 
-你可以通过使用核心[对等转发器]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/peer-forwarder/)部署多个 Data Prepper 实例以形成集群来进行水平扩展。这使 Data Prepper 实例能够与集群中的实例通信，并且是水平扩展部署所必需的。
+你可以通过使用核心[对等转发器](/data-prepper/managing-data-prepper/peer-forwarder)部署多个 Data Prepper 实例以形成集群来进行水平扩展。这使 Data Prepper 实例能够与集群中的实例通信，并且是水平扩展部署所必需的。
 
 ### 扩展建议
 
@@ -64,8 +59,7 @@ OpenSearch 提供了一个通用的 sink，将数据写入 OpenSearch 作为目�
 
 #### Buffer
 
-Data Prepper 处理的追踪请求总数等于 `otel-trace-pipeline` 和 `raw-pipeline` 中 `buffer_size` 值的总和。发送到 OpenSearch 的追踪请求总数等于 `raw-trace-pipeline` 中 `batch_size` 和 `workers` 的乘积。有关 `raw-pipeline` 的更多信息，请参阅[链路追踪分析管道]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines)。
-
+Data Prepper 处理的追踪请求总数等于 `otel-trace-pipeline` 和 `raw-pipeline` 中 `buffer_size` 值的总和。发送到 OpenSearch 的追踪请求总数等于 `raw-trace-pipeline` 中 `batch_size` 和 `workers` 的乘积。有关 `raw-pipeline` 的更多信息，请参阅[链路追踪分析管道](/data-prepper/pipelines/pipelines)。
 
 我们建议在更改 buffer 设置时：
  * `otel-trace-pipeline` 和 `raw-pipeline` 中的 `buffer_size` 值应该相同。
@@ -87,7 +81,6 @@ Data Prepper 处理的追踪请求总数等于 `otel-trace-pipeline` 和 `raw-pi
 Data Prepper 使用本地磁盘存储服务映射处理所需的元数据，因此我们建议只存储以下关键字段：`traceId`、`spanId`、`parentSpanId`、`spanKind`、`spanName` 和 `serviceName`。`service-map` 插件只存储两个文件，每个文件存储 `window_duration` 秒的数据。例如，测试吞吐量为 `3000 spans/秒` 时，总磁盘使用量为 `4 MB`。
 
 Data Prepper 还使用本地磁盘写入日志。在最新版本的 Data Prepper 中，你可以将日志重定向到你首选的路径。
-
 
 ### AWS CloudFormation 模板和 Kubernetes/Amazon EKS 配置文件
 
@@ -112,7 +105,7 @@ Data Prepper 还使用本地磁盘写入日志。在最新版本的 Data Prepper
 
 ### 示例：链路追踪分析管道
 
-以下示例演示如何构建支持 [OpenSearch Dashboards Observability 插件]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)的管道。此管道从 OpenTelemetry Collector 获取数据，并使用另外两个管道作为 sink。这两个独立的管道服务于两个不同的目的，并写入不同的 OpenSearch 索引。第一个管道为 OpenSearch 准备追踪数据，并将 span 文档丰富和摄取到 OpenSearch 中的 span 索引中。第二个管道将追踪聚合为服务映射，并将服务映射文档写入 OpenSearch 中的服务映射索引中。
+以下示例演示如何构建支持 [OpenSearch Dashboards Observability 插件](/observing-your-data/trace/ta-dashboards)的管道。此管道从 OpenTelemetry Collector 获取数据，并使用另外两个管道作为 sink。这两个独立的管道服务于两个不同的目的，并写入不同的 OpenSearch 索引。第一个管道为 OpenSearch 准备追踪数据，并将 span 文档丰富和摄取到 OpenSearch 中的 span 索引中。第二个管道将追踪聚合为服务映射，并将服务映射文档写入 OpenSearch 中的服务映射索引中。
 
 从 Data Prepper 2.0 版本开始，Data Prepper 不再支持 `otel_traces_raw_prepper` processor。`otel_traces_raw` processor 替换了 `otel_traces_raw_prepper` processor，并支持 Data Prepper 最近的一些数据模型更改。相反，你应该使用 `otel_traces_raw` processor。请参阅以下 YAML 文件示例：
 
@@ -168,7 +161,9 @@ service-map-pipeline:
         index_type: trace-analytics-service-map
 ```
 
-要保持相似的摄取吞吐量和延迟，请根据客户端请求负载中估计的最大批处理大小来调整 `buffer_size` 和 `batch_size`。{: .tip}
+::: tip TIP
+要保持相似的摄取吞吐量和延迟，请根据客户端请求负载中估计的最大批处理大小来调整 `buffer_size` 和 `batch_size`。
+:::
 
 #### 示例：`otel trace`
 
@@ -305,8 +300,9 @@ service-map-pipeline:
         #aws_region: us-east-1
 ```
 
+::: info NOTE
 你需要为 OpenSearch 集群修改上述配置，以使配置与你的环境匹配。请注意，它有两个需要修改的 `opensearch` sink。
-{: .note}
+:::
 
 你必须进行以下更改：
 * `hosts` – 设置为你的主机。
@@ -315,7 +311,7 @@ service-map-pipeline:
 * `aws_sigv4` – 如果你使用带有 AWS 签名的 Amazon OpenSearch Service，请将此值设置为 `true`。它将使用默认 AWS 凭据提供程序签署请求。
 * `aws_region` – 如果你使用带有 AWS 签名的 Amazon OpenSearch Service，请将此值设置为你的 AWS 区域。
 
-有关 OpenSearch sink 的其他可用配置，请参阅 [Data Prepper OpenSearch sink]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/)。
+有关 OpenSearch sink 的其他可用配置，请参阅 [Data Prepper OpenSearch sink](/data-prepper/pipelines/configuration/sinks/opensearch)。
 
 ## OpenTelemetry Collector
 
@@ -358,7 +354,7 @@ service:
 
 ## 后续步骤和更多信息
 
-[OpenSearch Dashboards Observability 插件]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)文档提供了有关配置 OpenSearch 以在 OpenSearch Dashboards 中查看链路追踪分析的更多信息。
+[OpenSearch Dashboards Observability 插件](/observing-your-data/trace/ta-dashboards)文档提供了有关配置 OpenSearch 以在 OpenSearch Dashboards 中查看链路追踪分析的更多信息。
 
 有关如何调优和扩展 Data Prepper 以进行链路追踪分析的更多信息，请参阅[追踪调优](#追踪调优)。
 

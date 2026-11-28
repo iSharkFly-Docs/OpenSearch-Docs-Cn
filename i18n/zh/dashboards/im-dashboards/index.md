@@ -1,21 +1,15 @@
 ---
-layout: default
 title: 索引管理
-nav_order: 80
-has_children: true
-redirect_from:
-  - /dashboards/admin-ui-index/
 ---
 
 # 索引管理
-引入于 2.5 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.5 版本" />
 
 OpenSearch Dashboards 中的索引管理界面提供了管理常见索引和数据流操作的统一解决方案。该界面允许你对索引、索引模板和别名执行创建、读取、更新和删除 (CRUD) 以及映射操作，而无需使用 REST API 或 YAML 配置来完成基本的管理操作和干预，同时还支持打开、关闭、重新索引、收缩和拆分索引等其他操作。该界面还提供了在提交请求之前运行索引状态和数据验证的功能，以及在更新之前将更改与先前保存的设置进行比较的功能。
 
 下图展示了该界面的示例。
 
-![索引管理用户界面]({{site.url}}{{site.baseurl}}/images/dashboards/index-management-UI.png)
+![索引管理用户界面](/images/dashboards/index-management-UI.png)
 
 ## 使用 Dashboards 开始索引管理
 

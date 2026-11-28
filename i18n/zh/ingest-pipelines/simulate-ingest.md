@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 模拟管道
-nav_order: 11
-redirect_from:
-  - /opensearch/rest-api/ingest-apis/simulate-ingest/
-  - /api-reference/ingest-apis/simulate-ingest/
 ---
 
 # 模拟管道
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用模拟摄取管道 API 操作运行或测试管道。
 
@@ -21,7 +15,6 @@ redirect_from:
 GET _ingest/pipeline/_simulate
 POST _ingest/pipeline/_simulate
 ```
-{% include copy-curl.html %}
 
 以下请求**基于管道 ID 模拟单个管道**：
 
@@ -29,7 +22,6 @@ POST _ingest/pipeline/_simulate
 GET _ingest/pipeline/<pipeline-id>/_simulate
 POST _ingest/pipeline/<pipeline-id>/_simulate
 ```
-{% include copy-curl.html %}
 
 ## 请求正文字段
 
@@ -83,7 +75,6 @@ POST /_ingest/pipeline/my-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 请求返回以下响应：
 
@@ -234,7 +225,6 @@ POST /_ingest/pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应
 

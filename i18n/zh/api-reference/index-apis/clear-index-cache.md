@@ -1,26 +1,21 @@
 ---
-layout: default
 title: 清除缓存
-parent: 索引 API
-nav_order: 10
 ---
 
 # 清除缓存
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 清除缓存 API 操作清除一个或多个索引的缓存。对于数据流，API 清除流的后备索引的缓存。
 
-
+::: info NOTE
 如果你使用安全插件，你必须拥有 `manage index` 权限。
-{: .note}
+:::
 
 ## 路径参数
 
 | 参数 | 数据类型 | 描述 |
 :--- | :--- | :---
 | target | 字符串 | 应用缓存清除的数据流、索引和索引别名的逗号分隔列表。支持通配符表达式（`*`）。要针对集群中的所有数据流和索引，请省略此参数或使用 `_all` 或 `*`。可选。 |
-
 
 ## 查询参数
 
@@ -49,7 +44,6 @@ nav_order: 10
 ```json
 POST /my-index/_cache/clear?fielddata=true
 ```
-{% include copy-curl.html %}
 
 <hr />
 
@@ -58,7 +52,6 @@ POST /my-index/_cache/clear?fielddata=true
 ```json
 POST /my-index/_cache/clear?query=true
 ```
-{% include copy-curl.html %}
 
 <hr />
 
@@ -67,7 +60,6 @@ POST /my-index/_cache/clear?query=true
 ```json
 POST /my-index/_cache/clear?request=true
 ```
-{% include copy-curl.html %}
 
 #### 清除特定字段的缓存
 
@@ -76,7 +68,6 @@ POST /my-index/_cache/clear?request=true
 ```json
 POST /my-index/_cache/clear?fields=fielda,fieldb
 ```
-{% include copy-curl.html %}
 
 #### 清除特定数据流或索引的缓存
 
@@ -85,7 +76,6 @@ POST /my-index/_cache/clear?fields=fielda,fieldb
 ```json
 POST /my-index,my-index2/_cache/clear
 ```
-{% include copy-curl.html %}
 
 #### 清除所有数据流和索引的缓存
 
@@ -94,14 +84,12 @@ POST /my-index,my-index2/_cache/clear
 ```json
 POST /_cache/clear
 ```
-{% include copy-curl.html %}
 
 #### 清除搜索能力节点上缓存中的未使用条目
 
 ```json
 POST /*/_cache/clear?file=true 
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

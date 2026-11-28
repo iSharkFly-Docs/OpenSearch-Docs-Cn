@@ -1,9 +1,5 @@
 ---
-layout: default
 title: otel_trace 
-parent: 处理器
-grand_parent: 管道
-nav_order: 75
 ---
 
 # otel_trace
@@ -26,7 +22,6 @@ nav_order: 75
 选项 | 是否必需 | 类型 | 描述
 :--- | :--- | :--- | :---
 trace_flush_interval | 否 | 整数 | 表示刷新所有没有任何根 span 的后代 span 的时间间隔（以秒为单位）。默认值为 180。
-
 
 ## 指标
 

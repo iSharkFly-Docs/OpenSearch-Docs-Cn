@@ -1,14 +1,12 @@
 ---
-layout: default
 title: 获取工作流步骤
-parent: 工作流 API
-nav_order: 50
 ---
 
 # 获取工作流步骤
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/flow-framework/issues/475)。
-{: .warning}
+:::
 
 OpenSearch 通过使用验证模板来验证工作流，该模板列出了所有步骤所需的输入、生成的输出和所需的插件。例如，对于 `register_remote_model` 步骤，验证模板如下所示：
 
@@ -43,8 +41,6 @@ GET /_plugins/_flow_framework/workflow/_steps
 ```json
 GET /_plugins/_flow_framework/workflow/_steps
 ```
-{% include copy-curl.html %}
-
 
 #### 示例响应
 

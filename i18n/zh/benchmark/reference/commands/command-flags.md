@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 命令标志
-nav_order: 51
-parent: 命令参考
-redirect_from: /benchmark/commands/command-flags/
-grand_parent: OpenSearch Benchmark 参考
 ---
 
 # 命令标志
@@ -97,7 +92,6 @@ opensearch-benchmark <command> --<command-flag>
 <!-- vale on -->
 
 定义命令行结果的输出格式，`markdown` 或 `csv`。默认为 `markdown`。
-
 
 <!-- vale off -->
 ## results-number-align
@@ -194,7 +188,7 @@ opensearch-benchmark <command> --<command-flag>
 ## opensearch-plugins
 <!-- vale on -->
 
-定义要安装的 [OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。默认情况下，不安装任何插件。
+定义要安装的 [OpenSearch 插件](/install-and-configure/plugins)。默认情况下，不安装任何插件。
 
 <!-- vale off -->
 ## plugin-params
@@ -207,7 +201,6 @@ opensearch-benchmark <command> --<command-flag>
 <!-- vale on -->
 
 要使用的 JDK 主版本。
-
 
 <!-- vale off -->
 ## client-options

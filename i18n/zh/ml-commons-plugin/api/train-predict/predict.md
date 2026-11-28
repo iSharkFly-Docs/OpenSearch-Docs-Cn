@@ -1,16 +1,12 @@
 ---
-layout: default
 title: 预测
-parent: 训练和预测 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 预测
 
 ML Commons 可以使用您训练好的模型对来自索引数据或数据框的新数据进行预测。要使用预测 API，需要 `model_id`。
 
-有关此 API 的用户访问信息，请参阅[模型访问控制注意事项]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+有关此 API 的用户访问信息，请参阅[模型访问控制注意事项](/ml-commons-plugin/api/model-apis/#model-access-control-considerations)。
 
 ## 路径和 HTTP 方法
 
@@ -32,7 +28,6 @@ POST /_plugins/_ml/_predict/kmeans/<model-id>
     ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

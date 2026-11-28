@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 复制设置
-nav_order: 40
-parent: 跨集群复制
-redirect_from:
-  - /replication-plugin/settings/
 ---
 
 # 复制设置
 
 复制插件向标准 OpenSearch 集群设置添加了几个设置。
-这些设置是动态的，因此你可以在不重启集群的情况下更改插件的默认行为。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+这些设置是动态的，因此你可以在不重启集群的情况下更改插件的默认行为。要了解有关静态和动态设置的更多信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 你可以将设置标记为 `persistent` 或 `transient`。
 
@@ -29,7 +24,7 @@ PUT _cluster/settings
 
 设置 | 默认值 | 描述
 :--- | :--- | :---
-`plugins.replication.follower.index.recovery.chunk_size` | 10 MB | 跟随者集群在文件传输期间请求的块大小。将块大小指定为值和单位，例如 10 MB、5 KB。请参阅[支持的单位]({{site.url}}{{site.baseurl}}/opensearch/units/)。
+`plugins.replication.follower.index.recovery.chunk_size` | 10 MB | 跟随者集群在文件传输期间请求的块大小。将块大小指定为值和单位，例如 10 MB、5 KB。请参阅[支持的单位](/api-reference/units)。
 `plugins.replication.follower.index.recovery.max_concurrent_file_chunks` | 4 | 每次恢复可以并行发送的文件块请求数。
 `plugins.replication.follower.index.ops_batch_size` | 50000 | 在复制的同步阶段一次可以获取的操作数。
 `plugins.replication.follower.concurrent_readers_per_shard` | 2 | 在复制的同步阶段每个分片从跟随者集群发出的并发请求数。

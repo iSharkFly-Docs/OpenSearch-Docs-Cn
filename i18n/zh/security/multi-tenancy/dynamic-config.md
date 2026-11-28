@@ -1,10 +1,6 @@
 ---
-layout: default
 title: OpenSearch Dashboards 中的动态配置
-parent: OpenSearch Dashboards 多租户
-nav_order: 147
 ---
-
 
 # OpenSearch Dashboards 中的动态配置
 
@@ -12,16 +8,17 @@ nav_order: 147
 
 - **禁用或启用多租户**：管理员可以动态禁用和启用多租户。禁用多租户不会带来数据丢失的风险。如果管理员选择重新启用租户，所有之前保存的对象都会被保留并可用。默认值为 `multitenancy_enabled: true`。
   
+
+  ::: info NOTE
   此设置不会影响全局租户，全局租户始终保持启用状态。
-  {: .note }
+  :::
 
 - **禁用或启用私有租户**：此选项允许管理员启用和禁用私有租户。与启用多租户设置一样，当私有租户重新启用时，所有之前保存的对象都会被保留并可用。
-- **默认租户**：此选项允许管理员在用户登录时选择全局、私有或自定义租户作为默认租户。在用户无法访问默认租户的情况下（例如，如果指定了用户不可用的自定义租户作为默认租户），默认值将转换为首选租户，该租户由 `opensearch_dashboards.yml` 文件中的 `opensearch_security.multitenancy.tenants.preferred` 设置指定。有关此设置的更多信息，请参阅[多租户配置]({{site.url}}{{site.baseurl}}/security/multi-tenancy/multi-tenancy-config/)。
+- **默认租户**：此选项允许管理员在用户登录时选择全局、私有或自定义租户作为默认租户。在用户无法访问默认租户的情况下（例如，如果指定了用户不可用的自定义租户作为默认租户），默认值将转换为首选租户，该租户由 `opensearch_dashboards.yml` 文件中的 `opensearch_security.multitenancy.tenants.preferred` 设置指定。有关此设置的更多信息，请参阅[多租户配置](/security/multi-tenancy/multi-tenancy-config)。
 
 根据使用动态配置对多租户进行的具体更改，一旦保存更改，某些用户可能会从其 Dashboards 会话中注销。例如，如果管理员用户禁用多租户，将私有或自定义租户作为其选定租户的用户将被注销并需要重新登录。同样，如果管理员用户禁用私有租户，选择了私有租户的用户将被注销并需要重新登录。
 
 然而，全局租户是一个特例。由于此租户永远不会被禁用，因此将全局租户选为其活动租户的用户不会遇到会话中断。此外，更改默认租户不会影响用户的会话。
-
 
 ## 在 OpenSearch Dashboards 中配置多租户
 
@@ -35,7 +32,6 @@ nav_order: 147
 1. 完成首选更改后，选择窗口右下角的 **Save changes**。将出现一个弹出窗口，列出你更改的配置项并要求你查看更改。
 1. 选中要确认的项目旁边的复选框，然后选择 **Apply changes**。更改将动态实施。
 
-
 ## 使用 REST API 配置多租户
 
 除了使用 Dashboards 界面外，你还可以使用 REST API 管理动态配置。
@@ -47,7 +43,6 @@ GET 调用检索动态配置的设置：
 ```json
 GET /_plugins/_security/api/tenancy/config
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -71,7 +66,6 @@ PUT /_plugins/_security/api/tenancy/config
     "mulitenancy_enabled": true
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -90,7 +84,6 @@ PUT /_plugins/_security/api/tenancy/config
 ```json
 GET /_plugins/_security/dashboardsinfo
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 

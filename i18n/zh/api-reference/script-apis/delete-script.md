@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 删除脚本
-parent: 脚本 API
-nav_order: 4
 ---
 
 # 删除脚本
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 删除存储脚本
 
@@ -33,7 +29,6 @@ nav_order: 4
 ````json
 DELETE _scripts/my-script
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -45,7 +40,7 @@ DELETE _scripts/my-script
 }
 ````
 
-要确定存储脚本是否成功删除，请使用[获取存储脚本]({{site.url}}{{site.baseurl}}/api-reference/script-apis/get-stored-script/) API，将脚本名称作为 `script` 路径参数传递。
+要确定存储脚本是否成功删除，请使用[获取存储脚本](/api-reference/script-apis/get-stored-script) API，将脚本名称作为 `script` 路径参数传递。
 
 ## 响应字段
 

@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 多重搜索
-nav_order: 45
-redirect_from: 
- - /opensearch/rest-api/multi-search/
 ---
 
 # 多重搜索
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 顾名思义，多重搜索操作允许你将多个搜索请求捆绑到单个请求中。然后 OpenSearch 并行执行搜索，因此与每次搜索发送一个请求相比，你可以更快地获得响应。OpenSearch 独立执行每个搜索，因此一个搜索的失败不会影响其他搜索。
 
@@ -22,8 +17,6 @@ GET _msearch
 { "query": { "match_all": {} } }
 
 ```
-{% include copy-curl.html %}
-
 
 ## 路径和 HTTP 方法
 
@@ -33,7 +26,6 @@ GET <indices>/_msearch
 POST _msearch
 POST <indices>/_msearch
 ```
-
 
 ## 请求正文
 
@@ -48,10 +40,9 @@ POST <indices>/_msearch
 ```
 
 - 元数据行包括选项，例如要搜索哪些索引和搜索类型。
-- 查询行使用[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/)。
+- 查询行使用[查询 DSL](/query-dsl/)。
 
-与 [bulk]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 操作一样，JSON 不需要压缩——空格没问题——但它确实需要在单行上。OpenSearch 使用换行符来解析多重搜索请求，并要求请求正文以换行符结尾。
-
+与 [bulk](/api-reference/document-apis/bulk) 操作一样，JSON 不需要压缩——空格没问题——但它确实需要在单行上。OpenSearch 使用换行符来解析多重搜索请求，并要求请求正文以换行符结尾。
 
 ## URL 参数和元数据选项
 
@@ -60,7 +51,7 @@ POST <indices>/_msearch
 参数 | 类型 | 描述 | 在元数据行中支持
 :--- | :--- | :---
 allow_no_indices | 布尔值 | 是否忽略不匹配任何索引的通配符。默认为 `true`。 | 是
-cancel_after_time_interval | 时间 | 搜索请求将被取消的时间。在父级和子级请求级别都支持。优先级顺序为：<br> 1. 子级参数<br> 2. 父级参数<br> 3. [集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-settings)。<br>默认为 -1。 | 是
+cancel_after_time_interval | 时间 | 搜索请求将被取消的时间。在父级和子级请求级别都支持。优先级顺序为：<br> 1. 子级参数<br> 2. 父级参数<br> 3. [集群设置](/api-reference/cluster-api/cluster-settings)。<br>默认为 -1。 | 是
 css_minimize_roundtrips | 布尔值 | OpenSearch 是否应尝试最小化协调节点和远程集群之间的网络往返次数（仅适用于跨集群搜索请求）。默认为 `true`。 | 否
 expand_wildcards | 枚举 | 将通配符表达式展开为具体索引。用逗号组合多个值。支持的值为 `all`、`open`、`closed`、`hidden` 和 `none`。默认为 `open`。 | 是
 ignore_unavailable | 布尔值 | 如果索引列表中的索引不存在，是否忽略它而不是使查询失败。默认为 `false`。 | 是
@@ -70,7 +61,6 @@ pre_filter_shard_size | 整数 | 默认为 128。 | 否
 rest_total_hits_as_int | 字符串 | `hits.total` 属性是作为整数（`true`）还是对象（`false`）返回。默认为 `false`。 | 否
 search_type | 字符串 | 影响相关性分数。有效选项为 `query_then_fetch` 和 `dfs_query_then_fetch`。`query_then_fetch` 使用分片的词项和文档频率对文档进行评分（更快，不太准确），而 `dfs_query_then_fetch` 使用所有分片的词项和文档频率（更慢，更准确）。默认为 `query_then_fetch`。 | 是
 typed_keys | 布尔值 | 是否在响应中为聚合名称添加其内部类型前缀。默认为 `false`。 | 否
-
 
 ## 仅元数据选项
 
@@ -82,7 +72,6 @@ index | 字符串，字符串数组 | 如果你没有将索引或多个索引指
 preference | 字符串 | 你希望执行搜索的节点或分片。此设置对于测试可能很有用，但在大多数情况下，默认行为提供最佳搜索延迟。选项包括 `_local`、`_only_local`、`_prefer_nodes`、`_only_nodes` 和 `_shards`。最后三个选项接受节点或分片列表。示例包括 `"_only_nodes:data-node1,data-node2"` 和 `"_shards:0,1`。
 request_cache | 布尔值 | 是否缓存结果，这可以提高重复搜索的延迟。默认使用索引的 `index.requests.cache.enable` 设置（对于新索引默认为 `true`）。
 routing | 字符串 | 逗号分隔的自定义路由值，例如 `"routing": "value1,value2,value3"`。
-
 
 ## 响应
 

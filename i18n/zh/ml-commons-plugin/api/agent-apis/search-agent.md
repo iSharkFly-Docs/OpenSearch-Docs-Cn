@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 搜索代理
-parent: 代理 API
-grand_parent: ML Commons API
-nav_order: 30
 ---
 
 # 搜索代理
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想提供反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/ml-commons/issues/1161)。
-{: .warning}
+:::
 
 使用此命令搜索您已创建的代理。您可以在请求体中提供任何 OpenSearch 搜索查询。
 
@@ -33,7 +29,6 @@ POST /_plugins/_ml/agents/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：搜索特定类型的代理
 
@@ -49,7 +44,6 @@ POST /_plugins/_ml/agents/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例：按描述搜索代理
 
@@ -70,7 +64,6 @@ GET _plugins/_ml/agents/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -139,4 +132,4 @@ Assistant:"""
 
 ## 响应字段
 
-有关响应字段的描述，请参阅[注册代理 API 请求字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent#request-fields)。
+有关响应字段的描述，请参阅[注册代理 API 请求字段](/ml-commons-plugin/api/agent-apis/register-agent#request-fields)。

@@ -1,14 +1,10 @@
 ---
-layout: default
 title: copy_values 
-parent: 处理器
-grand_parent: 管道
-nav_order: 48
 ---
 
 # copy_values
 
-`copy_values` 处理器在事件内复制值，是一个[变更事件]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/mutate-event/)处理器。
+`copy_values` 处理器在事件内复制值，是一个[变更事件](/data-prepper/pipelines/configuration/processors/mutate-event)处理器。
 
 ## 配置
 
@@ -38,9 +34,8 @@ pipeline:
           overwrite_if_to_key_exists: true
   sink:
 ```
-{% include copy.html %}
 
-接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/#2-configuring-data-prepper)。
+接下来，创建一个名为 `logs_json.log` 的日志文件，并将 `pipeline.yaml` 文件中文件源的 `path` 替换为该文件路径。有关更多信息，请参阅[配置 Data Prepper](/data-prepper/getting-started#2-configuring-data-prepper)。
 
 例如，在运行 `copy_values` 处理器之前，如果 `logs_json.log` 文件包含以下事件记录：
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 搜索模型组
-parent: 模型组 API
-grand_parent: ML Commons API
-nav_order: 30
 ---
 
 # 搜索模型组
@@ -14,7 +10,7 @@ nav_order: 30
 - 你是所有者的私有模型组
 - 与你共享至少一个 `backend_roles` 的模型组
 
-有关更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+有关更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 路径和 HTTP 方法
 
@@ -36,7 +32,6 @@ POST /_plugins/_ml/model_groups/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -161,7 +156,6 @@ GET /_plugins/_ml/model_groups/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -242,7 +236,6 @@ GET /_plugins/_ml/model_groups/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

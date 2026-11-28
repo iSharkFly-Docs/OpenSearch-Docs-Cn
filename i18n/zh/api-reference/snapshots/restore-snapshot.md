@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 恢复快照
-parent: 快照 API
-
-nav_order: 9
 ---
 
 # 恢复快照
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 恢复集群或指定数据流和索引的快照。
 
-* 有关索引和集群的信息，请参阅 [OpenSearch 简介]({{site.url}}{{site.baseurl}}/opensearch/index)。
+* 有关索引和集群的信息，请参阅 [OpenSearch 简介](/about/)。
 
-* 有关数据流的信息，请参阅[数据流]({{site.url}}{{site.baseurl}}/opensearch/data-streams)。
+* 有关数据流的信息，请参阅[数据流](/im-plugin/data-streams)。
 
-如果集群中已存在与要恢复的索引同名的打开索引，你必须关闭、删除或重命名这些索引。有关重命名索引的信息，请参阅[示例请求](#示例请求)。有关关闭索引的信息，请参阅[关闭索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/close-index)。
-{: .note}
+::: info NOTE
+如果集群中已存在与要恢复的索引同名的打开索引，你必须关闭、删除或重命名这些索引。有关重命名索引的信息，请参阅[示例请求](#示例请求)。有关关闭索引的信息，请参阅[关闭索引](/api-reference/index-apis/close-index)。
+:::
 
 ## 路径参数
 
@@ -90,7 +86,7 @@ POST /_snapshot/my-opensearch-repo/my-first-snapshot/_restore
   }
 }
 ````
-除了快照名称外，所有属性都是空或 `0`。这是因为快照生成后对卷所做的任何更改都会丢失。但是，如果你调用[获取快照]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot) API 检查快照，将返回完整填充的快照对象。
+除了快照名称外，所有属性都是空或 `0`。这是因为快照生成后对卷所做的任何更改都会丢失。但是，如果你调用[获取快照](/api-reference/snapshots/get-snapshot) API 检查快照，将返回完整填充的快照对象。
 
 ## 响应字段
 
@@ -100,8 +96,9 @@ POST /_snapshot/my-opensearch-repo/my-first-snapshot/_restore
 | indices | 数组 | 快照中的索引。 |
 | shards | 对象 | 创建的分片总数以及成功和失败的分片数。 |
 
+::: info NOTE
 如果快照中的打开索引已存在于集群中，并且你不删除、关闭或重命名它们，API 返回如下错误：
-{: .note}
+:::
 
 ````json
 {

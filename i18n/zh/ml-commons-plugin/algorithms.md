@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 支持的算法
-has_children: false
-nav_order: 125
 ---
 
 # 支持的算法
@@ -27,9 +24,9 @@ K-means 是一种简单且流行的无监督聚类机器学习算法，构建在
 
 ### 支持的 API
 
-* [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-* [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
-* [训练和预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train-and-predict/)
+* [训练](/ml-commons-plugin/api/train-predict/train)
+* [预测](/ml-commons-plugin/api/train-predict/predict)
+* [训练和预测](/ml-commons-plugin/api/train-predict/train-and-predict)
 
 ### 示例
 
@@ -74,11 +71,10 @@ POST /_plugins/_ml/_train/kmeans
 `momentumType` | String | 定义的随机梯度下降（SGD）动量类型，有助于加速梯度向量朝正确方向移动，从而实现快速收敛。 | `STANDARD`
 `optimizerType` | String | 模型中使用的优化器。 | `SIMPLE_SGD`
 
-
 ### 支持的 API
 
-* [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-* [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
+* [训练](/ml-commons-plugin/api/train-predict/train)
+* [预测](/ml-commons-plugin/api/train-predict/predict)
 
 ### 示例
 
@@ -188,12 +184,11 @@ RCF 支持以下参数。
 `date_format` | string | `time_field` 字段的日期和时间格式。 | `yyyy-MM-ddHH:mm:ss`
 `time_zone` | string | `time_field` 字段的时区。 | `UTC` 
 
-
 ### 支持的 API
 
-* [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-* [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
-* [训练和预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train-and-predict/)
+* [训练](/ml-commons-plugin/api/train-predict/train)
+* [预测](/ml-commons-plugin/api/train-predict/predict)
+* [训练和预测](/ml-commons-plugin/api/train-predict/train-and-predict)
 
 ### 限制
 
@@ -212,9 +207,9 @@ RCF 汇总是一种基于使用代表聚类（CURE）算法的聚类算法。与
 
 ### 支持的 API
 
-* [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-* [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
-* [训练和预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train-and-predict/)
+* [训练](/ml-commons-plugin/api/train-predict/train)
+* [预测](/ml-commons-plugin/api/train-predict/predict)
+* [训练和预测](/ml-commons-plugin/api/train-predict/train-and-predict)
 
 ### 示例：训练和预测
 
@@ -432,8 +427,8 @@ API 返回每次聚合的贡献值和基础值的总和，每次算法在指定�
 
 ### 支持的 API
 
-* [训练]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/)
-* [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)
+* [训练](/ml-commons-plugin/api/train-predict/train)
+* [预测](/ml-commons-plugin/api/train-predict/predict)
 
 ### 示例：使用 Iris 数据进行训练/预测
 
@@ -636,8 +631,9 @@ Tribuo 的训练器中没有内置收敛指标。因此，ML Commons 无法通�
 
 ## 指标关联
 
+::: danger WARNING
 指标关联功能是在 OpenSearch 2.7 中发布的实验性功能。它不能在生产环境中使用。要对改进该功能提出反馈，请在 [ML Commons 仓库](https://github.com/opensearch-project/ml-commons)中创建问题。
-{: .warning }
+:::
 
 指标关联算法在一组指标数据中查找事件。该算法将事件定义为多个指标同时显示异常行为的时间窗口。给定一组指标时，该算法会计算发生的事件数量、每个事件发生的时间，并确定哪些指标参与了每个事件。
 

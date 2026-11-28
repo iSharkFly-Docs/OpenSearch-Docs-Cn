@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 匿名身份验证
-parent: 访问控制
-nav_order: 145
 ---
 
 # 匿名身份验证
@@ -21,14 +18,15 @@ http:
   ...
 ```
 
-下表描述了 `anonymous_auth_enabled` 设置。有关更多信息，请参阅[配置]({{site.url}}{{site.baseurl}}/security/configuration/configuration/)文件概述。
+下表描述了 `anonymous_auth_enabled` 设置。有关更多信息，请参阅[配置](/security/configuration/configuration)文件概述。
 
 | 设置 | 描述 |
 | :--- |:---|
-| `anonymous_auth_enabled` | 启用或禁用匿名身份验证。当你启用匿名身份验证时，所有定义的 HTTP 身份验证器都是非挑战式的。请参阅 [challenge 设置]({{site.url}}{{site.baseurl}}/security/authentication-backends/basic-authc/#the-challenge-setting)。 |
+| `anonymous_auth_enabled` | 启用或禁用匿名身份验证。当你启用匿名身份验证时，所有定义的 HTTP 身份验证器都是非挑战式的。请参阅 [challenge 设置](/security/authentication-backends/basic-authc#the-challenge-setting)。 |
 
+::: warning IMPORTANT
 如果禁用匿名身份验证，你必须提供至少一个 `authc` 才能使 Security 插件成功初始化。
-{: .important }
+:::
 
 ## 定义匿名身份验证权限
 
@@ -36,10 +34,11 @@ http:
 
 所有匿名用户的用户名为 `anonymous`，并且有一个名为 `anonymous_backendrole` 的角色。
 
-你可以在 [roles.yml]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/) 文件中配置与 `opendistro_security_anonymous_backendrole` 关联的权限。
+你可以在 [roles.yml](/security/access-control/users-roles) 文件中配置与 `opendistro_security_anonymous_backendrole` 关联的权限。
 
+::: warning IMPORTANT
 我们建议你定义的角色具有非常有限的权限。通常，匿名用户**永远不应**能够写入你的集群。
-{: .important}
+:::
 
 以下是 `anonymous_users_role` 的示例角色定义。你可以使用此示例作为在 `roles.yml` 文件中定义自己角色的参考：
 
@@ -55,7 +54,6 @@ anonymous_users_role:
     allowed_actions:
     - "read"
 ```
-{% include copy.html %}
 
 然后，在 `roles_mapping.yml` 文件中，你可以为这个新角色定义适当的映射：
 
@@ -66,7 +64,6 @@ anonymous_users_role:
   backend_roles: ["opendistro_security_anonymous_backendrole"]
   hosts: []
 ```
-{% include copy.html %}
 
 请注意，该角色映射到 `opendistro_security_anonymous_backendrole`，这意味着所有具有匿名用户后端角色的用户都将拥有这些权限。
 

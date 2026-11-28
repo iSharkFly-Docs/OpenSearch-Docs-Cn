@@ -1,17 +1,9 @@
 ---
-layout: default
 title: 集群健康
-nav_order: 40
-parent: 集群 API
-has_children: false
-redirect_from: 
- - /api-reference/cluster-health/
- - /opensearch/rest-api/cluster-health/
 ---
 
 # 集群健康
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 最基本的集群健康请求返回集群健康状况的简单状态。OpenSearch 用三种颜色表示集群健康状况：绿色、黄色和红色。绿色状态表示所有主分片及其副本都已分配到节点。黄色状态表示所有主分片都已分配到节点，但某些副本未分配。红色状态表示至少有一个主分片未分配到任何节点。
 
@@ -24,7 +16,6 @@ redirect_from:
 ```
 GET _cluster/health?wait_for_status=yellow&timeout=50s
 ```
-{% include copy-curl.html %}
 
 如果集群健康在 50 秒内变为黄色或绿色，它会立即返回响应。否则，它会在超时后立即返回响应。
 
@@ -62,7 +53,6 @@ weights | JSON 对象 | 在 PUT 请求的请求正文中为属性分配权重。
 ```json
 GET _cluster/health
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -119,7 +109,6 @@ GET _cluster/health
 ```json
 GET _cluster/health?level=awareness_attributes
 ```
-{% include copy-curl.html %}
 
 响应包含按感知属性分区的集群健康指标：
 
@@ -204,12 +193,12 @@ GET _cluster/health?level=awareness_attributes
 ```json
 GET _cluster/health?level=awareness_attributes&awareness_attribute=zone
 ```
-{% include copy-curl.html %}
 
 对于上述请求，OpenSearch 仅返回 `zone` 感知属性的集群健康信息。
 
-只有在集群启动之前或集群启动之后但在任何索引请求之前为感知属性[启用副本计数强制执行]({{site.url}}{{site.baseurl}}/opensearch/cluster#replica-count-enforcement)和[配置强制感知]({{site.url}}{{site.baseurl}}/opensearch/cluster#forced-awareness)，未分配分片信息才会准确。如果在集群接收索引请求后启用副本强制执行，未分配分片信息可能不准确。如果你不配置副本计数强制执行和强制感知，`unassigned_shards` 字段将包含 -1。
-{: .warning}
+::: danger WARNING
+只有在集群启动之前或集群启动之后但在任何索引请求之前为感知属性[启用副本计数强制执行](/tuning-your-cluster/#replica-count-enforcement)和[配置强制感知](/tuning-your-cluster/#forced-awareness)，未分配分片信息才会准确。如果在集群接收索引请求后启用副本强制执行，未分配分片信息可能不准确。如果你不配置副本计数强制执行和强制感知，`unassigned_shards` 字段将包含 -1。
+:::
 
 ## 所需权限
 

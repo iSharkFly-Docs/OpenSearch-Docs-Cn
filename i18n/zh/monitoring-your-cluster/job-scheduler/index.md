@@ -1,18 +1,12 @@
 ---
-layout: default
 title: 作业调度器
-nav_order: 1
-has_children: false
-has_toc: false
-redirect_from:
-  - /job-scheduler-plugin/index/
 ---
 
 # 作业调度器
 
 OpenSearch 作业调度器插件提供了一个框架，可用于构建在集群上执行的常见任务的调度。你可以使用作业调度器的服务提供者接口（SPI）为集群管理任务定义调度，例如创建快照、管理数据的生命周期和运行定期作业。作业调度器有一个扫描器来监听 OpenSearch 集群上的更新事件，还有一个调度器来管理作业何时运行。
 
-你可以按照标准的 [OpenSearch 插件安装]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/plugins/)流程来安装作业调度器插件。[作业调度器 GitHub 仓库](https://github.com/opensearch-project/job-scheduler)中提供的 sample-extension-plugin 示例提供了在构建插件时使用作业调度器的完整示例。要定义调度，你需要构建一个实现作业调度器库中提供的接口的插件。你可以通过指定间隔来调度作业，也可以使用 Unix cron 表达式（如 `0 12 * * ?`，表示每天中午运行）来定义更灵活的调度。
+你可以按照标准的 [OpenSearch 插件安装](/install-and-configure/plugins)流程来安装作业调度器插件。[作业调度器 GitHub 仓库](https://github.com/opensearch-project/job-scheduler)中提供的 sample-extension-plugin 示例提供了在构建插件时使用作业调度器的完整示例。要定义调度，你需要构建一个实现作业调度器库中提供的接口的插件。你可以通过指定间隔来调度作业，也可以使用 Unix cron 表达式（如 `0 12 * * ?`，表示每天中午运行）来定义更灵活的调度。
 
 ## 为作业调度器构建插件
 
@@ -133,7 +127,7 @@ public SampleJobParameter(String id, String name, String indexToWatch, Schedule 
 
 ## 作业调度器集群设置
 
-作业调度器插件支持以下集群设置。所有设置都是动态的。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+作业调度器插件支持以下集群设置。所有设置都是动态的。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 | 设置 | 数据类型 | 描述 |
 :--- | :--- | :---

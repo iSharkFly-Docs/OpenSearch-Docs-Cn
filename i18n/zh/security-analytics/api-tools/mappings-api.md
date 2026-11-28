@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 映射 API
-parent: API 工具
-nav_order: 45
 ---
 
 # 映射 API

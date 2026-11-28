@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 创建索引
-parent: 索引 API
-nav_order: 25
-redirect_from:
-  - /opensearch/rest-api/index-apis/create-index/
-  - /opensearch/rest-api/create-index/
 ---
 
 # 创建索引
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 虽然你可以使用文档作为基础来创建索引，但你也可以创建一个空索引以供以后使用。
 
@@ -50,7 +43,7 @@ timeout | 时间 | 等待请求返回的时间。默认为 `30s`。
 
 ## 请求正文
 
-作为请求的一部分，你可以选择性地为新创建的索引指定[索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)、[映射]({{site.url}}{{site.baseurl}}/field-types/index/)和[别名]({{site.url}}{{site.baseurl}}/opensearch/index-alias/)。
+作为请求的一部分，你可以选择性地为新创建的索引指定[索引设置](/install-and-configure/configuring-opensearch/index-settings)、[映射](/field-types/)和[别名](/im-plugin/index-alias)。
 
 #### 示例请求
 
@@ -75,4 +68,3 @@ PUT /sample-index1
   }
 }
 ```
-{% include copy-curl.html %}

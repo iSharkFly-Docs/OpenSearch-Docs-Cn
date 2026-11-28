@@ -1,9 +1,5 @@
 ---
-layout: default
 title: ISM 错误预防 API
-parent: ISM 错误预防
-grand_parent: 索引状态管理
-nav_order: 10
 ---
 
 # ISM 错误预防 API

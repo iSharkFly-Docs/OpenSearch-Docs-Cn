@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 获取存储脚本
-parent: 脚本 API
-nav_order: 3
 ---
 
 # 获取存储脚本
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检索存储脚本。
 
@@ -30,7 +26,6 @@ nav_order: 3
 ````json
 GET _scripts/my-first-script
 ````
-{% include copy-curl.html %}
 
 #### 示例响应
 

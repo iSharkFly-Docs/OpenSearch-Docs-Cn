@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 从 OpenSearch 读取
-parent: Logstash
-nav_order: 220
-redirect_from:
- - /clients/logstash/ship-to-opensearch/
 ---
 
 # 从 OpenSearch 读取
@@ -12,8 +7,6 @@ redirect_from:
 正如我们使用 [OpenSearch 输出插件](https://github.com/opensearch-project/logstash-output-opensearch)将 Logstash 事件发送到 OpenSearch 集群一样，我们也可以使用 [OpenSearch 输入插件](https://github.com/opensearch-project/logstash-input-opensearch)在 OpenSearch 集群上执行读取操作并将数据加载到 Logstash 中。
 
 OpenSearch 输入插件读取在 OpenSearch 集群上执行的搜索查询结果并将它们加载到 Logstash 中。这让你可以重放测试日志、重新索引以及基于加载的数据执行其他操作。你可以使用 [cron 表达式](https://opensearch.org/docs/latest/monitoring-plugins/alerting/cron/)安排定期运行摄取，或者通过运行一次查询手动将数据加载到 Logstash 中。
-
-
 
 ## OpenSearch 输入插件
 

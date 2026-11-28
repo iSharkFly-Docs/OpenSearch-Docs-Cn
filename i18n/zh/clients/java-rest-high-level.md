@@ -1,13 +1,12 @@
 ---
-layout: default
 title: Java 高级 REST 客户端
-nav_order: 20
 ---
 
 # Java 高级 REST 客户端
 
-OpenSearch Java 高级 REST 客户端已弃用。将在 OpenSearch 3.0.0 版本中移除支持。我们建议改用 [Java 客户端]({{site.url}}{{site.baseurl}}/clients/java/)。
-{: .warning}
+::: danger WARNING
+OpenSearch Java 高级 REST 客户端已弃用。将在 OpenSearch 3.0.0 版本中移除支持。我们建议改用 [Java 客户端](/clients/java)。
+:::
 
 OpenSearch Java 高级 REST 客户端允许你通过 Java 方法和数据结构（而不是 HTTP 方法和 JSON）与 OpenSearch 集群和索引进行交互。
 
@@ -19,7 +18,7 @@ OpenSearch Java 高级 REST 客户端允许你通过 Java 方法和数据结构�
 <dependency>
   <groupId>org.opensearch.client</groupId>
   <artifactId>opensearch-rest-high-level-client</artifactId>
-  <version>{{site.opensearch_version}}</version>
+  <version>2.12.0</version>
 </dependency>
 ```
 
@@ -37,7 +36,7 @@ keytool -import <path-to-cert> -alias <alias-to-call-cert> -keystore <truststore
 
 现在你可以将 Java 客户端指向信任库，并设置可以访问安全集群的基本身份验证凭据（请参阅下面的示例代码了解如何操作）。
 
-如果在配置安全性时遇到问题，请参阅[常见问题]({{site.url}}{{site.baseurl}}/troubleshoot/index)和 [TLS 故障排除]({{site.url}}{{site.baseurl}}/troubleshoot/tls)。
+如果在配置安全性时遇到问题，请参阅[常见问题](/troubleshoot/)和 [TLS 故障排除](/troubleshoot/tls)。
 
 ## 示例程序
 

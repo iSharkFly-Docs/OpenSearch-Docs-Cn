@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 根因分析
-nav_order: 50
-parent: 性能分析器
-has_children: true
-redirect_from:
-  - /monitoring-plugins/pa/rca/index/
 ---
 
 # 根因分析

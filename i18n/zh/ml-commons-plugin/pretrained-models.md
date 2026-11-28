@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 预训练模型
-parent: 在 OpenSearch 中使用机器学习模型
-grand_parent: 集成机器学习模型
-nav_order: 120
 ---
 
 # OpenSearch 提供的预训练模型
-**2.9 版本正式发布**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本正式发布" />
 
 OpenSearch 提供各种开源预训练模型，可帮助完成一系列机器学习（ML）搜索和分析用例。您可以将任何支持的模型上传到 OpenSearch 集群并在本地使用。
 
@@ -16,8 +11,9 @@ OpenSearch 提供各种开源预训练模型，可帮助完成一系列机器学
 
 OpenSearch 支持以下按类型分类的模型。文本嵌入模型来源于 [Hugging Face](https://huggingface.co/)。稀疏编码模型由 OpenSearch 训练。虽然相同类型的模型将有类似的用例，但每个模型的大小不同，根据您的集群设置性能也会有所不同。有关某些预训练模型的性能比较，请参阅 [SBERT 文档](https://www.sbert.net/docs/pretrained_models.html#model-overview)。
 
+::: warning IMPORTANT
 在 CentOS 7 操作系统上运行本地模型不受支持。此外，并非所有本地模型都可以在所有硬件和操作系统上运行。
-{: .important}
+:::
 
 ### 句子转换器
 
@@ -39,10 +35,8 @@ OpenSearch 支持以下按类型分类的模型。文本嵌入模型来源于 [H
 | `huggingface/sentence-transformers/paraphrase-mpnet-base-v2` | 1.0.0 | 768 维密集向量空间。 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/paraphrase-mpnet-base-v2/1.0.0/torch_script/sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/paraphrase-mpnet-base-v2/1.0.0/torch_script/config.json) | - [model_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/paraphrase-mpnet-base-v2/1.0.0/onnx/sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-onnx.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/paraphrase-mpnet-base-v2/1.0.0/onnx/config.json) |
 | `huggingface/sentence-transformers/distiluse-base-multilingual-cased-v1` | 1.0.1 | 512 维密集向量空间。 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/distiluse-base-multilingual-cased-v1/1.0.1/torch_script/sentence-transformers_distiluse-base-multilingual-cased-v1-1.0.1-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/huggingface/sentence-transformers/distiluse-base-multilingual-cased-v1/1.0.1/torch_script/config.json) | 不可用 |
 
-
 ### 稀疏编码模型
-**2.11 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.11 版本引入" />
 
 稀疏编码模型将文本转换为稀疏向量，并将向量转换为表示文本条目及其在稀疏向量中对应权重的 `<token: weight>` 对列表。您可以将这些模型用于聚类或稀疏神经搜索等用例。
 
@@ -57,11 +51,10 @@ OpenSearch 支持以下按类型分类的模型。文本嵌入模型来源于 [H
 |:---|:---|:---|:---|:---|
 | `amazon/neural-sparse/opensearch-neural-sparse-encoding-v1` | 1.0.1 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-encoding-v1/1.0.1/torch_script/neural-sparse_opensearch-neural-sparse-encoding-v1-1.0.1-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-encoding-v1/1.0.1/torch_script/config.json) | 神经稀疏编码模型。该模型将文本转换为稀疏向量，识别向量中非零元素的索引，然后将向量转换为 `<entry, weight>` 对，其中每个条目对应于一个非零元素索引。要使用 transformers 和 PyTorch API 试验此模型，请参阅 [HuggingFace 文档](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-v1)。 |
 | `amazon/neural-sparse/opensearch-neural-sparse-encoding-doc-v1` | 1.0.1 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-encoding-doc-v1/1.0.1/torch_script/neural-sparse_opensearch-neural-sparse-encoding-doc-v1-1.0.1-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-encoding-doc-v1/1.0.1/torch_script/config.json) | 神经稀疏编码模型。该模型将文本转换为稀疏向量，识别向量中非零元素的索引，然后将向量转换为 `<entry, weight>` 对，其中每个条目对应于一个非零元素索引。要使用 transformers 和 PyTorch API 试验此模型，请参阅 [HuggingFace 文档](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v1)。 |
-| `amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1` | 1.0.1 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.1/torch_script/neural-sparse_opensearch-neural-sparse-tokenizer-v1-1.0.1-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.1/torch_script/config.json) | 神经稀疏分词器模型。该模型将文本分词为标记，并为每个标记分配预定义的权重，即标记的逆文档频率（IDF）。如果未提供 IDF 文件，则权重默认为 1。更多信息，请参阅[准备模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/custom-local-models/#preparing-a-model)。 |
+| `amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1` | 1.0.1 | 是 | - [model_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.1/torch_script/neural-sparse_opensearch-neural-sparse-tokenizer-v1-1.0.1-torch_script.zip)<br>- [config_url](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.1/torch_script/config.json) | 神经稀疏分词器模型。该模型将文本分词为标记，并为每个标记分配预定义的权重，即标记的逆文档频率（IDF）。如果未提供 IDF 文件，则权重默认为 1。更多信息，请参阅[准备模型](/ml-commons-plugin/custom-local-models#preparing-a-model)。 |
 
 ### 交叉编码器模型
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
 交叉编码器模型支持查询重排序。
 
@@ -74,7 +67,7 @@ OpenSearch 支持以下按类型分类的模型。文本嵌入模型来源于 [H
 
 ## 先决条件
 
-在具有专用 ML 节点的集群上，指定 `"only_run_on_ml_node": "true"` 以获得更好的性能。更多信息，请参阅 [ML Commons 集群设置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
+在具有专用 ML 节点的集群上，指定 `"only_run_on_ml_node": "true"` 以获得更好的性能。更多信息，请参阅 [ML Commons 集群设置](/ml-commons-plugin/cluster-settings)。
 
 此示例使用没有专用 ML 节点的简单设置，并允许在非 ML 节点上运行模型。为确保此基本本地设置有效，请指定以下集群设置：
 
@@ -92,7 +85,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 1：注册模型组
 
@@ -110,7 +102,6 @@ POST /_plugins/_ml/model_groups/_register
   "description": "A model group for local models"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它来将模型注册到此模型组：
 
@@ -121,7 +112,7 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解有关模型组的更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解有关模型组的更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 步骤 2：注册本地 OpenSearch 提供的模型
 
@@ -138,7 +129,6 @@ POST /_plugins/_ml/models/_register
   "model_format": "TORCH_SCRIPT"
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回注册操作的任务 ID：
 
@@ -149,12 +139,11 @@ OpenSearch 返回注册操作的任务 ID：
 }
 ```
 
-要检查操作的状态，请将任务 ID 提供给[任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
+要检查操作的状态，请将任务 ID 提供给[任务 API](/ml-commons-plugin/api/tasks-apis/get-task)：
 
 ```bash
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -184,7 +173,6 @@ GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```bash
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```
-{% include copy-curl.html %}
 
 响应包含您可以用来检查部署操作状态的任务 ID：
 
@@ -200,7 +188,6 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```bash
 GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -219,12 +206,13 @@ GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 }
 ```
 
-如果集群或节点重新启动，则需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#enable-auto-redeploy)。
-{: .tip} 
+::: tip TIP
+如果集群或节点重新启动，则需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署](/ml-commons-plugin/cluster-settings#enable-auto-redeploy)。
+:::
 
 ## 步骤 4（可选）：测试模型
 
-使用[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 测试模型。
+使用[预测 API](/ml-commons-plugin/api/train-predict/predict) 测试模型。
 
 ### 文本嵌入模型
 
@@ -238,7 +226,6 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
   "target_response": ["sentence_embedding"]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含提供的句子的文本嵌入：
 
@@ -276,7 +263,6 @@ POST /_plugins/_ml/_predict/sparse_encoding/cleMb4kBJ1eYAeTMFFg4
   "text_docs":[ "today is sunny"]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含标记和权重：
 
@@ -319,7 +305,6 @@ POST _plugins/_ml/models/<model_id>/_predict
     ]
 }
 ```
-{% include copy-curl.html %}
 
 模型计算 `query_text` 与 `text_docs` 中每个文档的相似度分数，并按照 `text_docs` 中提供的顺序返回每个文档的分数列表：
 
@@ -415,8 +400,8 @@ POST _plugins/_ml/models/<model_id>/_predict
 
 ## 步骤 5：使用模型进行搜索
 
-要了解如何设置向量索引并使用文本嵌入模型进行搜索，请参阅[语义搜索]({{site.url}}{{site.baseurl}}/search-plugins/semantic-search/)。
+要了解如何设置向量索引并使用文本嵌入模型进行搜索，请参阅[语义搜索](/search-plugins/semantic-search)。
 
-要了解如何设置向量索引并使用稀疏编码模型进行搜索，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
+要了解如何设置向量索引并使用稀疏编码模型进行搜索，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)。
 
-要了解如何使用交叉编码器模型进行重排序，请参阅[重排序搜索结果]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/reranking-search-results/)。
+要了解如何使用交叉编码器模型进行重排序，请参阅[重排序搜索结果](/search-plugins/search-relevance/reranking-search-results)。

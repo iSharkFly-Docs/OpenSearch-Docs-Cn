@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 入门
-nav_order: 15
-parent: 跨集群复制
-redirect_from:
-  - /replication-plugin/get-started/
 ---
 
 # 跨集群复制入门
@@ -25,7 +20,7 @@ redirect_from:
 
 确保安全插件在两个集群上都启用或都禁用。如果你禁用了安全插件，可以跳过此部分。但是，我们强烈建议在生产场景中启用安全插件。
 
-如果启用了安全插件，请确保非管理员用户映射到适当的权限，以便他们可以执行复制操作。有关索引和集群级别的权限要求，请参阅[跨集群复制权限]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/)。
+如果启用了安全插件，请确保非管理员用户映射到适当的权限，以便他们可以执行复制操作。有关索引和集群级别的权限要求，请参阅[跨集群复制权限](/tuning-your-cluster/replication-plugin/permissions)。
 
 此外，验证并将每个跟随者集群节点的可分辨名称 (DN) 添加到领导者集群，以允许从跟随者到领导者的连接。
 
@@ -61,7 +56,7 @@ plugins.security.nodes_dn:
 version: '3'
 services:
   replication-node1:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: replication-node1
     environment:
       - cluster.name=leader-cluster
@@ -80,7 +75,7 @@ services:
     networks:
       - opensearch-net
   replication-node2:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: replication-node2
     environment:
       - cluster.name=follower-cluster
@@ -130,14 +125,14 @@ curl -XGET -u 'admin:<custom-admin-password>' -k 'https://localhost:9200'
 ```bash
 docker ps
 CONTAINER ID    IMAGE                                       PORTS                                                      NAMES
-3b8cdc698be5    opensearchproject/opensearch:{{site.opensearch_version}}   0.0.0.0:9200->9200/tcp, 0.0.0.0:9600->9600/tcp, 9300/tcp   replication-node2
-731f5e8b0f4b    opensearchproject/opensearch:{{site.opensearch_version}}   9300/tcp, 0.0.0.0:9201->9200/tcp, 0.0.0.0:9700->9600/tcp   replication-node1
+3b8cdc698be5    opensearchproject/opensearch:2.12.0   0.0.0.0:9200->9200/tcp, 0.0.0.0:9600->9600/tcp, 9300/tcp   replication-node2
+731f5e8b0f4b    opensearchproject/opensearch:2.12.0   9300/tcp, 0.0.0.0:9201->9200/tcp, 0.0.0.0:9700->9600/tcp   replication-node1
 ```
 
 然后获取该容器的 IP 地址：
 
 ```bash
-docker inspect --format='{% raw %}{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}{% endraw %}' 731f5e8b0f4b
+docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 731f5e8b0f4b
 172.22.0.3
 ```
 
@@ -184,8 +179,9 @@ curl -XPUT -k -H 'Content-Type: application/json' -u 'admin:<custom-admin-passwo
 }'
 ```
 
-如果禁用了安全插件，请省略 `use_roles` 参数。但是，如果启用了安全插件，你必须指定 OpenSearch 用于验证请求的领导者和跟随者集群角色。此示例为简单起见使用 `all_access`，但我们建议在每个集群上创建复制用户并[进行相应映射]({{site.url}}{{site.baseurl}}/replication-plugin/permissions/#map-the-leader-and-follower-cluster-roles)。
-{: .tip }
+::: tip TIP
+如果禁用了安全插件，请省略 `use_roles` 参数。但是，如果启用了安全插件，你必须指定 OpenSearch 用于验证请求的领导者和跟随者集群角色。此示例为简单起见使用 `all_access`，但我们建议在每个集群上创建复制用户并[进行相应映射](/tuning-your-cluster/replication-plugin/permissions#map-the-leader-and-follower-cluster-roles)。
+:::
 
 此命令在跟随者集群上创建一个名为 `follower-01` 的相同只读索引，该索引会持续与领导者集群上 `leader-01` 索引的更改保持同步。启动复制会从头开始创建一个跟随者索引——你无法将现有索引转换为跟随者索引。
 
@@ -243,8 +239,10 @@ curl -XGET -k -u 'admin:<custom-admin-password>' 'https://localhost:9200/followe
 
 在第一次复制 API 触发后，`.replication-metadata-store` 索引会在跟随者集群内创建。对复制作业或规则的任何更新或添加也会在索引中更新。这使插件能够维护跨集群复制状态和规则的全面记录。
    
+
+ ::: info NOTE
  `.replication-metdata-store` 是一个隐藏索引。
- {: .note}
+ :::
 
 ## 暂停和恢复复制
 
@@ -276,7 +274,7 @@ curl -XPOST -k -H 'Content-Type: application/json' -u 'admin:<custom-admin-passw
 
 恢复复制时，跟随者索引会获取复制暂停期间对领导者索引所做的任何更改。
 
-请注意，复制暂停超过 12 小时后无法恢复。你必须[停止复制]({{site.url}}{{site.baseurl}}/replication-plugin/api/#stop-replication)、删除跟随者索引并重新启动领导者的复制。
+请注意，复制暂停超过 12 小时后无法恢复。你必须[停止复制](/tuning-your-cluster/replication-plugin/api#stop-replication)、删除跟随者索引并重新启动领导者的复制。
 
 ## 停止复制
 

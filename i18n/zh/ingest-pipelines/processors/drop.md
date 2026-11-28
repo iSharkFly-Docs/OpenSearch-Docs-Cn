@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Drop
-parent: 摄取处理器
-nav_order: 70
 ---
 
 # Drop 处理器
@@ -22,7 +19,6 @@ nav_order: 70
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -32,8 +28,8 @@ nav_order: 70
 |-----------|-----------|-----------|
 `description`  | 可选  | 处理器的简要描述。
 `if` | 可选 | 运行处理器的条件。
-`ignore_failure` | 可选 | 如果设置为 `true`，则忽略失败。默认为 `false`。有关更多信息，请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`on_failure` | 可选 | 处理器失败时要运行的处理器列表。有关更多信息，请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
+`ignore_failure` | 可选 | 如果设置为 `true`，则忽略失败。默认为 `false`。有关更多信息，请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`on_failure` | 可选 | 处理器失败时要运行的处理器列表。有关更多信息，请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
 `tag` | 可选 | 处理器的标识符标签。用于调试以区分相同类型的处理器。
 
 ## 使用处理器
@@ -57,12 +53,12 @@ PUT /_ingest/pipeline/drop-pii
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -80,7 +76,6 @@ POST _ingest/pipeline/drop-pii/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应
 
@@ -93,7 +88,6 @@ POST _ingest/pipeline/drop-pii/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 3：摄取文档**
 
@@ -105,7 +99,6 @@ PUT testindex1/_doc/1?pipeline=drop-pii
   "user_info": "包含信用卡的敏感信息"
 }
 ```
-{% include copy-curl.html %}
 
 以下响应确认 ID 为 `1` 的文档未被索引：
 
@@ -120,4 +113,3 @@ PUT testindex1/_doc/1?pipeline=drop-pii
     "failed": 0
   }
 }
-{% include copy-curl.html %}

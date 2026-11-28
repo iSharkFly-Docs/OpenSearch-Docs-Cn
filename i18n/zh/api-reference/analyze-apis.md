@@ -1,23 +1,17 @@
 ---
-layout: default
 title: 分析 API
-has_children: true
-nav_order: 7
-redirect_from:
-  - /opensearch/rest-api/analyze-apis/
-  - /api-reference/analyze-apis/
 ---
 
 # 分析 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-分析 API 允许你执行[文本分析]({{site.url}}{{site.baseurl}}/api-reference/analyze-apis/)，这是将非结构化文本转换为针对搜索优化的单个词元（通常是单词）的过程。
+分析 API 允许你执行[文本分析](/api-reference/analyze-apis)，这是将非结构化文本转换为针对搜索优化的单个词元（通常是单词）的过程。
 
 分析 API 分析文本字符串并返回生成的词元。
 
+::: info NOTE
 如果你使用安全插件，则必须拥有 `manage index` 权限。如果你只想分析文本，则必须拥有 `manage cluster` 权限。
-{: .note}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -28,8 +22,9 @@ POST /_analyze
 POST /{index}/_analyze
 ```
 
+::: info NOTE
 虽然你可以使用 `GET` 和 `POST` 请求发送分析请求，但两者有重要区别。`GET` 请求会导致数据被缓存在索引中，以便下次请求数据时能够更快地检索。`POST` 请求发送一个尚不存在的字符串到分析器，以便与索引中已有的数据进行比较。`POST` 请求不会被缓存。
-{: .note}
+:::
 
 ## 路径参数
 
@@ -91,7 +86,6 @@ GET /_analyze
   "text" : ["first array element", "second array element"]
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -157,7 +151,6 @@ GET /_analyze
   "text" : "OpenSearch text analysis"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -204,7 +197,6 @@ GET /books2/_analyze
   "text" : "Le garçon m'a SUIVI."
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -257,7 +249,6 @@ GET /_analyze
   "text" : "OpenSearch filter"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -287,7 +278,6 @@ GET /_analyze
   "text" : "<b>Leave</b> right now!"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -319,7 +309,6 @@ GET /_analyze
   "text" : "how to train your dog in five steps"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -384,7 +373,6 @@ GET /books/_analyze
   "text" : "OpenSearch analyze test"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -427,7 +415,6 @@ GET /books/_analyze
   "text" : "OpenSearch analyze test"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -460,7 +447,6 @@ GET /books2/_analyze
   "text" : "OpenSearch analyze test"
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -507,7 +493,6 @@ GET /books2/_analyze
   "text" : "C'est le garçon qui m'a suivi."
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -538,7 +523,6 @@ GET /_analyze
   "text" : "That is the boy who followed me."
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -572,7 +556,6 @@ GET /_analyze
   "attributes" : ["keyword"] 
 }
 ````
-{% include copy-curl.html %}
 
 上述请求返回以下字段：
 
@@ -653,10 +636,10 @@ PUT /books2
   }
 }
 ````
-{% include copy-curl.html %}
 
-上述请求是索引 API 而不是分析 API。有关其他详细信息，请参阅[动态索引级别索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#dynamic-index-level-index-settings)。
-{: .note}
+::: info NOTE
+上述请求是索引 API 而不是分析 API。有关其他详细信息，请参阅[动态索引级别索引设置](/install-and-configure/configuring-opensearch/index-settings#dynamic-index-level-index-settings)。
+:::
 
 ### 响应字段
 
@@ -686,5 +669,6 @@ charfilters | 数组 | 应用于文本的字符过滤器列表。
 tokenizer | Object | 应用于文本的分词器名称和词元列表<sup>*</sup>，包含应用词元过滤器之前的内容。
 tokenfilters | 数组 | 应用于文本的词元过滤器列表。每个词元过滤器包括过滤器名称和词元列表<sup>*</sup>，包含应用过滤器之后的内容。词元过滤器按请求中指定的顺序列出。
 
+::: info NOTE
 有关词元字段描述，请参阅[词元对象](#词元对象)。
-{: .note}
+:::

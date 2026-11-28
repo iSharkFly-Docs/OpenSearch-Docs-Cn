@@ -1,9 +1,5 @@
 ---
-layout: default
 title: otel_trace_group
-parent: 处理器
-grand_parent: 管道
-nav_order: 73
 ---
 
 # otel_trace_group 
@@ -25,11 +21,11 @@ pipeline:
         password: YOUR_PASSWORD_HERE
 ```
 
-有关需要哪些 OpenSearch 凭证和权限以及如何为 OTel 跟踪组处理器配置这些凭证的更详细说明，请参阅 [OpenSearch 安全]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/#opensearch-cluster-security)。
+有关需要哪些 OpenSearch 凭证和权限以及如何为 OTel 跟踪组处理器配置这些凭证的更详细说明，请参阅 [OpenSearch 安全](/data-prepper/pipelines/configuration/sinks/opensearch#opensearch-cluster-security)。
 
 ### Amazon OpenSearch Service
 
-当你使用 [Amazon OpenSearch Service]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/#amazon-opensearch-service-domain-security) 时，使用以下示例 `pipeline.yaml` 文件配置 `otel_trace_group` 处理器：
+当你使用 [Amazon OpenSearch Service](/data-prepper/pipelines/configuration/sinks/opensearch#amazon-opensearch-service-domain-security) 时，使用以下示例 `pipeline.yaml` 文件配置 `otel_trace_group` 处理器：
 
 ``` YAML
 pipeline:

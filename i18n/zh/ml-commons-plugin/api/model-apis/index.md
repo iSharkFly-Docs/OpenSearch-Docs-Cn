@@ -1,24 +1,19 @@
 ---
-layout: default
 title: 模型 API
-parent: ML Commons API
-has_children: true
-nav_order: 10
-has_toc: false
 ---
 
 # 模型 API
 
 ML Commons 支持以下模型级别的 API：
 
-- [注册模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)
-- [部署模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/deploy-model/)
-- [获取模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/get-model/)
-- [搜索模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/search-model/)
-- [更新模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/update-model/)
-- [取消部署模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/undeploy-model/)
-- [删除模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/delete-model/)
-- [预测]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)（调用模型）
+- [注册模型](/ml-commons-plugin/api/model-apis/register-model)
+- [部署模型](/ml-commons-plugin/api/model-apis/deploy-model)
+- [获取模型](/ml-commons-plugin/api/model-apis/get-model)
+- [搜索模型](/ml-commons-plugin/api/model-apis/search-model)
+- [更新模型](/ml-commons-plugin/api/model-apis/update-model)
+- [取消部署模型](/ml-commons-plugin/api/model-apis/undeploy-model)
+- [删除模型](/ml-commons-plugin/api/model-apis/delete-model)
+- [预测](/ml-commons-plugin/api/train-predict/predict)（调用模型）
 
 ## 模型访问控制注意事项
 
@@ -32,4 +27,4 @@ ML Commons 支持以下模型级别的 API：
 
 管理员用户可以对任何模型组中的模型执行 API 操作。
 
-有关更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+有关更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。

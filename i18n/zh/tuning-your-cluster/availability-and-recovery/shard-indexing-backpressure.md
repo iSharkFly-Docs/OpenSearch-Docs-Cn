@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 分片索引背压
-nav_order: 62
-has_children: true
-parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/shard-indexing-backpressure/
 ---
 
 # 分片索引背压

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 教程
-nav_order: 10
-has_children: true
 ---
 
 # 教程

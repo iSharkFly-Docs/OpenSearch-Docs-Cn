@@ -1,17 +1,12 @@
 ---
-layout: default
 title: API 速率限制
-parent: 配置
-nav_order: 30
 ---
-
 
 # API 速率限制
 
 API 速率限制通常用于限制用户在设定时间段内可以进行的 API 调用次数，从而帮助管理 API 流量速率。出于安全目的，速率限制功能通过限制失败的登录尝试，有可能防御拒绝服务（DoS）攻击或旨在通过试错获取访问权限的重复登录尝试。
 
 你可以选择配置 Security 插件以进行用户名速率限制、IP 地址速率限制或两者兼用。这些配置在 `config.yml` 文件中进行。有关每种速率限制配置的信息，请参阅以下部分。
-
 
 ## 用户名速率限制
 
@@ -28,7 +23,6 @@ auth_failure_listeners:
         max_blocked_clients: 100000
         max_tracked_clients: 100000
 ```
-{% include copy.html %}
 
 下表描述了此类配置的各个设置。
 
@@ -42,7 +36,6 @@ auth_failure_listeners:
 | `max_blocked_clients` | 被阻止用户名的最大数量。这限制了堆使用量以避免潜在的 DoS 攻击。 |
 | `max_tracked_clients` | 跟踪的失败登录尝试用户名的最大数量。这限制了堆使用量以避免潜在的 DoS 攻击。 |
 
-
 ## IP 地址速率限制
 
 IP 地址速率限制配置按 IP 地址限制登录尝试。当登录失败时，用于登录的机器的特定 IP 地址将被阻止。
@@ -55,7 +48,7 @@ http_authenticator:
   challenge: false
 ```
 
-有关此设置的更多信息，请参阅 [HTTP 基本身份验证]({{site.url}}{{site.baseurl}}/security/authentication-backends/basic-authc/)。
+有关此设置的更多信息，请参阅 [HTTP 基本身份验证](/security/authentication-backends/basic-authc)。
 
 其次，配置 IP 地址速率限制设置。以下示例显示了完整的配置：
 
@@ -69,7 +62,6 @@ auth_failure_listeners:
         max_blocked_clients: 100000
         max_tracked_clients: 100000
 ```
-{% include copy.html %}
 
 下表描述了此类配置的各个设置。
 

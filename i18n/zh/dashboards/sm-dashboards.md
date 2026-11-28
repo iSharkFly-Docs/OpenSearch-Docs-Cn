@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 快照管理
-nav_order: 90
-redirect_from:
-  - /dashboards/admin-ui-index/sm-dashboards/
 ---
 
 # 快照管理
 
-[快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/index/)是集群索引和状态的备份。状态包括集群设置、节点信息、索引元数据（映射、设置、模板）和分片分配。OpenSearch Dashboards 中的快照管理 (SM) 界面提供了一个统一的解决方案，用于创建和恢复快照。
+[快照](/tuning-your-cluster/availability-and-recovery/snapshots/)是集群索引和状态的备份。状态包括集群设置、节点信息、索引元数据（映射、设置、模板）和分片分配。OpenSearch Dashboards 中的快照管理 (SM) 界面提供了一个统一的解决方案，用于创建和恢复快照。
 
 以下图像显示了界面示例。
 
-![快照管理用户界面]({{site.url}}{{site.baseurl}}/images/dashboards/snapshots-UI.png)
+![快照管理用户界面](/images/dashboards/snapshots-UI.png)
 
 ## 快照用例
 
@@ -47,8 +43,9 @@ redirect_from:
 ```
 6. 选择 **添加** 按钮。
 
-{::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/>{:/} **注意：** 如果你需要自动创建快照，可以使用快照策略。
-{: .note purple}
+::: info NOTE
+<img src="/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/> **注意：** 如果你需要自动创建快照，可以使用快照策略。
+:::
 
 ## 删除仓库
 
@@ -122,7 +119,7 @@ redirect_from:
 
 ## 删除快照
 
-**删除** 按钮从仓库中[删除]({{site.url}}{{site.baseurl}}/api-reference/snapshots/delete-snapshot/)快照。
+**删除** 按钮从仓库中[删除](/api-reference/snapshots/delete-snapshot)快照。
 
 1. 要查看仓库列表，请在 **快照管理** 部分下选择 **仓库**。
 2. 要查看快照列表，请在 **快照管理** 部分下选择 **快照**。
@@ -132,17 +129,19 @@ redirect_from:
 1. 从 OpenSearch Dashboards 主菜单中，选择 **管理** > **快照管理**。
 1. 在左侧面板中，在 **快照管理** 下，选择 **快照**。默认选择 **快照** 选项卡。
 1. 选中要恢复的快照旁边的复选框。示例如下图所示：
-    <img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot-main.png" alt="快照">{: .img-fluid}
+    <img src="/images/restore-snapshot/restore-snapshot-main.png" alt="快照">
 
-    {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/>{:/} **注意：** 你只能恢复状态为 `Success` 或 `Partial` 的快照。快照的状态显示在 **快照状态** 列中。
-    {: .note purple}
+    ::: info NOTE
+    <img src="/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/> **注意：** 你只能恢复状态为 `Success` 或 `Partial` 的快照。快照的状态显示在 **快照状态** 列中。
+    :::
+
 1. 在 **恢复快照** 浮出层中，选择恢复快照的选项。
 
     **恢复快照** 浮出层列出快照名称和状态。要查看快照中的索引列表，请选择 **索引** 下的数字（例如，以下图像中的 `27`）。此数字表示快照中的索引数量。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot.png" alt="恢复快照" width="450">
+    <img src="/images/restore-snapshot/restore-snapshot.png" alt="恢复快照" width="450">
 
-    有关 **恢复快照** 浮出层中选项的更多信息，请参阅[恢复快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore#restore-snapshots)。
+    有关 **恢复快照** 浮出层中选项的更多信息，请参阅[恢复快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#restore-snapshots)。
 
     **忽略缺失的索引**
 
@@ -156,25 +155,27 @@ redirect_from:
 
     以下图像中的示例将所有新恢复索引的 `index.number_of_replicas` 设置为 `0`，`index.auto_expand_replicas` 设置为 `true`，`index.refresh_interval` 和 `index.max_script_fields` 设置为集群默认值。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot-custom.png" alt="自定义设置" width="450">
+    <img src="/images/restore-snapshot/restore-snapshot-custom.png" alt="自定义设置" width="450">
 
-    有关索引设置的更多信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)。
+    有关索引设置的更多信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
-    有关无法更改或忽略的设置列表，请参阅[恢复快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore#restore-snapshots)。
+    有关无法更改或忽略的设置列表，请参阅[恢复快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#restore-snapshots)。
 
     选择选项后，选择 **恢复快照** 按钮。
 1. （可选）要监控恢复进度，请在确认对话框中选择 **查看恢复活动**。你也可以随时通过选择 **正在进行的恢复活动** 选项卡来监控恢复进度，如下图所示。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot-activities.png" alt="恢复活动">{: .img-fluid}
+    <img src="/images/restore-snapshot/restore-snapshot-activities.png" alt="恢复活动">
 
     你可以在 **状态** 列中查看已完成作业的百分比。快照恢复完成后，**状态** 更改为 `Completed (100%)`。
 
-    {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/>{:/} **注意：** **正在进行的恢复活动** 面板不是持久的。它仅显示当前恢复操作的进度。如果正在运行多个恢复操作，面板将显示最近的一个。
-    {: .note purple}
+    ::: info NOTE
+    <img src="/images/icons/star-icon.png" class="inline-icon" alt="星标图标"/> **注意：** **正在进行的恢复活动** 面板不是持久的。它仅显示当前恢复操作的进度。如果正在运行多个恢复操作，面板将显示最近的一个。
+    :::
+
     要查看每个正在恢复的索引的状态，请选择 **正在恢复的索引** 列中的链接（在上图中为 `27 Indices` 链接）。**正在恢复的索引** 浮出层（如下图所示）显示每个索引及其恢复状态。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot-indices.png" alt="恢复索引">{: .img-fluid}
+    <img src="/images/restore-snapshot/restore-snapshot-indices.png" alt="恢复索引">
 
  恢复操作完成后，恢复的索引会列在 **索引** 面板中。要查看索引，请在左侧面板中，在 **索引管理** 下，选择 **索引**。
 
-<img src="{{site.url}}{{site.baseurl}}/images/restore-snapshot/restore-snapshot-indices-panel.png" alt="查看索引">{: .img-fluid}
+<img src="/images/restore-snapshot/restore-snapshot-indices-panel.png" alt="查看索引">

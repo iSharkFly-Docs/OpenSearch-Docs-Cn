@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 配置 Log4j
-parent: 管理 Data Prepper
-nav_order: 20
 ---
 
 # 配置 Log4j

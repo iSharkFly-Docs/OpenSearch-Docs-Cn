@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 通用 REST 参数
-nav_order: 93
-redirect_from:
-  - /opensearch/common-parameters/
 ---
 
 # 通用 REST 参数
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 OpenSearch 支持以下所有 REST 操作的参数：
 
@@ -54,7 +49,6 @@ curl -H "Content-type: application/json" -XGET localhost:9200/_scripts/<template
 ## 查询字符串中的请求正文
 
 如果客户端库不接受非 POST 请求的请求正文，请使用 `source` 查询字符串参数传递请求正文。此外，使用支持的媒体类型（如 `application/json`）指定 `source_content_type` 参数。
-
 
 #### 示例请求
 

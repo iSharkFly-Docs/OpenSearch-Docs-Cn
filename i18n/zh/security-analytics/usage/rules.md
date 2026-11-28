@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 使用检测规则
-parent: 使用安全分析
-nav_order: 40
 ---
 
 # 使用检测规则
 
 **检测规则**窗口列出了用于检测创建的所有安全规则，并提供筛选列表和查看每个规则详细信息的选项。进一步的选项允许你导入规则和通过先复制 Sigma 规则然后修改它来创建新规则。本节介绍**规则**页面的导航，并提供你可以执行的操作的描述。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/Rules.png" alt="规则页面" width="90%">
+<img src="/images/Security/Rules.png" alt="规则页面" width="90%">
 
 ---
 ## 查看和筛选规则
@@ -18,17 +15,17 @@ nav_order: 40
 
 或者，你可以使用**规则类型**、**规则严重性**和**来源**下拉列表来深入挖掘告警并筛选首选结果。你可以从每个列表中选择多个选项，并将三个选项组合使用以缩小结果范围。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/rule-menu.png" alt="用于筛选结果的规则菜单" width="40%">
+<img src="/images/Security/rule-menu.png" alt="用于筛选结果的规则菜单" width="40%">
 
 ### 规则详细信息
 
 要查看规则详细信息，请在列表的"规则名称"列中选择规则。规则详细信息窗格将打开。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/Rule_details.png" alt="规则详细信息窗格" width="50%">
+<img src="/images/Security/Rule_details.png" alt="规则详细信息窗格" width="50%">
 
 在可视化视图中，规则详细信息以字段形式排列，链接处于活动状态。选择 **YAML** 以 YAML 文件格式显示规则。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/rule_detail_yaml.png" alt="YAML 文件视图中的规则详细信息窗格" width="50%">
+<img src="/images/Security/rule_detail_yaml.png" alt="YAML 文件视图中的规则详细信息窗格" width="50%">
 
 * 规则详细信息根据 Sigma 规则规范格式化为 YAML 文件。
 * 要复制规则，请选择窗格右上角的复制图标。要快速创建新的自定义规则，你可以将规则粘贴到 YAML 编辑器中，并在保存前进行任何修改。有关更多信息，请参阅[自定义规则](#自定义规则)。
@@ -42,8 +39,9 @@ nav_order: 40
 
 创建规则的第一种方法是通过手动填写完成规则所需的字段来创建自定义规则，可以使用可视化编辑器或 YAML 编辑器。为此，请选择屏幕右上角的**创建检测规则**。**创建检测规则**窗口将打开。
 
+::: tip TIP
 如果你选择手动创建规则，可以参考 Sigma 的[规则创建指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide)以获取有关每个字段详细信息的更多信息。
-{: .tip }
+:::
 
 #### 可视化编辑器
 
@@ -51,11 +49,11 @@ nav_order: 40
 
 1. 在**规则概述**部分，输入规则名称、描述（可选）和规则作者。**规则名称**对应于格式化为 YAML 文件的 Sigma 规则中的 [title](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#title)。以下图像提供了填充字段的示例。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/Security/overview-rule.png" alt="创建检测规则窗口中的规则概述字段，包括规则名称、描述和作者字段。" width="50%">
+   <img src="/images/Security/overview-rule.png" alt="创建检测规则窗口中的规则概述字段，包括规则名称、描述和作者字段。" width="50%">
 
 1. 在**详细信息**部分，输入数据源的日志类型、规则级别和规则状态。**日志类型**对应于 [`logsource`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#log-source) 字段（具体是 `logsource: product` 字段），而规则级别和规则状态分别对应于 [`level`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#level) 和 [`status`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#status)。Sigma 规则中的级别包括 *informational*、*low*、*medium*、*high* 和 *critical*。以下图像提供了一个示例。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/Security/details-rule.png" alt="创建检测规则窗口中的详细信息字段，包括日志类型、规则级别和规则状态字段。" width="40%">
+   <img src="/images/Security/details-rule.png" alt="创建检测规则窗口中的详细信息字段，包括日志类型、规则级别和规则状态字段。" width="40%">
 
 1. 在**检测**部分，指定键值对来表示日志源中的字段及其值，这将成为检测的目标。这些键值对定义了检测。你可以将键值表示为单个值或包含多个值的列表。
 
@@ -69,7 +67,7 @@ nav_order: 40
 
    你可以通过选择**添加映射**来添加用于映射第二个键值对的字段。按照本步骤中的前面指导来映射键值对。以下图像显示了两个键值对的定义在**创建检测规则**窗口中的显示方式。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/Security/detection1.png" alt="检测字段示例。" width="50%">
+   <img src="/images/Security/detection1.png" alt="检测字段示例。" width="50%">
 
    要查看此定义与在 YAML 文件中如何配置的比较，请参考以下示例：
 
@@ -87,7 +85,7 @@ nav_order: 40
 
    你可以以 .csv 或 .txt 格式上传现有的值列表。选择**上传文件**并按照提示将文件内容上传到文本字段中。作为替代，你可以直接在文本字段中手动编写列表。以下图像显示了包含值列表的键值对映射的显示方式。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/Security/detection2.png" alt="检测字段示例。" width="50%">
+   <img src="/images/Security/detection2.png" alt="检测字段示例。" width="50%">
 
    要查看包含前面两个选择的定义与在 YAML 文件中如何配置的比较，请参考以下示例：
 
@@ -115,7 +113,7 @@ nav_order: 40
 
    选择**选择**旁边的 `+` 号以添加第一个选择。再次选择 `+` 号以从检测定义中添加更多选择。一旦两个选择作为条件存在，布尔运算符 AND 会出现在它们之间，表示两者都将在检测规则查询中使用。你可以选择运算符的标签来打开运算符下拉列表，并从 `AND`、`OR` 和 `NOT` 选项中进行选择。以下图像显示了此选项的显示方式。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/Security/condition1.png" alt="为检测定义中的选择指定条件。" width="50%">
+   <img src="/images/Security/condition1.png" alt="为检测定义中的选择指定条件。" width="50%">
 
 1. 为检测规则指定可选字段。
 
@@ -160,7 +158,6 @@ author:
   - David ANDRE
 status: experimental
 ```
-{% include copy.html %}
 
 要在使用 **YAML 编辑器**创建规则时获得帮助，你可以参考 Sigma 的[规则创建指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide)，并使用每个字段的描述来了解更多关于定义规则的信息。
 
@@ -177,20 +174,21 @@ status: experimental
 
 创建新检测规则的另一个选项是复制 Sigma 规则，然后修改它以创建自定义规则。首先在**规则名称**列表中搜索或筛选规则以找到要复制的规则。以下图像显示了使用关键字筛选的列表。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/rules-dup1.png" alt="在规则名称列表中选择规则" width="75%">
+<img src="/images/Security/rules-dup1.png" alt="在规则名称列表中选择规则" width="75%">
 
 1. 首先，选择**规则名称**列中的规则。规则详细信息将显示。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/Security/rule-dup2.png" alt="打开规则详细信息窗格" width="50%">
+    <img src="/images/Security/rule-dup2.png" alt="打开规则详细信息窗格" width="50%">
 
 1. 选择窗格右上角的**复制**按钮。复制规则窗口在可视化编辑器视图中打开，所有字段都自动填充了规则的详细信息。详细信息也填充在 YAML 编辑器视图中。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/Security/dupe-rule.png" alt="选择复制按钮打开复制规则窗口" width="50%">
+    <img src="/images/Security/dupe-rule.png" alt="选择复制按钮打开复制规则窗口" width="50%">
 
 1. 在可视化编辑器视图或 YAML 编辑器视图中，修改任何字段以自定义规则。
 1. 对规则进行任何修改后，选择窗口右下角的**创建检测规则**。将创建一个新的自定义规则。它出现在**检测规则**窗口主页面的规则列表中。
 
-    <img src="{{site.url}}{{site.baseurl}}/images/Security/custom-rule.png" alt="自定义规则现在出现在规则列表中。" width="70%">
+    <img src="/images/Security/custom-rule.png" alt="自定义规则现在出现在规则列表中。" width="70%">
 
+::: info NOTE
 你无法修改 Sigma 规则本身。原始 Sigma 规则始终保留在系统中。其副本在修改后成为添加到规则列表的自定义规则。
-{: .note }
+:::

@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 代理和工具教程
-parent: 代理和工具
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 代理和工具教程
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
 以下教程演示如何创建用于检索增强生成 (RAG) 的流程代理。流程代理按指定顺序依次运行其配置的工具。在此示例中，您将创建一个包含两个工具的代理：
 
@@ -31,9 +27,8 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅 [ML Commons 集群设置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
+有关更多信息，请参阅 [ML Commons 集群设置](/ml-commons-plugin/cluster-settings)。
 
 ## 步骤 1：注册并部署文本嵌入模型
 
@@ -49,7 +44,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   "model_format": "TORCH_SCRIPT"
 }
 ```
-{% include copy-curl.html %}
 
 注册模型是一个异步任务。OpenSearch 返回此任务的任务 ID：
 
@@ -65,7 +59,6 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```json
 GET /_plugins/_ml/tasks/aFeif4oB5Vm0Tdw8yoN7
 ```
-{% include copy-curl.html %}
 
 任务完成后，任务状态变为 `COMPLETED`，任务 API 响应包含已部署模型的模型 ID：
 
@@ -107,7 +100,7 @@ PUT /_ingest/pipeline/test-pipeline-local-model
 
 ## 步骤 3：创建 k-NN 索引并摄取数据
 
-现在您将把补充数据摄取到 OpenSearch 索引中。在 OpenSearch 中，向量存储在 k-NN 索引中。您可以通过发送以下请求来创建 [k-NN 索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/knn-index/)：
+现在您将把补充数据摄取到 OpenSearch 索引中。在 OpenSearch 中，向量存储在 k-NN 索引中。您可以通过发送以下请求来创建 [k-NN 索引](/search-plugins/knn/knn-index)：
 
 ```json
 PUT my_test_data
@@ -132,7 +125,6 @@ PUT my_test_data
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后，使用批量请求将数据摄取到索引中：
 
@@ -151,7 +143,6 @@ POST _bulk
 {"index": {"_index": "my_test_data", "_id": "6"}}
 {"text": "Chart and table of population level and growth rate for the Seattle metro area from 1950 to 2023. United Nations population projections are also included through the year 2035.\\nThe current metro area population of Seattle in 2023 is 3,519,000, a 0.86% increase from 2022.\\nThe metro area population of Seattle in 2022 was 3,489,000, a 0.81% increase from 2021.\\nThe metro area population of Seattle in 2021 was 3,461,000, a 0.82% increase from 2020.\\nThe metro area population of Seattle in 2020 was 3,433,000, a 0.79% increase from 2019."}
 ```
-{% include copy-curl.html %}
 
 ## 步骤 4：创建到外部托管模型的连接器
 
@@ -194,7 +185,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含新创建的连接器的连接器 ID：
 
@@ -215,7 +205,6 @@ POST /_plugins/_ml/model_groups/_register
     "description": "This is a public model group"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它将模型注册到此模型组：
 
@@ -239,7 +228,6 @@ POST /_plugins/_ml/models/_register?deploy=true
     "connector_id": "a1eMb4kBJ1eYAeTMAljY"
 }
 ```
-{% include copy-curl.html %}
 
 与[步骤 1](#步骤-1注册并部署文本嵌入模型) 类似，响应包含一个任务 ID，您可以使用它来检查部署状态。模型部署后，状态变为 `COMPLETED`，响应包含 Claude 模型的模型 ID：
 
@@ -268,7 +256,6 @@ POST /_plugins/_ml/models/NWR9YIsBUysqmzBdifVJ/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 6：注册并执行代理
 
@@ -302,7 +289,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回新创建代理的代理 ID：
 
@@ -317,7 +303,6 @@ OpenSearch 返回新创建代理的代理 ID：
 ```json
 GET /_plugins/_ml/agents/879v9YwBjWKCe6Kg12Tx
 ```
-{% include copy-curl.html %}
 
 要执行代理，请发送以下请求。在注册代理时，您将其配置为接收 `parameters.question`，因此您需要在请求中提供此参数。此参数表示用户生成的问题：
 
@@ -329,7 +314,6 @@ POST /_plugins/_ml/agents/879v9YwBjWKCe6Kg12Tx/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 LLM 的知识库中没有最新信息，因此它根据摄取的数据推断问题的答案，展示了 RAG：
 

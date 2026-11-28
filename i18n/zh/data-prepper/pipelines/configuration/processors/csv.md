@@ -1,9 +1,5 @@
 ---
-layout: default
 title: csv 
-parent: 处理器
-grand_parent: 管道
-nav_order: 49
 ---
 
 # csv
@@ -43,8 +39,6 @@ csv-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
-
 
 运行时，处理器将解析消息。虽然处理器设置中只指定了两个列名，但第三个列名会自动生成，因为 `ingest.csv` 中包含的数据包括三列 `1,2,3`：
 
@@ -53,7 +47,7 @@ csv-pipeline:
 ```
 ### 自动检测列名
 
-以下配置自动检测通过 [`s3 source`]({{site.url}}{{site.baseurl}}//data-prepper/pipelines/configuration/sources/s3/) 摄取的 CSV 文件的标题：
+以下配置自动检测通过 [`s3 source`](//data-prepper/pipelines/configuration/sources/s3/) 摄取的 CSV 文件的标题：
 
 ```yaml
 csv-s3-pipeline:
@@ -75,8 +69,6 @@ csv-s3-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
-
 
 例如，如果 Amazon Simple Queue Service (Amazon SQS) 队列附加到的 Amazon Simple Storage Service (Amazon S3) 存储桶中的 `ingest.csv` 文件包含以下数据：
 

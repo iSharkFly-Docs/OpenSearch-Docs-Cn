@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 使用检测器
-parent: 使用安全分析
-nav_order: 30
 ---
 
 # 使用检测器
 
 创建检测器后，它会与保存到系统的其他检测器一起出现在"威胁检测器"页面上。然后，你可以对每个检测器执行许多操作，从编辑其详细信息到更改其状态。有关可用操作的描述，请参阅以下部分。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/threat-detector.png" alt="威胁检测器页面" width="60%">
+<img src="/images/Security/threat-detector.png" alt="威胁检测器页面" width="60%">
 
 ---
 ## 威胁检测器列表
@@ -23,17 +20,18 @@ nav_order: 30
 
 要编辑检测器，首先选择列表中"检测器名称"列中指向检测器的链接。检测器的详细信息窗口打开，显示有关检测器配置的详细信息。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/detector-details.png" alt="用于编辑检测器的检测器详细信息窗口" width="50%">
+<img src="/images/Security/detector-details.png" alt="用于编辑检测器的检测器详细信息窗口" width="50%">
 
 * 在窗口的左上部分，详细信息窗口显示检测器的名称及其状态，可以是"活动"或"非活动"。
-* 在窗口的右上角，你可以选择**查看告警**转到"告警"窗口，或选择**查看发现结果**转到"发现结果"窗口。你还可以选择**操作**对检测器执行操作。请参阅[检测器操作]({{site.url}}{{site.baseurl}}/security-analytics/usage/detectors/#detector-actions)。
+* 在窗口的右上角，你可以选择**查看告警**转到"告警"窗口，或选择**查看发现结果**转到"发现结果"窗口。你还可以选择**操作**对检测器执行操作。请参阅[检测器操作](/security-analytics/usage/detectors#detector-actions)。
 * 在窗口的下部，选择"检测器详细信息"或"检测规则"的**编辑**按钮以进行相应的更改。
 * 最后，你可以选择**字段映射**选项卡来编辑检测器的字段映射，或选择**告警触发器**选项卡来编辑与检测器关联的告警。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/detector-details2.png" alt="字段映射和告警触发器选项卡" width="40%">
+<img src="/images/Security/detector-details2.png" alt="字段映射和告警触发器选项卡" width="40%">
 
+::: tip TIP
 选择**告警触发器**选项卡后，你还可以通过选择页面底部的**添加另一个告警条件**为检测器添加其他告警。
-{: .tip }
+:::
 
 ### 威胁情报源
 
@@ -50,7 +48,7 @@ nav_order: 30
 
 威胁检测器操作允许你停止和启动检测器或删除检测器。要启用操作，首先选中列表中一个或多个检测器旁边的复选框。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/detector-action.png" alt="威胁检测器操作" width="50%">
+<img src="/images/Security/detector-action.png" alt="威胁检测器操作" width="50%">
 
 ### 更改检测器状态
 
@@ -64,4 +62,4 @@ nav_order: 30
 1. 选择**取消**以拒绝该操作。选择**删除检测器**以从列表中永久删除检测器。
 
 ## 相关文章
-[创建检测器]({{site.url}}{{site.baseurl}}/security-analytics/sec-analytics-config/detectors-config/)
+[创建检测器](/security-analytics/sec-analytics-config/detectors-config)

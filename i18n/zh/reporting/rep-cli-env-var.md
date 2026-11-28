@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 在 Reporting CLI 中使用环境变量
-nav_order: 35
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-env-var/
 ---
 
 # 在 Reporting CLI 中使用环境变量
@@ -22,8 +16,9 @@ export NAME=VALUE
 每行以井号（#）开头的被视为注释。
 引号（"）不会得到任何特殊处理。
 
+::: info NOTE
 命令行参数的值优先级高于环境文件。例如，如果你在 *.env* 文件中将文件名添加为 *test*，同时添加 `--filename report` 命令选项，生成的报告名称将为 *report*。
-{: .note }
+:::
 
 #### 示例：使用设置的环境变量请求 PNG 报告
 

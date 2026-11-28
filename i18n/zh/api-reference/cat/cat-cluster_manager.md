@@ -1,16 +1,9 @@
 ---
-layout: default
 title: CAT 集群管理器
-parent: CAT API
-redirect_from:
- - /opensearch/rest-api/cat/cat-master/
-nav_order: 30
-has_children: false
 ---
 
 # CAT 集群管理器
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 CAT 集群管理器操作列出帮助识别选举的集群管理器节点的信息。
 
@@ -19,7 +12,6 @@ CAT 集群管理器操作列出帮助识别选举的集群管理器节点的信�
 ```
 GET _cat/cluster_manager?v
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -31,7 +23,7 @@ GET _cat/cluster_manager
 
 所有 CAT 集群管理器 URL 参数都是可选的。
 
-除了[通用 URL 参数]({{site.url}}{{site.baseurl}}/api-reference/cat/index)外，你还可以指定以下参数：
+除了[通用 URL 参数](/api-reference/cat/)外，你还可以指定以下参数：
 
 参数 | 类型 | 描述
 :--- | :--- | :---

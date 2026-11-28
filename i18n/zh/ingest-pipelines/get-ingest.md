@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取管道
-nav_order: 12
-redirect_from:
-  - /opensearch/rest-api/ingest-apis/get-ingest/
-  - /api-reference/ingest-apis/get-ingest/
 ---
 
 # 获取管道
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 使用获取摄取管道 API 操作检索有关管道的所有信息。
 
@@ -20,7 +14,6 @@ redirect_from:
 ```json
 GET _ingest/pipeline/
 ```
-{% include copy-curl.html %}
 
 ## 检索特定管道的信息
 
@@ -29,7 +22,6 @@ GET _ingest/pipeline/
 ```json
 GET _ingest/pipeline/my-pipeline
 ```
-{% include copy-curl.html %}
 
 响应包含管道信息：
 

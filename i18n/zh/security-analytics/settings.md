@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 安全分析设置
-nav_order: 100
-has_children: false
 ---
 
 # 安全分析设置
@@ -45,7 +42,7 @@ has_children: false
 
 `plugins.security_analytics.filter_by_backend_roles`（布尔值）：当设置为 `true` 时，在启用时通过后端角色限制对检测器、告警、发现结果和自定义日志类型的访问。默认为 `false`。
 
-`plugins.security_analytics.enable_workflow_usage`（布尔值）：支持告警插件与安全分析的工作流集成。确定在安全分析中创建新威胁检测器后是否为告警插件生成复合监视器工作流。当设置为 `true` 时，启用基于关联威胁检测器配置的复合监视器工作流。当设置为 `false` 时，禁用基于关联威胁检测器配置的复合监视器工作流。默认为 `true`。有关告警插件与安全分析的工作流集成的更多信息，请参阅[集成的告警插件工作流]({{site.url}}{{site.baseurl}}/security-analytics/sec-analytics-config/detectors-config/#integrated-alerting-plugin-workflows)。
+`plugins.security_analytics.enable_workflow_usage`（布尔值）：支持告警插件与安全分析的工作流集成。确定在安全分析中创建新威胁检测器后是否为告警插件生成复合监视器工作流。当设置为 `true` 时，启用基于关联威胁检测器配置的复合监视器工作流。当设置为 `false` 时，禁用基于关联威胁检测器配置的复合监视器工作流。默认为 `true`。有关告警插件与安全分析的工作流集成的更多信息，请参阅[集成的告警插件工作流](/security-analytics/sec-analytics-config/detectors-config#integrated-alerting-plugin-workflows)。
 
 `plugins.security_analytics.correlation_time_window`（时间值）：安全分析在时间窗口内生成关联。此设置指定文档必须在其中索引到索引中才能包含在同一关联中的时间窗口。默认为 5 分钟。
 
@@ -57,4 +54,4 @@ has_children: false
 
 `plugins.security_analytics.threat_intel_timeout`（时间值）：创建和删除威胁情报订阅源数据的超时值。默认为 30 秒。
 
-要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。

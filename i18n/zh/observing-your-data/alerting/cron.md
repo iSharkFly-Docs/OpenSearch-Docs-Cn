@@ -1,11 +1,5 @@
 ---
-layout: default
 title: Cron
-nav_order: 20
-parent: 告警
-has_children: false
-redirect_from:
-  - /monitoring-plugins/alerting/cron/
 ---
 
 # Cron 表达式参考
@@ -26,7 +20,6 @@ redirect_from:
 30 11 * * 1-5
 ```
 
-
 ## 功能
 
 功能 | 描述
@@ -39,7 +32,6 @@ redirect_from:
 请注意，你可以使用两个字段来指定日期：月份中的日期和星期几。对于大多数情况，我们建议你只使用其中一个字段，将另一个保留为 `*`。
 
 如果你在两个字段中都使用非通配符值，监控器会在任一字段与时间匹配时运行。例如，`15 2 1,15 * 1` 会导致监控器在每月 1 日、每月 15 日以及每周一的凌晨 2:15 运行。
-
 
 ## 示例表达式
 
@@ -63,4 +55,4 @@ redirect_from:
 
 ## API
 
-有关如何在 API 调用中使用自定义 cron 表达式的示例，请参阅[创建监控器 API 操作]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/api#request-1)。
+有关如何在 API 调用中使用自定义 cron 表达式的示例，请参阅[创建监控器 API 操作](/observing-your-data/alerting/api#request-1)。

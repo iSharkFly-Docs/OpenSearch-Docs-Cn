@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 搜索
-nav_order: 75
-redirect_from:
-  - /opensearch/rest-api/search/
 ---
 
 # 搜索
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 搜索 API 操作允许你执行搜索请求以在集群中搜索数据。
 
@@ -24,7 +19,6 @@ GET /movies/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -47,7 +41,7 @@ allow_partial_search_results | 布尔值 | 如果请求遇到错误或超时，�
 analyzer | 字符串 | 在查询字符串中使用的分析器。
 analyze_wildcard | 布尔值 | 更新操作是否应在分析中包含通配符和前缀查询。默认为 false。
 batched_reduce_size | 整数 | 在节点上减少多少分片结果。默认为 512。
-cancel_after_time_interval | 时间 | 搜索请求将被取消的时间。请求级参数优先于 cancel_after_time_interval [集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-settings)。默认为 -1。
+cancel_after_time_interval | 时间 | 搜索请求将被取消的时间。请求级参数优先于 cancel_after_time_interval [集群设置](/api-reference/cluster-api/cluster-settings)。默认为 -1。
 ccs_minimize_roundtrips | 布尔值 | 是否最小化节点和远程集群之间的往返次数。默认为 true。
 default_operator | 字符串 | 指示字符串查询的默认运算符应为 AND 还是 OR。默认为 OR。
 df | 字符串 | 如果查询字符串中未提供字段前缀，则使用的默认字段。
@@ -108,14 +102,14 @@ include_named_queries_score | 布尔值 | 是否返回命名查询的分数。�
 
 字段 | 类型 | 描述
 :--- | :--- | :---
-aggs | 对象 | 在可选的 `aggs` 参数中，你可以定义任意数量的聚合。每个聚合由其名称和 OpenSearch 支持的聚合类型之一定义。有关更多信息，请参阅[聚合]({{site.url}}{{site.baseurl}}/aggregations/)。
+aggs | 对象 | 在可选的 `aggs` 参数中，你可以定义任意数量的聚合。每个聚合由其名称和 OpenSearch 支持的聚合类型之一定义。有关更多信息，请参阅[聚合](/aggregations/)。
 docvalue_fields | 对象数组 | OpenSearch 应使用其 docvalue 形式返回的字段。指定格式以特定格式返回结果，例如日期和时间。
 fields | 数组 | 要在请求中搜索的字段。指定格式以特定格式返回结果，例如日期和时间。
 explain | 字符串 | 是否返回关于 OpenSearch 如何计算文档分数的详细信息。默认为 false。
 from | 整数 | 从哪个起始索引开始搜索。默认为 0。
 indices_boost | 对象数组 | 用于提升指定索引分数的值。以 &lt;index&gt; : &lt;boost-multiplier&gt; 格式指定
 min_score | 整数 | 指定分数阈值以仅返回高于阈值的文档。
-query | 对象 | 请求中使用的 [DSL 查询]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/index)。
+query | 对象 | 请求中使用的 [DSL 查询](/query-dsl/)。
 seq_no_primary_term | 布尔值 | 是否返回每个文档命中的最后一次操作的序列号和主要词项。
 size | 整数 | 返回多少结果。默认为 10。
 _source | | 是否在响应中包含 `_source` 字段。

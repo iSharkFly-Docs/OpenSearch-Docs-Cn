@@ -1,10 +1,5 @@
 ---
-layout: default
 title: info
-nav_order: 75
-parent: 命令参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/info/
 ---
 
 <!-- vale off -->
@@ -100,7 +95,6 @@ Schedule:
 ## 选项
 
 你可以使用以下选项配合 `info` 命令：
-
 
 - `--workload-repository`：定义 OpenSearch Benchmark 加载工作负载的仓库。
 - `--workload-path`：定义下载的或自定义工作负载的路径。

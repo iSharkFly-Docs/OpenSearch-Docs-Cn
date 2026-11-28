@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 快速入门
-nav_order: 2
 ---
 
 # OpenSearch Benchmark 快速入门
@@ -12,7 +10,7 @@ nav_order: 2
 
 要执行快速入门步骤，你需要满足以下前提条件：
 
-- 当前活动的 OpenSearch 集群。有关如何创建 OpenSearch 集群的说明，请参阅[创建集群]({{site.url}}{{site.baseurl}}//tuning-your-cluster/index/)。
+- 当前活动的 OpenSearch 集群。有关如何创建 OpenSearch 集群的说明，请参阅[创建集群](//tuning-your-cluster/index/)。
 - Git 2.3 或更高版本。
 - Python 3.8 或更高版本
 
@@ -20,11 +18,12 @@ nav_order: 2
 
 如果你还没有活动的 OpenSearch 集群，可以启动一个新的 OpenSearch 集群与 OpenSearch Benchmark 一起使用。
 
-- 使用 **Docker Compose**。有关如何使用 Docker Compose 的说明，请参阅 [OpenSearch 快速入门]({{site.url}}{{site.baseurl}}/quickstart/)。
-- 使用 **Tar**。有关如何使用 Tar 安装 OpenSearch 的说明，请参阅[安装 OpenSearch > Tarball]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/tar#step-1-download-and-unpack-opensearch)。
+- 使用 **Docker Compose**。有关如何使用 Docker Compose 的说明，请参阅 [OpenSearch 快速入门](/quickstart)。
+- 使用 **Tar**。有关如何使用 Tar 安装 OpenSearch 的说明，请参阅[安装 OpenSearch > Tarball](/install-and-configure/install-opensearch/tar#step-1-download-and-unpack-opensearch)。
 
+::: info NOTE
 OpenSearch Benchmark 尚未在 Windows 版本的 OpenSearch 上进行测试。
-{: .note}
+:::
 
 安装后，你可以通过访问 `localhost:9200` 来验证 OpenSearch 是否正在运行。如果你在启用安全插件的情况下运行集群，OpenSearch 将期望使用用户名 "admin" 和密码 "admin" 进行 SSL 连接。但是，由于 localhost 地址不是唯一的公共地址，没有证书颁发机构会为其颁发 SSL 证书，因此需要使用 `-k` 选项禁用证书检查。
 
@@ -56,15 +55,15 @@ curl -k -u admin:<custom-admin-password> https://localhost:9200			# "-k" 选项�
 
 ## 安装 OpenSearch Benchmark
 
-要使用 Docker 安装 OpenSearch Benchmark，请参阅[安装 OpenSearch Benchmark > 使用 Docker 安装]({{site.url}}{{site.baseurl}}/benchmark/user-guide/installing-benchmark/#installing-with-docker)。
-{: .tip}
+::: tip TIP
+要使用 Docker 安装 OpenSearch Benchmark，请参阅[安装 OpenSearch Benchmark > 使用 Docker 安装](/benchmark/user-guide/installing-benchmark#installing-with-docker)。
+:::
 
 要从 PyPi 安装 OpenSearch Benchmark，请输入以下 `pip` 命令：
 
 ```bash
 pip3 install opensearch-benchmark
 ```
-{% include copy.html %}
 
 安装完成后，输入以下命令验证 OpenSearch Benchmark 是否正在运行：
 
@@ -111,13 +110,13 @@ Find out more about Benchmark at https://opensearch.org/docs
 
 你现在可以运行你的第一个基准测试。以下基准测试使用 [percolator](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/percolator) 工作负载。
 
-
 ### 理解工作负载命令标志
 
-基准测试使用 [`execute-test`]({{site.url}}{{site.baseurl}}/benchmark/commands/execute-test/) 命令运行，使用以下命令标志：
+基准测试使用 [`execute-test`](/benchmark/reference/commands/execute-test) 命令运行，使用以下命令标志：
 
-有关其他 `execute_test` 命令标志，请参阅 [execute-test]({{site.url}}{{site.baseurl}}/benchmark/commands/execute-test/) 参考。一些常用选项包括 `--workload-params`、`--exclude-tasks` 和 `--include-tasks`。
-{: .tip}
+::: tip TIP
+有关其他 `execute_test` 命令标志，请参阅 [execute-test](/benchmark/reference/commands/execute-test) 参考。一些常用选项包括 `--workload-params`、`--exclude-tasks` 和 `--include-tasks`。
+:::
 
 * `--pipeline=benchmark-only`：通知 OSB 用户希望提供自己的 OpenSearch 集群。
 - `workload=percolator`：OpenSearch Benchmark 使用的工作负载名称。
@@ -134,7 +133,6 @@ Find out more about Benchmark at https://opensearch.org/docs
 ```bash
 opensearch-benchmark execute-test --pipeline=benchmark-only --workload=percolator --target-host=https://localhost:9200 --client-options=basic_auth_user:admin,basic_auth_password:admin,verify_certs:false --test-mode
 ```
-{% include copy.html %}
 
 当 `execute_test` 命令运行时，`percolator` 工作负载中的所有任务和操作按顺序运行。
 
@@ -185,8 +183,7 @@ OpenSearch Benchmark 测试运行后，请执行以下步骤验证它是否正�
 * **服务时间：**不包括等待时间，Benchmark 发送请求和接收响应所需的时间。
 * **错误率：**任务运行期间不成功或返回 200 错误代码的操作百分比。
 
-有关如何生成摘要报告的更多详细信息，请参阅[摘要报告]({{site.url}}{{site.baseurl}}/benchmark/reference/summary-report/)。
-
+有关如何生成摘要报告的更多详细信息，请参阅[摘要报告](/benchmark/reference/summary-report)。
 
 ## 在你自己的集群上运行 OpenSearch Benchmark
 
@@ -203,11 +200,10 @@ OpenSearch Benchmark 测试运行后，请执行以下步骤验证它是否正�
 ```bash
 opensearch-benchmark execute-test --pipeline=benchmark-only --workload=percolator --target-host=<OpenSearch Cluster Endpoint> --client-options=basic_auth_user:admin,basic_auth_password:admin
 ```
-{% include copy.html %}
 
 ## 后续步骤
 
 请参阅以下资源以了解有关 OpenSearch Benchmark 的更多信息：
 
-- [用户指南]({{site.url}}{{site.baseurl}}/benchmark/user-guide/index/)：深入了解 OpenSearch Benchmark 如何帮助你跟踪集群的性能。
-- [教程]({{site.url}}{{site.baseurl}}/benchmark/tutorials/index/)：使用分步指南了解更高级的 Benchmark 配置和功能。
+- [用户指南](/benchmark/user-guide/)：深入了解 OpenSearch Benchmark 如何帮助你跟踪集群的性能。
+- [教程](/benchmark/tutorials/)：使用分步指南了解更高级的 Benchmark 配置和功能。

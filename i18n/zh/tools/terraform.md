@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Terraform
-nav_order: 180
-has_children: false
 ---
 
 # Terraform 提供程序

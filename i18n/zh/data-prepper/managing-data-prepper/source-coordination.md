@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 源协调
-nav_order: 35
-parent: 管理 Data Prepper
 ---
 
 # 源协调
@@ -29,7 +26,6 @@ Data Prepper 获取源选择的每个工作分区，并在 Data Prepper 用于�
 | `sourcePartitionStatus` | 枚举 | 表示分区的当前状态：`ASSIGNED` 表示分区当前正在处理，`UNASSIGNED` 表示分区正在等待处理，`CLOSED` 表示分区正在等待稍后处理，`COMPLETED` 表示分区已经处理完成。 |           
 | `reOpenAt` | 时间戳  | 表示 CLOSED 分区重新打开并被视为可用于处理的时间。仅适用于 CLOSED 分区。 |
 | `closedCount` | 长整数 | 跟踪分区被标记为 `CLOSED` 的次数。|
-
 
 ## 获取分区
 
@@ -88,7 +84,6 @@ Data Prepper 将在启动时尝试创建 `dynamodb` 表，除非 `skip_table_cre
 }
 ```
 
-
 | 值 | 是否必需 | 类型 | 描述 |
 | :--- | :--- | :--- | :--- | 
 | `table_name` | 是 | 字符串  | 用于源协调的表的名称。 |
@@ -117,13 +112,11 @@ source_coordination:
 
 以下示例显示了 `in_memory` 存储，最适合与单节点集群一起使用：
 
-
 ```yaml
 source_coordination:
   store:
     in_memory:
 ```
-
 
 ## 指标
 

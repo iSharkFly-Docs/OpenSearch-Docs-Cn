@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 远程段背压
-nav_order: 10
-parent: 远程支持存储
-grand_parent: 可用性和恢复
 ---
 
 # 远程段背压
 
-2.10 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.10 版本引入" />
 
 远程段背压是一种分片级别的拒绝机制，当远程段存储落后于主分片上的本地已提交段时，动态拒绝索引请求。通过远程段背压，你可以防止远程存储和本地主存储之间的延迟。这种延迟可能是由于远程存储交互缓慢或失败、远程存储限流、长时间垃圾收集暂停或高 CPU 利用率造成的。
 
@@ -42,4 +37,4 @@ grand_parent: 可用性和恢复
 
 |设置	|数据类型	|描述	|
 |:---	|:---	|:---	|
-| `remote_store.moving_average_window_size` | 整数 | 用于计算通过[远程存储统计 API]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/remote-store/remote-store-stats-api/) 公开的滚动统计值的移动平均窗口大小。默认值为 `20`。最小强制值为 `5`。 |
+| `remote_store.moving_average_window_size` | 整数 | 用于计算通过[远程存储统计 API](/tuning-your-cluster/availability-and-recovery/remote-store/remote-store-stats-api) 公开的滚动统计值的移动平均窗口大小。默认值为 `20`。最小强制值为 `5`。 |

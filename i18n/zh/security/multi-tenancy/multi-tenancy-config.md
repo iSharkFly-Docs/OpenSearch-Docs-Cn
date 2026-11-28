@@ -1,10 +1,6 @@
 ---
-layout: default
 title: 多租户配置
-parent: OpenSearch Dashboards 多租户
-nav_order: 145
 ---
-
 
 # 多租户配置
 
@@ -53,11 +49,9 @@ opensearch_security.multitenancy.enable_filter: false
 | `opensearch_security.multitenancy.tenants.preferred` | 允许你更改 OpenSearch Dashboards 中 **Tenants** 选项卡的排序。默认情况下，列表以 Global 和 Private（如果启用）开头，然后按字母顺序排列。你可以在此处添加租户以将它们移到列表顶部。 |
 | `opensearch_security.multitenancy.enable_filter` | 如果你有很多租户，可以在列表顶部添加搜索栏。默认值为 `false`。 |
 
-
 ## 添加租户
 
 要创建租户，请使用 OpenSearch Dashboards、REST API 或 `tenants.yml`。
-
 
 #### OpenSearch Dashboards
 
@@ -66,11 +60,9 @@ opensearch_security.multitenancy.enable_filter: false
 1. 为租户提供名称和描述。
 1. 选择 **Create**。
 
-
 #### REST API
 
-请参阅[创建租户]({{site.url}}{{site.baseurl}}/security/access-control/api/#create-tenant)。
-
+请参阅[创建租户](/security/access-control/api#create-tenant)。
 
 #### tenants.yml
 
@@ -93,18 +85,15 @@ admin_tenant:
 - 读写（`kibana_all_write`）权限允许角色查看和修改租户中的对象。
 - 只读（`kibana_all_read`）权限允许角色查看对象，但不能修改它们。
 
-
 #### OpenSearch Dashboards
 
 1. 打开 OpenSearch Dashboards。
 1. 选择 **Security**、**Roles** 和一个角色。
 1. 对于 **Tenant permissions**，添加租户，按 Enter，并授予角色对它的读取和/或写入权限。
 
-
 #### REST API
 
-请参阅[创建角色]({{site.url}}{{site.baseurl}}/security/access-control/api/#create-role)。
-
+请参阅[创建角色](/security/access-control/api#create-role)。
 
 #### roles.yml
 
@@ -135,7 +124,6 @@ _meta:
   config_version: 2
 ```
 
-
 ## 管理 OpenSearch Dashboards 索引
 
 开源版本的 OpenSearch Dashboards 将所有对象保存到单个索引：`.kibana`。Security 插件将此索引用于全局租户，但为其他每个租户使用单独的索引。每个用户还有一个私有租户，因此你可能会看到大量遵循两种模式的索引：
@@ -145,7 +133,8 @@ _meta:
 .kibana_<hash>_<username>
 ```
 
+::: tip TIP
 Security 插件会清理这些索引名称中的特殊字符，因此它们可能与租户名称和用户名不完全匹配。
-{: .tip }
+:::
 
-要备份你的 OpenSearch Dashboards 数据，请使用索引模式（如 `.kibana*`）[拍摄所有租户索引的快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/)。
+要备份你的 OpenSearch Dashboards 数据，请使用索引模式（如 `.kibana*`）[拍摄所有租户索引的快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore)。

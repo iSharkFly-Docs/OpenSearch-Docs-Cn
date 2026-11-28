@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 将事件发送到 OpenSearch
-parent: Logstash
-nav_order: 220
-redirect_from:
- - /clients/logstash/ship-to-opensearch/
 ---
 
 # 将事件发送到 OpenSearch
 
 你可以将 Logstash 事件发送到 OpenSearch 集群，然后使用 OpenSearch Dashboards 可视化你的事件。
 
-确保你已安装 [Logstash]({{site.url}}{{site.baseurl}}/tools/logstash/index#install-logstash)、[OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/) 和 [OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/index/)。
-{: .note }
+::: info NOTE
+确保你已安装 [Logstash](/tools/logstash/#install-logstash)、[OpenSearch](/install-and-configure/install-opensearch/) 和 [OpenSearch Dashboards](/install-and-configure/install-dashboards/)。
+:::
 
 ## OpenSearch 输出插件
 
@@ -29,7 +25,6 @@ output {
   }
 }
 ```
-
 
 ## 示例演练
 

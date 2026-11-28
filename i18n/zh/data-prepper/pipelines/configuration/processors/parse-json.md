@@ -1,15 +1,10 @@
 ---
-layout: default
 title: parse_json 
-parent: 处理器
-grand_parent: 管道
-nav_order: 80
 ---
 
 # parse_json
 
 `parse_json` 处理器为事件解析 JSON 数据，包括任何嵌套字段。处理器提取 JSON 指针数据并将输入事件添加到提取的字段中。
-
 
 ## 配置
 
@@ -41,7 +36,6 @@ parse-json-pipeline:
 ```
 {"outer_key": {"inner_key": "inner_value"}}
 ```
-{% include copy.html %}
 
 `parse_json` 处理器将消息解析为以下格式：
 
@@ -68,7 +62,6 @@ parse-json-pipeline:
 ```
 {"outer_key": {"inner_key": "inner_value"}}
 ```
-{% include copy.html %}
 
 处理器将消息解析为以下格式：
 

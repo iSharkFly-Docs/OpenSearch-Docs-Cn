@@ -1,13 +1,8 @@
 ---
-layout: default
 title: date
-parent: 处理器
-grand_parent: 管道
-nav_order: 50
 ---
 
 # date
-
 
 `date` 处理器向事件添加默认时间戳、解析时间戳字段，并将时间戳信息转换为国际标准化组织 (ISO) 8601 格式。此时间戳信息可用作事件时间戳。
 

@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取文档
-parent: 文档 API
-nav_order: 5
-redirect_from: 
- - /opensearch/rest-api/document-apis/get-documents/
 ---
 
 # 获取文档
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 将 JSON 文档添加到索引后，你可以使用获取文档 API 操作来检索文档的信息和数据。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 GET sample-index1/_doc/1
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -47,7 +40,6 @@ _source_excludes | 字符串 | 要在查询响应中排除的源字段的逗号�
 _source_includes | 字符串 | 要包含在查询响应中的源字段的逗号分隔列表。
 version | 整数 | 要返回的文档版本，必须与文档的当前版本匹配。
 version_type | 枚举 | 检索特定类型的文档。可用选项为 `external`（如果指定的版本号大于文档的当前版本，则检索文档）和 `external_gte`（如果指定的版本号大于或等于文档的当前版本，则检索文档）。例如，要检索文档的版本 3，请使用 `/_doc/1?version=3&version_type=external`。
-
 
 ## 响应
 ```json

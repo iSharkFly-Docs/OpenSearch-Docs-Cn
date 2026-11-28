@@ -1,18 +1,12 @@
 ---
-layout: default
 title: 使用 cron 实用程序调度报告
-nav_order: 20
-parent: 使用 CLI 生成报告
-grand_parent: 报告
-redirect_from:
-  - /dashboards/reporting-cli/rep-cli-cron/
 ---
 
 # 使用 cron 实用程序调度报告
 
 你可以使用 cron 命令行实用程序通过 Reporting CLI 启动定期在任何日期或时间间隔运行的报告请求。按照 cron 表达式语法指定要启动的命令之前的日期和时间。
 
-要了解 cron 表达式语法，请参阅 [Cron 表达式参考]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/cron/)。要获取 cron 帮助，请通过运行以下命令打开 man 页面：
+要了解 cron 表达式语法，请参阅 [Cron 表达式参考](/observing-your-data/alerting/cron)。要获取 cron 帮助，请通过运行以下命令打开 man 页面：
 
 ```
 man cron
@@ -21,7 +15,7 @@ man cron
 ### 先决条件
 
 - 你需要一台安装了 cron 的机器。
-- 你需要安装 Reporting CLI。请参阅[下载并安装 Reporting CLI 工具]({{site.url}}{{site.baseurl}}/dashboards/reporting-cli/rep-cli-install/)
+- 你需要安装 Reporting CLI。请参阅[下载并安装 Reporting CLI 工具](/reporting/rep-cli-install)
 
 ## 指定报告详情
 

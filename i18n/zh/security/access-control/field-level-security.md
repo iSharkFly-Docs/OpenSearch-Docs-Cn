@@ -1,25 +1,16 @@
 ---
-layout: default
 title: 字段级安全
-parent: 访问控制
-nav_order: 90
-redirect_from:
- - /security/access-control/field-level-security/
- - /security-plugin/access-control/field-level-security/
 ---
 
 # 字段级安全
 
-字段级安全让你可以控制用户可以看到哪些文档字段。与[文档级安全]({{site.url}}{{site.baseurl}}/security/access-control/document-level-security/)一样，你可以在角色内按索引控制访问。
+字段级安全让你可以控制用户可以看到哪些文档字段。与[文档级安全](/security/access-control/document-level-security)一样，你可以在角色内按索引控制访问。
 
 开始使用文档级和字段级安全的最简单方法是打开 OpenSearch Dashboards 并选择 **Security**。然后选择 **Roles**，创建一个新角色，并查看 **Index permissions** 部分。
 
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -71,13 +62,11 @@ redirect_from:
 
   通配符对于排除*子字段*特别有用。例如，如果你索引一个包含字符串的文档（例如 `{"title": "Thor"}`），OpenSearch 会创建一个 `text` 类型的 `title` 字段，但它还会创建一个 `keyword` 类型的 `title.keyword` 子字段。在此示例中，为了防止未经授权访问 `title` 字段中的数据，你还必须排除 `title.keyword` 子字段。使用 `title*` 匹配所有以 `title` 开头的字段。
 
-
 ### OpenSearch Dashboards
 
 1. 选择一个角色并 **Add index permission**。
 1. 选择一个索引模式。
 1. 在 **Field level security** 下，使用下拉菜单选择你首选的选项。然后指定一个或多个字段并按 Enter。
-
 
 ### roles.yml
 
@@ -96,8 +85,7 @@ someonerole:
 
 ### REST API
 
-请参阅[创建角色]({{site.url}}{{site.baseurl}}/security/access-control/api/#create-role)。
-
+请参阅[创建角色](/security/access-control/api#create-role)。
 
 ## 与多个角色的交互
 
@@ -118,7 +106,6 @@ someonerole:
 }
 ```
 
-
 ## 与文档级安全的交互
 
-[文档级安全]({{site.url}}{{site.baseurl}}/security/access-control/document-level-security/)依赖于 OpenSearch 查询，这意味着查询中的所有字段必须可见才能使其正常工作。如果你将字段级安全与文档级安全结合使用，请确保不要限制对文档级安全使用的字段的访问。
+[文档级安全](/security/access-control/document-level-security)依赖于 OpenSearch 查询，这意味着查询中的所有字段必须可见才能使其正常工作。如果你将字段级安全与文档级安全结合使用，请确保不要限制对文档级安全使用的字段的访问。

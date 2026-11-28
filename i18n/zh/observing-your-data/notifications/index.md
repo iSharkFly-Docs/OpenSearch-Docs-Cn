@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 通知
-nav_order: 90
-has_children: true
-redirect_from:
-  - /notifications-plugin/
-  - /notifications-plugin/index/
 ---
 
 # 通知

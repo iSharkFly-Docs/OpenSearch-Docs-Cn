@@ -1,11 +1,5 @@
 ---
-layout: default
 title: Active Directory 和 LDAP
-parent: 身份验证后端
-nav_order: 60
-redirect_from:
-  - /security/configuration/ldap/
-  - /security-plugin/configuration/ldap/
 ---
 
 # Active Directory 和 LDAP
@@ -14,12 +8,11 @@ Active Directory 和 LDAP 可用于身份验证和授权（分别对应配置中
 
 在大多数情况下，你会想同时配置身份验证和授权。你也可以仅使用身份验证，并将从 LDAP 检索的用户直接映射到 Security 插件角色。
 
-
 ## Docker 示例
 
 我们提供了一个功能齐全的示例，可以帮助你了解如何使用 LDAP 服务器进行身份验证和授权。
 
-1. 下载并解压[示例 zip 文件]({{site.url}}{{site.baseurl}}/assets/examples/ldap-example.zip)。
+1. 下载并解压[示例 zip 文件](/assets/examples/ldap-example.zip)。
 1. 在命令行运行 `docker-compose up`。
 1. 查看文件：
 
@@ -55,7 +48,6 @@ Active Directory 和 LDAP 可用于身份验证和授权（分别对应配置中
 
 1. 如果你想检查各种容器的内容，请运行 `docker ps` 查找容器 ID，然后运行 `docker exec -it <container-id> /bin/bash`。
 
-
 ## 连接设置
 
 要启用 LDAP 身份验证和授权，请将以下行添加到 `config/opensearch-security/config.yml`：
@@ -88,7 +80,6 @@ authz:
 
 身份验证和授权的连接设置是相同的，并添加到 `config` 部分。
 
-
 ### 主机名和端口
 
 要配置 Active Directory 服务器的主机名和端口，请使用以下内容：
@@ -102,7 +93,6 @@ config:
 
 你可以在此处配置多个服务器。如果 Security 插件无法连接到第一个服务器，它会尝试按顺序连接到其余服务器。
 
-
 ### 超时
 
 要配置到 Active Directory 服务器的连接和响应超时，请使用以下内容（值以毫秒为单位）：
@@ -115,7 +105,6 @@ config:
 
 如果你的服务器支持双因素身份验证（2FA），默认超时设置可能会导致登录错误。你可以增加 `connect_timeout` 以适应 2FA 过程。将 `response_timeout` 设置为 0（默认值）表示无限期等待。
 
-
 ### 绑定 DN 和密码
 
 要配置 Security 插件在向服务器发出查询时使用的 `bind_dn` 和 `password`，请使用以下内容：
@@ -127,7 +116,6 @@ config:
 ```
 
 如果你的服务器支持匿名身份验证，`bind_dn` 和 `password` 都可以设置为 `null`。
-
 
 ### TLS 设置
 
@@ -148,7 +136,6 @@ config:
 `enable_ssl_client_auth` | 是否将客户端证书发送到 LDAP 服务器。
 `verify_hostnames` | 是否验证服务器 TLS 证书的主机名。
 
-
 ### 证书验证
 
 默认情况下，Security 插件根据 `opensearch.yml` 中配置的根 CA 验证 LDAP 服务器的 TLS 证书，可以是 PEM 证书或信任库：
@@ -162,8 +149,9 @@ plugins.security.ssl.transport.truststore_filepath: ...
 
 你也可以使用 PEM 格式的单独根 CA。
 
+::: info NOTE
 为 LDAP 配置单独的根 CA 时，请确保将设置包含在 LDAP `config:` 设置的所有实例中，包括配置的 `authc` 和 `authz` 选项。
-{: .note}
+:::
 
 要配置单独的根 CA，请使用以下配置选项之一：
 
@@ -181,12 +169,10 @@ config:
     ...
 ```
 
-
 名称 | 描述
 :--- | :---
 `pemtrustedcas_filepath` | 包含 Active Directory/LDAP 服务器根 CA 的 PEM 文件的绝对路径。
 `pemtrustedcas_content` | Active Directory/LDAP 服务器的根 CA 内容。设置 `pemtrustedcas_filepath` 时不能使用。
-
 
 ### 客户端身份验证
 
@@ -224,7 +210,6 @@ config:
 `pemcert_filepath` | 客户端证书的绝对路径。
 `pemcert_content` | 客户端证书的内容。设置 `pemcert_filepath` 时不能使用。
 
-
 ### 启用的密码套件和协议
 
 你可以限制 LDAP 连接允许的密码套件和 TLS 协议。例如，你可以只允许强密码套件并将 TLS 版本限制为最新版本：
@@ -249,7 +234,6 @@ ldap:
 :--- | :---
 `enabled_ssl_ciphers` | 数组，启用的 TLS 密码套件。仅支持 Java 格式。
 `enabled_ssl_protocols` | 数组，启用的 TLS 协议。仅支持 Java 格式。
-
 
 ---
 
@@ -308,7 +292,6 @@ username_attribute: uid
 
 如果此键未设置或为 null，则使用 LDAP 条目的可分辨名称（DN）。
 
-
 ### 配置摘要
 
 名称 | 描述
@@ -316,7 +299,6 @@ username_attribute: uid
 `userbase` | 指定目录中存储用户信息的子树。
 `usersearch` | Security 插件在尝试验证用户时执行的实际 LDAP 查询。变量 {0} 被替换为用户名。
 `username_attribute` | Security 插件使用目录条目的此属性来查找用户名。如果设置为 null，则使用 DN（默认）。
-
 
 ### 完整身份验证示例
 
@@ -344,7 +326,6 @@ ldap:
       username_attribute: uid
 ```
 
-
 ---
 
 ## 使用 Active Directory 和 LDAP 进行授权
@@ -369,7 +350,6 @@ authz:
 授权的工作方式与身份验证类似。Security 插件对 LDAP 树的角色子树发出包含用户名的 LDAP 查询。
 
 作为替代方案，Security 插件还可以获取定义为用户子树中用户条目的直接属性的角色。
-
 
 ### 方法 1：查询角色子树
 
@@ -411,7 +391,6 @@ rolename: cn
 
 如果未设置，则使用角色条目的 DN。你现在可以使用此角色名称将其映射到一个或多个 Security 插件角色，如 `roles_mapping.yml` 中定义的那样。
 
-
 ### 方法 2：使用用户的属性作为角色名称
 
 如果你将角色作为用户子树中用户条目的直接属性存储，你只需要配置属性名称：
@@ -433,7 +412,6 @@ userrolename: roles, otherroles
 ```yml
 rolesearch_enabled: false
 ```
-
 
 ### （高级）控制 LDAP 用户属性
 
@@ -463,7 +441,6 @@ authc:
       ...
 ```
 
-
 ### （高级）从角色查找中排除某些用户
 
 如果你使用多种身份验证方法，从 LDAP 角色查找中排除某些用户可能是有意义的。
@@ -481,7 +458,6 @@ skip_users:
   - '/\S*/'
 ```
 
-
 ### （高级）从嵌套角色查找中排除角色
 
 如果 LDAP 安装中的用户有大量角色，并且你有解析嵌套角色的要求，你可能会遇到性能问题。
@@ -495,7 +471,6 @@ nested_role_filter:
   - 'cn=Jane Doe,ou*people,o=TEST'
   - ...
 ```
-
 
 ### 配置摘要
 
@@ -515,7 +490,6 @@ nested_role_filter:
 `custom_attr_allowlist` | 字符串数组。指定应可用于变量替换的 LDAP 属性。
 `custom_attr_maxval_len` | 整数。指定每个属性的最大允许长度。超过此值的所有属性都将被丢弃。值为 `0` 将完全禁用自定义属性。默认为 36。
 `custom_return_attributes` | 字符串数组。指定从 LDAP 服务器请求哪些属性。
-
 
 ### 完整授权示例
 

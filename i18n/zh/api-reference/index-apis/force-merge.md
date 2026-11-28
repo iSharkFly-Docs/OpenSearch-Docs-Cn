@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 强制合并
-parent: 索引 API
-nav_order: 37
 ---
 
 # 强制合并
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 强制合并 API 操作强制合并一个或多个索引的分片。对于数据流，API 强制合并流的后备索引的分片。
 
@@ -25,8 +21,9 @@ OpenSearch 执行后台段合并，产生的段不大于 `index.merge.policy.max
 
 除了定期合并外，你还可以使用强制合并 API 强制进行段合并。
 
+::: danger WARNING
 仅在所有发送到索引的写入请求完成后才对索引使用强制合并 API。强制合并操作可能产生非常大的段。如果仍有写入请求发送到索引，则合并策略不会合并这些段，直到它们主要由已删除文档组成。这可能增加磁盘空间使用并导致性能下降。
-{: .warning}
+:::
 
 当你调用强制合并 API 时，调用会阻塞直到合并完成。如果在此期间连接丢失，强制合并操作将在后台继续。发送到同一索引的新强制合并请求将被阻塞，直到当前正在运行的合并操作完成。
 
@@ -78,28 +75,24 @@ POST /<index>/_forcemerge/
 ```json
 POST /testindex1/_forcemerge
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：强制合并多个索引
 
 ```json
 POST /testindex1,testindex2/_forcemerge
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：强制合并所有索引
 
 ```json
 POST /_forcemerge
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：将数据流的后备索引强制合并为一个段
 
 ```json
 POST /.testindex-logs/_forcemerge?max_num_segments=1
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

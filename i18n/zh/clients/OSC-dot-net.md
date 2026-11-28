@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 高级 .NET 客户端入门
-nav_order: 10
-has_children: false
-parent: .NET 客户端
 ---
 
 # 高级 .NET 客户端入门 (OpenSearch.Client)
@@ -27,7 +23,6 @@ OpenSearch.Client 是一个高级 .NET 客户端。它提供强类型的请求�
   </ItemGroup>
 </Project>
 ```
-{% include copy.html %}
 
 ## 示例
 
@@ -43,10 +38,10 @@ public class Student
     public double Gpa { get; init; }
 }
 ```
-{% include copy.html %}
 
+::: info NOTE
 默认情况下，OpenSearch.Client 使用驼峰命名法将属性名称转换为字段名称。
-{: .note}
+:::
 
 ## 连接到 OpenSearch
 
@@ -55,7 +50,6 @@ public class Student
 ```cs
 var client  = new OpenSearchClient();
 ```
-{% include copy.html %}
 
 要通过具有已知地址的单个节点连接到 OpenSearch 集群，请在创建 OpenSearch.Client 实例时指定此地址：
 
@@ -63,7 +57,6 @@ var client  = new OpenSearchClient();
 var nodeAddress = new Uri("http://myserver:9200");
 var client = new OpenSearchClient(nodeAddress);
 ```
-{% include copy.html %}
 
 你还可以通过多个节点连接到 OpenSearch。通过节点池连接到 OpenSearch 集群可以提供负载均衡和集群故障转移支持等优势。要使用多个节点连接到 OpenSearch 集群，请指定它们的地址并为 OpenSearch.Client 实例创建 `ConnectionSettings` 对象：
 
@@ -79,7 +72,6 @@ var pool = new StaticConnectionPool(nodes);
 var settings = new ConnectionSettings(pool);
 var client = new OpenSearchClient(settings);
 ```
-{% include copy.html %}
 
 ## 使用 ConnectionSettings
 
@@ -91,7 +83,6 @@ var node = new Uri("http://myserver:9200");
 var config = new ConnectionSettings(node).DefaultIndex("students");
 var client = new OpenSearchClient(config);
 ```
-{% include copy.html %}
 
 ## 索引单个文档
 
@@ -100,7 +91,6 @@ var client = new OpenSearchClient(config);
 ```cs
 var student = new Student { Id = 100, FirstName = "Paulo", LastName = "Santos", Gpa = 3.93, GradYear = 2021 };
 ```
-{% include copy.html %}
 
 要索引单个文档，你可以使用流式 lambda 语法或对象初始化器语法。
 
@@ -109,14 +99,12 @@ var student = new Student { Id = 100, FirstName = "Paulo", LastName = "Santos", 
 ```cs
 var response = client.Index(student, i => i.Index("students"));
 ```
-{% include copy.html %}
 
 使用对象初始化器语法将此 Student 索引到 `students` 索引中：
 
 ```cs
 var response = client.Index(new IndexRequest<Student>(student, "students"));
 ```
-{% include copy.html %}
 
 ## 索引多个文档
 
@@ -131,7 +119,6 @@ var studentArray = new Student[]
 
 var manyResponse = client.IndexMany(studentArray, "students");
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -173,7 +160,6 @@ var searchResponse = client.Search<Student>(s => s
                                         .Field(fld => fld.LastName)
                                         .Query("Santos"))));
 ```
-{% include copy.html %}
 
 你可以通过访问响应中的文档来打印结果：
 
@@ -186,7 +172,6 @@ if (searchResponse.IsValid)
     }
 }
 ```
-{% include copy.html %}
 
 响应包含一个文档，对应正确的学生：
 
@@ -235,7 +220,6 @@ if (searchResponseLow.IsValid)
     }
 }
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -353,4 +337,3 @@ internal class Program
     }
 }
 ```
-{% include copy.html %}

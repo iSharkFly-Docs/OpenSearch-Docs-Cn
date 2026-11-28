@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 删除文档
-parent: 文档 API
-nav_order: 15
-redirect_from: 
- - /opensearch/rest-api/document-apis/delete-document/
 ---
 
 # 删除文档
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 如果你不再需要索引中的文档，可以使用删除文档 API 操作来删除它。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```
 DELETE /sample-index1/_doc/1
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -40,7 +33,6 @@ timeout | 时间 | 等待集群响应的时间。默认为 `1m`。 | 否
 version | 整数 | 要删除的文档的版本，必须与文档的最后更新版本匹配。 | 否
 version_type | 枚举 | 检索特定类型的文档。可用选项为 `external`（如果指定的版本号大于文档的当前版本，则检索文档）和 `external_gte`（如果指定的版本号大于或等于文档的当前版本，则检索文档）。例如，要删除文档的版本 3，请使用 `/_doc/1?version=3&version_type=external`。 | 否
 wait_for_active_shards | 字符串 | 在 OpenSearch 处理删除请求之前必须可用的活动分片数。默认为 1（仅主分片）。设置为 `all` 或正整数。大于 1 的值需要副本。例如，如果你指定值为 3，则索引必须在两个额外节点上分布有两个副本才能使操作成功。 | 否
-
 
 ## 响应
 ```json

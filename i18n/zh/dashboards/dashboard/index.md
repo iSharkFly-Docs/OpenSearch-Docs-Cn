@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 创建仪表板
-nav_order: 30
-has_children: false
 ---
 
 # 创建仪表板
@@ -11,14 +8,15 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 在本教程中，你将学习使用 **Dashboard** 应用程序和 OpenSearch 示例数据创建仪表板的基础知识。示例数据集有现有的示例可视化，你可以使用这些可视化或为仪表板创建新的可视化。在本教程中，你将同时执行这两种操作。完成本教程后，你将学会在 OpenSearch Dashboards 中创建具有多个面板的新仪表板的基础知识。
 
+::: info NOTE
 此 OpenSearch Playground [仪表板示例](https://playground.opensearch.org/app/dashboards#/view/722b74f0-b882-11e8-a6d9-e546fe2bba5f?_g=(filters:!(),refreshInterval:(pause:!f,value:900000),time:(from:now-7d,to:now))&_a=(description:'Analyze%20mock%20eCommerce%20orders%20and%20revenue',filters:!(),fullScreenMode:!f,options:(hidePanelTitles:!f,useMargins:!t),query:(language:kuery,query:''),timeRestore:!t,title:'%5BeCommerce%5D%20Revenue%20Dashboard',viewMode:view))向你展示了 OpenSearch Dashboards 的可能性。
-{: .note}
+:::
 
 ## 熟悉 UI
 
 在开始之前，让我们熟悉 **Dashboard** UI。UI 包含以下主要组件：
 
-![仪表板用户界面]({{site.url}}{{site.baseurl}}/images/dashboards/dashboard-UI.png)
+![仪表板用户界面](/images/dashboards/dashboard-UI.png)
 
 - 左侧的 **导航面板** (A) 包含 OpenSearch Dashboards 应用程序。
 - **搜索** 栏 (B) 让你搜索文档和其他对象并添加过滤器。
@@ -36,8 +34,9 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 - _仪表板_ 是用于直观显示数据的工具的通用名称。
 - _面板_ 是用于指代仪表板上显示的可视化的术语。在本文档和其他 Dashboards 文档中，_面板_ 和 _可视化_ 这两个术语可以互换使用。
 
+::: info NOTE
 以下教程假设你使用的是现有的 OpenSearch Dashboards 安装或使用 [OpenSearch Playground](https://playground.opensearch.org/app/home#/)。根据你使用的是哪一个，某些功能可能不可用。例如，示例数据集可能不包含在你现有的安装中，并且在 OpenSearch Playground 中不能保存仪表板。
-{: .note}
+:::
 
 ## 创建仪表板并添加现有可视化
 
@@ -52,7 +51,7 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 你现在已经创建了以下带有单个面板的基本仪表板，你将在本教程中继续使用它。
 
-![带有单个面板的基本仪表板]({{site.url}}{{site.baseurl}}/images/dashboards/dashboard-basic.png)
+![带有单个面板的基本仪表板](/images/dashboards/dashboard-basic.png)
 
 ## 创建可视化
 
@@ -66,7 +65,7 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 仪表盘图表可视化现在已保存，你将返回到仪表板。你将在仪表板上看到两个可视化，如下所示。
 
-![仪表板显示在单个视图中组合的可视化]({{site.url}}{{site.baseurl}}/images/dashboards/dashboard-combined.png)
+![仪表板显示在单个视图中组合的可视化](/images/dashboards/dashboard-combined.png)
 
 ## 添加后续面板
 
@@ -78,7 +77,7 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 你将看到一个面积图可视化显示在仪表板上，如下图所示。
 
-![向仪表板添加另一个面板]({{site.url}}{{site.baseurl}}/images/dashboards/dashboard-adding-panels.png)
+![向仪表板添加另一个面板](/images/dashboards/dashboard-adding-panels.png)
 
 ## 保存仪表板
 
@@ -95,8 +94,9 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 - 在工具栏右上角选择 **编辑**。
 
+::: info NOTE
 如果你在工具栏右上角看到 **新建**，则你已经处于编辑模式。
-{: .note}
+:::
 
 显示图例可以为读者提供更多信息，而隐藏图例可以使面板看起来更整洁。如果你想显示或隐藏面板图例：
 
@@ -106,8 +106,9 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 - 从可视化图例中，选择一个类别，然后从弹出窗口中选择一种颜色。面积图将根据你的更改进行更新。
 
+::: info NOTE
 此颜色更改仅保存到当前面板和仪表板，不会影响保存的可视化。
-{: .note}
+:::
 
 如果你想在可视化中更改面板图例的颜色：
 
@@ -116,8 +117,9 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 3. 从可视化图例中，选择一个类别，然后从弹出窗口中选择一种颜色。面积图将根据你的更改进行更新。
 4. 选择 **保存并返回**。
 
+::: info NOTE
 此颜色更改会影响保存的可视化以及任何链接到该可视化的仪表板。
-{: .note}
+:::
 
 如果你想显示、隐藏或自定义面板标题：
 
@@ -126,8 +128,9 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 3. 从 **自定义面板** 中，在 **面板标题** 下输入标题或切换 **显示面板标题** 以隐藏标题。
 4. 选择 **保存**。
 
+::: info NOTE
 更改面板标题仅影响特定仪表板上的特定面板，不会影响包含相同可视化的任何其他面板或任何其他仪表板。
-{: .note}
+:::
 
 ## 排列面板
 
@@ -139,4 +142,4 @@ OpenSearch Dashboards 中的 **Dashboard** 应用程序让你可以直观地展�
 
 以下是使用本教程创建的自定义仪表板示例。
 
-![自定义仪表板，面板并排排列且没有图例]({{site.url}}{{site.baseurl}}/images/dashboards/dashboard-customized.png)
+![自定义仪表板，面板并排排列且没有图例](/images/dashboards/dashboard-customized.png)

@@ -1,27 +1,22 @@
 ---
-layout: default
 title: Neural Sparse Search 工具
-has_children: false
-has_toc: false
-nav_order: 50
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # Neural Sparse Search 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`NeuralSparseSearchTool` 执行稀疏向量检索。有关神经稀疏搜索的更多信息，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
+`NeuralSparseSearchTool` 执行稀疏向量检索。有关神经稀疏搜索的更多信息，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)。
 
 ## 步骤 1：注册并部署稀疏编码模型
 
-OpenSearch 支持多种预训练的稀疏编码模型。您可以使用这些模型之一或您自己的自定义模型。有关支持的预训练模型列表，请参阅[稀疏编码模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#sparse-encoding-models)。有关更多信息，请参阅 [OpenSearch 提供的预训练模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/)和[自定义本地模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/custom-local-models/)。
+OpenSearch 支持多种预训练的稀疏编码模型。您可以使用这些模型之一或您自己的自定义模型。有关支持的预训练模型列表，请参阅[稀疏编码模型](/ml-commons-plugin/pretrained-models#sparse-encoding-models)。有关更多信息，请参阅 [OpenSearch 提供的预训练模型](/ml-commons-plugin/pretrained-models)和[自定义本地模型](/ml-commons-plugin/custom-local-models)。
 
 在此示例中，您将使用 `amazon/neural-sparse/opensearch-neural-sparse-encoding-v1` 预训练模型进行摄取和搜索。要将模型注册并部署到 OpenSearch，请发送以下请求：
 
@@ -33,7 +28,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   "model_format": "TORCH_SCRIPT"
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回模型注册和部署任务的任务 ID：
 
@@ -49,7 +43,6 @@ OpenSearch 返回模型注册和部署任务的任务 ID：
 ```json
 GET _plugins/_ml/tasks/M_9KY40Bk4MTqirc5lP8
 ```
-{% include copy-curl.html %} 
 
 模型注册和部署后，任务 `state` 变为 `COMPLETED`，OpenSearch 返回模型的模型 ID：
 
@@ -88,7 +81,6 @@ PUT /_ingest/pipeline/pipeline-sparse
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 接下来，创建一个索引，将管道指定为默认管道：
 
@@ -110,7 +102,6 @@ PUT index_for_neural_sparse
   }
 }
 ```
-{% include copy-curl.html %} 
 
 最后，通过发送批量请求将数据摄取到索引中：
 
@@ -127,7 +118,6 @@ POST _bulk
 { "index" : { "_index" : "index_for_neural_sparse", "_id" : "5" } }
 { "passage_text" : "company AAA focus on the large language models domain" }
 ```
-{% include copy-curl.html %} 
 
 ## 步骤 3：注册将运行 NeuralSparseSearchTool 的流程代理
 
@@ -154,7 +144,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -168,7 +157,7 @@ OpenSearch 返回代理 ID：
 
 ## 步骤 4：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -180,7 +169,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回推理结果：
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 使用关联图
-parent: 使用安全分析
-nav_order: 45
 ---
 
 # 使用关联图
@@ -14,14 +11,14 @@ nav_order: 45
 
 首先在 OpenSearch Dashboards 主菜单中选择**安全分析**。然后从屏幕左侧的安全分析菜单中选择**关联**。将显示**关联**页面，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/sec-analytics/corr-graph.png" alt="关联图" width="85%">
+<img src="/images/Security/sec-analytics/corr-graph.png" alt="关联图" width="85%">
 
 ---
 ## 解读图表
 
 图表将发现结果显示为带有彩色边框的节点，表示其严重性级别。节点内的三字母缩写表示日志类型。连接发现结果的线代表它们之间的关联。粗线表示强关联，而细线表示较弱的连接。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/sec-analytics/corr-graph-detail.png" alt="关联图" width="40%">
+<img src="/images/Security/sec-analytics/corr-graph-detail.png" alt="关联图" width="40%">
 
 ---
 ## 使用图表
@@ -34,11 +31,11 @@ nav_order: 45
 
 你可以通过在图表上选择发现结果来关注图表的特定区域，以查看与特定发现结果相关的关联。然后图表会更改为仅显示所选发现结果以及与其关联的发现结果集合，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/sec-analytics/corr-drill-dn.png" alt="在图表上放大特定发现结果" width="40%">
+<img src="/images/Security/sec-analytics/corr-drill-dn.png" alt="在图表上放大特定发现结果" width="40%">
 
 缩小图表焦点后，每个发现结果的信息卡会出现在屏幕右侧。所选发现结果出现在卡片顶部，关联的发现结果按其关联相关性顺序列在其下方，以关联分数表示，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/sec-analytics/corr-cards.png" alt="在图表上放大特定发现结果" width="30%">
+<img src="/images/Security/sec-analytics/corr-cards.png" alt="在图表上放大特定发现结果" width="30%">
 
 你可以在图表上选择关联的发现结果之一来改变关联关系的视角。这会将新选择的发现结果发送到信息卡的顶部，并将其他发现结果显示为相对关联。
 

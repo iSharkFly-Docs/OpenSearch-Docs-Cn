@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 按查询删除
-parent: 文档 API
-nav_order: 40
-redirect_from:
- - /opensearch/rest-api/document-apis/delete-by-query/
 ---
 
 # 按查询删除
-**1.0 版本引入**
-{: .label .label-purple}
+<Badge type="tip" text="1.0 版本引入" />
 
 你可以在删除请求中包含查询，以便 OpenSearch 删除与该查询匹配的所有文档。
 
@@ -25,7 +19,6 @@ POST sample-index1/_delete_by_query
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -71,12 +64,11 @@ terminate_after | 整数 | 终止请求之前 OpenSearch 应处理的最大文�
 timeout | 时间 | 操作应等待活动分片响应多长时间。默认为 `1m`。
 version | 布尔值 | 是否将文档版本作为匹配项包含。
 wait_for_active_shards | 字符串 | OpenSearch 执行操作之前必须处于活动状态的分片数。有效值为 `all` 或任何不超过索引中分片总数的整数。默认为 1，即主分片。
-wait_for_completion | 布尔值 | 将此参数设置为 false 表示 OpenSearch 不应等待完成并异步执行此请求。异步请求在后台运行，你可以使用[任务]({{site.url}}{{site.baseurl}}/api-reference/tasks) API 监控进度。
-
+wait_for_completion | 布尔值 | 将此参数设置为 false 表示 OpenSearch 不应等待完成并异步执行此请求。异步请求在后台运行，你可以使用[任务](/api-reference/tasks) API 监控进度。
 
 ## 请求正文
 
-要在索引中搜索特定文档，你必须在请求正文中包含一个 OpenSearch 用于匹配文档的[查询]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/index)。如果你不使用查询，OpenSearch 会将你的删除请求视为简单的[删除文档操作]({{site.url}}{{site.baseurl}}/api-reference/document-apis/delete-document)。
+要在索引中搜索特定文档，你必须在请求正文中包含一个 OpenSearch 用于匹配文档的[查询](/query-dsl/)。如果你不使用查询，OpenSearch 会将你的删除请求视为简单的[删除文档操作](/api-reference/document-apis/delete-document)。
 
 ```json
 {

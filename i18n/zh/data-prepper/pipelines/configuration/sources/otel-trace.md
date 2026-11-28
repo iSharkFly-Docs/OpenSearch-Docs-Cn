@@ -1,18 +1,12 @@
 ---
-layout: default
 title: otel_trace_source source
-parent: Sources
-grand_parent: 管道
-nav_order: 15
 ---
-
 
 # otel_trace source 
 
 ## 概述
 
 `otel_trace` source 是 OpenTelemetry Collector 的 source。下表描述了可用于配置 `otel_trace` source 的选项。
-
 
 选项 | 是否必需 | 类型 | 描述
 :--- | :--- | :--- | :---
@@ -31,7 +25,6 @@ useAcmCertForSSL | 否 | 布尔值 | 是否使用 AWS Certificate Manager (ACM) 
 acmCertificateArn | 有条件 | 字符串 | 表示 ACM 证书 ARN。ACM 证书优先于 S3 或本地文件系统证书。如果 `useAcmCertForSSL` 设置为 `true` 则必需。
 awsRegion | 有条件 | 字符串 | 表示 ACM 或 Amazon S3 使用的 AWS 区域。如果 `useAcmCertForSSL` 设置为 `true` 或 `sslKeyCertChainFile` 和 `sslKeyFile` 是 Amazon S3 路径则必需。
 authentication | 否 | 对象 | 身份验证配置。默认情况下，会为管道创建一个未经身份验证的服务器。此参数使用可插拔的 HTTPS 身份验证。要使用基本身份验证，请使用 `username` 和 `password` 定义 `http_basic` 插件。要提供自定义身份验证，请使用或创建实现 [GrpcAuthenticationProvider](https://github.com/opensearch-project/data-prepper/blob/1.2.0/data-prepper-plugins/armeria-common/src/main/java/com/amazon/dataprepper/armeria/authentication/GrpcAuthenticationProvider.java) 的插件。
-
 
 ## 指标
 

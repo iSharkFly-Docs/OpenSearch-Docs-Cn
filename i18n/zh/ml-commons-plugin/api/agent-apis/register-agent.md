@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 注册代理
-parent: 代理 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 注册代理
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想提供反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/ml-commons/issues/1161)。
-{: .warning}
+:::
 
 使用此 API 注册代理。
 
@@ -21,14 +17,13 @@ nav_order: 10
 - 对话流程代理
 - 对话代理
 
-有关代理的更多信息，请参阅[代理和工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/index/)。
+有关代理的更多信息，请参阅[代理和工具](/ml-commons-plugin/agents-tools/)。
 
 ## 路径和 HTTP 方法
 
 ```json
 POST /_plugins/_ml/agents/_register
 ```
-{% include copy-curl.html %}
 
 ## 请求字段
 
@@ -37,7 +32,7 @@ POST /_plugins/_ml/agents/_register
 字段 | 数据类型 | 必需/可选 | 代理类型 | 描述
 :---  | :--- | :--- | :--- | :---
 `name`| 字符串 | 必需 | 全部 | 代理名称。 |
-`type` | 字符串 | 必需 | 全部 | 代理类型。有效值为 `flow`、`conversational_flow` 和 `conversational`。有关更多信息，请参阅[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/index/)。 |
+`type` | 字符串 | 必需 | 全部 | 代理类型。有效值为 `flow`、`conversational_flow` 和 `conversational`。有关更多信息，请参阅[代理](/ml-commons-plugin/agents-tools/)。 |
 `description` | 字符串 | 可选 | 全部 | 代理的描述。 |
 `tools` | 数组 | 可选 | 全部 | 代理要执行的工具列表。
 `app_type` | 字符串 | 可选 | 全部 | 指定可选的代理类别。然后您可以对该类别中的所有代理执行操作。例如，您可以删除所有 RAG 代理的消息。
@@ -51,8 +46,8 @@ POST /_plugins/_ml/agents/_register
 字段 | 数据类型 | 必需/可选 | 描述
 :---  | :--- | :---
 `name`| 字符串 | 可选 | 工具名称。工具名称默认为 `type` 参数值。如果需要在代理中包含多个相同类型的工具，请为这些工具指定不同的名称。 |
-`type` | 字符串 | 必需 | 工具类型。有关支持的工具列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
-`parameters` | 对象 | 可选 | 此工具的参数。参数高度依赖于工具类型。您可以在[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)中找到有关特定工具类型的信息。
+`type` | 字符串 | 必需 | 工具类型。有关支持的工具列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
+`parameters` | 对象 | 可选 | 此工具的参数。参数高度依赖于工具类型。您可以在[工具](/ml-commons-plugin/agents-tools/tools/)中找到有关特定工具类型的信息。
 
 #### 请求示例：流程代理
 
@@ -87,7 +82,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：对话流程代理
 
@@ -138,7 +132,6 @@ Assistant:"""
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：对话代理
 
@@ -183,7 +176,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

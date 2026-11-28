@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 搜索背压
-nav_order: 60
-has_children: false
-parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/search-backpressure/
 ---
 
 # 搜索背压
@@ -90,7 +84,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 设置 | 默认值 | 描述
 :--- | :--- | :---
@@ -121,10 +114,9 @@ search_backpressure.search_shard_task.heap_moving_average_window_size | 100 | �
 search_backpressure.search_shard_task.cpu_time_millis_threshold | 15,000 | 单个搜索分片任务在被考虑取消之前所需的 CPU 使用率阈值（毫秒）。
 
 ## 搜索背压统计 API
-2.4 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.4 版本引入" />
 
-你可以使用[节点统计 API 操作]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats)来监控服务器端请求取消。
+你可以使用[节点统计 API 操作](/api-reference/nodes-apis/nodes-stats)来监控服务器端请求取消。
 
 #### 示例请求
 

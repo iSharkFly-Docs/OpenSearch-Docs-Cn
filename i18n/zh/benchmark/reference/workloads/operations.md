@@ -1,9 +1,5 @@
 ---
-layout: default
 title: operations
-parent: 工作负载参考
-grand_parent: OpenSearch Benchmark 参考
-nav_order: 100
 ---
 
 <!-- vale off -->
@@ -16,7 +12,7 @@ nav_order: 100
 ## bulk
 <!-- vale on -->
 
-`bulk` 操作类型允许你将 [bulk](/api-reference/document-apis/bulk/) 请求作为任务运行。
+`bulk` 操作类型允许你将 [bulk](/api-reference/document-apis/bulk) 请求作为任务运行。
 
 ### 用法
 
@@ -82,7 +78,7 @@ nav_order: 100
 ## create-index
 <!-- vale on -->
 
-`create-index` 操作运行 [Create Index API](/api-reference/index-apis/create-index/)。它支持以下两种索引创建模式：
+`create-index` 操作运行 [Create Index API](/api-reference/index-apis/create-index)。它支持以下两种索引创建模式：
 
 - 创建工作负载 `indices` 部分中指定的所有索引
 - 创建在操作本身中定义的一个特定索引
@@ -142,7 +138,7 @@ nav_order: 100
 参数 | 必需 | 类型 | 描述
 :--- | :--- | :--- | :---
 `index` | 是 | 字符串 | 索引名称。
-`body` | 否 | 请求正文 | Create Index API 的请求正文。有关更多信息，请参阅 [Create Index API](/api-reference/index-apis/create-index/)。
+`body` | 否 | 请求正文 | Create Index API 的请求正文。有关更多信息，请参阅 [Create Index API](/api-reference/index-apis/create-index)。
 `request-params` | 否 | 设置列表 | 包含 Create Index API 允许的任何请求参数。OpenSearch Benchmark 不尝试序列化参数，而是以其当前状态传递它们。
 
 ### 元数据
@@ -217,7 +213,6 @@ nav_order: 100
 
 `cluster-health` 操作运行 [Cluster Health API](api-reference/cluster-api/cluster-health/)，它检查集群健康状态并根据为 `request-params` 设置的参数返回预期状态。如果返回意外的集群健康状态，操作报告失败。你可以使用 OpenSearch Benchmark `execute-test` 命令中的 `--on-error` 选项来控制健康检查失败时 OpenSearch Benchmark 的行为。
 
-
 ### 用法
 
 以下示例创建一个 `cluster-health` 操作，检查任何 `log-*` 索引上的 `green` 健康状态：
@@ -285,7 +280,7 @@ nav_order: 100
 ## search
 <!-- vale on -->
 
-`search` 操作运行 [Search API](/api-reference/search/)，你可以使用它在 OpenSearch Benchmark 索引中运行查询。
+`search` 操作运行 [Search API](/api-reference/search)，你可以使用它在 OpenSearch Benchmark 索引中运行查询。
 
 ### 用法
 

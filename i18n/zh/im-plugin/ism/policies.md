@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 策略
-parent: 索引状态管理
-nav_order: 2
-redirect_from:
-  - /im-plugin/ism/policies/
 ---
 
 # 策略
@@ -14,9 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 

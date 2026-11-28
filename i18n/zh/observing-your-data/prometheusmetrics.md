@@ -1,20 +1,15 @@
 ---
-layout: default
 title: 指标分析
-nav_order: 40
-redirect_from:
-  - /observing-your-data/prometheusmetrics/
 ---
 
 # 指标分析
-引入于 2.4 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.4 版本" />
 
 从 OpenSearch 2.4 开始，你可以从 OpenSearch 中聚合的日志数据摄取和可视化指标数据，使你能够跨日志、链路追踪和指标分析和关联数据。以前，你只能从监控环境中摄取和可视化日志和链路追踪。有了此功能，你可以以更细粒度观察你的数字资产，更深入地了解基础设施的健康状况，并更好地为根本原因分析提供信息。
 
 下图显示了从 Prometheus 摄取指标并在仪表板中可视化的过程。
 
-![Prometheus 和指标]({{site.url}}{{site.baseurl}}/images/metrics/metricsgif.gif)
+![Prometheus 和指标](/images/metrics/metricsgif.gif)
 
 ## 配置从 Prometheus 到 OpenSearch 的数据源连接
 
@@ -54,7 +49,7 @@ POST _plugins/_query/_datasources
 
 配置从 Prometheus 到 OpenSearch 的连接后，Prometheus 指标会显示在 Dashboards 的 **可观测性** > **指标分析** 窗口中，如下图所示。
 
-![指标 UI 示例 1]({{site.url}}{{site.baseurl}}/images/metrics/metrics1.png)
+![指标 UI 示例 1](/images/metrics/metrics1.png)
 
 * 有关数据源 API 的身份验证和授权的更多信息，请参阅 [GitHub 上的数据源文档](https://github.com/opensearch-project/sql/blob/main/docs/user/ppl/admin/datasources.rst)。
 * 有关 Prometheus 连接器的更多信息，请参阅 [Prometheus 连接器](https://github.com/opensearch-project/sql/blob/main/docs/user/ppl/admin/connectors/prometheus_connector.rst) GitHub 页面。
@@ -74,11 +69,11 @@ POST _plugins/_query/_datasources
 
 下图显示了在 **可观测性** > **指标分析** 窗口中显示的可视化示例。
 
-![指标 UI 示例 2]({{site.url}}{{site.baseurl}}/images/metrics/metrics2.png)
+![指标 UI 示例 2](/images/metrics/metrics2.png)
 
 ## 定义用于 Prometheus 的 PPL 查询
 
-你可以针对 Prometheus 收集的指标定义[管道处理语言]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index) (PPL) 查询。以下示例显示了具有特定维度的指标选择查询：
+你可以针对 Prometheus 收集的指标定义[管道处理语言](/search-plugins/sql/ppl/) (PPL) 查询。以下示例显示了具有特定维度的指标选择查询：
 
 ```
 source = my_prometheus.prometheus_http_requests_total | stats avg(@value) by span(@timestamp,15s), handler, code
@@ -95,4 +90,4 @@ source = my_prometheus.prometheus_http_requests_total | stats avg(@value) by spa
 
 注意：只有包含时间序列可视化和 stats/span 的查询才能保存为指标，如下图所示。
 
-![指标 UI 示例 3]({{site.url}}{{site.baseurl}}/images/metrics/metrics3.png)
+![指标 UI 示例 3](/images/metrics/metrics3.png)

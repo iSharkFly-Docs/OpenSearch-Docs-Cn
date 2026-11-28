@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 重新索引文档
-parent: 文档 API
-nav_order: 60
-redirect_from: 
-  - /opensearch/reindex-data/
-  - /opensearch/rest-api/document-apis/reindex/
 ---
 
 # 重新索引文档
-**1.0 版本引入**
-{: .label .label-purple}
+<Badge type="tip" text="1.0 版本引入" />
 
 重新索引文档 API 操作允许你将全部或部分数据从源索引复制到目标索引。
 
@@ -27,7 +20,6 @@ POST /_reindex
    }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Remove_by_pattern
-parent: 摄取处理器
-nav_order: 225
-redirect_from:
-   - /api-reference/ingest-apis/processors/remove_by_pattern/
 ---
 
 # Remove_by_pattern 处理器
@@ -22,7 +17,6 @@ redirect_from:
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -59,12 +53,12 @@ PUT /_ingest/pipeline/remove_fields_by_pattern
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -84,7 +78,6 @@ POST _ingest/pipeline/remove_fields_by_pattern/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **响应**
 
@@ -121,7 +114,6 @@ PUT testindex1/_doc/1?pipeline=remove_fields_by_pattern
   "bar": "bar"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -130,4 +122,3 @@ PUT testindex1/_doc/1?pipeline=remove_fields_by_pattern
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}

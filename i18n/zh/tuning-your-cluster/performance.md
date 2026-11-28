@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 索引速度调优
-nav_order: 41
-has_children: false
 ---
 
 # 为索引速度调优集群
@@ -21,16 +18,15 @@ has_children: false
 
 对于纯索引工作负载，考虑将 `flush_threshold_size` 增加到 Java 堆大小的 25%，例如，以提高索引性能。
 
+::: info NOTE
 增加 `index.translog.flush_threshold_size` 也可能增加事务日志完成所需的时间。如果分片失败，恢复需要更多时间，因为事务日志更大。
-{: .note}
+:::
 
 在增加 `index.translog.flush_threshold_size` 之前，调用以下 API 操作以获取当前刷新操作统计信息：
 
 ```json
 curl -XPOST "os-endpoint/index-name/_stats/flush?pretty"
 ```
-{% include copy.html %}
-
 
 将 `os-endpoint` 和 `index-name` 替换为你的端点和索引名称。
 
@@ -50,22 +46,22 @@ curl -XPOST "os-endpoint/index-name/_stats/flush?pretty"
 ```json
 curl -XPUT "os-endpoint/index-name/_settings?pretty" -d "{"index":{"translog.flush_threshold_size" : "1024MB"}}"
 ```
-{% include copy.html %}
 
 在此示例中，刷新阈值大小设置为 1024 MB，这对于内存超过 32 GB 的实例是理想的。
 
+::: info NOTE
 为你的集群选择适当的阈值大小。
-{: .note}
+:::
 
 再次运行统计 API 操作以查看刷新活动是否发生变化：
 
 ```json
 curl -XGET "os-endpoint/index-name/_stats/flush?pretty"
 ```
-{% include copy.html %}
 
+::: info NOTE
 最佳做法是仅为当前索引增加 `index.translog.flush_threshold_size`。确认结果后，将更改应用于索引模板。
-{: .note}
+:::
 
 ## 索引刷新间隔
 
@@ -96,8 +92,9 @@ curl -XGET "os-endpoint/index-name/_stats/flush?pretty"
 
 如果你预计会有大量索引，考虑将 `index.number_of_replicas` 值设置为 `0`。每个副本都会复制索引过程。因此，禁用副本可以提高集群性能。大量索引完成后，重新激活复制的索引。
 
+::: warning IMPORTANT
 如果副本被禁用时节点发生故障，你可能会丢失数据。仅在你可以容忍短时间内数据丢失时才禁用副本。
-{: .important }
+:::
 
 ## 实验以找到最佳批量请求大小
 
@@ -120,8 +117,7 @@ curl -XPOST "es-endpoint/index-name/type-name/_bulk?pretty&filter_path=-took,-it
 { "update" : {"_id" : "1", "_index" : "test2"} }
 { "doc" : {"user" : "example"} }
 ```
-{% include copy.html %}
 
 ## 压缩编解码器
 
-在 OpenSearch 2.9 及更高版本中，有两种新的压缩编解码器：`zstd` 和 `zstd_no_dict`。你可以选择在 `index.codec.compression_level` 设置中为这些指定压缩级别，值在 [1, 6] 范围内。[基准测试]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/#benchmarking)数据显示，与 `default` 编解码器相比，`zstd` 提供 7% 更好的写入吞吐量，`zstd_no_dict` 提供 14% 更好的吞吐量，同时存储改进 30%。有关压缩的更多信息，请参阅[索引编解码器]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/)。
+在 OpenSearch 2.9 及更高版本中，有两种新的压缩编解码器：`zstd` 和 `zstd_no_dict`。你可以选择在 `index.codec.compression_level` 设置中为这些指定压缩级别，值在 [1, 6] 范围内。[基准测试](/im-plugin/index-codecs#benchmarking)数据显示，与 `default` 编解码器相比，`zstd` 提供 7% 更好的写入吞吐量，`zstd_no_dict` 提供 14% 更好的吞吐量，同时存储改进 30%。有关压缩的更多信息，请参阅[索引编解码器](/im-plugin/index-codecs)。

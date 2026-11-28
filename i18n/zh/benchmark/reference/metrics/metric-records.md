@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 指标记录
-nav_order: 30
-parent: 指标参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/metrics/metric-records/
 ---
 
 # 指标记录
@@ -96,7 +91,7 @@ OpenSearch Benchmark 将指标存储在 `benchmark-metrics-*` 索引中。每月
 ## environment
 <!-- vale on -->
 
-`environment` 描述指标记录的来源。这是在初始[配置]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/) OpenSearch Benchmark 时定义的。你可以为不同的基准测试使用不同的环境，但将指标记录存储在同一索引中。
+`environment` 描述指标记录的来源。这是在初始[配置](/benchmark/user-guide/configuring-benchmark) OpenSearch Benchmark 时定义的。你可以为不同的基准测试使用不同的环境，但将指标记录存储在同一索引中。
 
 <!-- vale off -->
 ## workload、test_procedure、provision-config-instance
@@ -135,5 +130,5 @@ OpenSearch Benchmark 将指标存储在 `benchmark-metrics-*` 索引中。每月
 
 ## 后续步骤
 
-- 有关如何访问 OpenSearch Benchmark 指标的更多信息，请参阅[指标]({{site.url}}{{site.baseurl}}/benchmark/metrics/index/)。
-- 有关 OpenSearch Benchmark 中存储的指标的更多信息，请参阅[指标键]({{site.url}}{{site.baseurl}}/benchmark/metrics/metric-keys/)。
+- 有关如何访问 OpenSearch Benchmark 指标的更多信息，请参阅[指标](/benchmark/reference/metrics/)。
+- 有关 OpenSearch Benchmark 中存储的指标的更多信息，请参阅[指标键](/benchmark/reference/metrics/metric-keys)。

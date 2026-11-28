@@ -1,10 +1,5 @@
 ---
-layout: default
 title: ISM API
-parent: 索引状态管理
-nav_order: 5
-redirect_from:
-  - /im-plugin/ism/api/
 ---
 
 # ISM API
@@ -15,14 +10,11 @@ redirect_from:
 
 #### 目录
 - TOC
-{:toc}
-
 
 ---
 
 ## 创建策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 创建策略。
 
@@ -59,7 +51,6 @@ PUT _plugins/_ism/policies/policy_id
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -84,8 +75,7 @@ PUT _plugins/_ism/policies/policy_id
 ---
 
 ## 更新策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 更新策略。你必须提供 `seq_no` 和 `primary_term` 参数。
 
@@ -101,13 +91,11 @@ PUT _plugins/_ism/policies/policy_id?if_seq_no=0&if_primary_term=1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ---
 
 ## 获取策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取策略详情。
 
@@ -116,7 +104,6 @@ PUT _plugins/_ism/policies/policy_id?if_seq_no=0&if_primary_term=1
 ```json
 GET _plugins/_ism/policies/policy_id
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -141,8 +128,7 @@ GET _plugins/_ism/policies/policy_id
 ---
 
 ## 删除策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 删除策略。
 
@@ -151,13 +137,11 @@ GET _plugins/_ism/policies/policy_id
 ```json
 DELETE _plugins/_ism/policies/policy_id
 ```
-{% include copy-curl.html %}
 
 ---
 
 ## 将策略添加到索引
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 将策略添加到索引。
 
@@ -169,7 +153,6 @@ POST _plugins/_ism/add/my-index
   "policy_id": "policy_id"
 }
 ```
-{% include copy-curl.html %}
 
 你也可以使用索引模式：
 
@@ -179,7 +162,6 @@ POST _plugins/_ism/add/log-*
   "policy_id": "policy_id"
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -194,8 +176,7 @@ POST _plugins/_ism/add/log-*
 ---
 
 ## 从索引移除策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 从索引移除策略。
 
@@ -204,7 +185,6 @@ POST _plugins/_ism/add/log-*
 ```json
 POST _plugins/_ism/remove/my-index
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -219,8 +199,7 @@ POST _plugins/_ism/remove/my-index
 ---
 
 ## 更改策略
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 更改索引的策略。
 
@@ -232,7 +211,6 @@ POST _plugins/_ism/change_policy/my-index
   "policy_id": "new_policy_id"
 }
 ```
-{% include copy-curl.html %}
 
 你可以指定索引在当前状态完成后应转换到的新状态：
 
@@ -243,7 +221,6 @@ POST _plugins/_ism/change_policy/my-index
   "state": "warm"
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -258,8 +235,7 @@ POST _plugins/_ism/change_policy/my-index
 ---
 
 ## 重试失败的索引
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 重试失败的托管索引。
 
@@ -271,7 +247,6 @@ POST _plugins/_ism/retry/my-index
   "state": "hot"
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -286,8 +261,7 @@ POST _plugins/_ism/retry/my-index
 ---
 
 ## 解释索引
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取有关托管索引当前状态的详细信息。
 
@@ -296,7 +270,6 @@ POST _plugins/_ism/retry/my-index
 ```json
 GET _plugins/_ism/explain/my-index
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -346,7 +319,6 @@ GET _plugins/_ism/explain/my-index
 ```json
 GET _plugins/_ism/explain/log-*
 ```
-{% include copy-curl.html %}
 
 ---
 
@@ -359,11 +331,9 @@ GET _plugins/_ism/explain/log-*
 ```json
 GET _plugins/_ism/policies
 ```
-{% include copy-curl.html %}
 
 你可以使用查询参数进行分页：
 
 ```json
 GET _plugins/_ism/policies?from=0&size=10
 ```
-{% include copy-curl.html %}

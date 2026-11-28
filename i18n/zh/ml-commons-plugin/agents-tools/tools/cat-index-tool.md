@@ -1,23 +1,18 @@
 ---
-layout: default
 title: CAT Index 工具
-has_children: false
-has_toc: false
-nav_order: 20
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # CAT Index 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`CatIndexTool` 检索 OpenSearch 集群的索引信息，类似于 [CAT Indices API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-indices/)。
+`CatIndexTool` 检索 OpenSearch 集群的索引信息，类似于 [CAT Indices API](/api-reference/cat/cat-indices)。
 
 ## 步骤 1：注册将运行 CatIndexTool 的流程代理
 
@@ -40,7 +35,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -54,7 +48,7 @@ OpenSearch 返回代理 ID：
 
 ## 步骤 2：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -66,7 +60,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回索引信息：
 

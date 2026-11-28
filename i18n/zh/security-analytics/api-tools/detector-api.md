@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 检测器 API
-parent: API 工具
-nav_order: 35
 ---
 
 # 检测器 API
@@ -27,7 +24,7 @@ POST _plugins/_security_analytics/detectors
 `enabled` | 布尔值 | 将检测器设置为活动（true）或非活动（false）。创建新检测器时默认为 `true`。必填。
 `name` | 字符串 | 检测器的名称。名称只能由大小写字母、数字 0-9、连字符、空格和下划线组成。使用 5 到 50 个字符。必填。
 `detector_type` | 字符串 | 定义检测器的日志类型。选项包括 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 和 `s3`。必填。
-`schedule` | 对象 | 确定检测器运行频率的计划。有关在 API 中指定固定间隔的信息，请参阅 [Cron 表达式参考]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/cron/)。
+`schedule` | 对象 | 确定检测器运行频率的计划。有关在 API 中指定固定间隔的信息，请参阅 [Cron 表达式参考](/observing-your-data/alerting/cron)。
 `schedule.period` | 对象 | 计划频率的详细信息。
 `schedule.period.interval` | 整数 | 检测器运行的间隔。
 `schedule.period.unit` | 字符串 | 间隔的时间单位。
@@ -38,7 +35,7 @@ POST _plugins/_security_analytics/detectors
 `inputs.detector_input.custom_rules.id` | 字符串 | 用户生成的自定义规则的有效规则 ID。有效规则格式为全局唯一标识符（UUID）。有关更多信息，请参阅 [Universally unique identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier)。
 `inputs.detector_input.indices` | 数组 | 用于检测器的日志数据源，可以是索引名称或索引模式。目前只支持一个条目，计划在未来版本中支持多个索引。必填。
 `inputs.detector_input.pre_packaged_rules` | 数组 | 预打包规则（而非自定义规则）的检测器输入。检测器必须指定至少一个规则。如果指定了自定义规则，则可选。
-`inputs.detector_input.pre_packaged_rules.id` | 字符串 | 预打包规则的规则 ID。有关如何使用 API 搜索规则并在结果中获取规则 ID 的信息，请参阅[搜索预打包规则]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/rule-api/#search-pre-packaged-rules)。
+`inputs.detector_input.pre_packaged_rules.id` | 字符串 | 预打包规则的规则 ID。有关如何使用 API 搜索规则并在结果中获取规则 ID 的信息，请参阅[搜索预打包规则](/security-analytics/api-tools/rule-api#search-pre-packaged-rules)。
 `triggers` | 数组 | 告警的触发器设置。
 `triggers.ids` | 数组 | 成为触发器条件一部分的规则 ID 列表。
 `triggers.tags` | 数组 | 标签在安全规则中指定。然后可以选择标签并将其应用于告警触发器，以聚焦告警的触发器条件。有关 Sigma 规则中如何使用标签的示例，请参阅 Sigma 的[规则创建指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#tags)。
@@ -134,7 +131,6 @@ POST _plugins/_security_analytics/detectors
   "name": "nbReFCjlfn"
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -240,8 +236,7 @@ PUT /_plugins/_security_analytics/detectors/<detector_Id>
 `inputs.input.rules.id` | 数组 | 检测器定义的安全规则列表。
 `triggers.sev_levels` | 数组 | Sigma 规则严重性级别：`informational`、`low`、`medium`、`high`、`criticial`。请参阅 Sigma 规则创建指南中的 [Level](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#level)。
 `triggers.tags` | 数组 | 标签在安全规则中指定。然后可以选择标签并将其应用于告警触发器，以聚焦告警的触发器条件。有关 Sigma 规则中如何使用标签的示例，请参阅 Sigma 的[规则创建指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#tags)。
-`triggers.actions` | 对象 | 操作在触发器条件满足时发送通知。请参阅[创建检测器 API]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/detector-api/#create-detector-api) 中的触发器操作。
-
+`triggers.actions` | 对象 | 操作在触发器条件满足时发送通知。请参阅[创建检测器 API](/security-analytics/api-tools/detector-api#create-detector-api) 中的触发器操作。
 
 ### 示例请求
 
@@ -292,7 +287,6 @@ PUT /_plugins/_security_analytics/detectors/J1RX1IMByX0LvTiGTddR
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -356,7 +350,6 @@ DELETE /_plugins/_security_analytics/detectors/IJAXz4QBrmVplM4JYxx_
 ```json
 DELETE /_plugins/_security_analytics/detectors/<detector Id>
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -383,7 +376,6 @@ GET /_plugins/_security_analytics/detectors/x-dwFIYBT6_n8WeuQjo4
 ```json
 GET /_plugins/_security_analytics/detectors/<detector Id>
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -449,7 +441,6 @@ POST /_plugins/_security_analytics/detectors/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 **检测器名称**
 ```json
@@ -470,7 +461,6 @@ POST /_plugins/_security_analytics/detectors/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 性能分析
-parent: ML Commons API
-nav_order: 40
 ---
 
 # 性能分析
@@ -63,7 +60,6 @@ GET /_plugins/_ml/profile
   "return_all_models": true
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

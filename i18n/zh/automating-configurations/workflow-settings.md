@@ -1,13 +1,12 @@
 ---
-layout: default
 title: 工作流设置
-nav_order: 30
 ---
 
 # 工作流设置
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/flow-framework/issues/475)。
-{: .warning}
+:::
 
 以下键代表可配置的工作流设置。
 

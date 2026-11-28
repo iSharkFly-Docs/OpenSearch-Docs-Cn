@@ -1,9 +1,5 @@
 ---
-layout: default
 title: service_map 
-parent: 处理器
-grand_parent: 管道
-nav_order: 95
 ---
 
 # service_map

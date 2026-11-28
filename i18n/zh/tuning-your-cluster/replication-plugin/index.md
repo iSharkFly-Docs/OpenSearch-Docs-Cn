@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 跨集群复制
-nav_order: 12
-has_children: true
-redirect_from:
-  - /replication-plugin/
-  - /replication-plugin/index/
 ---
 
 # 跨集群复制
@@ -21,4 +15,4 @@ redirect_from:
 
 你可以将复制插件与安全插件一起使用，通过节点到节点加密来加密跨集群流量并控制对复制活动的访问。
 
-要开始，请参阅[跨集群复制入门]({{site.url}}{{site.baseurl}}/replication-plugin/get-started/)。
+要开始，请参阅[跨集群复制入门](/tuning-your-cluster/replication-plugin/getting-started)。

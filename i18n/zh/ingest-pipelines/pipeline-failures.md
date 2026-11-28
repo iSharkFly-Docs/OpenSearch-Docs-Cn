@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 处理管道失败
-nav_order: 15
-redirect_from:
-  - /api-reference/ingest-apis/pipeline-failures/
 ---
 
 # 处理管道失败
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 每个摄取管道由一系列按顺序应用于文档的处理器组成。如果某个处理器失败，整个管道将失败。你有两个选项来处理失败：
 
@@ -32,7 +27,6 @@ PUT _ingest/pipeline/my-pipeline/
   ]
 }
 ```
-{% include copy-curl.html %}
 
 你可以指定 `on_failure` 参数，使其在处理器失败后立即运行。如果你指定了 `on_failure`，即使 `on_failure` 配置为空，OpenSearch 也会运行管道中的其他处理器：
 
@@ -59,19 +53,18 @@ PUT _ingest/pipeline/my-pipeline/
   ]
 }
 ```
-{% include copy-curl.html %}
 
-如果处理器失败，OpenSearch 会记录失败并继续运行搜索管道中的所有剩余处理器。要检查是否有任何失败，可以使用[摄取管道指标]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/pipeline-failures/#ingest-pipeline-metrics)。
-{: tip}
+::: tip TIP
+如果处理器失败，OpenSearch 会记录失败并继续运行搜索管道中的所有剩余处理器。要检查是否有任何失败，可以使用[摄取管道指标](/ingest-pipelines/pipeline-failures#ingest-pipeline-metrics)。
+:::
 
 ## 摄取管道指标
 
-要查看摄取管道指标，请使用[节点统计 API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/)：
+要查看摄取管道指标，请使用[节点统计 API](/api-reference/nodes-apis/nodes-stats)：
 
 ```json
 GET /_nodes/stats/ingest?filter_path=nodes.*.ingest
 ```
-{% include copy-curl.html %}
 
 响应包含所有摄取管道的统计信息，例如：
 
@@ -132,5 +125,6 @@ GET /_nodes/stats/ingest?filter_path=nodes.*.ingest
 }
 ```
 
+::: tip TIP
 **排查摄取管道失败：**你应该做的第一件事是检查日志，看看是否有任何错误或警告可以帮助你确定失败的原因。OpenSearch 日志包含有关失败的摄取管道的信息，包括失败的处理器和失败原因。
-{: .tip}
+:::

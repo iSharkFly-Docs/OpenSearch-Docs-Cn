@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 执行 Painless 脚本
-parent: 脚本 API
-nav_order: 7
 ---
 
 # 执行 Painless 脚本
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 执行 Painless 脚本 API 允许你运行未存储的脚本。
 
@@ -42,7 +38,6 @@ GET /_scripts/painless/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -59,7 +54,6 @@ GET /_scripts/painless/_execute
 | 字段 | 描述 | 
 :--- | :--- 
 | result | 脚本结果。|
-
 
 ## 脚本上下文
 
@@ -97,7 +91,6 @@ PUT /testindex1
   }
 }
 ```
-{% include copy-curl.html %}
 
 运行脚本以确定学生是否有资格以优异成绩毕业：
 
@@ -120,7 +113,6 @@ POST /_scripts/painless/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含结果：
 
@@ -156,7 +148,6 @@ PUT /testindex1
   }
 }
 ```
-{% include copy-curl.html %}
 
 运行脚本将 4.0 分制的 GPA 转换为作为参数提供的不同分制：
 
@@ -178,7 +169,6 @@ POST /_scripts/painless/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含结果：
 

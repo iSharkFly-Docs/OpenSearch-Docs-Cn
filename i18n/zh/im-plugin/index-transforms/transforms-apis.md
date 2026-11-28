@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 转换 API
-nav_order: 45
-parent: 索引转换
-has_toc: true
 ---
 
 # 转换 API
@@ -12,11 +8,9 @@ has_toc: true
 
 #### 目录
 - TOC
-{:toc}
 
 ## 创建转换作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 创建转换作业。
 
@@ -46,11 +40,11 @@ description | 字符串 | 描述转换作业。 | 否
 metadata_id | 字符串 | 任何与转换作业关联的元数据。 | 否
 source_index | 字符串 | 包含要转换数据的源索引。 | 是
 target_index | 字符串 | 新转换数据添加到的目标索引。你可以创建新索引或更新现有索引。 | 是
-data_selection_query | 对象 | 用于过滤转换作业源索引子集的查询 DSL。有关更多信息，请参阅[查询领域特定语言(DSL)]({{site.url}}{{site.baseurl}}/opensearch/query-dsl)。 | 是
+data_selection_query | 对象 | 用于过滤转换作业源索引子集的查询 DSL。有关更多信息，请参阅[查询领域特定语言(DSL)](/query-dsl/)。 | 是
 page_size | 整数 | IM 并发处理和索引的桶数。较高的数字会导致更好的性能，但需要更多内存。如果你的机器内存不足，索引管理（IM）会自动调整此字段并重试直到操作成功。 | 是
-groups | 数组 | 指定转换作业中使用的分组。支持的组有 `terms`、`histogram` 和 `date_histogram`。有关更多信息，请参阅[桶聚合]({{site.url}}{{site.baseurl}}/opensearch/bucket-agg)。 | 是（如果不使用聚合）
+groups | 数组 | 指定转换作业中使用的分组。支持的组有 `terms`、`histogram` 和 `date_histogram`。有关更多信息，请参阅[桶聚合](/aggregations/bucket/)。 | 是（如果不使用聚合）
 source_field | 字符串 | 要转换的字段。 | 是
-aggregations | 对象 | 转换作业中使用的聚合。支持的聚合有 `sum`、`max`、`min`、`value_count`、`avg`、`scripted_metric` 和 `percentiles`。有关更多信息，请参阅[指标聚合]({{site.url}}{{site.baseurl}}/opensearch/metric-agg)。 | 是（如果不使用分组）
+aggregations | 对象 | 转换作业中使用的聚合。支持的聚合有 `sum`、`max`、`min`、`value_count`、`avg`、`scripted_metric` 和 `percentiles`。有关更多信息，请参阅[指标聚合](/aggregations/metric/)。 | 是（如果不使用分组）
 
 #### 示例请求
 
@@ -160,8 +154,7 @@ PUT _plugins/_transform/sample
 ```
 
 ## 更新转换作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 如果 `transform_id` 已存在则更新转换作业。对于此请求，你必须指定要更新的转换的序列号和主要术语。要获取这些，请使用[获取转换作业详情](#获取转换作业详情) API 调用。
 
@@ -194,8 +187,7 @@ description | 整数 | 描述转换作业。
 page_size | 整数 | IM 并发处理和索引的桶数。较高的数字会导致更好的性能，但需要更多内存。如果你的机器内存不足，IM 会自动调整此字段并重试直到操作成功。
 
 ## 获取转换作业详情
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 返回转换作业的详情。
 
@@ -238,8 +230,7 @@ GET _plugins/_transform/sample
 ```
 
 ## 启动转换作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 使用 API 创建的转换作业会自动启用，但如果你需要启用作业，可以使用启动 API 操作。
 
@@ -266,8 +257,7 @@ POST _plugins/_transform/sample/_start
 ```
 
 ## 停止转换作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 停止转换作业。
 
@@ -294,8 +284,7 @@ POST _plugins/_transform/sample/_stop
 ```
 
 ## 获取转换作业的状态
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 返回转换作业的状态和元数据。
 
@@ -343,8 +332,7 @@ GET _plugins/_transform/sample/_explain
 ```
 
 ## 预览转换作业的结果
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 返回转换后的索引会是什么样子的预览。
 
@@ -416,8 +404,7 @@ POST _plugins/_transform/_preview
 ```
 
 ## 删除转换作业
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 删除转换作业。此操作不会删除源索引或目标索引。
 

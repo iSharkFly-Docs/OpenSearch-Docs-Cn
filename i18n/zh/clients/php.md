@@ -1,7 +1,5 @@
 ---
-layout: default
 title: PHP 客户端
-nav_order: 70
 ---
 
 # PHP 客户端
@@ -17,21 +15,18 @@ OpenSearch PHP 客户端提供了一种更安全、更简单的方式来与 Open
 ```bash
 composer require opensearch-project/opensearch-php
 ```
-{% include copy.html %}
 
 要安装客户端的特定主要版本，请运行以下命令：
 
 ```bash
 composer require opensearch-project/opensearch-php:<version>
 ```
-{% include copy.html %}
 
 然后在代码中引入 composer 的自动加载文件：
 
 ```php
 require __DIR__ . '/vendor/autoload.php';
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -44,7 +39,6 @@ $client = (new \OpenSearch\ClientBuilder())
     ->setSSLVerification(false) // 仅用于测试。使用证书进行验证
     ->build();
 ```
-{% include copy.html %} 
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -67,7 +61,6 @@ $client = (new \OpenSearch\ClientBuilder())
     
     ->build();
 ```
-{% include copy.html %} 
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -90,8 +83,6 @@ $client = (new \OpenSearch\ClientBuilder())
     
     ->build();
 ```
-{% include copy.html %} 
-
 
 ## 创建索引
 
@@ -112,7 +103,6 @@ $client->indices()->create([
     ]
 ]);
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -129,7 +119,6 @@ $client->create([
     ]
 ]);
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -151,7 +140,6 @@ var_dump(
     ])
 );
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -163,7 +151,6 @@ $client->delete([
     'id' => 1,
 ]);
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -174,7 +161,6 @@ $client->indices()->delete([
     'index' => $indexName
 ]);
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -240,7 +226,6 @@ $client->delete([
     'id' => 1,
 ]);
 
-
 // 删除索引
 $client->indices()->delete([
     'index' => $indexName
@@ -248,4 +233,3 @@ $client->indices()->delete([
 
 ?>
 ```
-{% include copy.html %}

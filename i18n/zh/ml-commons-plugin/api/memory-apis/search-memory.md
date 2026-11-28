@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 搜索记忆
-parent: 记忆 API
-grand_parent: ML Commons API
-nav_order: 25
 ---
 
 # 搜索记忆
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-此 API 检索[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)的对话记忆。使用此命令搜索记忆。
+此 API 检索[对话式搜索](/search-plugins/conversational-search)的对话记忆。使用此命令搜索记忆。
 
+::: warning IMPORTANT
 启用安全插件后，所有记忆都处于 `private` 安全模式。只有创建记忆的用户才能与该记忆及其消息进行交互。
-{: .important}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -33,7 +29,6 @@ POST /_plugins/_ml/memory/_search
   "size": 1000
 }
 ```
-{% include copy-curl.html %}
 
 #### 请求示例：按名称搜索记忆
 
@@ -49,7 +44,6 @@ POST /_plugins/_ml/memory/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

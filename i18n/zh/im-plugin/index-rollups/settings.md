@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 设置
-parent: 索引滚动
-nav_order: 30
 ---
 
 # 索引滚动设置
 
 我们不建议更改这些设置；对于大多数用例，默认值应该能很好地工作。
 
-所有设置都可以使用 OpenSearch `_cluster/settings` 操作获得。都不需要重启，并且都可以标记为 `persistent` 或 `transient`。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+所有设置都可以使用 OpenSearch `_cluster/settings` 操作获得。都不需要重启，并且都可以标记为 `persistent` 或 `transient`。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 设置 | 默认值 | 描述
 :--- | :--- | :---

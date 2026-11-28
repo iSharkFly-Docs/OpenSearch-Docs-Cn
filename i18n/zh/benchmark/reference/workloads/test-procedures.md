@@ -1,9 +1,5 @@
 ---
-layout: default
 title: test_procedures
-parent: 工作负载参考
-grand_parent: OpenSearch Benchmark 参考
-nav_order: 110
 ---
 
 <!-- vale off -->

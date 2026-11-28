@@ -1,9 +1,5 @@
 ---
-layout: default
 title: opensearch
-parent: Sources
-grand_parent: 管道
-nav_order: 30
 ---
 
 # opensearch
@@ -81,11 +77,9 @@ opensearch-source-pipeline:
           serverless: true
 ```
 
-
 ## 使用元数据
 
 当 `opensearch` source 从集群中的文档构造 Data Prepper 事件时，文档索引以 `opensearch-index` 键存储在 EventMetadata 中，document_id 以 `opensearch-document_id` 作为键存储在 `EventMetadata` 中。这允许基于索引或 `document_id` 进行条件路由。以下示例管道配置将事件发送到 `opensearch` sink，并使用与源集群中相同的索引和 `document_id` 作为目标集群：
-
 
 ```yaml
 opensearch-migration-pipeline:
@@ -105,17 +99,16 @@ opensearch-migration-pipeline:
 
 ## 配置选项
 
-
 下表描述了可以为 `opensearch` source 配置的选项。
 
 选项 | 是否必需 | 类型    | 描述
 :--- | :--- |:--------| :---
 `hosts` | 是 | 列表    | 要写入的 OpenSearch 主机列表，例如 `["https://localhost:9200", "https://remote-cluster:9200"]`。
-`username` | 否 | 字符串  | HTTP 基本身份验证的用户名。从 Data Prepper 2.5 开始，如果应用了 [AWS secrets 引用]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#reference-secrets)，此设置可以在运行时刷新。
-`password` | 否 | 字符串  | HTTP 基本身份验证的密码。从 Data Prepper 2.5 开始，如果应用了 [AWS secrets 引用]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#reference-secrets)，此设置可以在运行时刷新。
+`username` | 否 | 字符串  | HTTP 基本身份验证的用户名。从 Data Prepper 2.5 开始，如果应用了 [AWS secrets 引用](/data-prepper/managing-data-prepper/configuring-data-prepper#reference-secrets)，此设置可以在运行时刷新。
+`password` | 否 | 字符串  | HTTP 基本身份验证的密码。从 Data Prepper 2.5 开始，如果应用了 [AWS secrets 引用](/data-prepper/managing-data-prepper/configuring-data-prepper#reference-secrets)，此设置可以在运行时刷新。
 `disable_authentication` | 否 | 布尔值 | 是否禁用身份验证。默认为 `false`。
 `aws` | 否 | 对象  | AWS 配置。有关更多信息，请参阅 [aws](#aws)。
-`acknowledgments` | 否 | 布尔值 | 当为 `true` 时，启用 `opensearch` source 在 OpenSearch sink 接收事件时接收[端到端确认]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines/#end-to-end-acknowledgments)。默认为 `false`。
+`acknowledgments` | 否 | 布尔值 | 当为 `true` 时，启用 `opensearch` source 在 OpenSearch sink 接收事件时接收[端到端确认](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments)。默认为 `false`。
 `connection` | 否 | 对象  | 连接配置。有关更多信息，请参阅[连接](#connection)。
 `indices` | 否 | 对象 | 过滤处理哪些索引的配置。默认为所有索引，包括系统索引。有关更多信息，请参阅[索引](#indices)。
 `scheduling` | 否 | 对象 | 调度配置。有关更多信息，请参阅[调度](#scheduling)。
@@ -147,7 +140,6 @@ opensearch-migration-pipeline:
 `interval` | 否 | 字符串 | 确定重新处理之间时间量的间隔。支持 ISO 8601 表示法字符串，如 "PT20.345S" 或 "PT15M"，以及秒 ("60s") 和毫秒 ("1500ms") 的简单表示法字符串。默认为 `8h`。
 `start_time` | 否 | 字符串 | 处理应开始的时间。source 在此时间之前不会开始处理。字符串必须是 ISO 8601 格式，如 `2007-12-03T10:15:30.00Z`。默认选项立即开始处理。
 
-
 ### indices
 
 以下选项帮助 `opensearch` source 使用正则表达式模式确定从源集群处理哪些索引。只有当索引匹配 `include` 设置下的 `index_name_regex` 模式之一且不匹配 `exclude` 设置下的任何模式时，才会处理该索引。
@@ -156,7 +148,6 @@ opensearch-migration-pipeline:
 :--- | :--- |:-----------------| :---
 `include` | 否 | 对象数组 | 指定将处理哪些索引的索引配置模式列表。
 `exclude` | 否 | 对象数组 | 指定不会处理哪些索引的索引配置模式列表。例如，你可以指定 `\..*` 的 `index_name_regex` 模式来排除系统索引。
-
 
 在 `include` 和 `exclude` 选项下使用以下设置来指示索引的正则表达式模式。
 
@@ -171,7 +162,7 @@ opensearch-migration-pipeline:
 选项 | 是否必需 | 类型    | 描述
 :--- |:---------|:--------| :---
 `batch_size` | 否       | 整数 | 从 OpenSearch 分页时读取的文档数。默认为 `1000`。
-`search_context_type` | 否 | 枚举 | 在索引上使用的搜索/分页类型的覆盖。可以是 [point_in_time]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#point-in-time-with-search_after))、[scroll]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#scroll-search) 或 `none`。`none` 选项将使用 [search_after]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-search_after-parameter) 参数。有关更多信息，请参阅[默认搜索行为](#default-search-behavior)。
+`search_context_type` | 否 | 枚举 | 在索引上使用的搜索/分页类型的覆盖。可以是 [point_in_time](/search-plugins/searching-data/paginate#point-in-time-with-search_after))、[scroll](/search-plugins/searching-data/paginate#scroll-search) 或 `none`。`none` 选项将使用 [search_after](/search-plugins/searching-data/paginate#the-search_after-parameter) 参数。有关更多信息，请参阅[默认搜索行为](#default-search-behavior)。
 
 ### 默认搜索行为
 
@@ -186,7 +177,6 @@ opensearch-migration-pipeline:
 :--- | :--- |:--------| :---
 `cert` | 否 | 字符串  | 当集群使用 OpenSearch Security 插件时的安全证书路径，例如 `"config/root-ca.pem"`。
 `insecure` | 否 | 布尔值 | 是否验证 SSL 证书。如果设置为 `true`，则禁用证书颁发机构 (CA) 证书验证并发送不安全的 HTTP 请求。默认为 `false`。
-
 
 ### AWS
 
@@ -287,8 +277,9 @@ source:
 
 `opensearch` source 插件可以从 [Amazon OpenSearch Serverless](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless.html) 集合接收数据。
 
+::: danger WARNING
 你无法从使用虚拟私有云 (VPC) 访问的集合读取数据。集合必须可从公共网络访问。
-{: .warning}
+:::
 
 #### 创建管道角色
 
@@ -339,8 +330,9 @@ source:
   ]
   ```
 
+::: tip TIP
 确保将 `Principal` 元素中的 Amazon Resource Name (ARN) 替换为你在上一步中创建的管道角色的 ARN。
-{: .tip}
+:::
 
 有关如何创建集合的说明，请参阅 Amazon OpenSearch Service 文档中的[创建集合](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-create)。
 

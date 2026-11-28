@@ -1,14 +1,10 @@
 ---
-layout: default
 title: S3 日志
-parent: 常见用例
-nav_order: 40
 ---
 
 # S3 日志
 
 Data Prepper 允许你从 [Amazon Simple Storage Service](https://aws.amazon.com/s3/)（Amazon S3）加载日志，包括传统日志、JSON 文档和 CSV 日志。
-
 
 ## 架构
 
@@ -18,7 +14,7 @@ Data Prepper 轮询 Amazon SQS 队列以获取 S3 事件通知。当 Data Preppe
 
 以下图表显示了所涉及组件的整体架构。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper/s3-source/s3-architecture.jpg" alt="S3 source architecture">{: .img-fluid}
+<img src="/images/data-prepper/s3-source/s3-architecture.jpg" alt="S3 source architecture">
 
 数据流程如下：
 
@@ -28,14 +24,13 @@ Data Prepper 轮询 Amazon SQS 队列以获取 S3 事件通知。当 Data Preppe
 4. Data Prepper 从 S3 对象下载内容。
 5. Data Prepper 将 S3 对象中的内容作为文档发送到 OpenSearch。
 
-
 ## 管道概述
 
-Data Prepper 支持使用 [`s3` source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/s3/) 从 S3 读取数据。
+Data Prepper 支持使用 [`s3` source](/data-prepper/pipelines/configuration/sources/s3) 从 S3 读取数据。
 
 以下图表显示了从 S3 读取的 Data Prepper 管道的概念轮廓。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper/s3-source/s3-pipeline.jpg" alt="S3 source architecture">{: .img-fluid}
+<img src="/images/data-prepper/s3-source/s3-pipeline.jpg" alt="S3 source architecture">
 
 ## 先决条件
 
@@ -43,7 +38,6 @@ Data Prepper 支持使用 [`s3` source]({{site.url}}{{site.baseurl}}/data-preppe
 
 - 一个 S3 存储桶。
 - 将日志写入 S3 的日志生产者。确切的日志生产者将根据你的具体用例而有所不同，但可能包括将日志写入 S3 或像 Amazon CloudWatch 这样的服务。
-
 
 ## 入门
 
@@ -100,7 +94,7 @@ Data Prepper 支持使用 [`s3` source]({{site.url}}{{site.baseurl}}/data-preppe
 
 以下图表显示了使用带有 DLQ 的 SQS 时的系统架构。
 
-<img src="{{site.url}}{{site.baseurl}}/images/data-prepper/s3-source/s3-architecture-dlq.jpg" alt="S3 source architecture with dlq">{: .img-fluid}
+<img src="/images/data-prepper/s3-source/s3-architecture-dlq.jpg" alt="S3 source architecture with dlq">
 
 要使用 SQS 死信队列，请执行以下步骤：
 
@@ -110,7 +104,7 @@ Data Prepper 支持使用 [`s3` source]({{site.url}}{{site.baseurl}}/data-preppe
 
 ## 管道设计
 
-创建管道以从 S3 读取日志，从 [`s3`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/s3/) source 插件开始。使用以下示例作为指导。
+创建管道以从 S3 读取日志，从 [`s3`](/data-prepper/pipelines/configuration/sources/s3) source 插件开始。使用以下示例作为指导。
 
 ```yaml
 s3-log-pipeline:
@@ -132,7 +126,7 @@ s3-log-pipeline:
 * `codec`：编解码器确定如何解析传入数据。
 * `visibility_timeout`：将此值配置得足够大，以便 Data Prepper 处理 10 个 S3 对象。但是，如果将此值设置得太大，则在 Data Prepper 重试之前，处理失败的消息将至少需要指定的时间。
 
-每个选项的默认值适用于大多数用例。有关 S3 source 的所有可用选项，请参阅 [`s3`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/s3/)。
+每个选项的默认值适用于大多数用例。有关 S3 source 的所有可用选项，请参阅 [`s3`](/data-prepper/pipelines/configuration/sources/s3)。
 
 ```yaml
 s3-log-pipeline:

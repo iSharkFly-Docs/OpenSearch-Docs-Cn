@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 死信队列
-parent: 管道
-nav_order: 13
 ---
 
 # 死信队列
@@ -33,7 +30,6 @@ dlq-v${version}-${pipelineName}-${pluginId}-${timestampIso8601}-${uniqueId}
 ```
 名称模式中的以下信息会被替换：
 
-
 - `version`：Data Prepper 版本。
 - `pipelineName`：pipeline.yaml 中指示的管道名称。
 - `pluginId`：与 DLQ 事件关联的插件的 ID。
@@ -49,8 +45,7 @@ key_path_prefix | 否 | String | S3 存储桶中使用的 `key_prefix`。默认�
 region | 否 | String | S3 存储桶的 AWS 区域。默认为 `us-east-1`。
 sts_role_arn | 否 | String | DLQ 假设的 STS 角色，以便写入 AWS S3 存储桶。默认为 `null`，使用凭据的标准 SDK 行为。要使用此选项，S3 存储桶必须配置 `S3:PutObject` 权限。
 
-当将 DLQ 与 OpenSearch sink 一起使用时，你可以配置 [max_retries]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/#configure-max_retries) 选项，以在 sink 达到最大重试次数时将失败数据发送到 DLQ。
-
+当将 DLQ 与 OpenSearch sink 一起使用时，你可以配置 [max_retries](/data-prepper/pipelines/configuration/sinks/opensearch#configure-max_retries) 选项，以在 sink 达到最大重试次数时将失败数据发送到 DLQ。
 
 ## 指标
 

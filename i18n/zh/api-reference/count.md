@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 计数
-nav_order: 21
-redirect_from:
- - /opensearch/rest-api/count/
 ---
 
 # 计数
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 计数 API 让你可以快速访问与查询匹配的文档数量。
 你也可以使用它来检查索引、数据流或集群的文档计数。
@@ -27,7 +22,6 @@ GET opensearch_dashboards_sample_data_logs/_count
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下对搜索 API 的调用会产生等效的结果：
 
@@ -43,27 +37,24 @@ GET opensearch_dashboards_sample_data_logs/_search
   "track_total_hits": true
 }
 ```
-{% include copy-curl.html %}
 
 要查看索引中的文档数量：
 
 ```json
 GET opensearch_dashboards_sample_data_logs/_count
 ```
-{% include copy-curl.html %}
 
-要检查[数据流]({{site.url}}{{site.baseurl}}/opensearch/data-streams/)中的文档数量，请将索引名称替换为数据流名称。
+要检查[数据流](/im-plugin/data-streams)中的文档数量，请将索引名称替换为数据流名称。
 
 要查看集群中的文档数量：
 
 ```json
 GET _count
 ```
-{% include copy-curl.html %}
 
-或者，你可以使用 [cat indexes]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-indices/) 和 [cat count]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-count/) API 来查看每个索引或数据流的文档数量。
-{: .note }
-
+::: info NOTE
+或者，你可以使用 [cat indexes](/api-reference/cat/cat-indices) 和 [cat count](/api-reference/cat/cat-count) API 来查看每个索引或数据流的文档数量。
+:::
 
 ## 路径和 HTTP 方法
 
@@ -71,7 +62,6 @@ GET _count
 GET <target>/_count/<id>
 POST <target>/_count/<id>
 ```
-
 
 ## URL 参数
 

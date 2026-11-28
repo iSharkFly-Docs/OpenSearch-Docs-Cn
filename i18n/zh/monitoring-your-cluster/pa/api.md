@@ -1,15 +1,9 @@
 ---
-layout: default
 title: API
-parent: 性能分析器
-nav_order: 1
-redirect_from:
-  - /monitoring-plugins/pa/api/
 ---
 
 # 性能分析器 API
-引入版本 1.0
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 性能分析器对大多数请求使用单个 HTTP 方法和 URI：
 
@@ -23,15 +17,13 @@ GET <endpoint>:9600/_plugins/_performanceanalyzer/metrics
 ?metrics=<metrics>&agg=<aggregations>&dim=<dimensions>&nodes=all"
 ```
 
-有关指标的完整列表，请参阅[指标参考]({{site.url}}{{site.baseurl}}/monitoring-plugins/pa/reference/)。性能分析器每五秒更新一次数据。如果你创建自定义客户端，我们建议对 API 的调用使用相同的间隔。
-
+有关指标的完整列表，请参阅[指标参考](/monitoring-your-cluster/pa/reference)。性能分析器每五秒更新一次数据。如果你创建自定义客户端，我们建议对 API 的调用使用相同的间隔。
 
 #### 示例请求
 
 ```
 GET localhost:9600/_plugins/_performanceanalyzer/metrics?metrics=Latency,CPU_Utilization&agg=avg,max&dim=ShardID&nodes=all
 ```
-
 
 #### 示例响应
 
@@ -104,13 +96,11 @@ GET localhost:9600/_plugins/_performanceanalyzer/metrics?metrics=Latency,CPU_Uti
 
 性能分析器有一个额外的 URI，用于返回每个指标的单位。
 
-
 #### 示例请求
 
 ```
 GET localhost:9600/_plugins/_performanceanalyzer/metrics/units
 ```
-
 
 #### 示例响应
 

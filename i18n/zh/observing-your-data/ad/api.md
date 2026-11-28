@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 异常检测 API
-parent: 异常检测
-nav_order: 1
-redirect_from: 
-  - /monitoring-plugins/ad/api/
 ---
 
 # 异常检测 API
@@ -15,14 +10,11 @@ redirect_from:
 
 #### 目录
 - TOC
-{:toc}
-
 
 ---
 
 ## 创建异常检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建异常检测器。
 
@@ -336,14 +328,13 @@ POST _plugins/_anomaly_detection/detectors
 ---
 
 ## 验证检测器
-1.2 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.2 版本引入" />
 
 返回检测器配置是否存在可能阻止 OpenSearch 创建检测器的问题。
 
 您可以使用验证检测器 API 操作在创建检测器之前识别检测器配置中的问题。
 
-请求体由检测器配置组成，其格式与[创建检测器 API]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/api#create-anomaly-detector) 的请求体格式相同。
+请求体由检测器配置组成，其格式与[创建检测器 API](/observing-your-data/ad/api#create-anomaly-detector) 的请求体格式相同。
 
 您有以下验证选项：
 
@@ -533,8 +524,7 @@ POST _plugins/_anomaly_detection/detectors/_validate/model
 ---
 
 ## 获取检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 根据 `detector_id` 返回有关检测器的所有信息。
 
@@ -1040,14 +1030,14 @@ GET _plugins/_anomaly_detection/detectors/<detectorId>?task=true
 ---
 
 ## 更新检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 更新检测器的任何更改，包括描述或添加或删除特征。
 要更新检测器，您需要先停止实时检测和历史分析。
 
+::: info NOTE
 您无法更新类别字段。
-{: .note }
+:::
 
 #### 请求
 
@@ -1102,7 +1092,6 @@ PUT _plugins/_anomaly_detection/detectors/<detectorId>
   }
 }
 ```
-
 
 #### 示例响应
 
@@ -1187,8 +1176,7 @@ PUT _plugins/_anomaly_detection/detectors/<detectorId>
 ---
 
 ## 删除检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 根据 `detector_id` 删除检测器。
 要删除检测器，您需要先停止实时检测和历史分析。
@@ -1221,8 +1209,7 @@ DELETE _plugins/_anomaly_detection/detectors/<detectorId>
 ---
 
 ## 预览检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 向异常检测器传递日期范围，以返回该日期范围内的任何异常。
 
@@ -1650,8 +1637,7 @@ POST _opendistro/_anomaly_detection/detectors/VEHKTXwBwf_U8gjUXY2s/_preview
 ---
 
 ## 启动检测器作业
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 启动实时或历史异常检测器作业。
 
@@ -1702,8 +1688,7 @@ POST _plugins/_anomaly_detection/detectors/<detectorId>/_start
 ---
 
 ## 停止检测器作业
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 停止实时或历史异常检测器作业。
 
@@ -1728,8 +1713,7 @@ POST _plugins/_anomaly_detection/detectors/<detectorId>/_stop
 
 停止历史分析：
 
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 ```json
 POST _plugins/_anomaly_detection/detectors/<detectorId>/_stop?historical=true
@@ -1749,8 +1733,7 @@ POST _plugins/_anomaly_detection/detectors/<detectorId>/_stop?historical=true
 ---
 
 ## 搜索检测器
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回搜索查询的所有异常检测器。
 
@@ -1866,8 +1849,7 @@ POST _plugins/_anomaly_detection/detectors/_search
 ---
 
 ## 搜索检测器任务
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 搜索检测器任务。
 
@@ -2075,10 +2057,10 @@ POST _plugins/_anomaly_detection/detectors/tasks/_search
 
 搜索和聚合所有实体级别历史任务的状态：
 
+::: info NOTE
 `parent_task_id` 与您可以通过配置文件检测器 API 获取的任务 ID 相同：
 `GET _plugins/_anomaly_detection/detectors/<detector_ID>/_profile/ad_task`。
-{: .note }
-
+:::
 
 #### 请求
 
@@ -2166,8 +2148,7 @@ POST _plugins/_anomaly_detection/detectors/tasks/_search
 ---
 
 ## 搜索检测器结果
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回搜索查询的所有结果。
 
@@ -2239,7 +2220,7 @@ POST _plugins/_anomaly_detection/detectors/results/_search/opensearch-ad-plugin-
 
 实时检测不会在异常结果中持久化任务 ID，因此任务 ID 将为空。
 
-有关响应体字段的信息，请参阅[异常结果映射]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/result-mapping/#response-body-fields)。
+有关响应体字段的信息，请参阅[异常结果映射](/observing-your-data/ad/result-mapping#response-body-fields)。
 
 #### 示例响应
 
@@ -2440,8 +2421,7 @@ POST _plugins/_anomaly_detection/detectors/results/_search
 ---
 
 ## 搜索最高异常
-1.2 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.2 版本引入" />
 
 返回高基数检测器的最高异常结果，按类别字段值分桶。
 
@@ -2507,8 +2487,7 @@ GET _plugins/_anomaly_detection/detectors/<detectorId>/results/_topAnomalies?his
 ---
 
 ## 获取检测器统计信息
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 提供有关插件性能的信息。
 
@@ -2691,8 +2670,7 @@ GET _plugins/_anomaly_detection/stats/ad_executing_batch_task_count
 ---
 
 ## 检测器概况
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回与检测器当前状态和内存使用情况相关的信息，包括当前错误和分片窗口大小，以帮助排除检测器故障。
 
@@ -3213,8 +3191,7 @@ GET _plugins/_anomaly_detection/detectors/<detectorId>/_profile/ad_task
 ---
 
 ## 删除检测器结果
-1.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.1 版本引入" />
 
 根据查询删除检测器的结果。
 
@@ -3284,8 +3261,7 @@ DELETE _plugins/_anomaly_detection/detectors/results
 ---
 
 ## 创建监控
-1.0 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 创建监控以为检测器设置告警。
 

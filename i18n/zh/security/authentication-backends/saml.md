@@ -1,11 +1,5 @@
 ---
-layout: default
 title: SAML
-parent: 身份验证后端
-nav_order: 55
-redirect_from:
-  - /security/configuration/saml/
-  - /security-plugin/configuration/saml/
 ---
 
 # SAML
@@ -13,7 +7,6 @@ redirect_from:
 Security 插件支持通过 SAML 单点登录进行用户身份验证。Security 插件实现了 SAML 2.0 协议的 Web 浏览器 SSO 配置文件。
 
 此配置文件适用于 Web 浏览器。它不是针对 Security 插件验证用户的通用方式，因此其主要用例是支持 OpenSearch Dashboards 单点登录。
-
 
 ## Docker 示例
 
@@ -29,7 +22,7 @@ Security 插件支持通过 SAML 单点登录进行用户身份验证。Security
 1. 根据需要查看以下文件：
 
    * `.env`：
-     * 定义要使用的 OpenSearch 和 OpenSearch Dashboards 版本。默认是最新版本（{{site.opensearch_major_minor_version}}）。
+     * 定义要使用的 OpenSearch 和 OpenSearch Dashboards 版本。默认是最新版本（2.12）。
      * 定义 2.12 及更高版本所需的 `OPENSEARCH_INITIAL_ADMIN_PASSWORD` 变量。
    * `./custom-config/opensearch_dashboards.yml`：包含默认 `opensearch_dashboards.yml` 文件的 SAML 设置。
    * `./custom-config/config.yml`：配置 SAML 身份验证。
@@ -41,7 +34,7 @@ Security 插件支持通过 SAML 单点登录进行用户身份验证。Security
    $ docker-compose up.
    ```
 
-1. 在 [http://localhost:5601](http://localhost:5601){:target='\_blank'} 访问 OpenSearch Dashboards。
+1. 在 [http://localhost:5601](http://localhost:5601) 访问 OpenSearch Dashboards。
 
 1. 选择 `Log in with single sign-on`。这将重定向到 SAML 登录页面。
 
@@ -52,7 +45,6 @@ Security 插件支持通过 SAML 单点登录进行用户身份验证。Security
 1. 如果你想检查 SAML 服务器，请运行 `docker ps` 查找其容器 ID，然后运行 `docker exec -it <container-id> /bin/bash`。
 
    特别是，你可能会发现查看 `/var/www/simplesamlphp/config/` 和 `/var/www/simplesamlphp/metadata/` 目录的内容很有帮助。
-
 
 ## 激活 SAML
 
@@ -76,7 +68,6 @@ authc:
 ```
 
 在 `config.yml` 中配置 SAML 后，你还必须[在 OpenSearch Dashboards 中激活它](#opensearch-dashboards-配置)。
-
 
 ## 运行多个身份验证域
 
@@ -106,7 +97,6 @@ authc:
       type: noop
 ```
 
-
 ## 身份提供者元数据
 
 SAML 身份提供者（IdP）提供描述 IdP 功能和配置的 SAML 2.0 元数据文件。Security 插件可以从 URL 或文件读取 IdP 元数据。你做出的选择取决于你的 IdP 和偏好。SAML 2.0 元数据文件是必需的。
@@ -115,7 +105,6 @@ SAML 身份提供者（IdP）提供描述 IdP 功能和配置的 SAML 2.0 元数
 :--- | :---
 `idp.metadata_file` | IdP 的 SAML 2.0 元数据文件的路径。将元数据文件放在 OpenSearch 的 `config` 目录中。路径必须相对于 `config` 目录指定。如果未设置 `idp.metadata_url`，则为必需。
 `idp.metadata_url` | IdP 的 SAML 2.0 元数据 URL。如果未设置 `idp.metadata_file`，则为必需。
-
 
 ## IdP 和服务提供者实体 ID
 
@@ -150,7 +139,6 @@ Web 浏览器 SSO 配置文件通过 HTTP GET 或 POST 交换信息。例如，�
 :--- | :---
 `kibana_url` | OpenSearch Dashboards 基本 URL。必需。
 
-
 ## 用户名和角色属性
 
 主题（例如用户名）通常存储在 SAML 响应的 `NameID` 元素中：
@@ -164,7 +152,7 @@ Web 浏览器 SSO 配置文件通过 HTTP GET 或 POST 交换信息。例如，�
 
 如果你的 IdP 符合 SAML 2.0 规范，则不需要设置任何特殊内容。如果你的 IdP 使用不同的元素名称，你也可以显式指定其名称。
 
-角色属性是可选的。但是，大多数 IdP 可以配置为在 SAML 断言中添加角色。如果存在，你可以在[角色映射]({{site.url}}{{site.baseurl}}/security/access-control/index/#concepts)中使用这些角色：
+角色属性是可选的。但是，大多数 IdP 可以配置为在 SAML 断言中添加角色。如果存在，你可以在[角色映射](/security/access-control/#concepts)中使用这些角色：
 
 ```
 <saml2:Attribute Name='Role'>
@@ -179,7 +167,6 @@ Web 浏览器 SSO 配置文件通过 HTTP GET 或 POST 交换信息。例如，�
 :--- | :---
 `subject_key` | SAML 响应中存储主题的属性。可选。如果未配置，则使用 `NameID` 属性。
 `roles_key` | SAML 响应中存储角色的属性。可选。如果未配置，则不使用角色。
-
 
 ## 请求签名
 
@@ -204,7 +191,6 @@ RSA_SHA256 | http://www.w3.org/2001/04/xmldsig-more#rsa-sha256;
 RSA_SHA384 | http://www.w3.org/2001/04/xmldsig-more#rsa-sha384;
 RSA_SHA512 | http://www.w3.org/2001/04/xmldsig-more#rsa-sha512;
 
-
 ## 注销
 
 通常，IdP 在其 SAML 2.0 元数据中提供有关其各自注销 URL 的信息。如果是这种情况，Security 插件使用它们在 OpenSearch Dashboards 中呈现正确的注销链接。如果你的 IdP 不支持显式注销，你可以在用户再次访问 OpenSearch Dashboards 时强制重新登录。
@@ -215,7 +201,6 @@ RSA_SHA512 | http://www.w3.org/2001/04/xmldsig-more#rsa-sha512;
 
 目前，Security 插件仅支持 `HTTP-Redirect` 注销绑定。确保在你的 IdP 中正确配置。
 
-
 ## 交换密钥设置
 
 与其他协议不同，SAML 不适用于在每个请求中交换用户凭据。Security 插件将 SAML 响应交换为存储已验证用户属性的轻量级 JWT。此令牌由你选择的交换密钥签名。请注意，当你更改此密钥时，所有使用它签名的令牌会立即失效。
@@ -223,8 +208,6 @@ RSA_SHA512 | http://www.w3.org/2001/04/xmldsig-more#rsa-sha512;
 名称 | 描述
 :--- | :---
 `exchange_key` | 用于签署令牌的密钥。算法是 HMACSHA512，因此我们建议使用 64 个字符，例如 `9a2h8ajasdfhsdiydfn7dtd6d5ashsd89a2h8ajasdHhsdiyLfn7dtd6d5ashsdI`。确保为 `exchange_key` 输入值，否则将返回错误。
-
-
 
 ## TLS 设置
 
@@ -255,7 +238,6 @@ authc:
       type: noop
 ```
 
-
 ### 证书验证
 
 通过设置以下配置选项**之一**来配置用于验证 IdP TLS 证书的根 CA：
@@ -281,7 +263,6 @@ config:
 `idp.pemtrustedcas_filepath` | 包含 IdP 根 CA 的 PEM 文件的路径。文件必须放在 OpenSearch `config` 目录下，你必须相对于该目录指定路径。
 `idp.pemtrustedcas_content` | IdP 服务器的根 CA 内容。设置 `pemtrustedcas_filepath` 时不能使用。
 
-
 ### 客户端身份验证
 
 Security 插件可以在获取 IdP 元数据时使用 TLS 客户端身份验证。如果启用，Security 插件会为每个元数据请求向 IdP 发送 TLS 客户端证书。使用以下密钥配置客户端身份验证。
@@ -295,7 +276,6 @@ Security 插件可以在获取 IdP 元数据时使用 TLS 客户端身份验证�
 `idp.pemkey_content` | 证书私钥的内容。设置 `pemkey_filepath` 时不能使用。
 `idp.pemkey_password` | 私钥的密码（如果有）。
 
-
 ### 启用的密码套件和协议
 
 你可以限制 IdP 连接允许的密码套件和 TLS 协议。例如，你可以只启用强密码套件并将 TLS 版本限制为最新版本。
@@ -304,7 +284,6 @@ Security 插件可以在获取 IdP 元数据时使用 TLS 客户端身份验证�
 :--- | :---
 `idp.enabled_ssl_ciphers` | 启用的 TLS 密码套件数组。仅支持 Java 格式。
 `idp.enabled_ssl_protocols` | 启用的 TLS 协议数组。仅支持 Java 格式。
-
 
 ## 最小配置示例
 以下示例显示了最小配置：
@@ -351,8 +330,9 @@ server.xsrf.allowlist: ["/_opendistro/_security/saml/acs"]
 server.xsrf.allowlist: ["/_opendistro/_security/saml/acs", "/_opendistro/_security/saml/logout"]
 ```
 
-要在 Dashboards 登录窗口中包含 SAML 与其他身份验证类型，请参阅[配置登录选项]({{site.url}}{{site.baseurl}}/security/configuration/multi-auth/)。
-{: .note }
+::: info NOTE
+要在 Dashboards 登录窗口中包含 SAML 与其他身份验证类型，请参阅[配置登录选项](/security/configuration/multi-auth)。
+:::
 
 #### 使用附加 cookie 进行会话管理
 
@@ -365,8 +345,9 @@ opensearch_security.saml.extra_storage.additional_cookies: 3
 
 请注意，减少附加 cookie 的数量可能会导致更改前使用的一些 cookie 停止工作。我们建议建立固定数量的附加 cookie，之后不要更改配置。
 
+::: tip TIP
 如果来自 IdP 的 ID 令牌特别大，OpenSearch 可能会抛出服务器日志身份验证错误，表明 HTTP 头太大。在这种情况下，你可以增加 `opensearch.yml` 文件中 `http.max_header_size` 设置的值。
-{: .tip }
+:::
 
 ### IdP 发起的 SSO
 

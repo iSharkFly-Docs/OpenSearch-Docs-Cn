@@ -1,9 +1,5 @@
 ---
-layout: default
 title: dissect
-parent: 处理器
-grand_parent: 管道
-nav_order: 52
 ---
 
 # dissect
@@ -57,7 +53,7 @@ dissect-pipeline:
 | :--- | :--- | :--- | :--- |
 | `map` | 是 | 映射 | 定义特定键的 `dissect` 模式。有关如何在 `dissect` 模式中定义字段的详细信息，请参阅[字段表示法](#字段表示法)。 |
 | `target_types` | 否 | 映射 | 指定提取字段的数据类型。有效选项为 `integer`、`double`、`string` 和 `boolean`。默认情况下，所有字段都是 `string` 类型。 |
-| `dissect_when` | 否 | 字符串 | 使用 [Data Prepper 表达式]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/)指定执行 `dissect` 操作的条件。如果指定，`dissect` 操作仅在表达式评估为 true 时运行。 |
+| `dissect_when` | 否 | 字符串 | 使用 [Data Prepper 表达式](/data-prepper/pipelines/expression-syntax)指定执行 `dissect` 操作的条件。如果指定，`dissect` 操作仅在表达式评估为 true 时运行。 |
 
 ### 字段表示法
 

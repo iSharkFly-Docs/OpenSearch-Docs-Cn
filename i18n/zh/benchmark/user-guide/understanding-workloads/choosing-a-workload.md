@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 选择工作负载
-nav_order: 20
-grand_parent: 用户指南
-parent: 理解工作负载
 ---
 
 # 选择工作负载

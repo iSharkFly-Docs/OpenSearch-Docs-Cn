@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 链路追踪分析
-nav_order: 40
-has_children: true
-has_toc: false
-redirect_from:
-  - /observability-plugin/trace/index/
-  - /monitoring-plugins/trace/index/
 ---
 
 # 链路追踪分析
@@ -17,10 +10,10 @@ redirect_from:
 
 链路追踪分析可以帮助你可视化这种事件流并识别性能问题，如下图所示。
 
-![详细链路视图]({{site.url}}{{site.baseurl}}/images/ta-trace.png)
+![详细链路视图](/images/ta-trace.png)
 
 ## 使用 Jaeger 数据进行链路追踪分析
 
 链路追踪分析在 OpenSearch 可观测性插件中支持 Jaeger 追踪数据。如果你使用 OpenSearch 作为 Jaeger 追踪数据的后端，你可以使用内置的链路追踪分析功能。
 
-要设置你的环境以使用链路追踪分析，请参阅[分析 Jaeger 追踪数据]({{site.url}}{{site.baseurl}}/observability-plugin/trace/trace-analytics-jaeger/)。
+要设置你的环境以使用链路追踪分析，请参阅[分析 Jaeger 追踪数据](/observing-your-data/trace/trace-analytics-jaeger)。

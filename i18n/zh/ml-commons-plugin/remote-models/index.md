@@ -1,24 +1,16 @@
 ---
-layout: default
 title: 连接外部托管模型 
-parent: 集成机器学习模型
-has_children: true
-has_toc: false
-nav_order: 60
-redirect_from: 
-  - /ml-commons-plugin/extensibility/index/
 ---
 
 # 连接外部托管模型
-**2.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本引入" />
 
 与第三方平台上托管的机器学习（ML）模型的集成允许系统管理员和数据科学家在 OpenSearch 集群之外运行 ML 工作负载。连接外部托管模型使 ML 开发人员能够创建与其他 ML 服务（如 Amazon SageMaker 或 OpenAI）的集成。
 
 要集成第三方平台上托管的模型，请从以下选项中选择：
 
-- 如果您是希望创建与特定 ML 服务集成的 ML 开发人员，请参阅[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
-- 如果您是希望创建与 ML 服务连接的系统管理员或数据科学家，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+- 如果您是希望创建与特定 ML 服务集成的 ML 开发人员，请参阅[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)。
+- 如果您是希望创建与 ML 服务连接的系统管理员或数据科学家，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 ## 前提条件
 
@@ -43,14 +35,12 @@ PUT /_cluster/settings
     }
 }
 ```
-{% include copy-curl.html %}
-
-
 
 ### 设置连接器访问控制
 
+::: danger WARNING
 如果您计划使用远程连接器，请确保使用启用了安全插件的 OpenSearch 集群。使用安全插件可让您访问连接器访问控制，这是使用远程连接器时所必需的。
-{: .warning}
+:::
 
 如果您需要对连接器进行细粒度访问控制，请使用以下集群设置：
 
@@ -62,9 +52,8 @@ PUT /_cluster/settings
     }
 }
 ```
-{% include copy-curl.html %}
 
-启用访问控制后，您可以安装[安全插件]({{site.url}}{{site.baseurl}}/security/index/)。这使得 `backend_roles`、`add_all_backend_roles` 或 `access_model` 选项在使用连接器 API 时成为必需。如果成功，OpenSearch 将返回以下响应：
+启用访问控制后，您可以安装[安全插件](/security/)。这使得 `backend_roles`、`add_all_backend_roles` 或 `access_model` 选项在使用连接器 API 时成为必需。如果成功，OpenSearch 将返回以下响应：
 
 ```json
 {
@@ -96,7 +85,6 @@ POST /_plugins/_ml/model_groups/_register
   "description": "A model group for external models"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它将模型注册到此模型组：
 
@@ -107,11 +95,11 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解更多关于模型组的信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解更多关于模型组的信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 步骤 2：创建连接器
 
-您可以创建一个可供多个模型重用的独立连接器。或者，您可以在创建模型时指定连接器，以便它只能用于该模型。有关更多信息和示例连接器，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+您可以创建一个可供多个模型重用的独立连接器。或者，您可以在创建模型时指定连接器，以便它只能用于该模型。有关更多信息和示例连接器，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 连接器创建 API `/_plugins/_ml/connectors/_create` 用于创建连接器，以便在 OpenSearch 中注册和部署外部模型。使用 `endpoint` 参数，您可以通过使用特定的 API 端点将 ML Commons 连接到任何支持的 ML 工具。例如，您可以使用 `api.openai.com` 端点连接到 ChatGPT 模型：
 
@@ -142,7 +130,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含新创建的连接器的连接器 ID：
 
@@ -166,7 +153,6 @@ POST /_plugins/_ml/models/_register
     "connector_id": "a1eMb4kBJ1eYAeTMAljY"
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回注册操作的任务 ID：
 
@@ -177,12 +163,11 @@ OpenSearch 返回注册操作的任务 ID：
 }
 ```
 
-要检查操作状态，请将任务 ID 提供给[任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
+要检查操作状态，请将任务 ID 提供给[任务 API](/ml-commons-plugin/api/tasks-apis/get-task)：
 
 ```bash
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -210,7 +195,6 @@ GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```bash
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```
-{% include copy-curl.html %}
 
 响应包含您可以用来检查部署操作状态的任务 ID：
 
@@ -226,7 +210,6 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```bash
 GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态变为 `COMPLETED`：
 
@@ -247,7 +230,7 @@ GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 
 ## 步骤 5（可选）：测试模型
 
-使用[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 测试模型：
+使用[预测 API](/ml-commons-plugin/api/train-predict/predict) 测试模型：
 
 ```json
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
@@ -266,7 +249,6 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 要了解更多关于 OpenAI 中的聊天功能，请参阅 [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)。
 
@@ -309,11 +291,11 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
 
 ## 步骤 6：使用模型进行搜索
 
-要了解如何使用模型进行向量搜索，请参阅[使用 ML 模型进行神经搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-search/#using-an-ml-model-for-neural-search)。
+要了解如何使用模型进行向量搜索，请参阅[使用 ML 模型进行神经搜索](/search-plugins/neural-search#using-an-ml-model-for-neural-search)。
 
 ## 后续步骤
 
-- 有关连接器的更多信息，包括示例连接器，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
-- 有关连接器参数的更多信息，请参阅[连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
-- 有关在 OpenSearch 中管理 ML 模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-serving-framework/)。
-- 有关在 OpenSearch 中与 ML 模型交互的更多信息，请参阅[在 OpenSearch Dashboards 中管理 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/ml-dashboard/)
+- 有关连接器的更多信息，包括示例连接器，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
+- 有关连接器参数的更多信息，请参阅[连接器蓝图](/ml-commons-plugin/remote-models/blueprints)。
+- 有关在 OpenSearch 中管理 ML 模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型](/ml-commons-plugin/using-ml-models)。
+- 有关在 OpenSearch 中与 ML 模型交互的更多信息，请参阅[在 OpenSearch Dashboards 中管理 ML 模型](/ml-commons-plugin/ml-dashboard)

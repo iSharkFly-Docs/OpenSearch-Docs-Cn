@@ -1,16 +1,12 @@
 ---
-layout: default
 title: 部署模型
-parent: 模型 API
-grand_parent: ML Commons API
-nav_order: 20
 ---
 
 # 部署模型
 
 部署模型操作从模型索引中读取模型的块，然后创建模型实例并缓存到内存中。此操作需要 `model_id`。
 
-有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+有关此 API 的用户访问权限信息，请参阅[模型访问控制注意事项](/ml-commons-plugin/api/model-apis/#model-access-control-considerations)。
 
 ## 路径和 HTTP 方法
 
@@ -25,7 +21,6 @@ POST /_plugins/_ml/models/<model_id>/_deploy
 ```json
 POST /_plugins/_ml/models/WWQI44MBbzI2oUKAvNUt/_deploy
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：部署到特定节点
 
@@ -37,7 +32,6 @@ POST /_plugins/_ml/models/WWQI44MBbzI2oUKAvNUt/_deploy
     "node_ids": ["4PLK7KJWReyX0oWKnBA8nA"]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -55,7 +49,6 @@ POST /_plugins/_ml/models/WWQI44MBbzI2oUKAvNUt/_deploy
 ```json
 GET /_plugins/_ml/tasks/hA8P44MBhyWuIwnfvTKP
 ```
-{% include copy-curl.html %}
 
 响应包含模型版本的模型 ID：
 
@@ -74,5 +67,6 @@ GET /_plugins/_ml/tasks/hA8P44MBhyWuIwnfvTKP
 }
 ```
 
-如果集群或节点重启，你需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#enable-auto-redeploy)。
-{: .tip}
+::: tip TIP
+如果集群或节点重启，你需要重新部署模型。要了解如何设置自动重新部署，请参阅[启用自动重新部署](/ml-commons-plugin/cluster-settings#enable-auto-redeploy)。
+:::

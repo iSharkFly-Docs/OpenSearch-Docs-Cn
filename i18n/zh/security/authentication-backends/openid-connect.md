@@ -1,10 +1,5 @@
 ---
-layout: default
 title: OpenID Connect
-parent: 身份验证后端
-nav_order: 50
-redirect_from:
-  - /security-plugin/configuration/openid-connect/
 ---
 
 # OpenID Connect
@@ -24,7 +19,6 @@ Security 插件可以与使用 OpenID Connect 标准的身份提供者集成。�
   你可以直接在 IdP 中更改用于签署 JWT 的密钥。如果 Security 插件检测到未知密钥，它会尝试从 IdP 检索它。此滚动对用户是透明的。
 
 * OpenSearch Dashboards 作为单点登录或作为 Dashboards 登录窗口中多种身份验证类型之一的选项。
-
 
 ## 配置 OpenID Connect 集成
 
@@ -57,7 +51,6 @@ openid_auth_domain:
 `jwt_url_parameter` | 如果令牌不是在 HTTP 头中传输，而是作为 URL 参数传输，请在此处定义参数的名称。可选。
 `subject_key` | JSON 负载中存储用户名的键。如果未定义，则使用[主题](https://tools.ietf.org/html/rfc7519#section-4.1.2)注册声明。大多数 IdP 提供者使用 `preferred_username` 声明。可选。
 `roles_key` | JSON 负载中存储用户角色的键。此键的值必须是逗号分隔的角色列表。仅当你想在 JWT 中使用角色时才需要。
-
 
 ## OpenID Connect URL
 
@@ -101,7 +94,6 @@ jwks_uri: "https://keycloak.example.com:8080/auth/realms/master/protocol/openid-
 - [Salesforce](https://help.salesforce.com/articleView?id=remoteaccess_using_openid_discovery_endpoint.htm&type=5)
 - [IBM OpenID Connect](https://www.ibm.com/support/knowledgecenter/en/SSEQTP_8.5.5/com.ibm.websphere.wlp.doc/ae/rwlp_oidc_endpoint_urls.html)
 
-
 ## JWT 验证的时间差补偿
 
 有时你可能会发现身份验证服务器和 OpenSearch 节点之间的时钟时间不完全同步。在这种情况下，即使只有几秒钟的差异，发出或接收 JWT 的系统可能会尝试验证 `nbf`（不早于）和 `exp`（过期）声明，并由于时间差异而无法验证用户身份。
@@ -119,7 +111,6 @@ http_authenticator:
     jwt_clock_skew_tolerance_seconds: 20
 ```
 
-
 ## 获取公钥
 
 当 IdP 生成并签署 JWT 时，它必须将密钥的 ID 添加到 JWT 头中。例如：
@@ -135,7 +126,6 @@ http_authenticator:
 根据 [OpenID Connect 规范](https://openid.net/specs/openid-connect-messages-1_0-20.html)，`kid`（密钥 ID）是必需的。如果 IdP 未能将 `kid` 字段添加到 JWT，令牌验证将不起作用。
 
 如果 Security 插件收到带有未知 `kid` 的 JWT，它会访问 IdP 的 `jwks_uri` 并检索所有可用的有效密钥。这些密钥会被使用和缓存，直到通过检索另一个未知密钥 ID 触发刷新。
-
 
 ## 密钥滚动和多个公钥
 
@@ -155,11 +145,9 @@ Security 插件可以同时维护多个有效的公钥。OpenID 规范不允许�
 
 如果你必须立即更改公钥，你也可以先删除旧密钥，然后创建新密钥。在这种情况下，所有使用旧密钥签名的 JWT 会立即失效。
 
-
 ## TLS 设置
 
 为了防止中间人攻击，你应该使用 TLS 保护 Security 插件和 IdP 之间的连接。
-
 
 ### 启用 TLS
 
@@ -176,7 +164,6 @@ config:
 :--- | :---
 `enable_ssl` | 是否使用 TLS。默认为 false。
 `verify_hostnames` | 是否验证 IdP 的 TLS 证书的主机名。默认为 true。
-
 
 ### 证书验证
 
@@ -200,12 +187,10 @@ config:
       ...
 ```
 
-
 | 名称 | 描述 |
 | :--- | :--- |
 | `pemtrustedcas_filepath` | 包含 IdP 根 CA 的 PEM 文件的绝对路径。 |
 | `pemtrustedcas_content` | IdP 的根 CA 内容。设置 `pemtrustedcas_filepath` 时不能使用。 |
-
 
 ### TLS 客户端身份验证
 
@@ -246,7 +231,6 @@ config:
 `pemkey_content` | 客户端证书私钥的内容。设置 `pemkey_filepath` 时不能使用。
 `pemkey_password` | 私钥的密码（如果有）。
 
-
 ### 启用的密码套件和协议
 
 你可以使用以下密钥限制允许的密码套件和 TLS 协议。
@@ -255,7 +239,6 @@ config:
 :--- | :---
 `enabled_ssl_ciphers` | 数组。启用的 TLS 密码套件。仅支持 Java 格式。
 `enabled_ssl_protocols` | 数组。启用的 TLS 协议。仅支持 Java 格式。
-
 
 ## （高级）DoS 保护
 
@@ -266,7 +249,6 @@ config:
 `refresh_rate_limit_count` | 时间范围内未知密钥 ID 的最大数量。默认为 10。
 `refresh_rate_limit_time_window_ms` | 检查未知密钥 ID 最大数量时使用的时间范围（以毫秒为单位）。默认为 10000（10 秒）。
 
-
 ## OpenSearch Dashboards 单点登录
 
 通过将以下内容添加到 `opensearch_dashboards.yml` 来激活 OpenID Connect：
@@ -274,7 +256,6 @@ config:
 ```
 opensearch_security.auth.type: "openid"
 ```
-
 
 ### 配置
 
@@ -288,7 +269,6 @@ OpenID Connect 提供者通常以 JSON 格式在*元数据 URL* 下发布其配�
 - 客户端密钥
 
   除了 ID 之外，每个客户端还分配有一个客户端密钥。客户端密钥通常在创建客户端时生成。应用程序只有在提供客户端密钥时才能获取身份令牌。你可以在 IdP 上客户端的设置中找到此密钥。
-
 
 ### 配置设置
 
@@ -308,7 +288,6 @@ OpenID Connect 提供者通常以 JSON 格式在*元数据 URL* 下发布其配�
 `opensearch_security.openid.passphrase` | 用于单个 `private_key` 或 `pfx` 的密码短语。可选。
 `opensearch_security.openid.pfx` | 从 IdP 获取端点时用于 mTLS 的 PFX 或 PKCS12 编码的私钥和证书链。是 `certificate` 和 `private_key` 的替代方案。可选。
 `opensearch_security.openid.verify_hostnames` | 是否验证 IdP 的 TLS 证书的主机名。默认为 `true`。可选。
-
 
 ### 配置示例
 
@@ -344,9 +323,9 @@ opensearch.ssl.verificationMode: none
 opensearch.requestHeadersAllowlist: ["Authorization", "security_tenant"]
 ```
 
-要在 Dashboards 登录窗口中包含 OpenID Connect 与其他身份验证类型，请参阅[配置登录选项]({{site.url}}{{site.baseurl}}/security/configuration/multi-auth/)。
-{: .note } 
-
+::: info NOTE
+要在 Dashboards 登录窗口中包含 OpenID Connect 与其他身份验证类型，请参阅[配置登录选项](/security/configuration/multi-auth)。
+:::
 
 #### 使用附加 cookie 进行会话管理
 
@@ -359,9 +338,9 @@ opensearch_security.openid.extra_storage.additional_cookies: 3
 
 请注意，减少附加 cookie 的数量可能会导致更改前使用的一些 cookie 停止工作。我们建议建立固定数量的附加 cookie，之后不要更改配置。
 
+::: tip TIP
 如果来自 IdP 的 ID 令牌特别大，OpenSearch 可能会抛出服务器日志身份验证错误，表明 HTTP 头太大。在这种情况下，你可以增加 `opensearch.yml` 文件中 `http.max_header_size` 设置的值。
-{: .tip }
-
+:::
 
 ### OpenSearch 安全配置
 

@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 关闭索引
-parent: 索引 API
-nav_order: 20
-redirect_from:
-  - /opensearch/rest-api/index-apis/close-index/
 ---
 
 # 关闭索引
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 关闭索引 API 操作关闭索引。一旦索引关闭，你就无法向其添加数据或搜索索引中的任何数据。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 POST /sample-index/_close
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -39,7 +32,6 @@ ignore_unavailable | 布尔值 | 如果为 true，OpenSearch 不搜索缺失或�
 wait_for_active_shards | 字符串 | 指定 OpenSearch 处理请求之前必须可用的活动分片数。默认为 1（仅主分片）。设置为 all 或正整数。大于 1 的值需要副本。例如，如果你指定值为 3，则索引必须在两个额外节点上分布有两个副本才能使请求成功。
 cluster_manager_timeout | 时间 | 等待连接到集群管理器节点的时间。默认为 `30s`。
 timeout | 时间 | 等待集群响应的时间。默认为 `30s`。
-
 
 ## 响应
 ```json

@@ -1,21 +1,15 @@
 ---
-layout: default
 title: 指标键
-nav_order: 35
-parent: 指标参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/metrics/metric-keys/
 ---
 
 # 指标键
 
-指标键是 OpenSearch Benchmark 根据[指标记录]({{site.url}}{{site.baseurl}}/benchmark/metrics/metric-records/)中的配置存储的指标。OpenSearch Benchmark 存储以下指标：
-
+指标键是 OpenSearch Benchmark 根据[指标记录](/benchmark/reference/metrics/metric-records)中的配置存储的指标。OpenSearch Benchmark 存储以下指标：
 
 - `latency`：从提交请求到接收完整响应之间的时间段。这也包括等待时间，例如请求等待直到准备好被 OpenSearch Benchmark 服务的时间。
 - `service_time`：从发送请求到接收相应响应之间的时间段。此指标与延迟类似，但不包括等待时间。
 - `processing_time`：从开始处理请求到接收完整响应之间的时间段。与服务时间不同，此指标还包括 OpenSearch Benchmark 客户端端的处理开销。服务时间和处理时间之间的大差异表明客户端开销很高，因此可能指向需要调查的潜在客户端瓶颈。
-- `throughput`：OpenSearch Benchmark 在特定时间段内（通常是每秒）可以执行的操作数。有关操作类型的定义，请参阅[工作负载参考]({{site.url}}{{site.baseurl}}/benchmark/workloads/index/)。
+- `throughput`：OpenSearch Benchmark 在特定时间段内（通常是每秒）可以执行的操作数。有关操作类型的定义，请参阅[工作负载参考](/benchmark/reference/workloads/)。
 - `disk_io_write_bytes`：基准测试期间写入磁盘的字节数。在 Linux 上，此指标仅对应于 OpenSearch Benchmark 写入的字节。在 Mac OS 上，它包括所有进程写入的字节数。
 - `disk_io_read_bytes`：基准测试期间从磁盘读取的字节数。在 MacOS 上，这包括所有进程写入的字节数。
 - `node_startup_time`：从进程启动到节点运行的时间量（以秒为单位）。

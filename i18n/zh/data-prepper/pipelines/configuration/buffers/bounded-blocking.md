@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Bounded blocking
-parent: Buffers
-grand_parent: 管道
-nav_order: 50
 ---
 
 # Bounded blocking

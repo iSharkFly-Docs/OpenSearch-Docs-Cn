@@ -1,24 +1,16 @@
 ---
-layout: default
 title: 告警安全
-nav_order: 10
-parent: 告警
-has_children: false
-redirect_from:
-  - /monitoring-plugins/alerting/security/
 ---
 
 # 告警安全
 
 如果你将安全插件与告警一起使用，你可能希望限制某些用户执行某些操作。例如，你可能希望某些用户只能查看和确认告警，而其他用户可以修改监控器和目的地。
 
-
 ## 基本权限
 
-安全插件有三个内置角色，涵盖大多数告警用例：`alerting_read_access`、`alerting_ack_alerts` 和 `alerting_full_access`。有关每个角色的描述，请参阅[预定义角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles#predefined-roles)。
+安全插件有三个内置角色，涵盖大多数告警用例：`alerting_read_access`、`alerting_ack_alerts` 和 `alerting_full_access`。有关每个角色的描述，请参阅[预定义角色](/security/access-control/users-roles#predefined-roles)。
 
-如果这些角色不能满足你的需求，可以混合搭配单个告警[权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)以满足你的用例。每个操作对应 REST API 中的一个操作。例如，`cluster:admin/opensearch/alerting/destination/delete` 权限允许你删除目的地。
-
+如果这些角色不能满足你的需求，可以混合搭配单个告警[权限](/security/access-control/permissions)以满足你的用例。每个操作对应 REST API 中的一个操作。例如，`cluster:admin/opensearch/alerting/destination/delete` 权限允许你删除目的地。
 
 ## 监控器如何访问数据
 
@@ -31,7 +23,7 @@ redirect_from:
 - 更新监控器，使其仅检查 `store1-returns`。
 - 请求管理员授予对其他两个索引的读取访问权限。
 
-更改后，监控器现在以与 `psantos` 相同的权限运行，包括任何[文档级安全]({{site.url}}{{site.baseurl}}/security/access-control/document-level-security/)查询、[排除的字段]({{site.url}}{{site.baseurl}}/security/access-control/field-level-security/)和[掩码字段]({{site.url}}{{site.baseurl}}/security/access-control/field-masking/)。如果你使用提取查询来定义监控器，请使用 **运行** 按钮确保响应包含你需要的字段。
+更改后，监控器现在以与 `psantos` 相同的权限运行，包括任何[文档级安全](/security/access-control/document-level-security)查询、[排除的字段](/security/access-control/field-level-security)和[掩码字段](/security/access-control/field-masking)。如果你使用提取查询来定义监控器，请使用 **运行** 按钮确保响应包含你需要的字段。
 
 创建监控器后，告警插件将继续执行监控器，即使创建监控器的用户被删除权限。只有具有正确集群权限的用户才能手动禁用或删除监控器以停止其执行：
 
@@ -42,7 +34,7 @@ redirect_from:
 
 ### 关于告警和细粒度访问控制的说明
 
-当触发器生成告警时，监控器配置、告警本身以及发送到渠道的任何通知都可能包含描述被查询索引的元数据。按设计，插件必须提取数据并将其存储为索引外的元数据。[文档级安全]({{site.url}}{{site.baseurl}}/security/access-control/document-level-security) (DLS) 和[字段级安全]({{site.url}}{{site.baseurl}}/security/access-control/field-level-security) (FLS) 访问控制旨在保护索引中的数据。但是，一旦数据作为元数据存储在索引外，有权访问监控器配置、告警及其通知的用户将能够查看此元数据，并可能推断出索引中数据的内容和质量，而 DLS 和 FLS 访问控制本应隐藏这些数据。
+当触发器生成告警时，监控器配置、告警本身以及发送到渠道的任何通知都可能包含描述被查询索引的元数据。按设计，插件必须提取数据并将其存储为索引外的元数据。[文档级安全](/security/access-control/document-level-security) (DLS) 和[字段级安全](/security/access-control/field-level-security) (FLS) 访问控制旨在保护索引中的数据。但是，一旦数据作为元数据存储在索引外，有权访问监控器配置、告警及其通知的用户将能够查看此元数据，并可能推断出索引中数据的内容和质量，而 DLS 和 FLS 访问控制本应隐藏这些数据。
 
 为减少意外用户查看可能描述索引的元数据的机会，我们建议管理员启用基于角色的访问控制，并在向目标用户组分配权限时牢记这些设计元素。有关详细信息，请参阅[按后端角色限制访问](#高级按后端角色限制访问)。
 
@@ -50,7 +42,7 @@ redirect_from:
 
 开箱即用，告警插件没有所有权概念。例如，如果你有 `cluster:admin/opensearch/alerting/monitor/write` 权限，你可以编辑*所有*监控器，无论你是否创建了它们。如果少数受信任的用户管理你的监控器和目的地，这种缺乏所有权通常不是问题。较大的组织可能需要按后端角色分段访问。
 
-首先，确保你的用户具有适当的[后端角色]({{site.url}}{{site.baseurl}}/security/access-control/index/)。后端角色通常来自 [LDAP 服务器]({{site.url}}{{site.baseurl}}/security/configuration/ldap/)或 [SAML 提供商]({{site.url}}{{site.baseurl}}/security/configuration/saml/)。但是，如果你使用内部用户数据库，可以使用 REST API 通过创建用户操作手动添加它们。要向创建用户请求添加后端角色，请按照安全插件 API 文档中的[创建用户]({{site.url}}{{site.baseurl}}/security/access-control/api#create-user)说明操作。
+首先，确保你的用户具有适当的[后端角色](/security/access-control/)。后端角色通常来自 [LDAP 服务器](/security/authentication-backends/ldap)或 [SAML 提供商](/security/authentication-backends/saml)。但是，如果你使用内部用户数据库，可以使用 REST API 通过创建用户操作手动添加它们。要向创建用户请求添加后端角色，请按照安全插件 API 文档中的[创建用户](/security/access-control/api#create-user)说明操作。
 
 接下来，启用以下设置：
 
@@ -89,11 +81,12 @@ PUT _cluster/settings
 普通用户 | 是 | 删除用户有权访问但未指定的与监控器关联的后端角色。然后将用户有权使用的后端角色列表中的所有其他指定后端角色添加到监控器。
 普通用户 | 否 | 不更新监控器上的后端角色。
 
+::: info NOTE
 - 对于管理员用户，空列表被视为与删除用户拥有的所有权限相同。如果非管理员用户传入空列表，将抛出异常，因为这不允许非管理员用户执行。
 - 如果用户尝试关联他们无权使用的角色，将抛出异常。
-{: .note }
+:::
 
-要创建 RBAC 角色，请按照安全插件 API 文档中的[创建角色]({{site.url}}{{site.baseurl}}/security/access-control/api#create-role)说明操作。
+要创建 RBAC 角色，请按照安全插件 API 文档中的[创建角色](/security/access-control/api#create-role)说明操作。
 
 ### 使用 RBAC 角色创建监控器
 
@@ -107,4 +100,4 @@ PUT _cluster/settings
 }
 ```
 
-要查看完整的请求示例，请参阅[创建查询级监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/api/#create-a-query-level-monitor)。
+要查看完整的请求示例，请参阅[创建查询级监控器](/observing-your-data/alerting/api#create-a-query-level-monitor)。

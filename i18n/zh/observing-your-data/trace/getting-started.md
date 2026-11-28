@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 入门指南
-parent: 链路追踪分析
-nav_order: 1
-redirect_from:
-  - /observability-plugin/trace/get-started/
-  - /monitoring-plugins/trace/get-started/
 ---
 
 # 链路追踪分析入门指南
@@ -14,7 +8,7 @@ OpenSearch 链路追踪分析由两个组件组成——Data Prepper 和链路�
 
 ## 数据的基本流程
 
-![从分布式应用程序到 OpenSearch 的数据流图]({{site.url}}{{site.baseurl}}/images/ta.svg)
+![从分布式应用程序到 OpenSearch 的数据流图](/images/ta.svg)
 
 1. 链路追踪分析依赖于你向应用程序添加检测并生成追踪数据。[OpenTelemetry 文档](https://opentelemetry.io/docs/)包含许多编程语言的示例应用程序，可以帮助你入门，包括 Java、Python、Go 和 JavaScript。
 
@@ -22,9 +16,9 @@ OpenSearch 链路追踪分析由两个组件组成——Data Prepper 和链路�
 
 1. [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/getting-started/) 从应用程序接收数据并将其格式化为 OpenTelemetry 数据。
 
-1. [Data Prepper]({{site.url}}{{site.baseurl}}/clients/data-prepper/index/) 处理 OpenTelemetry 数据，将其转换为适合在 OpenSearch 中使用的格式，并将其索引到 OpenSearch 集群。
+1. [Data Prepper](/data-prepper/) 处理 OpenTelemetry 数据，将其转换为适合在 OpenSearch 中使用的格式，并将其索引到 OpenSearch 集群。
 
-1. [链路追踪分析 OpenSearch Dashboards 插件]({{site.url}}{{site.baseurl}}/observing-your-data/trace/ta-dashboards/)以近实时的方式将数据显示为一系列图表和表格，重点关注服务架构、延迟、错误率和吞吐量。
+1. [链路追踪分析 OpenSearch Dashboards 插件](/observing-your-data/trace/ta-dashboards)以近实时的方式将数据显示为一系列图表和表格，重点关注服务架构、延迟、错误率和吞吐量。
 
 ## Jaeger HotROD
 
@@ -40,7 +34,7 @@ OpenSearch 链路追踪分析由两个组件组成——Data Prepper 和链路�
 
 关闭文件并运行 `docker-compose up --build`。容器启动后，在 Web 浏览器中导航到 `http://localhost:8080`。
 
-![HotROD Web 界面]({{site.url}}{{site.baseurl}}/images/hot-rod.png)
+![HotROD Web 界面](/images/hot-rod.png)
 
 点击 Web 界面中的一个按钮向应用程序发送请求。每个请求都会在组成应用程序的服务之间启动一系列操作。从控制台日志中，你可以看到这些操作共享相同的 `trace-id`，这使你可以将请求中的所有操作作为单个*追踪*来跟踪：
 
@@ -81,4 +75,4 @@ curl -X GET -u 'admin:<custom-admin-password>' -k 'https://localhost:9200/otel-v
 
 在 Web 浏览器中导航到 `http://localhost:5601` 并选择**链路追踪分析**。你可以看到在 Jaeger HotROD Web 界面中单击一次的结果：每个 API 和 HTTP 方法的追踪数量、延迟趋势、服务架构的彩色地图，以及可用于深入查看各个操作的追踪 ID 列表。
 
-如果你没有看到你的追踪，请在 OpenSearch Dashboards 中调整时间范围。有关使用该插件的更多信息，请参阅 [OpenSearch Dashboards 插件]({{site.url}}{{site.baseurl}}/observing-your-data/trace/ta-dashboards/)。
+如果你没有看到你的追踪，请在 OpenSearch Dashboards 中调整时间范围。有关使用该插件的更多信息，请参阅 [OpenSearch Dashboards 插件](/observing-your-data/trace/ta-dashboards)。

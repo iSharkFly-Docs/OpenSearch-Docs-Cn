@@ -1,16 +1,10 @@
 ---
-layout: default
 title: 分析 Jaeger 追踪数据
-parent: 链路追踪分析
-nav_order: 55
-redirect_from:
-  - /observability-plugin/trace/trace-analytics-jaeger/
 ---
 
 # 分析 Jaeger 追踪数据
 
-引入于 2.5 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.5 版本" />
 
 OpenSearch 可观测性插件中的链路追踪分析功能现在支持 Jaeger 追踪数据。如果你使用 OpenSearch 作为 Jaeger 追踪数据的后端，你可以使用内置的链路追踪分析功能。这为 OpenTelemetry（OTel）追踪数据提供了支持。
 
@@ -191,7 +185,7 @@ docker compose down
 
 使用 Docker 文件提供的示例应用程序生成数据。运行 Docker Compose 文件后，它会在本地主机端口 8080 上运行示例应用程序。要打开应用程序，请访问 http://localhost:8080。
 
-![服务列表]({{site.url}}{{site.baseurl}}/images/trace-analytics/sample-app.png)
+![服务列表](/images/trace-analytics/sample-app.png)
 
 在示例应用程序 Hot R.O.D. 中，选择任意按钮生成数据。现在你可以在 Dashboards 中查看追踪数据。
 
@@ -203,14 +197,14 @@ docker compose down
 
 ## 在 OpenSearch Dashboards 中使用链路追踪分析
 
-要在 Dashboards 中分析 Jaeger 追踪数据，首先设置链路追踪分析功能。要开始使用，请参阅[链路追踪分析入门指南]({{site.url}}{{site.baseurl}}/observability-plugin/trace/get-started/)。
+要在 Dashboards 中分析 Jaeger 追踪数据，首先设置链路追踪分析功能。要开始使用，请参阅[链路追踪分析入门指南](/observing-your-data/trace/getting-started)。
 
 ### 数据源
 
 在执行链路追踪分析时，你可以指定 Data Prepper 或 Jaeger 作为数据源。
 从 Dashboards 中，转到**可观测性 > 链路追踪分析**并选择 Jaeger。
 
-![选择数据源]({{site.url}}{{site.baseurl}}/images/trace-analytics/select-data.png)
+![选择数据源](/images/trace-analytics/select-data.png)
 
 ## 仪表板视图
 
@@ -220,7 +214,7 @@ docker compose down
 
 你可以在**仪表板**视图中查看随时间变化的追踪错误计数，还可以看到错误率非零的前五个服务和操作组合。
 
-![错误率]({{site.url}}{{site.baseurl}}/images/trace-analytics/error-rate.png)
+![错误率](/images/trace-analytics/error-rate.png)
 
 ### 吞吐量
 
@@ -228,7 +222,7 @@ docker compose down
 
 你可以从**前 5 个服务和操作延迟**列表中选择单个追踪并查看详细的追踪数据。
 
-![吞吐量]({{site.url}}{{site.baseurl}}/images/trace-analytics/throughput.png)
+![吞吐量](/images/trace-analytics/throughput.png)
 
 你还可以看到延迟最高的服务和操作组合。
 
@@ -238,14 +232,14 @@ docker compose down
 
 在**追踪**中，你可以看到列表中每个单独追踪 ID 的过滤服务和操作的延迟和错误。
 
-![选择数据源]({{site.url}}{{site.baseurl}}/images/trace-analytics/service-trace-data.png)
+![选择数据源](/images/trace-analytics/service-trace-data.png)
 
 如果你选择单个追踪 ID，你可以看到有关追踪的更详细信息，例如**服务花费的时间**和 **Span**。你还可以以 JSON 格式查看索引有效负载。
 
-![选择数据源]({{site.url}}{{site.baseurl}}/images/trace-analytics/trace-details.png)
+![选择数据源](/images/trace-analytics/trace-details.png)
 
 ## 服务
 
 你还可以查看每个单独服务的错误率和延迟。转到**可观测性 > 链路追踪分析 > 服务**。在**服务**中，你可以看到列表中每个服务的平均延迟、错误率、吞吐量和追踪。
 
-![服务列表]({{site.url}}{{site.baseurl}}/images/trace-analytics/services-jaeger.png)
+![服务列表](/images/trace-analytics/services-jaeger.png)

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Python 低级客户端
-nav_order: 10
-redirect_from: 
-  - /clients/python/
 ---
 
 # Python 低级客户端
@@ -19,14 +15,12 @@ OpenSearch Python 低级客户端（`opensearch-py`）为 OpenSearch REST API �
 ```bash
 pip install opensearch-py
 ```
-{% include copy.html %}
 
 安装客户端后，你可以像导入任何其他模块一样导入它：
 
 ```python
 from opensearchpy import OpenSearch
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -50,7 +44,6 @@ client = OpenSearch(
     ca_certs = ca_certs_path
 )
 ```
-{% include copy.html %}
 
 如果你有自己的客户端证书，请在 `client_cert_path` 和 `client_key_path` 参数中指定它们：
 
@@ -78,7 +71,6 @@ client = OpenSearch(
     ca_certs = ca_certs_path
 )
 ```
-{% include copy.html %}
 
 如果你不使用安全插件，请创建一个禁用 SSL 的客户端对象：
 
@@ -96,7 +88,6 @@ client = OpenSearch(
     ssl_show_warn = False
 )
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -121,7 +112,6 @@ client = OpenSearch(
     pool_maxsize = 20
 )
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -146,8 +136,6 @@ client = OpenSearch(
     pool_maxsize = 20
 )
 ```
-{% include copy.html %}
-
 
 ## 创建索引
 
@@ -165,7 +153,6 @@ index_body = {
 
 response = client.indices.create(index_name, body=index_body)
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -185,7 +172,6 @@ response = client.index(
     refresh = True
 )
 ```
-{% include copy.html %}
 
 ## 执行批量操作
 
@@ -196,7 +182,6 @@ movies = '{ "index" : { "_index" : "my-dsl-index", "_id" : "2" } } \n { "title" 
 
 client.bulk(movies)
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -219,7 +204,6 @@ response = client.search(
     index = 'python-test-index'
 )
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -231,7 +215,6 @@ response = client.delete(
     id = '1'
 )
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -242,7 +225,6 @@ response = client.indices.delete(
     index = 'python-test-index'
 )
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -348,7 +330,6 @@ response = client.indices.delete(
 print('\nDeleting index:')
 print(response)
 ```
-{% include copy.html %}
 
 ## 后续步骤
 

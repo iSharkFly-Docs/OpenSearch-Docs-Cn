@@ -1,27 +1,22 @@
 ---
-layout: default
 title: Vector DB 工具
-has_children: false
-has_toc: false
-nav_order: 110
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # Vector DB 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`VectorDBTool` 执行稠密向量检索。有关 OpenSearch 向量数据库功能的更多信息，请参阅[神经搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-search/)。
+`VectorDBTool` 执行稠密向量检索。有关 OpenSearch 向量数据库功能的更多信息，请参阅[神经搜索](/search-plugins/neural-search)。
 
 ## 步骤 1：注册并部署稀疏编码模型
 
-OpenSearch 支持多种预训练模型。您可以使用这些模型之一、使用自己的自定义模型，或为外部托管的模型创建连接器。有关支持的预训练模型列表，请参阅 [OpenSearch 提供的预训练模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/)。有关自定义模型的更多信息，请参阅[自定义本地模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/custom-local-models/)。有关集成外部托管模型的信息，请参阅[连接到外部托管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+OpenSearch 支持多种预训练模型。您可以使用这些模型之一、使用自己的自定义模型，或为外部托管的模型创建连接器。有关支持的预训练模型列表，请参阅 [OpenSearch 提供的预训练模型](/ml-commons-plugin/pretrained-models)。有关自定义模型的更多信息，请参阅[自定义本地模型](/ml-commons-plugin/custom-local-models)。有关集成外部托管模型的信息，请参阅[连接到外部托管模型](/ml-commons-plugin/remote-models/)。
 
 在此示例中，您将使用 `huggingface/sentence-transformers/all-MiniLM-L12-v2` 预训练模型进行摄取和搜索。要将模型注册并部署到 OpenSearch，请发送以下请求：
 
@@ -33,7 +28,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   "model_format": "TORCH_SCRIPT"
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回模型注册和部署任务的任务 ID：
 
@@ -49,7 +43,6 @@ OpenSearch 返回模型注册和部署任务的任务 ID：
 ```json
 GET _plugins/_ml/tasks/M_9KY40Bk4MTqirc5lP8
 ```
-{% include copy-curl.html %} 
 
 模型注册和部署后，任务 `state` 变为 `COMPLETED`，OpenSearch 返回模型的模型 ID：
 
@@ -88,7 +81,6 @@ PUT /_ingest/pipeline/test-pipeline-local-model
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 接下来，创建一个 k-NN 索引，将管道指定为默认管道：
 
@@ -115,7 +107,6 @@ PUT my_test_data
   }
 }
 ```
-{% include copy-curl.html %} 
 
 最后，通过发送批量请求将数据摄取到索引中：
 
@@ -134,7 +125,6 @@ POST _bulk
 {"index": {"_index": "my_test_data", "_id": "6"}}
 {"text": "Chart and table of population level and growth rate for the Seattle metro area from 1950 to 2023. United Nations population projections are also included through the year 2035.\\nThe current metro area population of Seattle in 2023 is 3,519,000, a 0.86% increase from 2022.\\nThe metro area population of Seattle in 2022 was 3,489,000, a 0.81% increase from 2021.\\nThe metro area population of Seattle in 2021 was 3,461,000, a 0.82% increase from 2020.\\nThe metro area population of Seattle in 2020 was 3,433,000, a 0.79% increase from 2019."}
 ```
-{% include copy-curl.html %} 
 
 ## 步骤 3：注册将运行 VectorDBTool 的流程代理
 
@@ -160,7 +150,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -174,7 +163,7 @@ OpenSearch 返回代理 ID：
 
 ## 步骤 4：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -186,7 +175,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 执行向量搜索并返回相关文档：
 

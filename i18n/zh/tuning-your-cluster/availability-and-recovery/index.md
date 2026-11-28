@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 可用性和恢复
-nav_order: 20
-has_children: true
-has_toc: true
 ---
 
 # 可用性和恢复

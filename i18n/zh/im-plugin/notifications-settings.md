@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 长时间运行的操作通知
-nav_order: 65
-redirect_from:
-  - /im-plugin/notifications-settings/
 ---
 
 # 长时间运行的操作通知
@@ -13,9 +9,6 @@ OpenSearch 中某些索引管理操作可能需要很长时间才能完成。对
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -74,9 +67,8 @@ POST _plugins/_notifications/configs
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关创建通知渠道的更多信息，请参阅[通知插件]({{site.url}}{{site.baseurl}}/observing-your-data/notifications/index/)文档。
+有关创建通知渠道的更多信息，请参阅[通知插件](/observing-your-data/notifications/)文档。
 
 ## 通知格式
 
@@ -101,7 +93,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 通知阈值
 

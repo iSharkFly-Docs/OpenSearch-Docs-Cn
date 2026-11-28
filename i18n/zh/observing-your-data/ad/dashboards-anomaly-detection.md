@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 异常检测可视化和仪表板
-parent: 异常检测
-nav_order: 50
 ---
 
 # 异常检测仪表板和可视化
-引入于 2.9 版本
-{: .label .label-purple }
+<Badge type="tip" text="引入于 2.9 版本" />
 
 当你启用异常检测时，OpenSearch 提供了一种自动检测有害异常值并保护数据的方法。当应用于指标时，OpenSearch 使用算法持续分析系统和应用程序，确定正常基线，并发现异常。
 
@@ -17,9 +13,9 @@ nav_order: 50
 
 在开始之前，你必须：
 
-- 安装 OpenSearch 和 OpenSearch Dashboards 2.9 或更高版本。请参阅[安装 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/)。
-- 安装异常检测插件 2.9 或更高版本。请参阅[安装 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins)。
-- 安装异常检测 Dashboards 插件 2.9 或更高版本。请参阅[管理 OpenSearch Dashboards 插件]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/plugins/)开始使用。
+- 安装 OpenSearch 和 OpenSearch Dashboards 2.9 或更高版本。请参阅[安装 OpenSearch](/install-and-configure/install-opensearch/)。
+- 安装异常检测插件 2.9 或更高版本。请参阅[安装 OpenSearch 插件](/install-and-configure/plugins)。
+- 安装异常检测 Dashboards 插件 2.9 或更高版本。请参阅[管理 OpenSearch Dashboards 插件](/install-and-configure/install-dashboards/plugins)开始使用。
 
 ## 异常检测可视化的一般要求
 
@@ -46,26 +42,26 @@ nav_order: 50
 1. 从 OpenSearch Dashboards 主菜单选择 **仪表板**。
 2. 从 **仪表板** 窗口，选择 **创建**，然后选择 **仪表板**。
 3. 选择 **添加现有项**，然后从 **添加面板** 列表中选择适当的可视化。可视化被添加到仪表板。
-4. 从可视化面板，选择省略号图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>{:/})。
+4. 从可视化面板，选择省略号图标 (<img src="/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>)。
 5. 从 **选项** 菜单，选择 **异常检测** > **添加异常检测器**。
 6. 选择 **创建新检测器**。
 7. 输入 **检测器详情** 和 **模型特征** 的信息。最多允许五个模型特征。
 8. 要在弹出窗口中预览可视化，切换 **显示可视化** 按钮。
 9. 选择 **创建检测器**。创建新检测器后，检测器会添加到可视化中，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/add-detector.png" alt="添加检测器的界面" width="800" height="800">
+<img src="/images/dashboards/add-detector.png" alt="添加检测器的界面" width="800" height="800">
 
 ## 将异常检测器添加到可视化
 
 使用单一界面添加、查看和编辑要与可视化关联的异常检测器。继续使用前面教程中的可视化和仪表板，按照以下步骤将异常检测器与可视化关联：
 
-1. 从可视化面板，选择省略号图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>{:/})，然后选择 **异常检测**。
+1. 从可视化面板，选择省略号图标 (<img src="/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>)，然后选择 **异常检测**。
 2. 选择 **关联检测器**。
 3. 从 **选择要关联的检测器** 下拉菜单，选择检测器。下拉菜单中只列出符合条件的检测器。
 4. 查看检测器的基本信息。要查看详细信息，选择 **查看检测器页面** 打开异常检测插件页面。
 5. 选择 **关联检测器**。现有检测器现在与可视化关联，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/anomaly-detect-dashboard.png" alt="关联检测器的界面和确认消息" width="800" height="800">
+<img src="/images/dashboards/anomaly-detect-dashboard.png" alt="关联检测器的界面和确认消息" width="800" height="800">
 
 ## 刷新可视化
 
@@ -73,5 +69,5 @@ nav_order: 50
 
 ## 后续步骤
 
-- [了解更多关于仪表板应用程序]({{site.url}}{{site.baseurl}}/dashboards/dashboard/index/)。
-- [了解更多关于异常检测]({{site.url}}{{site.baseurl}}/observing-your-data/ad/index/)。
+- [了解更多关于仪表板应用程序](/dashboards/dashboard/)。
+- [了解更多关于异常检测](/observing-your-data/ad/)。

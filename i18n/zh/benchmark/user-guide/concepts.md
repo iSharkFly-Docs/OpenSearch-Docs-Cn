@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 概念
-nav_order: 3
-parent: 用户指南
 ---
 
 # 概念
@@ -11,7 +8,7 @@ parent: 用户指南
 
 ## 核心概念和定义
 
-- **工作负载**：一个或多个基准测试场景的描述，使用特定的文档语料库对你的集群执行基准测试。文档语料库包含工作流程运行时调用的任何索引、数据文件和操作。你可以使用 `opensearch-benchmark list workloads` 列出可用的工作负载，或在 [OpenSearch Benchmark 工作负载仓库](https://github.com/opensearch-project/opensearch-benchmark-workloads/)中查看任何包含的工作负载。有关工作负载元素的更多信息，请参阅[工作负载解析]({{site.url}}{{site.baseurl}}/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload/)。有关构建自定义工作负载的信息，请参阅[创建自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)。
+- **工作负载**：一个或多个基准测试场景的描述，使用特定的文档语料库对你的集群执行基准测试。文档语料库包含工作流程运行时调用的任何索引、数据文件和操作。你可以使用 `opensearch-benchmark list workloads` 列出可用的工作负载，或在 [OpenSearch Benchmark 工作负载仓库](https://github.com/opensearch-project/opensearch-benchmark-workloads/)中查看任何包含的工作负载。有关工作负载元素的更多信息，请参阅[工作负载解析](/benchmark/user-guide/understanding-workloads/anatomy-of-a-workload)。有关构建自定义工作负载的信息，请参阅[创建自定义工作负载](/benchmark/user-guide/creating-osb-workloads)。
 
 - **管道**：在工作负载运行之前和之后发生的一系列步骤，确定基准测试结果。OpenSearch Benchmark 支持三种管道：
   - `from-sources`：构建和配置 OpenSearch，运行基准测试，然后发布结果。
@@ -44,14 +41,13 @@ parent: 用户指南
 
 有关 OpenSearch Benchmark 中服务时间和延迟的更多信息，请参阅[服务时间](#服务时间)和[延迟](#延迟)部分。
 
-
 ### 服务时间
 
 OpenSearch Benchmark 无法了解 OpenSearch 处理请求需要多长时间，除了提取请求的 `took` 时间。在 OpenSearch 中，**服务时间**跟踪 OpenSearch 发出请求和收到响应之间的时间。
 
 OpenSearch Benchmark 调用 `opensearch-py` 函数与 OpenSearch 集群通信。OpenSearch Benchmark 跟踪 `opensearch-py` 客户端发送请求和从 OpenSearch 集群收到响应之间的时间，并将其视为服务时间。与传统的服务时间定义不同，OpenSearch Benchmark 的服务时间定义包括网络延迟、负载均衡器开销或反序列化/序列化等开销。下图突出显示了传统服务时间定义与 OpenSearch Benchmark 服务时间定义之间的差异。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/service-time.png" alt="">
+<img src="/images/benchmark/service-time.png" alt="">
 
 ### 延迟
 
@@ -66,18 +62,18 @@ OpenSearch Benchmark 始终为单个客户端线程一次发出一个请求，�
 - `search-clients` 设置为 `1`。
 - `target-throughput` 设置为每秒 `1` 个操作。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-1.png" alt="">
+<img src="/images/benchmark/latency-explanation-1.png" alt="">
 
 当请求花费的时间超过 200ms 时，例如请求花费 1110ms 而不是 400ms，OpenSearch Benchmark 在 4.10s 发送原本应该在 4.00s（基于 `target-throughput`）发生的下一个请求。4.10s 请求之后的所有后续请求都会尝试与 `target-throughput` 设置重新同步。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-2.png" alt="">
+<img src="/images/benchmark/latency-explanation-2.png" alt="">
 
 在测量整体延迟时，OpenSearch Benchmark 包括所有执行的请求。除以下两个请求外，所有请求的延迟为 200ms：
 
 - 持续 1100ms 的请求。
 - 原本应该在 4:00s 开始的后续请求。此请求延迟了 100ms（下图中的橙色区域表示），响应时间为 200ms。在计算此请求的延迟时，OpenSearch Benchmark 会考虑延迟的开始时间并将其与响应时间结合。因此，此请求的延迟为 **300ms**。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-3.png" alt="">
+<img src="/images/benchmark/latency-explanation-3.png" alt="">
 
 #### 示例 B
 
@@ -88,15 +84,15 @@ OpenSearch Benchmark 始终为单个客户端线程一次发出一个请求，�
 
 下图显示了 OpenSearch Benchmark 使用预期响应时间构建的计划。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-1.png" alt="">
+<img src="/images/benchmark/b-latency-explanation-1.png" alt="">
 
 但是，如果假设所有响应都需要 200ms，则每秒 10 个操作是不可能的。因此，OpenSearch Benchmark 可以达到的最高吞吐量是每秒 5 个操作，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-2.png" alt="">
+<img src="/images/benchmark/b-latency-explanation-2.png" alt="">
 
 OpenSearch Benchmark 不考虑这一点，继续尝试达到每秒 10 个操作的 `target-throughput`。因此，每个请求的延迟开始级联，如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-3.png" alt="">
+<img src="/images/benchmark/b-latency-explanation-3.png" alt="">
 
 将服务时间与每个操作的延迟结合起来，提供每个操作的以下延迟测量：
 

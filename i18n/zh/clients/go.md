@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Go 客户端
-nav_order: 50
 ---
 
 # Go 客户端
@@ -10,7 +8,6 @@ OpenSearch Go 客户端允许你将 Go 应用程序与 OpenSearch 集群中的�
 
 有关客户端源代码，请参阅 [opensearch-go 仓库](https://github.com/opensearch-project/opensearch-go)。
 
-
 ## 设置
 
 如果你要开始一个新项目，请运行以下命令创建一个新模块：
@@ -18,14 +15,12 @@ OpenSearch Go 客户端允许你将 Go 应用程序与 OpenSearch 集群中的�
 ```go
 go mod init <mymodulename>
 ```
-{% include copy.html %}
 
 要将 Go 客户端添加到你的项目中，像导入任何其他模块一样导入它：
 
 ```go
 go get github.com/opensearch-project/opensearch-go
 ```
-{% include copy.html %}
 
 ## 连接到 OpenSearch
 
@@ -41,7 +36,6 @@ client, err := opensearch.NewClient(opensearch.Config{
         Password:  "admin",
     })
 ```
-{% include copy.html %}
 
 如果你不使用安全插件，请创建一个地址为 `http://localhost:9200` 的客户端对象：
 
@@ -53,7 +47,6 @@ client, err := opensearch.NewClient(opensearch.Config{
         Addresses: []string{"http://localhost:9200"},
     })
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -115,7 +108,6 @@ func getCredentialProvider(accessKey, secretAccessKey, token string) aws.Credent
 	}
 }
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Serverless
 
@@ -177,7 +169,6 @@ func getCredentialProvider(accessKey, secretAccessKey, token string) aws.Credent
 	}
 }
 ```
-{% include copy.html %}
 
 Go 客户端构造函数接受 `opensearch.Config{}` 类型，可以使用 OpenSearch 节点地址列表或用户名和密码组合等选项进行自定义。
 
@@ -195,7 +186,6 @@ client, err := opensearch.NewClient(opensearch.Config{
         Addresses: urls,
 })
 ```
-{% include copy.html %}
 
 Go 客户端默认最多重试请求三次。要自定义重试次数，请设置 `MaxRetries` 参数。此外，你可以通过设置 `RetryOnStatus` 参数来更改重试请求的响应码列表。以下代码片段创建一个具有自定义 `MaxRetries` 和 `RetryOnStatus` 值的新 Go 客户端：
 
@@ -209,7 +199,6 @@ client, err := opensearch.NewClient(opensearch.Config{
         RetryOnStatus: []int{502, 503, 504},
     })
 ```
-{% include copy.html %}
 
 ## 创建索引
 
@@ -230,7 +219,6 @@ res := opensearchapi.IndicesCreateRequest{
     Body:  settings,
 }
 ```
-{% include copy.html %}
 
 ## 索引文档
 
@@ -251,7 +239,6 @@ req := opensearchapi.IndexRequest{
 }
 insertResponse, err := req.Do(context.Background(), client)
 ```
-{% include copy.html %}
 
 ## 执行批量操作
 
@@ -269,7 +256,6 @@ blk, err := client.Bulk(
 `),
 	)
 ```
-{% include copy.html %}
 
 ## 搜索文档
 
@@ -293,7 +279,6 @@ search := opensearchapi.SearchRequest{
 
 searchResponse, err := search.Do(context.Background(), client)
 ```
-{% include copy.html %}
 
 ## 删除文档
 
@@ -307,7 +292,6 @@ delete := opensearchapi.DeleteRequest{
 
 deleteResponse, err := delete.Do(context.Background(), client)
 ```
-{% include copy.html %}
 
 ## 删除索引
 
@@ -320,7 +304,6 @@ deleteIndex := opensearchapi.IndicesDeleteRequest{
 
 deleteIndexResponse, err := deleteIndex.Do(context.Background(), client)
 ```
-{% include copy.html %}
 
 ## 示例程序
 
@@ -471,4 +454,3 @@ func main() {
     defer deleteIndexResponse.Body.Close()
 }
 ```
-{% include copy.html %}

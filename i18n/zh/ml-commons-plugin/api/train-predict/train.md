@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 训练
-parent: 训练和预测 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 训练
@@ -33,7 +29,6 @@ POST /_plugins/_ml/_train/kmeans
     ]
 }
 ```
-{% include copy-curl.html %}
 
 **使用 k-means 异步训练**
 
@@ -54,7 +49,6 @@ POST /_plugins/_ml/_train/kmeans?async=true
     ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

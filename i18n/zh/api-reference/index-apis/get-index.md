@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取索引
-parent: 索引 API
-nav_order: 40
-redirect_from:
-  - /opensearch/rest-api/index-apis/get-index/
 ---
 
 # 获取索引
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 你可以使用获取索引 API 操作返回有关索引的信息。
 
@@ -18,7 +12,6 @@ redirect_from:
 ```json
 GET /sample-index
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -39,7 +32,6 @@ include_defaults | 布尔值 | 是否将默认设置作为响应的一部分包�
 ignore_unavailable | 布尔值 | 如果为 true，OpenSearch 不在响应中包含缺失或关闭的索引。
 local | 布尔值 | 是否仅从本地节点而不是从集群管理器节点返回信息。默认为 false。
 cluster_manager_timeout | 时间 | 等待连接到集群管理器节点的时间。默认为 `30s`。
-
 
 ## 响应
 ```json

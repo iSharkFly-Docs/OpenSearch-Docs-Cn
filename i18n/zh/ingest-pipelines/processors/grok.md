@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Grok
-parent: 摄取处理器
-grand_parent: 摄取管道
-nav_order: 140
 ---
 
 # Grok 处理器
@@ -28,7 +24,6 @@ nav_order: 140
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 配置参数
 
@@ -49,7 +44,7 @@ nav_order: 140
 
 ## 创建管道
 
-以下步骤指导你使用 `grok` 处理器创建[摄取管道]({{site.url}}{{site.baseurl}}/ingest-pipelines/index/)。
+以下步骤指导你使用 `grok` 处理器创建[摄取管道](/ingest-pipelines/)。
 
 **步骤 1：创建管道**
 
@@ -69,12 +64,12 @@ PUT _ingest/pipeline/log_line
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 2（可选）：测试管道**
 
-{::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/alert-icon.png" class="inline-icon" alt="alert icon"/>{:/} **注意**<br>建议在摄取文档之前测试管道。
-{: .note}
+::: info NOTE
+<img src="/images/icons/alert-icon.png" class="inline-icon" alt="alert icon"/> **注意**<br>建议在摄取文档之前测试管道。
+:::
 
 要测试管道，请运行以下查询：
 
@@ -90,7 +85,6 @@ POST _ingest/pipeline/log_line/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 **响应**
 
@@ -128,7 +122,6 @@ PUT testindex1/_doc/1?pipeline=log_line
   "message": "127.0.0.1 198.126.12 10/Oct/2000:13:55:36 -0700 200"
 }
 ```
-{% include copy-curl.html %}
 
 **步骤 4（可选）：检索文档**
 
@@ -137,7 +130,6 @@ PUT testindex1/_doc/1?pipeline=log_line
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 ## 自定义模式
 
@@ -162,7 +154,6 @@ PUT _ingest/pipeline/log_line
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 追踪匹配的模式
 
@@ -183,7 +174,6 @@ PUT _ingest/pipeline/log_line
   ]  
 }  
 ```
-{% include copy-curl.html %}
 
 当你模拟管道时，OpenSearch 返回包含 `grok_match_index` 的 `_ingest` 元数据，如以下输出所示：
 

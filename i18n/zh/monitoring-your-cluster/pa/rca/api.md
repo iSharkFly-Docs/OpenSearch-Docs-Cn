@@ -1,11 +1,5 @@
 ---
-layout: default
 title: API
-parent: 根因分析
-grand_parent: 性能分析器
-nav_order: 1
-redirect_from:
-  - /monitoring-plugins/pa/rca/api/
 ---
 
 # RCA API
@@ -19,7 +13,6 @@ GET localhost:9600/_plugins/_performanceanalyzer/rca
 # 请求特定的 RCA
 GET localhost:9600/_plugins/_performanceanalyzer/rca?name=HighHeapUsageClusterRca
 ```
-
 
 ## 示例响应
 

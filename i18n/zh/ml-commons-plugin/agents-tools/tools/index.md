@@ -1,17 +1,9 @@
 ---
-layout: default
 title: 工具
-parent: 代理和工具
-has_children: true
-has_toc: false
-nav_order: 20
-redirect_from: 
-  - /ml-commons-plugin/extensibility/index/
 ---
 
 # 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
 _工具_ 执行一组特定的任务。下表列出了 OpenSearch 支持的所有工具。
 
@@ -31,20 +23,20 @@ _工具_ 执行一组特定的任务。下表列出了 OpenSearch 支持的所�
 
 | 工具 | 描述 |
 |:---	|:---	|
-|[`AgentTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/agent-tool/)	| 运行任何代理。|
-|[`CatIndexTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/cat-index-tool/)	| 检索 OpenSearch 集群的索引信息。|
-|[`IndexMappingTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index-mapping-tool/)	| 检索索引的映射和设置信息。|
-|[`MLModelTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/ml-model-tool/)	| 运行机器学习模型。|
-|[`NeuralSparseSearchTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/neural-sparse-tool/)	| 执行稀疏向量检索。|
-|[`PPLTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/ppl-tool/)	| 将自然语言转换为管道处理语言 (PPL) 查询。|
-|[`RAGTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/rag-tool/)	| 使用神经搜索或神经稀疏搜索检索文档，并集成大型语言模型来总结答案。|
-|[`SearchAlertsTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-alerts-tool/)	| 搜索告警。|
-|[`SearchAnomalyDetectorsTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-anomaly-detectors/)	| 搜索异常检测器。|
-|[`SearchAnomalyResultsTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-anomaly-results/)	| 搜索异常检测器生成的异常检测结果。|
-|[`SearchIndexTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-index-tool/)	| 使用查询领域特定语言 (DSL) 编写的查询搜索索引。|
-|[`SearchMonitorsTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-monitors-tool/)	| 搜索告警监控器。|
-|[`VectorDBTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/vector-db-tool/)	| 执行稠密向量检索。|
-|[`VisualizationTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/visualization-tool/)	| 在 OpenSearch Dashboards 中查找可视化。|
+|[`AgentTool`](/ml-commons-plugin/agents-tools/tools/agent-tool)	| 运行任何代理。|
+|[`CatIndexTool`](/ml-commons-plugin/agents-tools/tools/cat-index-tool)	| 检索 OpenSearch 集群的索引信息。|
+|[`IndexMappingTool`](/ml-commons-plugin/agents-tools/tools/index-mapping-tool)	| 检索索引的映射和设置信息。|
+|[`MLModelTool`](/ml-commons-plugin/agents-tools/tools/ml-model-tool)	| 运行机器学习模型。|
+|[`NeuralSparseSearchTool`](/ml-commons-plugin/agents-tools/tools/neural-sparse-tool)	| 执行稀疏向量检索。|
+|[`PPLTool`](/ml-commons-plugin/agents-tools/tools/ppl-tool)	| 将自然语言转换为管道处理语言 (PPL) 查询。|
+|[`RAGTool`](/ml-commons-plugin/agents-tools/tools/rag-tool)	| 使用神经搜索或神经稀疏搜索检索文档，并集成大型语言模型来总结答案。|
+|[`SearchAlertsTool`](/ml-commons-plugin/agents-tools/tools/search-alerts-tool)	| 搜索告警。|
+|[`SearchAnomalyDetectorsTool`](/ml-commons-plugin/agents-tools/tools/search-anomaly-detectors)	| 搜索异常检测器。|
+|[`SearchAnomalyResultsTool`](/ml-commons-plugin/agents-tools/tools/search-anomaly-results)	| 搜索异常检测器生成的异常检测结果。|
+|[`SearchIndexTool`](/ml-commons-plugin/agents-tools/tools/search-index-tool)	| 使用查询领域特定语言 (DSL) 编写的查询搜索索引。|
+|[`SearchMonitorsTool`](/ml-commons-plugin/agents-tools/tools/search-monitors-tool)	| 搜索告警监控器。|
+|[`VectorDBTool`](/ml-commons-plugin/agents-tools/tools/vector-db-tool)	| 执行稠密向量检索。|
+|[`VisualizationTool`](/ml-commons-plugin/agents-tools/tools/visualization-tool)	| 在 OpenSearch Dashboards 中查找可视化。|
 
 ## 开发者信息
 

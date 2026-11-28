@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 用户模拟
-parent: 访问控制
-nav_order: 100
-redirect_from:
- - /security/access-control/impersonation/
- - /security-plugin/access-control/impersonation/
 ---
 
 # 用户模拟
@@ -15,7 +9,6 @@ redirect_from:
 模拟对于测试和故障排除，或允许系统服务安全地以用户身份行事非常有用。
 
 模拟可以在 REST 接口或传输层发生。
-
 
 ## REST 接口
 
@@ -30,7 +23,6 @@ plugins.security.authcz.rest_impersonation_user:
 
 被模拟用户字段支持通配符。将其设置为 `*` 允许 `AUTHENTICATED_USER` 模拟任何用户。
 
-
 ## 传输接口
 
 类似地，添加以下内容以启用传输层模拟：
@@ -40,7 +32,6 @@ plugins.security.authcz.impersonation_dn:
   "CN=spock,OU=client,O=client,L=Test,C=DE":
     - worf
 ```
-
 
 ## 模拟用户
 

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 按集群指标监控器
-nav_order: 15
-parent: 监控器
-grand_parent: 告警
-has_children: false
 ---
 
 # 按集群指标监控器
@@ -24,28 +19,28 @@ _按集群指标监控器_是一种告警监控器，从单个集群收集和分
 2. 选择 **按集群指标监控器** 选项。
 3. 在查询部分，从下拉列表中选择 **请求类型**。
 4. （可选）如果你想过滤 API 响应以仅使用某些路径参数，请在 **查询参数** 下输入这些参数。大多数可用于监控集群状态的 API 都支持其文档中描述的路径参数（例如，逗号分隔的索引名称列表）。
-5. 在[触发器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/triggers/)部分，指示哪些条件将触发告警。触发条件自动填充 `painless ctx` 变量。例如，监视集群统计信息的集群监控器使用触发条件 `ctx.results[0].indices.count <= 0`，该条件根据查询返回的索引数量触发告警。要获得更多特异性，请添加 API 支持的任何其他 Painless 条件。要查看条件响应的示例，请选择 **预览条件响应**。
+5. 在[触发器](/observing-your-data/alerting/triggers)部分，指示哪些条件将触发告警。触发条件自动填充 `painless ctx` 变量。例如，监视集群统计信息的集群监控器使用触发条件 `ctx.results[0].indices.count <= 0`，该条件根据查询返回的索引数量触发告警。要获得更多特异性，请添加 API 支持的任何其他 Painless 条件。要查看条件响应的示例，请选择 **预览条件响应**。
 6. 在操作部分，指示当触发条件满足时你希望如何通知用户。
 7. 选择 **创建**。你的新监控器出现在 **监控器** 列表中。
 
 以下示例显示了集群指标监控器的配置。
 
-<img src="{{site.url}}{{site.baseurl}}/images/cluster-metrics.png" alt="集群指标监控器" width="700"/>
+<img src="/images/cluster-metrics.png" alt="集群指标监控器" width="700"/>
 
 ## 支持的 API
 
 触发条件使用以下 API 端点的响应。大多数可用于监控集群状态的 API 都支持路径参数（例如，逗号分隔的索引名称列表）。它们不支持查询参数。
 
-- [_cluster/health]({{site.url}}{{site.baseurl}}/api-reference/cluster-health/)
-- [_cluster/stats]({{site.url}}{{site.baseurl}}/api-reference/cluster-stats/)
-- [_cluster/settings]({{site.url}}{{site.baseurl}}/api-reference/cluster-settings/)
-- [_nodes/stats]({{site.url}}{{site.baseurl}}/opensearch/popular-api/#get-node-statistics)
-- [_cat/indices]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-indices/)
-- [_cat/pending_tasks]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-pending-tasks/)
-- [_cat/recovery]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-recovery/)
-- [_cat/shards]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-shards/)
-- [_cat/snapshots]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-snapshots/)
-- [_cat/tasks]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-tasks/)
+- [_cluster/health](/api-reference/cluster-api/cluster-health)
+- [_cluster/stats](/api-reference/cluster-api/cluster-stats)
+- [_cluster/settings](/api-reference/cluster-api/cluster-settings)
+- [_nodes/stats](/api-reference/popular-api#get-node-statistics)
+- [_cat/indices](/api-reference/cat/cat-indices)
+- [_cat/pending_tasks](/api-reference/cat/cat-pending-tasks)
+- [_cat/recovery](/api-reference/cat/cat-recovery)
+- [_cat/shards](/api-reference/cat/cat-shards)
+- [_cat/snapshots](/api-reference/cat/cat-snapshots)
+- [_cat/tasks](/api-reference/cat/cat-tasks)
 
 ## 限制 API 字段
 
@@ -70,7 +65,7 @@ Painless 脚本定义集群指标监控器的触发器，类似于使用提取�
 
 在以下示例中，监控器配置为为两个集群 `cluster-1` 和 `cluster-2` 调用集群健康 API。当任一集群的 `status` 不是 `green` 时，触发条件将创建告警。
 
-`script` 参数将 `source` 指向 Painless 脚本 `for (cluster in ctx.results[0].keySet()) if (ctx.results[0][cluster].status != \"green\") return true`。有关更多 `painless ctx` 变量选项，请参阅[触发器变量]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/triggers/#trigger-variables)。
+`script` 参数将 `source` 指向 Painless 脚本 `for (cluster in ctx.results[0].keySet()) if (ctx.results[0][cluster].status != \"green\") return true`。有关更多 `painless ctx` 变量选项，请参阅[触发器变量](/observing-your-data/alerting/triggers#trigger-variables)。
 
 ```json
 {
@@ -115,7 +110,7 @@ Painless 脚本定义集群指标监控器的触发器，类似于使用提取�
 ```
 仪表板界面支持选择要监控的集群和所需的 API。界面视图如下图所示。
 
-<img src="{{site.url}}{{site.baseurl}}/images/alerting/cross-cluster-cluster-metrics-monitors.png" alt="集群指标监控器" width="700"/>
+<img src="/images/alerting/cross-cluster-cluster-metrics-monitors.png" alt="集群指标监控器" width="700"/>
 
 ### 限制
 

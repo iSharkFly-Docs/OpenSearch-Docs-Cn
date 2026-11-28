@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 重新索引数据
-nav_order: 15
-redirect_from:
-  - /opensearch/reindex-data/
-  - /im-plugin/reindex-data/
 ---
 
 # 重新索引数据
@@ -20,9 +15,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -41,7 +33,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -87,7 +78,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 选择字段
 
@@ -105,7 +95,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 应用入站管道
 
@@ -123,7 +112,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 从多个索引重新索引
 
@@ -140,7 +128,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 你也可以使用索引模式：
 
@@ -155,7 +142,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 从远程集群重新索引
 
@@ -177,7 +163,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 在使用远程重新索引之前，你需要在 `opensearch.yml` 中将远程集群列入白名单：
 
@@ -200,7 +185,6 @@ POST _reindex?slices=5
   }
 }
 ```
-{% include copy-curl.html %}
 
 你可以将 `slices` 设置为 `auto` 让 OpenSearch 决定切片数量：
 
@@ -215,7 +199,6 @@ POST _reindex?slices=auto
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 节流
 
@@ -232,7 +215,6 @@ POST _reindex?requests_per_second=1000
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 异步重新索引
 
@@ -249,7 +231,6 @@ POST _reindex?wait_for_completion=false
   }
 }
 ```
-{% include copy-curl.html %}
 
 这将返回一个任务 ID：
 
@@ -264,7 +245,6 @@ POST _reindex?wait_for_completion=false
 ```json
 GET _tasks/oTUltX4IQMOUUVeiohTt8A:12345
 ```
-{% include copy-curl.html %}
 
 ## 取消重新索引任务
 
@@ -273,7 +253,6 @@ GET _tasks/oTUltX4IQMOUUVeiohTt8A:12345
 ```json
 POST _tasks/oTUltX4IQMOUUVeiohTt8A:12345/_cancel
 ```
-{% include copy-curl.html %}
 
 ## 版本控制
 
@@ -296,7 +275,6 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 冲突处理
 
@@ -317,4 +295,3 @@ POST _reindex
   }
 }
 ```
-{% include copy-curl.html %}

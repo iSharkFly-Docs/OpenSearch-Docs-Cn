@@ -1,16 +1,12 @@
 ---
-layout: default
 title: 使用 VisBuilder
-parent: 构建数据可视化
-nav_order: 100
-redirect_from:
-  - /dashboards/drag-drop-wizard/
 ---
 
 # 使用 VisBuilder
 
+::: danger WARNING
 VisBuilder 是一个实验性功能，不应在生产环境中使用。有关其进展的更新，或者如果你想留下有助于改进该功能的反馈，请参阅 [GitHub issue](https://github.com/opensearch-project/OpenSearch-Dashboards/issues/2280)。
-{: .warning}
+:::
 
 你可以使用 OpenSearch Dashboards 中的 VisBuilder 可视化类型通过拖放手势创建数据可视化。使用 VisBuilder，你可以：
 
@@ -18,7 +14,7 @@ VisBuilder 是一个实验性功能，不应在生产环境中使用。有关其
 * 灵活地快速更改可视化类型和索引模式。
 * 轻松在多个屏幕之间导航。
 
-<img src="{{site.url}}{{site.baseurl}}/images/dashboards/vis-builder-2.png" alt="VisBuilder 新建可视化起始页">
+<img src="/images/dashboards/vis-builder-2.png" alt="VisBuilder 新建可视化起始页">
 
 ## 在 OpenSearch Dashboards playground 中试用 VisBuilder
 
@@ -44,14 +40,14 @@ vis_builder.enabled: false
    - 从顶部菜单中，选择 **管理** > **Dashboards 管理** > **高级设置**。
    - 选择 **可视化** 并验证该选项已打开。
    
-   <img src="{{site.url}}{{site.baseurl}}/images/enable-experimental-viz.png" alt="启用实验性可视化" width="600">
+   <img src="/images/enable-experimental-viz.png" alt="启用实验性可视化" width="600">
 
 3. 从顶部菜单中，选择 **Visualize** **>** **创建可视化** **>** **VisBuilder**。
 
-   <img src="{{site.url}}{{site.baseurl}}/images/dashboards/vis-builder-1.png" alt="选择 VisBuilder 可视化类型" width="550">  
+   <img src="/images/dashboards/vis-builder-1.png" alt="选择 VisBuilder 可视化类型" width="550">  
 
 4. 将字段名称从左列拖放到 **配置** 面板以生成可视化。
 
 以下是一个示例可视化。根据你的数据和选择的字段，你的可视化会有所不同。
 
-<img src="{{site.url}}{{site.baseurl}}/images/drag-drop-generated-viz.png" alt="使用示例数据生成的可视化">
+<img src="/images/drag-drop-generated-viz.png" alt="使用示例数据生成的可视化">

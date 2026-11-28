@@ -1,14 +1,10 @@
 ---
-layout: default
 title: otel_metrics
-parent: 处理器
-grand_parent: 管道
-nav_order: 72
 ---
 
 # otel_metrics 
 
-`otel_metrics` 处理器将从 [OTel 指标源]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-metrics-source/)发送的 `ExportMetricsServiceRequest` 记录集合序列化为字符串记录集合。
+`otel_metrics` 处理器将从 [OTel 指标源](/data-prepper/pipelines/configuration/sources/otel-metrics-source)发送的 `ExportMetricsServiceRequest` 记录集合序列化为字符串记录集合。
 
 ## 用法
 
@@ -18,7 +14,6 @@ nav_order: 72
 processor:
     - otel_metrics_raw_processor:
 ```
-{% include copy.html %}
 
 ## 配置
 
@@ -60,7 +55,6 @@ processor:
         exponential_histogram_max_allowed_scale: 10
         flatten_attributes: false
 ```
-{% include copy.html %}
 
 每个数组元素描述一个桶。每个桶包含下边界、上边界及其值计数。这是由 `otel_metrics` 处理器创建的 `JSON` 输出的一部分，是更详细的 OpenTelemetry 表示的特定形式。请参阅以下 `JSON` 文件，它由 `otel_metrics` 处理器添加到每个 `JSON` 直方图：
 
@@ -74,8 +68,6 @@ processor:
     5
   ]
 ```
-
-
 
 ### calculate_exponential_histogram_buckets
 
@@ -112,7 +104,6 @@ processor:
 
 以下 `JSON` 文件是由负桶和正桶、比例参数、偏移量和桶计数列表组成的更详细的 OpenTelemetry 表示形式：
 
-
 ```json
     "negative": [
         1,
@@ -129,15 +120,15 @@ processor:
     "positiveOffset" : 1
 ```
 
-
 ### exponential_histogram_max_allowed_scale
 
 `exponential_histogram_max_allowed_scale` 参数定义指数直方图允许的最大比例。如果增加此参数，将增加潜在的内存消耗。有关指数直方图及其计算复杂性的更多信息，请参阅 [OpenTelemetry 规范](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/metrics/v1/metrics.proto)。
 
 所有比例高于配置参数（默认值为 `10`）的指数直方图都会被丢弃并以错误级别记录。你可以检查 Data Prepper 创建的日志以查看 `ERROR` 日志消息。
 
+::: info NOTE
 比例的绝对值用于比较，因此等同于 `11` 处理的 `-11` 比例超过配置值 `10`，可能被丢弃。
-{: .note}
+:::
 
 ## 指标
 

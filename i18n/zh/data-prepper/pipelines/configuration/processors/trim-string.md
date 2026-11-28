@@ -1,9 +1,5 @@
 ---
-layout: default
 title: trim_string
-parent: 处理器
-grand_parent: 管道
-nav_order: 120
 ---
 
 # trim_string

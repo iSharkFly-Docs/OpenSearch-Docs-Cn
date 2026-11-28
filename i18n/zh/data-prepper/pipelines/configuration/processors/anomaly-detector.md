@@ -1,9 +1,5 @@
 ---
-layout: default
 title: anomaly_detector
-parent: 处理器
-grand_parent: 管道
-nav_order: 45
 ---
 
 # anomaly_detector
@@ -22,7 +18,6 @@ nav_order: 45
 | `cardinality_limit` | 否 | 如果使用 `identification_keys` 设置，将为每个基数度创建一个新的 ML 模型。这可能导致大量内存使用，因此设置模型数量限制是有帮助的。默认限制为 5000。
 | `verbose` | 否 | RCF 将尝试自动学习并减少检测到的异常数量。例如，如果延迟始终在 50 到 100 之间，然后突然跳到 1000 左右，只有转换后的前一两个数据点会被检测到（除非有其他尖峰/异常）。类似地，对于重复到相同级别的尖峰，RCF 可能会在最初的几个之后消除许多尖峰。这是因为默认设置是最小化检测到的警报数量。将 `verbose` 设置为 `true` 将导致 RCF 持续检测这些重复情况，这对于检测持续较长时间的异常行为可能很有用。
 
-
 ### 键
 
 异常检测器处理器中使用的键存在于输入事件中。例如，如果输入事件是 `{"key1":value1, "key2":value2, "key3":value3}`，则该输入事件中的任何键（如 `key1`、`key2`、`key3`）都可以用作异常检测器键，只要它们的值（如 `value1`、`value2`、`value3`）是整数或实数。
@@ -36,7 +31,6 @@ nav_order: 45
 | `random_cut_forest` | 使用 RCF ML 算法处理事件以检测异常。 | 
 
 RCF 是一种用于检测数据集中异常数据点的无监督 ML 算法。Data Prepper 通过将配置键的值传递给 RCF 来使用 RCF 检测数据中的异常。例如，当发送延迟值为 11.5 的事件时，会生成以下异常事件：
-
 
  ```json
   { "latency": 11.5, "deviation_from_expected":[10.469302736820003],"grade":1.0}

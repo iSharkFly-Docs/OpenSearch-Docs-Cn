@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 应用程序分析
-nav_order: 10
-redirect_from:
-  - /observing-your-data/app-analytics/
 ---
 
 # 应用程序分析
@@ -20,10 +16,11 @@ redirect_from:
 2. 输入应用程序的名称，并可选择添加描述。
 3. 至少执行以下操作之一：
 
-- 使用 [PPL]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index) 指定基础查询。
+- 使用 [PPL](/search-plugins/sql/ppl/) 指定基础查询。
 
+::: info NOTE
 应用程序创建后无法更改基础查询。
-{: .note }
+:::
 
 - 从下拉菜单或服务地图中选择服务和实体。
 - 从下拉菜单或表格中选择链路追踪组。
@@ -33,7 +30,7 @@ redirect_from:
 ### 创建可视化
 
 1. 选择 **日志事件** 选项卡。
-1. 使用 [PPL]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index) 在基础查询上构建。
+1. 使用 [PPL](/search-plugins/sql/ppl/) 在基础查询上构建。
 1. 选择 **可视化** 选项卡查看你的可视化。
 1. 展开 **保存** 下拉菜单，输入可视化的名称，然后选择 **保存**。
 
@@ -41,7 +38,7 @@ redirect_from:
 
 ### 配置可用性
 
-可用性是由[时间序列指标]({{site.url}}{{site.baseurl}}/observing-your-data/app-analytics/#时间序列指标)上设置的可用性级别确定的应用程序状态。
+可用性是由[时间序列指标](/observing-your-data/app-analytics#时间序列指标)上设置的可用性级别确定的应用程序状态。
 
 要创建可用性级别，你必须配置以下内容：
 - color：主页上可用性徽章的颜色。
@@ -49,7 +46,7 @@ redirect_from:
 - expression：用于确定可用性的比较运算符。
 - value：计算可用性时使用的值。
 
-![配置可用性]({{site.url}}{{site.baseurl}}/images/app_availability_level.gif)
+![配置可用性](/images/app_availability_level.gif)
 
 默认情况下，应用程序分析显示数据过去 24 小时的结果。要查看不同时间范围的数据，请使用日期和时间选择器。
 
@@ -64,4 +61,4 @@ source = <index_name> | ... | ... | stats ... by span(<timestamp_field>, 1h)
 
 在可视化配置中选择 **折线图** 以创建时间序列指标。
 
-![将可视化更改为折线图]({{site.url}}{{site.baseurl}}/images/visualization-line-type.gif)
+![将可视化更改为折线图](/images/visualization-line-type.gif)

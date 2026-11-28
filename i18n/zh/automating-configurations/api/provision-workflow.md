@@ -1,21 +1,20 @@
 ---
-layout: default
 title: 预配工作流
-parent: 工作流 API
-nav_order: 30
 ---
 
 # 预配工作流
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果你想提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/flow-framework/issues/475)。
-{: .warning}
+:::
 
 预配工作流是通常由集群管理员执行的一次性设置过程，用于创建最终用户将使用的资源。
 
-`workflows` 模板字段可以包含多个工作流。带有 `provision` 键的工作流可以使用此 API 执行。当调用 [Create or Update Workflow API]({{site.url}}{{site.baseurl}}/automating-configurations/api/create-workflow/) 并将 `provision` 参数设置为 `true` 时，也会执行此 API。
+`workflows` 模板字段可以包含多个工作流。带有 `provision` 键的工作流可以使用此 API 执行。当调用 [Create or Update Workflow API](/automating-configurations/api/create-workflow) 并将 `provision` 参数设置为 `true` 时，也会执行此 API。
 
+::: info NOTE
 你只能在工作流尚未预配时预配它。如果需要重复预配，请先取消预配工作流。
-{: .note}
+:::
 
 ## 路径和 HTTP 方法
 
@@ -36,7 +35,6 @@ POST /_plugins/_flow_framework/workflow/<workflow_id>/_provision
 ```json
 POST /_plugins/_flow_framework/workflow/8xL8bowB8y25Tqfenm50/_provision
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -48,4 +46,4 @@ OpenSearch 响应与请求中使用的相同 `workflow_id`：
 }
 ```
 
-要获取预配状态，请查询 [Get Workflow State API]({{site.url}}{{site.baseurl}}/automating-configurations/api/get-workflow-status/)。
+要获取预配状态，请查询 [Get Workflow State API](/automating-configurations/api/get-workflow-status)。

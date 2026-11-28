@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 获取脚本语言
-parent: 脚本 API
-nav_order: 6
 ---
 
 # 获取脚本语言
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 获取脚本语言 API 操作检索所有支持的脚本语言及其上下文。
 
@@ -16,7 +12,6 @@ nav_order: 6
 ```json
 GET _script_language
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

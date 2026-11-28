@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 从追踪派生指标
-parent: 常见用例
-nav_order: 20
 ---
 
 # 从追踪派生指标
@@ -48,4 +45,3 @@ trace-to-metrics-pipeline:
         ...
         index: "metrics_for_traces"
 ```
-{% include copy-curl.html %}

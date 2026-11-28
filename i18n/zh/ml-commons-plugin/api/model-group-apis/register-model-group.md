@@ -1,19 +1,16 @@
 ---
-layout: default
 title: 注册模型组
-parent: 模型组 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 注册模型组
 
 要注册模型组，请向 `_register` 端点发送 `POST` 请求。你可以在 `public`（公开）、`private`（私有）或 `restricted`（受限）访问模式下注册模型组。
 
+::: warning IMPORTANT
 集群中的每个模型组名称必须全局唯一。
-{: .important}
+:::
 
-有关更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+有关更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 路径和 HTTP 方法
 
@@ -43,7 +40,6 @@ POST /_plugins/_ml/model_groups/_register
     "access_mode": "public"
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -75,7 +71,6 @@ POST /_plugins/_ml/model_groups/_register
     "access_mode": "public"
 }
 ```
-{% include copy-curl.html %}
 
 ## 注册受限模型组
 
@@ -87,8 +82,9 @@ POST /_plugins/_ml/model_groups/_register
 
 任何与模型组共享后端角色的用户都可以访问此模型组中的任何模型。这将授予用户映射到后端角色的用户角色所包含的权限。
 
+::: info NOTE
 管理员用户可以访问所有模型组，无论其访问模式如何。
-{: .note}
+:::
 
 #### 示例请求：后端角色列表
 
@@ -103,7 +99,6 @@ POST /_plugins/_ml/model_groups/_register
     "backend_roles" : ["IT"]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：所有后端角色
 
@@ -118,7 +113,6 @@ POST /_plugins/_ml/model_groups/_register
     "add_all_backend_roles": "true"
 }
 ```
-{% include copy-curl.html %}
 
 ## 注册私有模型组
 
@@ -132,7 +126,6 @@ POST /_plugins/_ml/model_groups/_register
     "access_mode": "private"
 }
 ```
-{% include copy-curl.html %}
 
 如果你不指定 `access_mode`、`backend_roles` 或 `add_all_backend_roles` 中的任何一个，模型将具有 `private` 访问模式：
 
@@ -143,7 +136,6 @@ POST /_plugins/_ml/model_groups/_register
     "description": "This is an example description"
 }
 ```
-{% include copy-curl.html %}
 
 ## 在禁用模型访问控制的集群中注册模型组
 

@@ -1,17 +1,9 @@
 ---
-layout: default
 title: CAT 健康状况
-parent: CAT API
-
-nav_order: 20
-has_children: false
-redirect_from:
-- /opensearch/rest-api/cat/cat-health/
 ---
 
 # CAT 健康状况
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 CAT 健康状况操作列出集群的状态、集群运行时间、节点数量以及其他有助于分析集群健康状况的有用信息。
 
@@ -20,14 +12,12 @@ CAT 健康状况操作列出集群的状态、集群运行时间、节点数量�
 ```json
 GET _cat/health?v
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
 ```
 GET _cat/health?v
 ```
-{% include copy-curl.html %}
 
 ## URL 参数
 
@@ -35,7 +25,7 @@ GET _cat/health?v
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-time | 时间 | 指定时间单位。例如，`5d` 或 `7h`。有关更多信息，请参阅[支持的单位]({{site.url}}{{site.baseurl}}/opensearch/units/)。
+time | 时间 | 指定时间单位。例如，`5d` 或 `7h`。有关更多信息，请参阅[支持的单位](/api-reference/units)。
 ts | 布尔值 | 如果为 true，则返回 HH:MM:SS 和 Unix 纪元时间戳。默认为 true。
 
 ## 响应

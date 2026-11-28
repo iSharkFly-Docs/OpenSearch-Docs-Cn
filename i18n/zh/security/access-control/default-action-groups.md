@@ -1,25 +1,16 @@
 ---
-layout: default
 title: 默认操作组
-parent: 访问控制
-nav_order: 115
-redirect_from:
- - /security/access-control/default-action-groups/
- - /security-plugin/access-control/default-action-groups/
 ---
 
 # 默认操作组
 
-本页列出了所有默认操作组。通常，创建新操作组最连贯的方式是使用这些默认组和[单个权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)的组合。
-
+本页列出了所有默认操作组。通常，创建新操作组最连贯的方式是使用这些默认组和[单个权限](/security/access-control/permissions)的组合。
 
 ## 通用
 
 | 操作组 | 描述 | 权限 |
 | :--- | :--- | :--- |
 | unlimited | 授予对操作组的完全访问权限。可用于 `cluster-` 或 `index-` 级别。等同于 "*"。 | `*` |
-
-
 
 ## 集群级别
 
@@ -32,7 +23,6 @@ redirect_from:
 | manage_snapshots | 授予管理快照和存储库的权限。 | `cluster:admin/snapshot/*` `cluster:admin/repository/*` |
 | cluster_manage_pipelines | 授予管理摄取管道的权限。 | `cluster:admin/ingest/pipeline/*` |
 | cluster_manage_index_templates | 授予管理索引模板的权限。 | `indices:admin/template/*` `indices:admin/index_template/*` `cluster:admin/component_template/*` |
-
 
 ## 索引级别
 

@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 创建控制器
-parent: 控制器 API
-grand_parent: ML Commons API
-nav_order: 10
 ---
 
 # 创建或更新控制器
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
-使用此 API 为模型创建或更新控制器。一个模型可能由多个用户共享。控制器设置用户对模型进行[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 调用次数的速率限制。控制器由针对不同用户的一组速率限制器组成。
+使用此 API 为模型创建或更新控制器。一个模型可能由多个用户共享。控制器设置用户对模型进行[预测 API](/ml-commons-plugin/api/train-predict/predict) 调用次数的速率限制。控制器由针对不同用户的一组速率限制器组成。
 
+::: tip TIP
 只有在注册模型并获得模型 ID 后，才能为模型创建控制器。
-{: .tip}
+:::
 
 POST 方法创建新控制器。PUT 方法更新现有控制器。
 
-要了解如何为所有用户在模型级别设置速率限制，请参阅[更新模型 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/update-model/)。速率限制设置为模型级别限制或用户级别限制中更严格的那个。例如，如果模型级别限制是每分钟 2 个请求，而用户级别限制是每分钟 4 个请求，则整体限制将设置为每分钟 2 个请求。
+要了解如何为所有用户在模型级别设置速率限制，请参阅[更新模型 API](/ml-commons-plugin/api/model-apis/update-model)。速率限制设置为模型级别限制或用户级别限制中更严格的那个。例如，如果模型级别限制是每分钟 2 个请求，而用户级别限制是每分钟 4 个请求，则整体限制将设置为每分钟 2 个请求。
 
 ## 路径和 HTTP 方法
 
@@ -25,7 +21,6 @@ POST 方法创建新控制器。PUT 方法更新现有控制器。
 POST /_plugins/_ml/controllers/<model_id>
 PUT /_plugins/_ml/controllers/<model_id>
 ```
-{% include copy-curl.html %}
 
 ## 路径参数
 
@@ -41,7 +36,7 @@ PUT /_plugins/_ml/controllers/<model_id>
 
 字段 | 数据类型 | 必需/可选 | 描述
 :---  | :--- | :--- | :---
-`user_rate_limiter`| 对象 | 必需 | 限制用户对模型调用预测 API 的次数。有关更多信息，请参阅[速率限制推理调用]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#rate-limiting-inference-calls)。
+`user_rate_limiter`| 对象 | 必需 | 限制用户对模型调用预测 API 的次数。有关更多信息，请参阅[速率限制推理调用](/ml-commons-plugin/integrating-ml-models#rate-limiting-inference-calls)。
 
 `user_rate_limiter` 对象包含每个用户的对象，按用户名指定。用户对象包含以下字段。
 
@@ -49,7 +44,6 @@ PUT /_plugins/_ml/controllers/<model_id>
 :---  | :--- | :--- 
 `limit` | 整数 | 用户每 `unit` 时间内对模型调用预测 API 的最大次数。默认情况下，预测 API 调用次数没有限制。一旦设置了限制，就无法将其重置为无限制。作为替代方案，您可以指定一个高限制值和一个小时间单位，例如每纳秒 1 个请求。
 `unit` | 字符串 | 速率限制器的时间单位。有效值为 `DAYS`、`HOURS`、`MICROSECONDS`、`MILLISECONDS`、`MINUTES`、`NANOSECONDS` 和 `SECONDS`。
-
 
 #### 请求示例：创建控制器
 
@@ -68,7 +62,6 @@ POST _plugins/_ml/controllers/mtw-ZI0B_1JGmyB068C0
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 
@@ -94,7 +87,6 @@ PUT _plugins/_ml/controllers/mtw-ZI0B_1JGmyB068C0
   }
 }
 ```
-{% include copy-curl.html %}
 
 这将仅更新 `user1` 对象，保持所有其他用户限制不变：
 
@@ -148,7 +140,6 @@ POST _plugins/_ml/controllers/mtw-ZI0B_1JGmyB068C0
   }
 }
 ```
-{% include copy-curl.html %}
 
 这将用新信息覆盖控制器：
 

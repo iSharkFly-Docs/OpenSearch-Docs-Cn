@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 删除快照
-parent: 快照 API
-nav_order: 7
 ---
 
 ## 删除快照
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 从存储库中删除快照。
 
-* 要了解有关快照的更多信息，请参阅[快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/index)。
+* 要了解有关快照的更多信息，请参阅[快照](/tuning-your-cluster/availability-and-recovery/snapshots/)。
 
-* 要查看存储库列表，请参阅 [cat repositories]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-repositories)。
+* 要查看存储库列表，请参阅 [cat repositories](/api-reference/cat/cat-repositories)。
 
-* 要查看快照列表，请参阅 [cat snapshots]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-snapshots)。
+* 要查看快照列表，请参阅 [cat snapshots](/api-reference/cat/cat-snapshots)。
 
 ## 路径参数
 
@@ -31,7 +27,6 @@ snapshot | 字符串 | 要删除的快照。 |
 ```json
 DELETE _snapshot/my-opensearch-repo/my-first-snapshot
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -43,5 +38,6 @@ DELETE _snapshot/my-opensearch-repo/my-first-snapshot
 }
 ```
 
-要验证快照已删除，请使用[获取快照]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot) API，将快照名称作为 `snapshot` 路径参数传递。
-{: .note}
+::: info NOTE
+要验证快照已删除，请使用[获取快照](/api-reference/snapshots/get-snapshot) API，将快照名称作为 `snapshot` 路径参数传递。
+:::

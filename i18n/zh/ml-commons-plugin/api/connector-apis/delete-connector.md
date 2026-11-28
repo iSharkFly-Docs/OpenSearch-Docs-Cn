@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 删除连接器
-parent: 连接器 API
-grand_parent: ML Commons API
-nav_order: 30
 ---
 
 # 删除连接器
 
-删除独立连接器。有关更多信息，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+删除独立连接器。有关更多信息，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 ## 路径和 HTTP 方法
 
@@ -21,7 +17,6 @@ DELETE /_plugins/_ml/connectors/<connector_id>
 ```json
 DELETE /_plugins/_ml/connectors/KsAo1YsB0jLkkocY6j4U
 ```
-{% include copy-curl.html %}
 
 #### 响应示例
 

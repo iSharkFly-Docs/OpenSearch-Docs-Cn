@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 设置
-parent: 索引状态管理
-nav_order: 4
 ---
 
 # ISM 设置
 
 我们不建议更改这些设置；对于大多数用例，默认值应该能很好地工作。
 
-索引状态管理 (ISM) 将其配置存储在 `.opendistro-ism-config` 索引中。不要在未使用 [ISM API 操作]({{site.url}}{{site.baseurl}}/im-plugin/ism/api/) 的情况下修改此索引。
+索引状态管理 (ISM) 将其配置存储在 `.opendistro-ism-config` 索引中。不要在未使用 [ISM API 操作](/im-plugin/ism/api) 的情况下修改此索引。
 
-所有设置都可以使用 OpenSearch `_cluster/settings` 操作获得。都不需要重启，并且都可以标记为 `persistent` 或 `transient`。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+所有设置都可以使用 OpenSearch `_cluster/settings` 操作获得。都不需要重启，并且都可以标记为 `persistent` 或 `transient`。要了解更多关于静态和动态设置的信息，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 设置 | 默认值 | 描述
 :--- | :--- | :---

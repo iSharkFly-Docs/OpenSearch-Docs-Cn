@@ -1,30 +1,20 @@
 ---
-layout: default
 title: 快照管理 API
-parent: 快照
-nav_order: 30
-has_children: false
-grand_parent: 可用性和恢复
-redirect_from: 
-  - /opensearch/snapshots/sm-api/
 ---
 
 # 快照管理 API
 
-使用快照管理 (SM) API 自动[创建快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore#take-snapshots)。
+使用快照管理 (SM) API 自动[创建快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#take-snapshots)。
 
 ---
 
 #### 目录
 - TOC
-{:toc}
-
 
 ---
 
 ## 创建或更新策略
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 创建或更新 SM 策略。
 
@@ -185,7 +175,7 @@ POST _plugins/_sm/policies/daily-policy
 `snapshot_config.indices` | 字符串 | 快照中的索引名称。多个索引名称用 `,` 分隔。支持通配符 (`*`)。可选。默认为 `*`（所有索引）。
 `snapshot_config.repository` | 字符串 | 存储快照的仓库。必需。
 `snapshot_config.ignore_unavailable` | 布尔值 | 是否要忽略不可用的索引？可选。默认为 `false`。
-`snapshot_config.include_global_state` | 布尔值 | 是否要包含集群状态？可选。默认为 `true`，因为[安全插件注意事项]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#security-considerations)。
+`snapshot_config.include_global_state` | 布尔值 | 是否要包含集群状态？可选。默认为 `true`，因为[安全插件注意事项](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore#security-considerations)。
 `snapshot_config.partial` | 布尔值 | 是否允许部分快照？可选。默认为 `false`。
 `snapshot_config.metadata` | 对象 | 键/值对形式的元数据。可选。
 `creation` | 对象 | 快照创建的配置。必需。
@@ -199,7 +189,7 @@ POST _plugins/_sm/policies/daily-policy
 `deletion.delete_condition.max_age` | 字符串 | 快照保留的最长时间。可选。
 `deletion.delete_condition.min_count` | 整数 | 要保留的最小快照数。可选。默认为 1。
 `notification` | 对象 | 定义 SM 事件的通知。可选。
-`notification.channel` | 对象 | 定义通知的通道。在设置 SM 通知之前，必须[创建和配置通知通道]({{site.url}}{{site.baseurl}}/notifications-plugin/api)。必需。
+`notification.channel` | 对象 | 定义通知的通道。在设置 SM 通知之前，必须[创建和配置通知通道](/observing-your-data/notifications/api)。必需。
 `notification.channel.id` | 字符串 | 用于通知的通道的通道 ID。要获取所有已创建通道的通道 ID，请使用 `GET _plugins/_notifications/configs`。必需。
 `notification.conditions` | 对象 | 你想要收到通知的 SM 事件。将你感兴趣的事件设置为 `true`。
 `notification.conditions.creation` | 布尔值 | 是否要接收快照创建的通知？可选。默认为 `true`。
@@ -208,8 +198,7 @@ POST _plugins/_sm/policies/daily-policy
 `notification.conditions.time_limit_exceeded` | 布尔值 | 是否要在快照操作花费的时间超过 time_limit 时收到通知？可选。默认为 `false`。
 
 ## 获取策略
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 获取 SM 策略。
 
@@ -220,7 +209,7 @@ POST _plugins/_sm/policies/daily-policy
 ```json
 GET _plugins/_sm/policies
 ```
-你可以使用[查询字符串]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)并指定分页、排序字段和排序顺序：
+你可以使用[查询字符串](/query-dsl/full-text/query-string)并指定分页、排序字段和排序顺序：
 
 ```json
 GET _plugins/_sm/policies?from=0&size=20&sortField=sm_policy.name&sortOrder=desc&queryString=*
@@ -298,12 +287,11 @@ GET _plugins/_sm/policies/daily-policy
 ```
 
 ## 解释
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 提供所有指定策略的启用/禁用状态和元数据。多个策略名称用 `,` 分隔。你也可以使用通配符模式指定所需的策略。
 
-<img src="{{site.url}}{{site.baseurl}}/images/sm-state-machine.png" alt="SM 状态机" width="150" style="float: left; margin-right: 15px;"/>
+<img src="/images/sm-state-machine.png" alt="SM 状态机" width="150" style="float: left; margin-right: 15px;"/>
 
 SM 使用状态机进行快照创建和删除。左侧的图像显示了创建工作流的一个执行周期，从 CREATION_START 状态到 CREATION_FINISHED 状态。删除工作流遵循与创建工作流相同的模式。
 
@@ -372,10 +360,8 @@ GET _plugins/_sm/policies/daily*/_explain
 `latest_execution.info.cause` | 如果最新执行失败，包含失败原因。
 `retry.count` | 剩余的执行重试尝试次数。
 
-
 ## 启动策略
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 通过将策略的 `enabled` 标志设置为 `true` 来启动策略。
 
@@ -400,8 +386,7 @@ POST  _plugins/_sm/policies/daily-policy/_start
 ```
 
 ## 停止策略
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 将 SM 策略的 `enabled` 标志设置为 `false`。策略将不会运行，直到你[启动](#启动策略)它。
 
@@ -426,8 +411,7 @@ POST  _plugins/_sm/policies/daily-policy/_stop
 ```
 
 ## 删除策略
-2.1 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.1 版本引入" />
 
 删除指定的 SM 策略。
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 使用告警
-parent: 使用安全分析
-nav_order: 46
 ---
 
 # 使用告警
@@ -19,7 +16,7 @@ nav_order: 46
 告警图可以按状态或严重性显示告警。使用**分组依据**下拉列表指定告警状态或告警严重性。
 
 要指定你希望图表显示的日期范围，首先选择日历下拉箭头。日期选择器窗口将打开。
-<br><img src="{{site.url}}{{site.baseurl}}/images/Security/find-date-pick.png" alt="发现结果图的日期选择器" width="55%">
+<br><img src="/images/Security/find-date-pick.png" alt="发现结果图的日期选择器" width="55%">
 
 你可以使用**快速选择**设置来指定精确的时间窗口。
 * 在第一个下拉列表中选择**最近**或**下一个**，以设置当前设置之前或之后的时间窗口。
@@ -27,11 +24,11 @@ nav_order: 46
 * 在第三个下拉列表中选择时间单位。可用选项为秒、分钟、小时、天、周、月和年。
 选择**应用**按钮将日期范围应用到图表。图表上的信息会相应更改。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/quickset.png" alt="快速选择设置示例" width="40%">
+<img src="/images/Security/quickset.png" alt="快速选择设置示例" width="40%">
 
 你可以使用左右箭头将时间窗口移动到当前日期范围之前或之后。当你使用这些箭头时，开始日期和结束日期会出现在日期范围字段中。然后，你可以选择每个日期以设置绝对、相对或当前日期和时间。对于绝对和相对更改，选择**更新**按钮以应用更改。
 
-<img src="{{site.url}}{{site.baseurl}}/images/Security/date-pick.png" alt="更改日期范围" width="55%">
+<img src="/images/Security/date-pick.png" alt="更改日期范围" width="55%">
 
 作为替代，你可以在**常用**部分（参见前面的日历下拉列表图像）中选择一个选项，方便地设置时间窗口。选项包括日期范围，如**今天**、**昨天**、**本周**和**本周至今**。
 

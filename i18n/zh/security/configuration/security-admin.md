@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 应用配置文件更改
-parent: 配置
-nav_order: 25
-redirect_from:
-  - /security-plugin/configuration/security-admin/
 ---
 
 # 应用配置文件更改
 
+::: info NOTE
 在 **Windows** 上，请使用 **securityadmin.bat** 代替 **securityadmin.sh**。有关更多信息，请参阅 [Windows 用法](#windows-用法)。
-{: .note}
+:::
 
-Security 插件将其配置——包括用户、角色、权限和后端设置——存储在 OpenSearch 集群上的[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices)中。将这些设置存储在索引中使你无需重启集群即可更改设置，并且无需在每个节点上编辑配置文件。这是通过运行 `securityadmin.sh` 脚本来完成的。
+Security 插件将其配置——包括用户、角色、权限和后端设置——存储在 OpenSearch 集群上的[系统索引](/security/configuration/system-indices)中。将这些设置存储在索引中使你无需重启集群即可更改设置，并且无需在每个节点上编辑配置文件。这是通过运行 `securityadmin.sh` 脚本来完成的。
 
 该脚本的首要任务是初始化 `.opendistro_security` 索引。这会使用 `/config/opensearch-security` 中的配置文件将初始配置加载到索引中。在 `.opendistro_security` 索引初始化后，你可以使用 OpenSearch Dashboards 或 REST API 来管理用户、角色和权限。
 
@@ -26,7 +22,7 @@ Security 插件将其配置——包括用户、角色、权限和后端设置�
 
 1. 你初始化 `.opendistro_security` 索引。
 2. 你使用 REST API 创建了十个用户。
-3. 你决定使用 `internal_users.yml` 创建一个新的[保留用户]({{site.url}}{{site.baseurl}}/security/access-control/api/#reserved-and-hidden-resources)。
+3. 你决定使用 `internal_users.yml` 创建一个新的[保留用户](/security/access-control/api#reserved-and-hidden-resources)。
 4. 你再次运行 `securityadmin.sh` 将新的保留用户加载到索引中。
 5. 你丢失了使用 REST API 创建的所有十个用户。
 
@@ -78,16 +74,17 @@ plugins.security.authcz.admin_dn:
   - CN=kirk,OU=client,O=client,L=test,C=DE
 ```
 
+::: danger WARNING
 你不能将节点证书用作管理员证书。两者必须分开。另外，不要在 DN 的各部分之间添加空格。
-{: .warning }
-
+:::
 
 ## 基本用法
 
 `securityadmin.sh` 工具可以从任何能够访问 OpenSearch 集群 HTTP 端口（默认端口为 9200）的机器上运行。你可以更改 Security 插件配置，而无需通过 SSH 访问节点。
 
+::: info NOTE
 `securityadmin.sh` 要求在你的 opensearch 集群上启用 SSL/TLS 传输。换句话说，在继续之前，请确保在 `opensearch.yml` 中设置了 `plugins.security.ssl.http.enabled: true`。
-{: .note}
+:::
 
 每个节点还在 `plugins/opensearch-security/tools/securityadmin.sh` 中包含该工具。你可能需要在运行之前使脚本可执行：
 
@@ -123,7 +120,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 `-key` | 包含管理员证书私钥的 PEM 文件的位置。你可以使用绝对或相对路径。相对路径相对于 `securityadmin.sh` 的执行目录解析。密钥必须是 PKCS#8 格式。
 `-keypass` | 管理员证书私钥的密码（如果有）。
 `-cacert` | 包含根证书的 PEM 文件的位置。你可以使用绝对或相对路径。相对路径相对于 `securityadmin.sh` 的执行目录解析。
-
 
 ## 示例命令
 
@@ -161,7 +157,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
   -icl
 ```
 
-
 ## 使用密钥库和信任库文件运行 securityadmin
 
 你还可以将 JKS 格式的密钥库文件与 `securityadmin.sh` 结合使用：
@@ -185,7 +180,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 `-tst` | 信任库类型，JKS 或 PKCS#12/PFX。如果未指定，Security 插件会尝试从文件扩展名确定类型。
 `-tsalias` | 根证书的别名（如果有）。
 
-
 ### OpenSearch 设置
 
 如果你运行的是默认 OpenSearch 安装，它监听端口 9200 并使用 `opensearch` 作为集群名称，你可以完全省略以下设置。否则，使用以下开关指定你的 OpenSearch 设置。
@@ -199,7 +193,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 `-sniff` | 嗅探集群节点。嗅探使用 OpenSearch `_cluster/state` API 检测可用节点。
 `-arc,--accept-red-cluster` | 即使集群状态为红色也执行 `securityadmin.sh`。默认为 false，这意味着脚本不会在红色集群上执行。
 
-
 ### 证书验证设置
 
 使用以下选项控制证书验证。
@@ -208,7 +201,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 :--- | :---
 `-nhnv` | 不验证主机名。默认为 false。
 `-nrhn` | 不解析主机名。仅在未设置 `-nhnv` 时相关。
-
 
 ### 配置文件设置
 
@@ -242,7 +234,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 * internalusers
 * actiongroups
 
-
 ### 密码设置
 
 你可能不需要更改密码设置。如果需要，请使用以下选项。
@@ -252,7 +243,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 `-ec` | 以逗号分隔的启用 TLS 密码列表。
 `-ep` | 以逗号分隔的启用 TLS 协议列表。
 
-
 ### 备份、恢复和迁移
 
 你可以使用以下命令从集群下载所有当前配置文件：
@@ -261,7 +251,7 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 ./securityadmin.sh -backup my-backup-directory -ts ... -tspass ... -ks ... -kspass ...
 ```
 
-此命令将当前 Security 插件配置从集群转储到你指定目录中的各个文件。然后，你可以将这些文件用作备份或将配置加载到不同的集群。当将概念验证迁移到生产环境或需要添加额外的[保留或隐藏资源]({{site.url}}{{site.baseurl}}/security/access-control/api/#reserved-and-hidden-resources)时，此命令非常有用：
+此命令将当前 Security 插件配置从集群转储到你指定目录中的各个文件。然后，你可以将这些文件用作备份或将配置加载到不同的集群。当将概念验证迁移到生产环境或需要添加额外的[保留或隐藏资源](/security/access-control/api#reserved-and-hidden-resources)时，此命令非常有用：
 
 ```bash
 ./securityadmin.sh \
@@ -290,7 +280,6 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 `-backup` | 从正在运行的集群检索当前 Security 插件配置并将其转储到工作目录。
 `-migrate` | 将配置 YAML 文件从 Open Distro for Elasticsearch 0.x.x 迁移到 OpenSearch 1.x.x。
 
-
 ### 其他选项
 
 名称 | 描述
@@ -307,7 +296,7 @@ chmod +x plugins/opensearch-security/tools/securityadmin.sh
 
 ## Windows 用法
 
-在 Windows 上，`securityadmin.sh` 的等效工具是位于 `\path\to\opensearch-{{site.opensearch_version}}\plugins\opensearch-security\tools\` 目录中的 `securityadmin.bat` 脚本。
+在 Windows 上，`securityadmin.sh` 的等效工具是位于 `\path\to\opensearch-2.12.0\plugins\opensearch-security\tools\` 目录中的 `securityadmin.bat` 脚本。
 
 在运行前面部分中的示例命令时，请使用**命令提示符**或 **Powershell**。在任务栏上**开始**旁边的搜索框中输入 `cmd` 打开命令提示符，或输入 `powershell` 打开 Powershell。
 

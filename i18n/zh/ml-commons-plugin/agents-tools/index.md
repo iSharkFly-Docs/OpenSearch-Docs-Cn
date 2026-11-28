@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 代理和工具
-has_children: true
-has_toc: false
-nav_order: 27
 ---
 
 # 代理和工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-您可以使用代理和工具来自动化机器学习 (ML) 任务。_代理_ 负责编排和运行 ML 模型及工具。_工具_ 执行一组特定的任务。工具的一些示例包括支持向量搜索的 `VectorDBTool` 和执行 `cat indices` 操作的 `CATIndexTool`。有关支持的工具列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+您可以使用代理和工具来自动化机器学习 (ML) 任务。_代理_ 负责编排和运行 ML 模型及工具。_工具_ 执行一组特定的任务。工具的一些示例包括支持向量搜索的 `VectorDBTool` 和执行 `cat indices` 操作的 `CATIndexTool`。有关支持的工具列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 
 ## 代理
 
@@ -141,8 +137,9 @@ POST /_plugins/_ml/agents/_register
 }
 ```
 
+::: tip TIP
 提供详尽的工具描述非常重要，这样 LLM 才能决定在哪些情况下使用这些工具。
-{: .tip}
+:::
 
 ## 启用功能
 
@@ -151,20 +148,18 @@ POST /_plugins/_ml/agents/_register
 ```yaml
 plugins.ml_commons.agent_framework_enabled: true
 ```
-{% include copy.html %}
 
 对于对话代理，您还需要启用 RAG 以在对话搜索中使用。要启用 RAG，请配置以下设置：
 
 ```yaml
 plugins.ml_commons.rag_pipeline_feature_enabled: true
 ```
-{% include copy.html %}
 
-有关启用实验性功能的更多信息，请参阅[实验性功能标志]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/experimental/)。
+有关启用实验性功能的更多信息，请参阅[实验性功能标志](/install-and-configure/configuring-opensearch/experimental)。
 
 ## 下一步
 
-- 有关支持的工具列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
-- 有关分步教程，请参阅[代理和工具教程]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents-tools-tutorial/)。
-- 有关支持的 API，请参阅[代理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/)。
-- 要在配置自动化中使用代理和工具，请参阅[自动化配置]({{site.url}}{{site.baseurl}}/automating-configurations/index/)。
+- 有关支持的工具列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
+- 有关分步教程，请参阅[代理和工具教程](/ml-commons-plugin/agents-tools/agents-tools-tutorial)。
+- 有关支持的 API，请参阅[代理 API](/ml-commons-plugin/api/agent-apis/)。
+- 要在配置自动化中使用代理和工具，请参阅[自动化配置](/automating-configurations/)。

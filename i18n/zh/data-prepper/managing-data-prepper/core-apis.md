@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 核心 API
-parent: 管理 Data Prepper
-nav_order: 15
 ---
 
 # 核心 API
@@ -71,7 +68,7 @@ authentication:
 
 ### Peer Forwarder
 
-可以配置 Peer Forwarder 以在多个 Data Prepper 节点之间启用有状态聚合。有关配置 Peer Forwarder 的更多信息，请参阅 [Peer forwarder]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/peer-forwarder/)。它由 `service_map_stateful`、`otel_traces_raw` 和 `aggregate` processor 支持。
+可以配置 Peer Forwarder 以在多个 Data Prepper 节点之间启用有状态聚合。有关配置 Peer Forwarder 的更多信息，请参阅 [Peer forwarder](/data-prepper/managing-data-prepper/peer-forwarder)。它由 `service_map_stateful`、`otel_traces_raw` 和 `aggregate` processor 支持。
 
 ### 关闭超时
 

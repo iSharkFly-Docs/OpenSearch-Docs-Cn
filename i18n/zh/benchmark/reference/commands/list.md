@@ -1,10 +1,5 @@
 ---
-layout: default
 title: list
-nav_order: 80
-parent: 命令参考
-grand_parent: OpenSearch Benchmark 参考
-redirect_from: /benchmark/commands/list/
 ---
 
 <!-- vale off -->
@@ -19,7 +14,6 @@ redirect_from: /benchmark/commands/list/
 - `test_executions`：工作负载的单次运行
 - `provision_config_instances`：已配置的配置实例
 - `opensearch-plugins`：OpenSearch 插件
-
 
 ## 用法
 
@@ -40,7 +34,6 @@ benchmark list test_executions
 / /_/ / /_/ /  __/ / / /__/ /  __/ /_/ / /  / /__/ / / /  / /_/ /  __/ / / / /__/ / / / / / / / / /_/ / /  / ,<
 \____/ .___/\___/_/ /_/____/\___/\__,_/_/   \___/_/ /_/  /_____/\___/_/ /_/\___/_/ /_/_/ /_/ /_/\__,_/_/  /_/|_|
     /_/
-
 
 Recent test_executions:
 

@@ -1,36 +1,31 @@
 ---
-layout: default
 title: RAG 工具
-has_children: false
-has_toc: false
-nav_order: 65
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # RAG 工具
-**2.12 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。如需了解该功能的最新进展或提供反馈，请参阅相关的 [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161)。    
-{: .warning}
+:::
 
-`RAGTool` 执行检索增强生成 (RAG)。有关 RAG 的更多信息，请参阅[对话式搜索]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
+`RAGTool` 执行检索增强生成 (RAG)。有关 RAG 的更多信息，请参阅[对话式搜索](/search-plugins/conversational-search)。
 
 RAG 调用大型语言模型 (LLM)，并通过提供相关的 OpenSearch 文档和用户问题来补充其知识。要从 OpenSearch 索引中检索相关文档，您需要一个支持向量搜索的文本嵌入模型。
 
 RAG 工具支持以下搜索方法：
 
-- [神经搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-search/)：稠密向量检索，使用文本嵌入模型。
-- [神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)：稀疏向量检索，使用稀疏编码模型。
+- [神经搜索](/search-plugins/neural-search)：稠密向量检索，使用文本嵌入模型。
+- [神经稀疏搜索](/search-plugins/neural-sparse-search)：稀疏向量检索，使用稀疏编码模型。
 
 ## 开始之前
 
-要注册和部署文本嵌入模型和 LLM 并将数据摄取到索引中，请执行[代理和工具教程]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents-tools-tutorial/)的步骤 1-5。
+要注册和部署文本嵌入模型和 LLM 并将数据摄取到索引中，请执行[代理和工具教程](/ml-commons-plugin/agents-tools/agents-tools-tutorial)的步骤 1-5。
 
-以下示例使用神经搜索。要配置神经稀疏搜索并部署稀疏编码模型，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
+以下示例使用神经搜索。要配置神经稀疏搜索并部署稀疏编码模型，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)。
 
 <!-- vale off -->
 ## 步骤 1：注册将运行 RAGTool 的流程代理
@@ -64,7 +59,6 @@ POST /_plugins/_ml/agents/_register
 ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#注册参数)。
 
@@ -76,11 +70,11 @@ OpenSearch 返回代理 ID：
 }
 ```
 
-要创建包含 `RAGTool` 的对话代理，请参阅[对话代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/index/#conversational-agents)。
+要创建包含 `RAGTool` 的对话代理，请参阅[对话代理](/ml-commons-plugin/agents-tools/#conversational-agents)。
 
 ## 步骤 2：运行代理
 
-在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/quickstart#adding-sample-data)。
+在运行代理之前，请确保添加示例 OpenSearch Dashboards `Sample web logs` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/quickstart#adding-sample-data)。
 
 然后，通过发送以下请求来运行代理：
 
@@ -92,7 +86,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 执行向量搜索并返回相关文档：
 

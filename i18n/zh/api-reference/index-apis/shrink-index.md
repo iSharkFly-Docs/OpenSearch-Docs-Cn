@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 收缩索引
-parent: 索引 API
-nav_order: 65
-redirect_from:
-  - /opensearch/rest-api/index-apis/shrink-index/
 ---
 
 # 收缩索引
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 收缩索引 API 操作将现有索引中的所有数据移动到具有更少主分片的新索引中。
 
@@ -27,7 +21,6 @@ POST /my-old-index/_shrink/my-new-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 路径和 HTTP 方法
 
@@ -55,7 +48,7 @@ PUT /<index-name>/_shrink/<target-index>
 wait_for_active_shards | 字符串 | 指定 OpenSearch 处理请求之前必须可用的活动分片数。默认为 1（仅主分片）。设置为 all 或正整数。大于 1 的值需要副本。例如，如果你指定值为 3，则索引必须在两个额外节点上分布有两个副本才能使请求成功。
 cluster_manager_timeout | 时间 | 等待连接到集群管理器节点的时间。默认为 `30s`。
 timeout | 时间 | 等待请求返回响应的时间。默认为 `30s`。
-wait_for_completion | 布尔值 | 设置为 `false` 时，请求立即返回而不是在操作完成后返回。要监控操作状态，请使用[任务 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/)和请求返回的任务 ID。默认为 `true`。
+wait_for_completion | 布尔值 | 设置为 `false` 时，请求立即返回而不是在操作完成后返回。要监控操作状态，请使用[任务 API](/api-reference/tasks)和请求返回的任务 ID。默认为 `true`。
 task_execution_timeout | 时间 | 显式任务执行超时。仅在 wait_for_completion 设置为 `false` 时有用。默认为 `1h`。
 
 ## 请求正文
@@ -64,8 +57,8 @@ task_execution_timeout | 时间 | 显式任务执行超时。仅在 wait_for_com
 
 字段 | 类型 | 描述
 :--- | :--- | :---
-alias | 对象 | 设置目标索引的别名。可以包含字段 `filter`、`index_routing`、`is_hidden`、`is_write_index`、`routing` 或 `search_routing`。请参阅[索引别名]({{site.url}}{{site.baseurl}}/api-reference/alias/#request-body)。
-settings | 对象 | 可应用于目标索引的索引设置。请参阅[索引设置]({{site.url}}{{site.baseurl}}/im-plugin/index-settings/)。
+alias | 对象 | 设置目标索引的别名。可以包含字段 `filter`、`index_routing`、`is_hidden`、`is_write_index`、`routing` 或 `search_routing`。请参阅[索引别名](/api-reference/index-apis/alias#request-body)。
+settings | 对象 | 可应用于目标索引的索引设置。请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 [max_shard_size](#max_shard_size-参数) | 字节 | 指定目标索引中主分片的最大大小。由于 `max_shard_size` 与 `index.number_of_shards` 设置冲突，你不能同时设置两者。
 
 ### `max_shard_size` 参数
@@ -79,9 +72,10 @@ settings | 对象 | 可应用于目标索引的索引设置。请参阅[索引�
 
 目标索引的最大主分片数等于源索引中的主分片数，因为收缩操作用于减少主分片数。例如，考虑一个具有 5 个主分片、占用总共 600 GB 存储的源索引。如果 `max_shard_size` 是 100 GB，最小主分片数是 600/100，即 6。但是，由于源索引中的主分片数小于 6，目标索引中的主分片数设置为 5。
 
+::: info NOTE
 目标索引的最小主分片数为 1。
-{: .note}
+:::
 
 ## 索引编解码器注意事项
 
-有关索引编解码器注意事项，请参阅[索引编解码器]({{site.url}}{{site.baseurl}}/im-plugin/index-codecs/#splits-and-shrinks)。
+有关索引编解码器注意事项，请参阅[索引编解码器](/im-plugin/index-codecs#splits-and-shrinks)。
