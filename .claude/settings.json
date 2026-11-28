@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/OpenSearch-iSharkFly-Com/i18n/zh/clients/javascript)",
+      "Bash(grep -r \"^parent: Model APIs$\" .)",
+      "Bash(grep -r \"^parent: Connector APIs$\" .)",
+      "Bash(grep -r \"^parent: Controller APIs$\" .)",
+      "Bash(grep -r \"^parent: Memory APIs$\" .)",
+      "Bash(grep -r \"^parent: Agent APIs$\" .)",
+      "Bash(grep -r \"^parent: Model group APIs$\" .)",
+      "Bash(grep -r \"^parent: Tasks APIs$\" .)",
+      "Bash(grep -r \"^parent: Train and Predict APIs$\" .)",
+      "Bash(grep -r \"^parent: 模型 API$\" .)",
+      "Bash(grep -r \"^parent: 连接器 API$\" .)",
+      "Bash(grep -r \"^parent: 控制器 API$\" .)",
+      "Bash(grep -r \"^parent: 记忆 API$\" .)",
+      "Bash(grep -r \"^parent: 代理 API$\" .)",
+      "Bash(grep -r \"^parent: 模型组 API$\" .)",
+      "Bash(grep -r \"^parent: 任务 API$\" .)",
+      "Bash(grep -r \"^parent: 训练和预测 API$\" .)"
+    ],
+    "additionalDirectories": [
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/OpenSearch-iSharkFly-Com/i18n/zh/clients"
+    ]
+  }
+}
