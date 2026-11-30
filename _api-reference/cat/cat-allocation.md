@@ -1,65 +1,139 @@
 ---
 layout: default
 title: CAT allocation
-parent: CAT API
+parent: CAT APIs
 redirect_from:
 - /opensearch/rest-api/cat/cat-allocation/
 nav_order: 5
 has_children: false
 ---
 
-# CAT allocation
+# CAT Allocation API
 **Introduced 1.0**
 {: .label .label-purple }
 
 The CAT allocation operation lists the allocation of disk space for indexes and the number of shards on each node.
 
-## Example
 
+
+<!-- spec_insert_start
+api: cat.allocation
+component: endpoints
+-->
+## Endpoints
 ```json
-GET _cat/allocation?v
+GET /_cat/allocation
+GET /_cat/allocation/{node_id}
 ```
-{% include copy-curl.html %}
+<!-- spec_insert_end -->
+
+
+<!-- spec_insert_start
+api: cat.allocation
+component: query_parameters
+columns: Parameter, Data type, Description, Default
+include_deprecated: false
+-->
+## Query parameters
+
+The following table lists the available query parameters. All query parameters are optional.
+
+| Parameter | Data type | Description | Default |
+| :--- | :--- | :--- | :--- |
+| `bytes` | String | The units used to display byte values. <br> Valid values are: `b`, `kb`, `k`, `mb`, `m`, `gb`, `g`, `tb`, `t`, `pb`, and `p`. | N/A |
+| `cluster_manager_timeout` | String | A timeout for connection to the cluster manager node. | N/A |
+| `format` | String | A short version of the HTTP `Accept` header, such as `json` or `yaml`. <br> Valid values are: `cbor`, `json`, `smile`, `text`, and `yaml`. | `text` |
+| `h` | List | A comma-separated list of column names to display. | N/A |
+| `help` | Boolean | Returns help information. | `false` |
+| `limit` | Integer | The maximum number of rows to return. Must be greater than 0. Applied after sorting (`s`). | N/A |
+| `local` | Boolean | Returns local information but does not retrieve the state from cluster-manager node. | `false` |
+| `s` | List | A comma-separated list of column names or column aliases to sort by. | N/A |
+| `v` | Boolean | Enables verbose mode, which displays column headers. | `false` |
+
+<!-- spec_insert_end -->
+
+## Example requests
+
+<!-- spec_insert_start
+component: example_code
+rest: GET /_cat/allocation?v
+-->
+{% capture step1_rest %}
+GET /_cat/allocation?v
+{% endcapture %}
+
+{% capture step1_python %}
+
+
+response = client.cat.allocation(
+  params = { "v": "true" }
+)
+
+{% endcapture %}
+
+{% include code-block.html
+    rest=step1_rest
+    python=step1_python %}
+<!-- spec_insert_end -->
 
 To limit the information to a specific node, add the node name after your query:
 
-```json
-GET _cat/allocation/<node_name>
-```
-{% include copy-curl.html %}
+<!-- spec_insert_start
+component: example_code
+rest: GET /_cat/allocation/<node_name>
+-->
+{% capture step1_rest %}
+GET /_cat/allocation/<node_name>
+{% endcapture %}
+
+{% capture step1_python %}
+
+
+response = client.cat.allocation(
+  node_id = "<node_name>"
+)
+
+{% endcapture %}
+
+{% include code-block.html
+    rest=step1_rest
+    python=step1_python %}
+<!-- spec_insert_end -->
 
 If you want to get information for more than one node, separate the node names with commas:
 
-```json
-GET _cat/allocation/node_name_1,node_name_2,node_name_3
-```
-{% include copy-curl.html %}
+<!-- spec_insert_start
+component: example_code
+rest: GET /_cat/allocation/node_name_1,node_name_2,node_name_3
+-->
+{% capture step1_rest %}
+GET /_cat/allocation/node_name_1,node_name_2,node_name_3
+{% endcapture %}
 
-## Path and HTTP methods
+{% capture step1_python %}
 
-```
-GET _cat/allocation?v
-GET _cat/allocation/<node_name>
-```
 
-## URL parameters
+response = client.cat.allocation(
+  node_id = "node_name_1,node_name_2,node_name_3"
+)
 
-All CAT allocation URL parameters are optional.
+{% endcapture %}
 
-In addition to the [common URL parameters]({{site.url}}{{site.baseurl}}/api-reference/cat/index), you can specify the following parameters:
+{% include code-block.html
+    rest=step1_rest
+    python=step1_python %}
+<!-- spec_insert_end -->
 
-Parameter | Type | Description
-:--- | :--- | :---
-bytes | Byte size | Specify the units for byte size. For example, `7kb` or `6gb`. For more information, see [Supported units]({{site.url}}{{site.baseurl}}/opensearch/units/).
-local | Boolean | Whether to return information from the local node only instead of from the cluster_manager node. Default is false.
-cluster_manager_timeout | Time | The amount of time to wait for a connection to the cluster_manager node. Default is 30 seconds.
-
-## Response
+## Example response
 
 The following response shows that eight shards are allocated to each of the two nodes available:
 
 ```json
-shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent host | ip          | node
-  8    |   989.4kb    |   25.9gb  |   32.4gb   |   58.4gb   |   44 172.18.0.4   | 172.18.0.4  | odfe-node1
-  8    |   962.4kb    |   25.9gb  |   32.4gb   |   58.4gb   |   44 172.18.0.3   | 172.18.0.3  | odfe-node2
+shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent | host         | ip          | node
+  8    |   989.4kb    |   25.9gb  |   32.4gb   |   58.4gb   |   44         | 172.18.0.4   | 172.18.0.4  | odfe-node1
+  8    |   962.4kb    |   25.9gb  |   32.4gb   |   58.4gb   |   44         | 172.18.0.3   | 172.18.0.3  | odfe-node2
 ```
+
+## Required permissions
+
+If you use the Security plugin, make sure you have the appropriate permissions: `cluster:monitor/allocation/explain`.

@@ -10,12 +10,9 @@ grand_parent: Agents and tools
 
 <!-- vale off -->
 # Search Monitors tool
-**Introduced 2.12**
+**Introduced 2.13**
 {: .label .label-purple }
 <!-- vale on -->
-
-This is an experimental feature and is not recommended for use in a production environment. For updates on the progress of the feature or if you want to leave feedback, see the associated [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161).    
-{: .warning}
 
 The `SearchMonitorsTool` retrieves information about alerting monitors set up on your cluster. For more information about alerting monitors, see [Monitors]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/).
 
@@ -29,9 +26,6 @@ POST /_plugins/_ml/agents/_register
   "name": "Test_Agent_For_Search_Monitors_Tool",
   "type": "flow",
   "description": "this is a test agent for the SearchMonitorsTool",
-  "memory": {
-    "type": "demo"
-  },
   "tools": [
     {
       "type": "SearchMonitorsTool",
@@ -114,7 +108,7 @@ Parameter	| Type | Description
 `hasTriggers` |	Boolean	| Whether to return information about monitors that have triggers enabled. Leave this parameter unset (or set it to `null`) to return information about monitors that have triggers enabled and disabled. Set this parameter to `true` to return only information about monitors with triggers enabled. Set this parameter to `false` to return only information about monitors with triggers disabled. Default is `null`.
 `indices` | String	| The index name or index pattern of the indexes tracked by the returned monitors.
 `sortOrder`| String | The sort order of the results. Valid values are `asc` (ascending) and `desc` (descending). Default is `asc`. 
-`sortString`| String |	Specifies the monitor field by which to sort the results. Default is `name.keyword`.
+`sortString`| String |	Specifies the monitor field by which to sort the results. Default is `monitor.name.keyword`.
 `size`	| Integer |	The number of results to return. Default is `20`.
 `startIndex`| Integer |	The paginated index of the monitor to start from. Default is `0`.
 
@@ -125,3 +119,7 @@ The following table lists all tool parameters that are available when running th
 Parameter	| Type | Required/Optional | Description	
 :--- | :--- | :--- | :---
 `question` | String | Required | The natural language question to send to the LLM. 
+
+## Testing the tool
+
+You can run this tool either as part of an agent workflow or independently using the [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/). The Execute Tool API is useful for testing individual tools or performing standalone operations.

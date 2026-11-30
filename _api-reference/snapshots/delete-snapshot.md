@@ -1,39 +1,61 @@
 ---
 layout: default
-title: Delete Snapshot
+title: Delete snapshot
 parent: Snapshot APIs
-nav_order: 7
+nav_order: 70
 ---
 
-## Delete snapshot
+# Delete Snapshot API
 **Introduced 1.0**
 {: .label .label-purple }
 
-Deletes a snapshot from a repository.
+Deletes a snapshot from a repository. To view a list of your repositories, use the [CAT Repositories API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-repositories/). To view a list of your snapshots, use the [CAT Snapshots API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-snapshots/).
 
-* To learn more about snapshots, see [Snapshots]({{site.url}}{{site.baseurl}}/opensearch/snapshots/index).
+Deleting a snapshot that is in progress stops the snapshot operation and deletes the partially created snapshot.
 
-* To view a list of your repositories, see [cat repositories]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-repositories).
+## Endpoints
 
-* To view a list of your snapshots, see [cat snapshots]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-snapshots).
+```json
+DELETE _snapshot/{repository}/{snapshot}
+```
 
 ## Path parameters
 
+The following table lists the available path parameters.
+
 Parameter | Data type | Description
 :--- | :--- | :---
-repository | String | Repostory that contains the snapshot. |
-snapshot | String | Snapshot to delete. |
+`repository` | String | Repository that contains the snapshot. |
+`snapshot` | String | Snapshot to delete. |
 
-#### Example request
+## Example request
 
 The following request deletes a snapshot called `my-first-snapshot` from the `my-opensearch-repo` repository:
 
-```json
-DELETE _snapshot/my-opensearch-repo/my-first-snapshot
-```
-{% include copy-curl.html %}
+<!-- spec_insert_start
+component: example_code
+rest: DELETE /_snapshot/my-opensearch-repo/my-first-snapshot
+-->
+{% capture step1_rest %}
+DELETE /_snapshot/my-opensearch-repo/my-first-snapshot
+{% endcapture %}
 
-#### Example response
+{% capture step1_python %}
+
+
+response = client.snapshot.delete(
+  repository = "my-opensearch-repo",
+  snapshot = "my-first-snapshot"
+)
+
+{% endcapture %}
+
+{% include code-block.html
+    rest=step1_rest
+    python=step1_python %}
+<!-- spec_insert_end -->
+
+## Example response
 
 Upon success, the response returns the following JSON object:
 
@@ -43,5 +65,9 @@ Upon success, the response returns the following JSON object:
 }
 ```
 
-To verify that the snapshot was deleted, use the [Get snapshot]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot) API, passing the snapshot name as the `snapshot` path parameter.
+To verify that the snapshot was deleted, use the [Get snapshot]({{site.url}}{{site.baseurl}}/api-reference/snapshots/get-snapshot/) API, passing the snapshot name as the `snapshot` path parameter.
 {: .note}
+
+## Required permissions
+
+If you use the Security plugin, make sure you have the appropriate permissions: `cluster:admin/snapshot/delete`.

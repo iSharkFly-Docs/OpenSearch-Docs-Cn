@@ -1,35 +1,21 @@
 ---
 layout: default
-title: API
+title: Alerting API
 parent: Alerting
-nav_order: 15
+nav_order: 60
 redirect_from:
   - /monitoring-plugins/alerting/api/
 ---
 
 # Alerting API
 
-Use the Alerting API to programmatically create, update, and manage monitors and alerts. For APIs that support the composite monitor specifically, see [Managing composite monitors with the API]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/composite-monitors/#managing-composite-monitors-with-the-api). 
-
----
-
-<details markdown="block">
-  <summary>
-    Table of contents
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
-
----
+Use the Alerting API to programmatically create, update, and manage monitors and alerts. For APIs that support the composite monitor specifically, see [Composite Monitor API]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/composite-monitors-api/). 
 
 ## Create a query-level monitor
 
-Query-level monitors run the query and check whether or not the results should trigger an alert. Query-level monitors can only trigger one alert at a time. For more information about query-level monitors and bucket-level monitors, see [Creating monitors]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/).
+Query-level monitors run the query and determine whether or not the results should trigger an alert. Query-level monitors can only trigger one alert at a time. For more information about query-level and bucket-level monitors, see [Creating monitors]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/).
 
 #### Example request
-
 ```json
 POST _plugins/_alerting/monitors
 {
@@ -92,9 +78,11 @@ POST _plugins/_alerting/monitors
   }]
 }
 ```
+{% include copy-curl.html %}
 
-If you use a custom webhook for your destination and need to embed JSON in the message body, be sure to escape your quotes:
 
+If you use a custom webhook for your destination and need to embed JSON in the message body, be sure to escape the quotation marks:
+ 
 ```json
 {
   "message_template": {
@@ -102,13 +90,14 @@ If you use a custom webhook for your destination and need to embed JSON in the m
   }
 }
 ```
+{% include copy-curl.html %}
+
 
 Optionally, to specify a backend role, you can add the `rbac_roles` parameter and backend role names to the bottom of your create monitor request.
 
+The following request creates a query-level monitor and provides two backend roles, `role1` and `role2`. The section at the bottom of the request shows the line that specifies the roles with this syntax: `"rbac_roles": ["role1", "role2"]`. To learn about using backend roles to limit access, see [(Advanced) Limit access by backend role]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/security/#advanced-limit-access-by-backend-role).
+ 
 #### Example request
-
-The following request creates a query-level monitor and provides two backend roles, `role1` and `role2`. The section at the bottom of the request shows the line that specifies the roles with this syntax: `"rbac_roles": ["role1", "role2"]`.
-
 ```json
 POST _plugins/_alerting/monitors
 {
@@ -172,11 +161,16 @@ POST _plugins/_alerting/monitors
   "rbac_roles": ["role1", "role2"]
 }
 ```
+{% include copy-curl.html %}
 
-To learn more about using backend roles to limit access, see [(Advanced) Limit access by backend role]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/security/#advanced-limit-access-by-backend-role).
 
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
 #### Example response
-
 ```json
 {
   "_id": "vd5k2GsBlQ5JUWWFxhsP",
@@ -253,13 +247,14 @@ To learn more about using backend roles to limit access, see [(Advanced) Limit a
   }
 }
 ```
+{% include copy-curl.html %}
 
-If you want to specify a time zone, you can do so by including a [cron expression]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/cron/) with a time zone name in the `schedule` section of your request.
+</details>
 
-The following example creates a monitor that runs at 12:10 PM Pacific Time on the 1st day of every month.
+
+To specify a time zone, you can do so by including a [cron expression]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/) with a time zone name in the `schedule` section of your request. The following example creates a monitor that runs at 12:10 PM Pacific Time on the first day of each month.
 
 #### Example request
-
 ```json
 {
   "type": "monitor",
@@ -321,15 +316,18 @@ The following example creates a monitor that runs at 12:10 PM Pacific Time on th
   }]
 }
 ```
+{% include copy-curl.html %}
 
-For a full list of time zone names, refer to [Wikipedia](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). The Alerting plugin uses the Java [TimeZone](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/TimeZone.html) class to convert a [`ZoneId`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/ZoneId.html) to a valid time zone.
+
+For a full list of time zone names, see [List of `tz` database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Alerting uses the Java [`TimeZone`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/TimeZone.html) class to convert a [`ZoneId`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/ZoneId.html) to a valid time zone.
 
 ---
 
 ## Bucket-level monitors
 
-Bucket-level monitors categorize results into buckets separated by fields. The monitor then runs your script with each bucket's results and evaluates whether to trigger an alert. For more information about bucket-level and query-level monitors, see [Creating monitors]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/).
+Bucket-level monitors categorize results into buckets separated by fields. The monitor then runs the script with each bucket's results and evaluates whether to trigger an alert. For more information about bucket-level and query-level monitors, see [Creating monitors]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/monitors/).
 
+#### Example request
 ```json
 POST _plugins/_alerting/monitors
 {
@@ -444,7 +442,15 @@ POST _plugins/_alerting/monitors
   ]
 }
 ```
+{% include copy-curl.html %}
 
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+ 
 #### Example response
 ```json
 {
@@ -584,6 +590,12 @@ POST _plugins/_alerting/monitors
   }
 }
 ```
+{% include copy-curl.html %}
+
+</details>
+
+---
+
 ## Document-level monitors
 Introduced 2.0
 {: .label .label-purple }
@@ -594,29 +606,30 @@ To learn more about per document monitors that function similarly to the documen
 
 ### Search the findings index
 
-You can use the Alerting search API operation to search the findings index `.opensearch-alerting-finding*` for available document findings with a GET request. By default, a GET request without path parameters returns all available findings. 
+You can use the alerting search API operation to search the findings index `.opensearch-alerting-finding*` for available document findings with a GET request. By default, a GET request without path parameters returns all available findings. 
 
 To retrieve any available findings, send a GET request without any path parameters as follows:
 
 ```json
 GET /_plugins/_alerting/findings/_search?
 ```
-
+{% include copy-curl.html %}
 
 To retrieve metadata for an individual document finding entry, you can search for the finding by its `findingId` as follows:
 
 ```json
 GET /_plugins/_alerting/findings/_search?findingId=gKQhj8WJit3BxjGfiOXC
 ```
+{% include copy-curl.html %}
 
 The response returns the number of individual finding entries in the `total_findings` field.
 
-To get more specific results in a findings search, you can use any of the optional path parameters that are defined in the following table:
+To get more specific results in a findings search, you can use any of the optional path parameters defined in the following table.
 
 Path parameter | Description | Usage
-:--- | :--- : :---
+:--- | :--- | :---
 `findingId` | The identifier for the finding entry. | The finding ID is returned in the initial query response.
-`sortString` | This field specifies which string the Alerting plugin uses to sort the findings. | The default value is `id`.
+`sortString` | This field specifies which string Alerting uses to sort the findings. | The default value is `id`.
 `sortOrder` | The order to sort the list of findings, either ascending or descending. | Use `sortOrder=asc` to indicate ascending, or `sortOrder=desc` for descending sort order.
 `size` | An optional limit for the maximum number of results returned in the response. | There is no minimum or maximum values.
 `startIndex` | The pagination indicator. | Default is `0`.
@@ -624,21 +637,18 @@ Path parameter | Description | Usage
 
 ### Create a document-level monitor
 
-You can create a document-level monitor with a POST request that provides the monitor details in the request body.
-At a minimum, you need to provide the following details: specify the queries or combinations by tag with the `inputs` field, a valid trigger condition, and provide the notification message in the `action` field.
+You can create a document-level monitor with a POST request that provides the monitor details in the request body. At a minimum, you need to provide the following details: specify the queries or combinations by tag with the `inputs` field, a valid trigger condition, and provide the notification message in the `action` field.
 
-The following table shows the syntax to use for each trigger option:
+The following table provides the syntax to use for each trigger option.
 
 Trigger options | Definition | Syntax
-:--- | :--- : :---
+:--- | :--- | :---
 Tag | Creates alerts for documents that match a multiple query with this tag applied. If you group multiple queries by a single tag, then you can set it to trigger an alert if the results are returned by this tag name.| `query[tag=<tag-name>]`
 Query by name | Creates alerts for documents matched or returned by the named query.  | `query[name=<query-name>]`
 Query by ID | Creates alerts for documents that were returned by the identified query. | `query[id=<query-id>]`
 
+
 #### Example request
-
-The following example shows how to create a document-level monitor:
-
 ```json
 POST _plugins/_alerting/monitors
 {
@@ -722,72 +732,22 @@ POST _plugins/_alerting/monitors
 }
 
 ```
+{% include copy-curl.html %}
+
 
 ### Limitations
 
 If you run a document-level query while the index is getting reindexed, the API response will not return the reindexed results. To get updates, wait until the reindexing process completes, then rerun the query.
-{: .tip}
+
+---
 
 ## Update monitor
 
-When updating a monitor, you can optionally include `seq_no` and `primary_term` as URL parameters. If these numbers don't match the existing monitor or the monitor doesn't exist, the Alerting plugin throws an error. OpenSearch increments the version number and the sequence number automatically (see the example response).
+When updating a monitor, you can optionally include the `if_seq_no` and `if_primary_term` query parameters, for example, `?if_seq_no=3&if_primary_term=1`. If these numbers do not match the existing monitor or the monitor does not exist, OpenSearch returns an error. OpenSearch increments the version number and the sequence number automatically (see the example response).
 
-#### Request
-
+#### Example request
 ```json
-PUT _plugins/_alerting/monitors/<monitor_id>
-{
-  "type": "monitor",
-  "name": "test-monitor",
-  "enabled": true,
-  "enabled_time": 1551466220455,
-  "schedule": {
-    "period": {
-      "interval": 1,
-      "unit": "MINUTES"
-    }
-  },
-  "inputs": [{
-    "search": {
-      "indices": [
-        "*"
-      ],
-      "query": {
-        "query": {
-          "match_all": {
-            "boost": 1
-          }
-        }
-      }
-    }
-  }],
-  "triggers": [{
-    "id": "StaeOmkBC25HCRGmL_y-",
-    "name": "test-trigger",
-    "severity": "1",
-    "condition": {
-      "script": {
-        "source": "return true",
-        "lang": "painless"
-      }
-    },
-    "actions": [{
-      "name": "test-action",
-      "destination_id": "RtaaOmkBC25HCRGm0fxi",
-      "subject_template": {
-        "source": "My Message Subject",
-        "lang": "mustache"
-      },
-      "message_template": {
-        "source": "This is my message body.",
-        "lang": "mustache"
-      }
-    }]
-  }],
-  "last_update_time": 1551466639295
-}
-
-PUT _plugins/_alerting/monitors/<monitor_id>?if_seq_no=3&if_primary_term=1
+PUT _plugins/_alerting/monitors/{monitor_id}
 {
   "type": "monitor",
   "name": "test-monitor",
@@ -839,9 +799,16 @@ PUT _plugins/_alerting/monitors/<monitor_id>?if_seq_no=3&if_primary_term=1
   "last_update_time": 1551466639295
 }
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
 ```json
 {
   "_id": "Q9aXOmkBC25HCRGmzfw-",
@@ -900,20 +867,30 @@ PUT _plugins/_alerting/monitors/<monitor_id>?if_seq_no=3&if_primary_term=1
   }
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
 ---
 
 ## Get monitor
 
-#### Request
+Retrieve the details of a specific monitor using the following request.
 
+#### Example request
 ```
-GET _plugins/_alerting/monitors/<monitor_id>
+GET _plugins/_alerting/monitors/{monitor_id}
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
 ```json
 {
   "_id": "Q9aXOmkBC25HCRGmzfw-",
@@ -972,7 +949,9 @@ GET _plugins/_alerting/monitors/<monitor_id>
   }
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
 ---
 
@@ -980,17 +959,22 @@ GET _plugins/_alerting/monitors/<monitor_id>
 
 Returns statistics about the alerting feature. Use `_plugins/_alerting/stats` to find node IDs and metrics. Then you can drill down using those values.
 
-#### Request
-
+#### Example request
 ```json
 GET _plugins/_alerting/stats
-GET _plugins/_alerting/stats/<metric>
-GET _plugins/_alerting/<node-id>/stats
-GET _plugins/_alerting/<node-id>/stats/<metric>
+GET _plugins/_alerting/stats/{metric}
+GET _plugins/_alerting/{node-id}/stats
+GET _plugins/_alerting/{node-id}/stats/{metric}
 ```
 
-#### Example response
 
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+
+#### Example response
 ```json
 {
   "_nodes": {
@@ -1161,20 +1145,30 @@ GET _plugins/_alerting/<node-id>/stats/<metric>
   }
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
 ---
 
 ## Delete monitor
 
-#### Request
+Delete a monitor using the following request.
 
+#### Example request
 ```
-DELETE _plugins/_alerting/monitors/<monitor_id>
+DELETE _plugins/_alerting/monitors/{monitor_id}
 ```
+{% include copy-curl.html %}
 
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
 #### Example response
-
 ```json
 {
   "_index": ".opensearch-scheduled-jobs",
@@ -1191,14 +1185,17 @@ DELETE _plugins/_alerting/monitors/<monitor_id>
   "_primary_term": 1
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
 ---
 
 ## Search monitors
 
-#### Request
+Query and retrieve information about existing monitors based on specific criteria, such as the monitor name, using the following request.
 
+#### Example request
 ```json
 GET _plugins/_alerting/monitors/_search
 {
@@ -1209,9 +1206,16 @@ GET _plugins/_alerting/monitors/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
 #### Example response
-
 ```json
 {
   "took": 17,
@@ -1288,7 +1292,9 @@ GET _plugins/_alerting/monitors/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
 ---
 
@@ -1296,15 +1302,20 @@ GET _plugins/_alerting/monitors/_search
 
 You can add the optional `?dryrun=true` parameter to the URL to show the results of a run without actions sending any message.
 
-
-#### Request
-
+#### Example request
 ```json
-POST _plugins/_alerting/monitors/<monitor_id>/_execute
+POST _plugins/_alerting/monitors/{monitor_id}/_execute
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
 ```json
 {
   "monitor_name": "logs",
@@ -1321,12 +1332,15 @@ POST _plugins/_alerting/monitors/<monitor_id>/_execute
   }
 }
 ```
+{% include copy-curl.html %}
+
+</details>
 
 ---
 
 ## Get alerts
 
-Returns an array of all alerts.
+Return an array of all alerts.
 
 #### Path parameters
 
@@ -1345,14 +1359,20 @@ The following table lists the available path parameters. All path parameters are
 | `monitorId` | String | Filters by monitor ID.
 | `workflowIds` | String | Allows for monitoring the status of chained alerts from multiple workflows within a single dashboard. Available in OpenSearch 2.9 or later.
 
-#### Request
-
+#### Example request
 ```json
 GET _plugins/_alerting/monitors/alerts
 ```
+{% include copy-curl.html %}
 
-#### Response
 
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+
+#### Example response
 ```json
 {
   "alerts": [
@@ -1406,25 +1426,34 @@ GET _plugins/_alerting/monitors/alerts
   "totalAlerts": 1
 }
 ```
+{% include copy-curl.html %}
+
+</details>
 
 ---
 
 ## Acknowledge alert
 
-[After getting your alerts](#get-alerts), you can acknowledge any number of active alerts in one call. If the alert is already in an ERROR, COMPLETED, or ACKNOWLEDGED state, it appears in the `failed` array.
+[After getting your alerts](#get-alerts), you can acknowledge any number of active alerts in one call. If the alert is already in an `ERROR`, `COMPLETED`, or `ACKNOWLEDGED` state, it appears in the `failed` array.
 
-
-#### Request
-
+#### Example request
 ```json
-POST _plugins/_alerting/monitors/<monitor-id>/_acknowledge/alerts
+POST _plugins/_alerting/monitors/{monitor-id}/_acknowledge/alerts
 {
   "alerts": ["eQURa3gBKo1jAh6qUo49"]
 }
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+
 
 #### Example response
-
 ```json
 {
   "success": [
@@ -1433,145 +1462,35 @@ POST _plugins/_alerting/monitors/<monitor-id>/_acknowledge/alerts
   "failed": []
 }
 ```
+{% include copy-curl.html %}
+
+</details>
 
 ---
 
-## Create destination
+## Destinations
 
-#### Requests
+Destinations were deprecated in OpenSearch 2.0 and replaced by notification channels. The operations that created, updated, and deleted destinations were removed in the same release, and existing destinations were migrated to notification channels automatically. To configure where alerts are delivered, use the [Notifications API]({{site.url}}{{site.baseurl}}/observing-your-data/notifications/api/). The following read operations remain available for retrieving destinations that did not migrate.
+{: .warning}
 
+### Get destination
+
+Retrieve one destination using the following request.
+
+#### Example request
 ```json
-POST _plugins/_alerting/destinations
-{
-  "name": "my-destination",
-  "type": "slack",
-  "slack": {
-    "url": "http://www.example.com"
-  }
-}
-
-POST _plugins/_alerting/destinations
-{
-  "type": "custom_webhook",
-  "name": "my-custom-destination",
-  "custom_webhook": {
-    "path": "incomingwebhooks/123456-123456-XXXXXX",
-    "header_params": {
-      "Content-Type": "application/json"
-    },
-    "scheme": "HTTPS",
-    "port": 443,
-    "query_params": {
-      "token": "R2x1UlN4ZHF8MXxxVFJpelJNVDgzdGNwXXXXXXXXX"
-    },
-    "host": "hooks.chime.aws"
-  }
-}
-
-POST _plugins/_alerting/destinations
-{
-  "type": "email",
-  "name": "my-email-destination",
-  "email": {
-    "email_account_id": "YjY7mXMBx015759_IcfW",
-    "recipients": [
-      {
-        "type": "email_group",
-        "email_group_id": "YzY-mXMBx015759_dscs"
-      },
-      {
-        "type": "email",
-        "email": "example@email.com"
-      }
-    ]
-  }
-}
-
-// The email_account_id and email_group_id will be the document IDs of the email_account and email_group you have created.
+GET _plugins/_alerting/destinations/{destination-id}
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
-```json
-{
-  "_id": "nO-yFmkB8NzS6aXjJdiI",
-  "_version" : 1,
-  "_seq_no" : 3,
-  "_primary_term" : 1,
-  "destination": {
-    "type": "slack",
-    "name": "my-destination",
-    "last_update_time": 1550863967624,
-    "slack": {
-      "url": "http://www.example.com"
-    }
-  }
-}
-```
-
-
----
-
-## Update destination
-
-When updating a destination, you can optionally include `seq_no` and `primary_term` as URL parameters. If these numbers don't match the existing destination or the destination doesn't exist, the Alerting plugin throws an error. OpenSearch increments the version number and the sequence number automatically (see the example response).
-
-#### Request
-
-```json
-PUT _plugins/_alerting/destinations/<destination-id>
-{
-  "name": "my-updated-destination",
-  "type": "slack",
-  "slack": {
-    "url": "http://www.example.com"
-  }
-}
-
-PUT _plugins/_alerting/destinations/<destination-id>?if_seq_no=3&if_primary_term=1
-{
-  "name": "my-updated-destination",
-  "type": "slack",
-  "slack": {
-    "url": "http://www.example.com"
-  }
-}
-```
-
-#### Example response
-
-```json
-{
-  "_id": "pe-1FmkB8NzS6aXjqvVY",
-  "_version" : 2,
-  "_seq_no" : 4,
-  "_primary_term" : 1,
-  "destination": {
-    "type": "slack",
-    "name": "my-updated-destination",
-    "last_update_time": 1550864289375,
-    "slack": {
-      "url": "http://www.example.com"
-    }
-  }
-}
-```
-
-
----
-
-## Get destination
-
-Retrieve one destination.
-
-#### Requests
-
-```json
-GET _plugins/_alerting/destinations/<destination-id>
-```
-
-#### Example response
-
 ```json
 {
   "totalDestinations": 1,
@@ -1601,22 +1520,28 @@ GET _plugins/_alerting/destinations/<destination-id>
   ]
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
----
+### Get destinations
 
-## Get destinations
+Retrieve all destinations using the following request.
 
-Retrieve all destinations.
-
-#### Requests
-
+#### Example request
 ```json
 GET _plugins/_alerting/destinations
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
 ```json
 {
   "totalDestinations": 1,
@@ -1646,44 +1571,17 @@ GET _plugins/_alerting/destinations
   ]
 }
 ```
+{% include copy-curl.html %}
 
+</details>
 
----
+### Get email account
 
-## Delete destination
+Retrieve the details of a specific email account configured for alerting purposes using the following request.
 
-#### Request
-
-```
-DELETE _plugins/_alerting/destinations/<destination-id>
-```
-
-#### Example response
-
+#### Example request
 ```json
-{
-  "_index": ".opendistro-alerting-config",
-  "_type": "_doc",
-  "_id": "Zu-zFmkB8NzS6aXjLeBI",
-  "_version": 2,
-  "result": "deleted",
-  "forced_refresh": true,
-  "_shards": {
-    "total": 2,
-    "successful": 2,
-    "failed": 0
-  },
-  "_seq_no": 8,
-  "_primary_term": 1
-}
-```
----
-
-## Create email account
-
-#### Request
-```json
-POST _plugins/_alerting/destinations/email_accounts
+GET _plugins/_alerting/destinations/email_accounts/{email_account_id}
 {
   "name": "example_account",
   "email": "example@email.com",
@@ -1692,80 +1590,15 @@ POST _plugins/_alerting/destinations/email_accounts
   "method": "ssl"
 }
 ```
+{% include copy-curl.html %}
 
-#### Example response
-```json
-{
-  "_id" : "email_account_id",
-  "_version" : 1,
-  "_seq_no" : 7,
-  "_primary_term" : 2,
-  "email_account" : {
-    "schema_version" : 2,
-    "name" : "example_account",
-    "email" : "example@email.com",
-    "host" : "smtp.email.com",
-    "port" : 465,
-    "method" : "ssl"
-  }
-}
-```
 
-## Update email account
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
-When updating an email account, you can optionally include `seq_no` and `primary_term` as URL parameters. If these numbers don't match the existing email account or the email account doesn't exist, the Alerting plugin throws an error. OpenSearch increments the version number and the sequence number automatically (see the example response).
-
-#### Request
-```json
-PUT _plugins/_alerting/destinations/email_accounts/<email_account_id>
-{
-  "name": "example_account",
-  "email": "example@email.com",
-  "host": "smtp.email.com",
-  "port": 465,
-  "method": "ssl"
-}
-
-PUT _plugins/_alerting/destinations/email_accounts/<email_account_id>?if_seq_no=18&if_primary_term=2
-{
-  "name": "example_account",
-  "email": "example@email.com",
-  "host": "smtp.email.com",
-  "port": 465,
-  "method": "ssl"
-}
-```
-#### Example response
-```json
-{
-  "_id" : "email_account_id",
-  "_version" : 3,
-  "_seq_no" : 19,
-  "_primary_term" : 2,
-  "email_account" : {
-    "schema_version" : 2,
-    "name" : "example_account",
-    "email" : "example@email.com",
-    "host" : "smtp.email.com",
-    "port" : 465,
-    "method" : "ssl"
-  }
-}
-```
-
-## Get email account
-
-#### Request
-```json
-GET _plugins/_alerting/destinations/email_accounts/<email_account_id>
-{
-  "name": "example_account",
-  "email": "example@email.com",
-  "host": "smtp.email.com",
-  "port": 465,
-  "method": "ssl"
-}
-```
 #### Example response
 ```json
 {
@@ -1783,37 +1616,15 @@ GET _plugins/_alerting/destinations/email_accounts/<email_account_id>
   }
 }
 ```
+{% include copy-curl.html %}
 
-## Delete email account
+</details>
 
-#### Request
-```
-DELETE _plugins/_alerting/destinations/email_accounts/<email_account_id>
-```
-#### Example response
+### Search email account
 
-```json
-{
-  "_index" : ".opendistro-alerting-config",
-  "_type" : "_doc",
-  "_id" : "email_account_id",
-  "_version" : 1,
-  "result" : "deleted",
-  "forced_refresh" : true,
-  "_shards" : {
-    "total" : 2,
-    "successful" : 2,
-    "failed" : 0
-  },
-  "_seq_no" : 12,
-  "_primary_term" : 2
-}
-```
+Retrieve information about the configured email accounts used for email-based alerting using the following request.
 
-## Search email account
-
-#### Request
-
+#### Example request
 ```json
 POST _plugins/_alerting/destinations/email_accounts/_search
 {
@@ -1829,9 +1640,16 @@ POST _plugins/_alerting/destinations/email_accounts/_search
   }
 }
 ```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
 
 #### Example response
-
 ```json
 {
   "took" : 8,
@@ -1873,15 +1691,17 @@ POST _plugins/_alerting/destinations/email_accounts/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
----
+</details>
 
-## Create email group
+### Get email group
 
-#### Request
+Retrieve the details of a specific email group destination using the following request, passing the ID of the email group you want to fetch.
 
+#### Example request
 ```json
-POST _plugins/_alerting/destinations/email_groups
+GET _plugins/_alerting/destinations/email_groups/{email_group_id}
 {
   "name": "example_email_group",
   "emails": [{
@@ -1889,52 +1709,16 @@ POST _plugins/_alerting/destinations/email_groups
   }]
 }
 ```
+{% include copy-curl.html %}
 
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
 #### Example response
-
-```json
-{
-  "_id" : "email_group_id",
-  "_version" : 1,
-  "_seq_no" : 9,
-  "_primary_term" : 2,
-  "email_group" : {
-    "schema_version" : 2,
-    "name" : "example_email_group",
-    "emails" : [
-      {
-        "email" : "example@email.com"
-      }
-    ]
-  }
-}
-```
-
-## Update email group
-
-When updating an email group, you can optionally include `seq_no` and `primary_term` as URL parameters. If these numbers don't match the existing email group or the email group doesn't exist, the Alerting plugin throws an error. OpenSearch increments the version number and the sequence number automatically (see the example response).
-
-#### Request
-
-```json
-PUT _plugins/_alerting/destinations/email_groups/<email_group_id>
-{
-  "name": "example_email_group",
-  "emails": [{
-    "email": "example@email.com"
-  }]
-}
-
-PUT _plugins/_alerting/destinations/email_groups/<email_group_id>?if_seq_no=16&if_primary_term=2
-{
-  "name": "example_email_group",
-  "emails": [{
-    "email": "example@email.com"
-  }]
-}
-```
-#### Example response
-
 ```json
 {
   "_id" : "email_group_id",
@@ -1952,69 +1736,15 @@ PUT _plugins/_alerting/destinations/email_groups/<email_group_id>?if_seq_no=16&i
   }
 }
 ```
+{% include copy-curl.html %}
 
-## Get email group
+</details>
 
-#### Request
-```json
-GET _plugins/_alerting/destinations/email_groups/<email_group_id>
-{
-  "name": "example_email_group",
-  "emails": [{
-    "email": "example@email.com"
-  }]
-}
-```
-#### Example response
+### Search email group
 
-```json
-{
-  "_id" : "email_group_id",
-  "_version" : 4,
-  "_seq_no" : 17,
-  "_primary_term" : 2,
-  "email_group" : {
-    "schema_version" : 2,
-    "name" : "example_email_group",
-    "emails" : [
-      {
-        "email" : "example@email.com"
-      }
-    ]
-  }
-}
-```
+Query and retrieve information about existing email groups used for alerting purposes, enabling you to filter and sort the results based on various criteria. An example is shown in the following request.
 
-## Delete email group
-
-#### Request
-```
-DELETE _plugins/_alerting/destinations/email_groups/<email_group_id>
-```
-#### Example response
-
-```json
-{
-  "_index" : ".opendistro-alerting-config",
-  "_type" : "_doc",
-  "_id" : "email_group_id",
-  "_version" : 1,
-  "result" : "deleted",
-  "forced_refresh" : true,
-  "_shards" : {
-    "total" : 2,
-    "successful" : 2,
-    "failed" : 0
-  },
-  "_seq_no" : 11,
-  "_primary_term" : 2
-}
-```
-
-## Search email group
-
-#### Request
-
+#### Example request
 ```json
 POST _plugins/_alerting/destinations/email_groups/_search
 {
@@ -2030,9 +1760,16 @@ POST _plugins/_alerting/destinations/email_groups/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
 #### Example response
-
 ```json
 {
   "took" : 7,
@@ -2075,4 +1812,195 @@ POST _plugins/_alerting/destinations/email_groups/_search
   }
 }
 ```
----
+{% include copy-curl.html %}
+
+</details>
+
+## Create comment
+
+Add comments to a specific alert, providing additional context or notes related to that alert, using the following request.
+
+#### Example request
+```json
+POST _plugins/_alerting/comments/{alert-id}
+{
+  "content": "sample comment"
+}
+```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
+#### Example response
+```json
+{
+  "_id": "0U6aBJABVWc3FrmWer9s",
+  "_seq_no": 7,
+  "_primary_term": 2,
+  "comment": {
+    "entity_id": "vCZkA5ABWTh3kzuBEL_9",
+    "entity_type": "alert",
+    "content": "sample comment",
+    "created_time": 1718064151148,
+    "last_updated_time": null,
+    "user": "admin"
+  }
+}
+```
+{% include copy-curl.html %}
+
+</details>
+
+## Update comment
+
+Modify the content of a previously added comment associated with an alert using the following request.
+
+#### Example request
+
+```json
+PUT _plugins/_alerting/comments/{comment-id}
+{
+  "content": "sample updated comment"
+}
+```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
+#### Example response
+```json
+{
+  "_id": "0U6aBJABVWc3FrmWer9s",
+  "_seq_no": 8,
+  "_primary_term": 3,
+  "comment": {
+    "entity_id": "vCZkA5ABWTh3kzuBEL_9",
+    "entity_type": "alert",
+    "content": "sample updated comment",
+    "created_time": 1718064151148,
+    "last_updated_time": 1718064745485,
+    "user": "admin"
+  }
+}
+```
+{% include copy-curl.html %}
+
+</details>
+
+## Search comment
+
+Query and retrieve existing comments associated with alerts using the following request.
+
+#### Example request
+```json
+GET _plugins/_alerting/comments/_search
+{
+  "query": {
+    "match_all" : {}
+  }
+}
+```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+  
+#### Example response
+```json
+{
+  "took": 14,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 1,
+    "hits": [
+      {
+        "_index": ".opensearch-alerting-comments-history-2024.06.10-1",
+        "_id": "xE5tBJABVWc3FrmWRL5i",
+        "_version": 1,
+        "_seq_no": 3,
+        "_primary_term": 2,
+        "_score": 1,
+        "_source": {
+          "entity_id": "vCZkA5ABWTh3kzuBEL_9",
+          "entity_type": "alert",
+          "content": "a different sample comment",
+          "created_time": 1718061188191,
+          "last_updated_time": null,
+          "user": "admin"
+        }
+      },
+      {
+        "_index": ".opensearch-alerting-comments-history-2024.06.10-1",
+        "_id": "0U6aBJABVWc3FrmWer9s",
+        "_version": 3,
+        "_seq_no": 9,
+        "_primary_term": 3,
+        "_score": 1,
+        "_source": {
+          "entity_id": "vCZkA5ABWTh3kzuBEL_9",
+          "entity_type": "alert",
+          "content": "sample updated comment",
+          "created_time": 1718064151148,
+          "last_updated_time": 1718064745485,
+          "user": "admin"
+        }
+      }
+    ]
+  }
+}
+```
+{% include copy-curl.html %}
+
+</details>
+
+## Delete comment
+
+Remove a specific comment associated with an alert using the following request.
+
+#### Example request
+```json
+DELETE _plugins/_alerting/comments/{comment-id}
+```
+{% include copy-curl.html %}
+
+
+<details markdown="block">
+  <summary>
+    Select to expand example response
+  </summary>
+  {: .text-delta}
+
+#### Example response
+```json
+{
+  "_id": "0U6aBJABVWc3FrmWer9s"
+}
+```
+{% include copy-curl.html %}
+
+</details>
+

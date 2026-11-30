@@ -1,110 +1,37 @@
 ---
-title: 对搜索结果进行重排序
+title: 重排序搜索结果
 ---
 
-# 对搜索结果进行重排序
-<Badge type="tip" text="Introduced 2.12" />
+# 重排序搜索结果
+<Badge type="tip" text="2.12 版本引入" />
 
-可以使用交叉编码器（cross-encoder）重排序器对搜索结果进行重排序（reranking），以提高搜索相关性。要实现重排序，需要配置一个在搜索时运行的[搜索管道](/search-plugins/search-pipelines/)（Search Pipeline）。该搜索管道会拦截搜索结果，并对其应用 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)。`rerank` 处理器会评估搜索结果，并根据交叉编码器模型提供的新评分对结果进行排序。 
+您可以使用 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)重排序搜索结果以提高搜索相关性。要实现重排序，您需要配置一个在搜索时运行的[搜索管道](/search-plugins/search-pipelines/)。搜索管道拦截搜索结果并对其应用 `rerank` 处理器。`rerank` 处理器评估搜索结果并根据新分数对其进行排序。
 
-::: info 注意
-**前提条件**<br>
-配置重排序管道之前，必须先设置交叉编码器模型。有关使用 OpenSearch 提供的模型的信息，请参阅[交叉编码器模型](/ml-commons-plugin/pretrained-models#cross-encoder-models)。有关使用自定义模型的信息，请参阅[自定义本地模型](/ml-commons-plugin/custom-local-models)。
+您可以通过以下方式重排序结果：
+
+- [使用交叉编码器模型](/search-plugins/search-relevance/rerank-cross-encoder)
+- [按文档字段](/search-plugins/search-relevance/rerank-by-field)
+- [使用交叉编码器按字段](/search-plugins/search-relevance/rerank-by-field-cross-encoder)
+- [使用延迟交互模型按字段](/search-plugins/search-relevance/rerank-by-field-late-interaction)
+
+有关使用托管在 Amazon Bedrock、Amazon SageMaker 和 Cohere 上的模型重排序结果的教程，请参阅[重排序搜索结果教程](/tutorials/reranking/)。
+
+## 代理搜索中的重排序
+
+如果您使用代理搜索，请参阅[重排序代理搜索结果](/vector-search/ai-search/agentic-search/rerank-agentic-search-results/)以了解在代理搜索管道中重排序搜索结果的信息。
+
+## 一起使用重排序和归一化处理器
+
+::: info NOTE
+当您将重排序处理器与[归一化处理器](/search-plugins/search-pipelines/normalization-processor)和混合查询一起使用时，重排序处理器会更改最终的文档分数。这是因为重排序处理器在搜索管道中的归一化处理器之后运行。
 :::
 
-## 运行带重排序的搜索
+处理顺序如下：
 
-要运行带重排序的搜索，请按以下步骤操作：
+- 归一化处理器：此处理器根据配置的归一化方法对文档分数进行归一化。有关更多信息，请参阅[归一化处理器](/search-plugins/search-pipelines/normalization-processor)。
+- 重排序处理器：归一化后，重排序处理器进一步调整文档分数。此调整可能会显著影响搜索结果的最终排序。
 
-1. [配置搜索管道](#step-1-configure-a-search-pipeline)。
-1. [创建用于摄取的索引](#step-2-create-an-index-for-ingestion)。
-1. [将文档摄取到索引中](#step-3-ingest-documents-into-the-index)。
-1. [使用重排序进行搜索](#step-4-search-using-reranking)。
+此处理顺序具有以下含义：
 
-## 第 1 步：配置搜索管道
-
-接下来，配置一个包含 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)的搜索管道。
-
-以下示例请求创建一个包含 `ml_opensearch` rerank 处理器的搜索管道。在请求中，提供交叉编码器模型的模型 ID 以及用作上下文的文档字段：
-
-```json
-PUT /_search/pipeline/my_pipeline
-{
-  "description": "Pipeline for reranking with a cross-encoder",
-  "response_processors": [
-    {
-      "rerank": {
-        "ml_opensearch": {
-          "model_id": "gnDIbI0BfUsSoeNT_jAw"
-        },
-        "context": {
-          "document_fields": [
-            "passage_text"
-          ]
-        }
-      }
-    }
-  ]
-}
-```
-
-有关请求字段的更多信息，请参阅[请求字段](/search-plugins/search-pipelines/rerank-processor#request-fields)。
-
-## 第 2 步：创建用于摄取的索引
-
-要使用管道中定义的 rerank 处理器，请创建一个 OpenSearch 索引，并将上一步创建的管道设置为默认管道：
-
-```json
-PUT /my-index
-{
-  "settings": {
-    "index.search.default_pipeline" : "my_pipeline"
-  },
-  "mappings": {
-    "properties": {
-      "passage_text": {
-        "type": "text"
-      }
-    }
-  }
-}
-```
-
-## 第 3 步：将文档摄取到索引中
-
-要将文档摄取到上一步创建的索引中，请发送以下批量请求：
-
-```json
-POST /_bulk
-{ "index": { "_index": "my-index" } }
-{ "passage_text" : "I said welcome to them and we entered the house" }
-{ "index": { "_index": "my-index" } }
-{ "passage_text" : "I feel welcomed in their family" }
-{ "index": { "_index": "my-index" } }
-{ "passage_text" : "Welcoming gifts are great" }
-
-```
-
-## 第 4 步：使用重排序进行搜索
-
-要对索引执行重排序搜索，可以使用任意 OpenSearch 查询，并额外提供一个 `ext.rerank` 字段：
-
-```json
-POST /my-index/_search
-{
-  "query": {
-    "match": {
-      "passage_text": "how to welcome in family"
-    }
-  },
-  "ext": {
-    "rerank": {
-      "query_context": {
-         "query_text": "how to welcome in family"
-      }
-    }
-  }
-}
-```
-
-此外，也可以提供包含上下文的字段的完整路径。有关更多信息，请参阅 [Rerank 处理器示例](/search-plugins/search-pipelines/rerank-processor#example)。
+- 分数修改：重排序处理器修改最初由归一化处理器调整的分数，可能导致与最初预期不同的排名结果。
+- 混合查询：在混合查询的上下文中（其中组合了多种类型的查询和评分机制），此行为特别值得注意。来自初始查询的组合分数首先被归一化，然后被重排序，从而产生两阶段的分数修改。

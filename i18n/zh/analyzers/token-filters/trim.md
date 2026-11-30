@@ -1,0 +1,88 @@
+---
+title: 修剪
+---
+
+# Trim token filter
+
+The `trim` token filter removes leading and trailing white space characters from tokens. 
+
+::: info NOTE
+Many popular tokenizers, such as `standard`, `keyword`, and `whitespace` tokenizers, automatically strip leading and trailing white space characters during tokenization. When using these tokenizers, there is no need to configure an additional `trim` token filter. 
+:::
+
+## 示例
+
+The following example request creates a new index named `my_pattern_trim_index` and configures an analyzer with a `trim` filter and a `pattern` tokenizer, which does not remove leading and trailing white space characters:
+
+```json
+PUT /my_pattern_trim_index
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "my_trim_filter": {
+          "type": "trim"
+        }
+      },
+      "tokenizer": {
+        "my_pattern_tokenizer": {
+          "type": "pattern",
+          "pattern": ","
+        }
+      },
+      "analyzer": {
+        "my_pattern_trim_analyzer": {
+          "type": "custom",
+          "tokenizer": "my_pattern_tokenizer",
+          "filter": [
+            "lowercase",
+            "my_trim_filter"
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+## 生成的词元
+
+使用以下请求检查使用该分析器生成的词元：
+
+```json
+GET /my_pattern_trim_index/_analyze
+{
+  "analyzer": "my_pattern_trim_analyzer",
+  "text": " OpenSearch ,  is ,   powerful  "
+}
+```
+
+响应包含 the generated tokens:
+
+```json
+{
+  "tokens": [
+    {
+      "token": "opensearch",
+      "start_offset": 0,
+      "end_offset": 12,
+      "type": "word",
+      "position": 0
+    },
+    {
+      "token": "is",
+      "start_offset": 13,
+      "end_offset": 18,
+      "type": "word",
+      "position": 1
+    },
+    {
+      "token": "powerful",
+      "start_offset": 19,
+      "end_offset": 32,
+      "type": "word",
+      "position": 2
+    }
+  ]
+}
+```

@@ -3,23 +3,23 @@ title: 地图统计 API
 ---
 
 # 地图统计 API
-<Badge type="tip" text="引入于 2.7 版本" />
+<Badge type="tip" text="2.7 版本引入" />
 
-当你在 OpenSearch Dashboards 中创建并保存[地图](/dashboards/visualize/maps)时，地图将成为 `map` 类型的保存对象。地图统计 API 提供有关 OpenSearch Dashboards 中此类保存对象的信息。
+当您在 OpenSearch Dashboards 中创建并保存[地图](/dashboards/visualize/maps)时，地图将成为 `map` 类型的已保存对象。地图统计 API 提供有关 OpenSearch Dashboards 中此类已保存对象的信息。
 
-#### 示例请求
+#### 请求示例
 
-你可以通过以下格式的 URL 地址访问地图统计 API：
+您可以通过以下格式提供 URL 地址来访问地图统计 API：
 
 ```
 <opensearch-dashboards-endpoint-address>/api/maps-dashboards/stats
 ```
 
 ::: info NOTE
-如果在 OpenSearch 配置文件中指定了端口号，OpenSearch Dashboards 端点地址可能包含端口号。具体的 URL 格式取决于 OpenSearch 部署类型及其托管的网络环境。
+如果在 OpenSearch 配置文件中指定了端口号，则 OpenSearch Dashboards 端点地址可能包含端口号。具体的 URL 格式取决于 OpenSearch 部署的类型及其托管的网络环境。
 :::
 
-你可以通过两种方式查询端点：
+您可以通过两种方式查询端点：
   
   - 在浏览器中访问端点地址（例如，`http://localhost:5601/api/maps-dashboards/stats`）
 
@@ -28,7 +28,7 @@ title: 地图统计 API
     curl -X GET http://localhost:5601/api/maps-dashboards/stats
     ```
 
-#### 示例响应
+#### 响应示例
 
 以下是上述请求的响应：
 
@@ -91,11 +91,11 @@ title: 地图统计 API
 
 响应包含以下图层类型的统计信息：
 
-- 底图：默认的 OpenSearch 地图或自定义底图图层。
+- 底图：默认 OpenSearch 地图或自定义基础图层地图。
 
-- WMS 图层：自定义 WMS 底图图层。
+- WMS 图层：自定义 WMS 基础图层地图。
 
-- TMS 图层：自定义 TMS 底图图层。
+- TMS 图层：自定义 TMS 基础图层地图。
 
 - 文档图层：地图的数据图层。
 
@@ -105,21 +105,21 @@ title: 地图统计 API
 
 | 字段 | 数据类型 | 描述 |
 | :--- | :--- | :--- | 
-| `maps_total` | 整数 | 注册为地图插件保存对象的地图总数。 |
-| `layers_filters_total` | 整数 | 所有地图中所有图层的过滤器总数。这包括[图层级别过滤器](/dashboards/visualize/maps#filtering-data-at-the-layer-level)，但不包括像[形状过滤器](/dashboards/visualize/maps#drawing-shapes-to-filter-data)这样的全局过滤器。 |
+| `maps_total` | 整数 | 注册为地图插件已保存对象的地图总数。 |
+| `layers_filters_total` | 整数 | 所有地图中所有图层的过滤器总数。这包括[图层级别过滤器](/dashboards/visualize/maps#filtering-data-at-the-layer-level)，但不包括[形状过滤器](/dashboards/visualize/maps#drawing-shapes-to-filter-data)等全局过滤器。 |
 | `layers_total` | 对象 | 所有地图中所有图层的总计统计信息。 |
 | `layers_total.opensearch_vector_tile_map` | 整数 | 所有地图中 OpenSearch 底图的总数。 |
 | `layers_total.documents` | 整数 | 所有地图中文档图层的总数。 |
 | `layers_total.wms` | 整数 | 所有地图中 WMS 图层的总数。 |
 | `layers_total.tms` | 整数 | 所有地图中 TMS 图层的总数。 |
-| `maps_list` | 数组 | 保存在 OpenSearch Dashboards 中的所有地图的列表。 |
+| `maps_list` | 数组 | OpenSearch Dashboards 中保存的所有地图的列表。 |
 
 `map_list` 中的每个地图包含以下字段。
 
 | 字段 | 数据类型 | 描述 |
 | :--- | :--- | :--- | 
-| `id` | 字符串 | 地图的保存对象 ID。 |
-| `layers_filters_total` | 整数 | 地图中所有图层的过滤器总数。这包括[图层级别过滤器](/dashboards/visualize/maps#filtering-data-at-the-layer-level)，但不包括像[形状过滤器](/dashboards/visualize/maps#drawing-shapes-to-filter-data)这样的全局过滤器。 |
+| `id` | 字符串 | 地图的已保存对象 ID。 |
+| `layers_filters_total` | 整数 | 地图中所有图层的过滤器总数。这包括[图层级别过滤器](/dashboards/visualize/maps#filtering-data-at-the-layer-level)，但不包括[形状过滤器](/dashboards/visualize/maps#drawing-shapes-to-filter-data)等全局过滤器。 |
 | `layers_total` | 对象 | 地图中所有图层的总计统计信息。 |
 | `layers_total.opensearch_vector_tile_map` | 整数 | 地图中 OpenSearch 底图的总数。 |
 | `layers_total.documents` | 整数 | 地图中文档图层的总数。 |
@@ -127,5 +127,5 @@ title: 地图统计 API
 | `layers_total.tms` | 整数 | 地图中 TMS 图层的总数。 |
 
 ::: tip TIP
-保存对象 ID 有助于你导航到特定地图，因为 ID 是地图 URL 的最后一部分。例如，在 OpenSearch Playground 中，`[Flights] Flights Status on Maps Destination Location` 地图的地址是 `https://playground.opensearch.org/app/maps-dashboards/88a24e6c-0216-4f76-8bc7-c8db6c8705da`，其中 `88a24e6c-0216-4f76-8bc7-c8db6c8705da` 是此地图的保存对象 ID。
+已保存对象 ID 有助于您导航到特定地图，因为 ID 是地图 URL 的最后一部分。例如，在 OpenSearch Playground 中，`[Flights] Flights Status on Maps Destination Location` 地图的地址是 `https://playground.opensearch.org/app/maps-dashboards/88a24e6c-0216-4f76-8bc7-c8db6c8705da`，其中 `88a24e6c-0216-4f76-8bc7-c8db6c8705da` 是此地图的已保存对象 ID。
 :::

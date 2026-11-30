@@ -1,225 +1,195 @@
 ---
 layout: default
-title: Connector blueprints
+title: Creating a custom blueprint
 has_children: false
-nav_order: 65
-parent: Connecting to externally hosted models 
-grand_parent: Integrating ML models
-redirect_from: 
+nav_order: 20
+parent: Connectors
+grand_parent: Connecting to externally hosted models
+great_grand_parent: Integrating ML models
+redirect_from:
   - /ml-commons-plugin/extensibility/blueprints/
 ---
 
-# Connector blueprints
+# Creating a custom blueprint
 **Introduced 2.9**
 {: .label .label-purple }
 
-Every [connector]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/) is specified by a _connector blueprint_. The blueprint defines all the parameters you need to provide when creating a connector.
+If OpenSearch doesn't provide a [connector blueprint]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/) for your model, create your own. A blueprint is a connector definition for a specific model that contains the model endpoint, the credentials, and a template for the request body that OpenSearch sends to the model.
 
-For example, the following blueprint is a specification for an Amazon SageMaker connector:
+To create a custom blueprint, follow these steps:
+
+1. [Identify the model API format](#step-1-identify-the-model-api-format).
+1. [Define the connector action](#step-2-define-the-connector-action).
+1. [Choose pre- and post-processing functions](#step-3-choose-pre--and-post-processing-functions).
+1. [Create and test the connector](#step-4-create-and-test-the-connector).
+
+The examples on this page connect to a hypothetical embedding service at `https://embeddings.example.com` for which OpenSearch doesn't provide a blueprint.
+
+## Step 1: Identify the model API format
+
+From the model provider documentation, determine the following information:
+
+- The endpoint URL and HTTP method
+- How the API authenticates requests, for example, using an API key in a header
+- The request body format
+- The response body format
+
+For example, the embedding service accepts `POST` requests at `https://embeddings.example.com/v1/embed`, authenticates them using an `Authorization: Bearer <api_key>` header, and accepts the following request body:
 
 ```json
 {
-  "name": "<YOUR CONNECTOR NAME>",
-  "description": "<YOUR CONNECTOR DESCRIPTION>",
-  "version": "<YOUR CONNECTOR VERSION>",
-  "protocol": "aws_sigv4",
-  "credential": {
-    "access_key": "<YOUR AWS ACCESS KEY>",
-    "secret_key": "<YOUR AWS SECRET KEY>",
-    "session_token": "<YOUR AWS SECURITY TOKEN>"
-  },
+  "texts": ["red shoes", "blue hat"],
+  "model": "my-embedding-model"
+}
+```
+
+The service returns one embedding for each string in the following response body:
+
+```json
+{
+  "vectors": [[0.1, 0.2, 0.3], [0.2, 0.2, 0.3]],
+  "model": "my-embedding-model"
+}
+```
+
+OpenSearch sends connector requests only to trusted endpoints. Add a pattern for the endpoint, such as `^https://embeddings\.example\.com/.*$`, to the `plugins.ml_commons.trusted_connector_endpoints_regex` setting. For more information, see [Adding trusted endpoints]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#adding-trusted-endpoints).
+
+## Step 2: Define the connector action
+
+In the connector `actions` array, define a `predict` action that describes the request to the model API:
+
+- In `url` and `method`, specify the endpoint and the HTTP method.
+- In `headers`, specify the authentication header. Refer to credentials using `${credential.<credential_name>}` placeholders, and provide the credential values in the connector `credential` object.
+- In `request_body`, specify a template for the request body. Use `${parameters.<parameter_name>}` placeholders for values that change with each request, and provide default values in the connector `parameters` object.
+
+For the embedding service, the action and the related connector fields are the following:
+
+```json
+{
   "parameters": {
-    "region": "<YOUR AWS REGION>",
-    "service_name": "sagemaker"
+    "model": "my-embedding-model"
+  },
+  "credential": {
+    "api_key": "<api_key>"
   },
   "actions": [
     {
       "action_type": "predict",
       "method": "POST",
+      "url": "https://embeddings.example.com/v1/embed",
       "headers": {
-        "content-type": "application/json"
+        "Authorization": "Bearer ${credential.api_key}"
       },
-      "url": "<YOUR SAGEMAKER MODEL ENDPOINT URL>",
-      "request_body": "<YOUR REQUEST BODY. Example: ${parameters.inputs}>"
+      "request_body": "{ \"texts\": ${parameters.texts}, \"model\": \"${parameters.model}\" }"
     }
   ]
 }
 ```
-{% include copy-curl.html %} 
 
-## OpenSearch-provided connector blueprints
+The `texts` placeholder isn't enclosed in quotation marks because its value is an array. For more information about placeholders, see [Request body templates]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#request-body-templates). For descriptions of all connector fields, see [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields).
 
-OpenSearch provides connector blueprints for several machine learning (ML) platforms and models. For a list of all connector blueprints provided by OpenSearch, see [Supported connectors]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#supported-connectors).
+## Step 3: Choose pre- and post-processing functions
 
-As an ML developer, you can build connector blueprints for other platforms. Using those blueprints, administrators and data scientists can create connectors for models hosted on those platforms. 
+Embedding and rerank features, such as the `text_embedding` ingest processor, the `neural` query, and the `rerank` search processor, send their input in a fixed format and require a specific output format. To use the model with these features, the connector must define a preprocessing function that converts the input into parameters and a post-processing function that converts the model response into the format that OpenSearch requires. If you call the model only using Predict API requests or the `ml_inference` processor, which provide input as parameters, skip this step.
 
-## Configuration parameters
+First, check whether a built-in function supports the model format. For more information, see [Built-in pre- and post-processing functions]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#built-in-pre--and-post-processing-functions). The embedding service request body contains a `texts` array, which the built-in `connector.pre_process.cohere.embedding` function produces. No built-in post-processing function reads the `vectors` field, so the connector uses the following custom post-processing function:
 
-The following configuration parameters are **required** in order to build a connector blueprint. 
+```js
+def sb = new StringBuilder("[");
+for (int i = 0; i < params.vectors.size(); i++) {
+  if (i > 0) { sb.append(","); }
+  def v = params.vectors[i];
+  sb.append("{\"name\":\"sentence_embedding\",\"data_type\":\"FLOAT32\",\"shape\":[" + v.size() + "],\"data\":" + v + "}");
+}
+sb.append("]");
+return sb.toString();
+```
 
-| Field | Data type | Description |
-| :---  | :--- | :--- |
-| `name` | String | The name of the connector. |
-| `description` | String | A description of the connector. |
-| `version` | Integer | The version of the connector. |
-| `protocol` | String | The protocol for the connection. For AWS services such as Amazon SageMaker and Amazon Bedrock, use `aws_sigv4`. For all other services, use `http`. |
-| `parameters` | JSON object | The default connector parameters, including `endpoint` and `model`. Any parameters indicated in this field can be overridden by parameters specified in a predict request. |
-| `credential` | JSON object | Defines any credential variables required in order to connect to your chosen endpoint. ML Commons uses **AES/GCM/NoPadding** symmetric encryption to encrypt your credentials. When the connection to the cluster first starts, OpenSearch creates a random 32-byte encryption key that persists in OpenSearch's system index. Therefore, you do not need to manually set the encryption key. |
-| `actions` | JSON array | Defines what actions can run within the connector. If you're an administrator creating a connection, add the [blueprint]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/) for your desired connection. |
-| `backend_roles` | JSON array | A list of OpenSearch backend roles. For more information about setting up backend roles, see [Assigning backend roles to users]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control#assigning-backend-roles-to-users). |
-| `access_mode` | String | Sets the access mode for the model, either `public`, `restricted`, or `private`. Default is `private`. For more information about `access_mode`, see [Model groups]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control#model-groups). |
-| `add_all_backend_roles` | Boolean | When set to `true`, adds all `backend_roles` to the access list, which only a user with admin permissions can adjust. When set to `false`, non-admins can add `backend_roles`. |
+The function reads the `vectors` field of the model response from `params` and returns an output object for each embedding. For more information, see [Custom pre- and post-processing functions]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#custom-pre--and-post-processing-functions).
 
-The `action` parameter supports the following options.
+## Step 4: Create and test the connector
 
-| Field | Data type | Description |
-| :---  | :--- | :--- |
-| `action_type` | String | Required. Sets the ML Commons API operation to use upon connection. As of OpenSearch 2.9, only `predict` is supported. |
-| `method` | String | Required. Defines the HTTP method for the API call. Supports `POST` and `GET`. |
-| `url` | String | Required. Sets the connection endpoint at which the action occurs. This must match the regex expression for the connection used when [adding trusted endpoints]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index#adding-trusted-endpoints). |
-| `headers` | JSON object | Sets the headers used inside the request or response body. Default is `ContentType: application/json`. If your third-party ML tool requires access control, define the required `credential` parameters in the `headers` parameter. |
-| `request_body` | String | Required. Sets the parameters contained inside the request body of the action. The parameters must include `\"inputText\`, which specifies how users of the connector should construct the request payload for the `action_type`. |
-| `pre_process_function` | String |  Optional. A built-in or custom Painless script used to preprocess the input data. OpenSearch provides the following built-in preprocess functions that you can call directly:<br> - `connector.pre_process.cohere.embedding` for [Cohere](https://cohere.com/) embedding models<br> - `connector.pre_process.openai.embedding` for [OpenAI](https://openai.com/) embedding models <br> - `connector.pre_process.default.embedding`, which you can use to preprocess documents in neural search requests so that they are in the format that ML Commons can process with the default preprocessor (OpenSearch 2.11 or later). For more information, see [built-in functions](#built-in-pre--and-post-processing-functions).  |
-| `post_process_function` | String | Optional. A built-in or custom Painless script used to post-process the model output data. OpenSearch provides the following built-in post-process functions that you can call directly:<br> - `connector.pre_process.cohere.embedding` for [Cohere text embedding models](https://docs.cohere.com/reference/embed)<br> - `connector.pre_process.openai.embedding` for [OpenAI text embedding models](https://platform.openai.com/docs/api-reference/embeddings) <br> - `connector.post_process.default.embedding`, which you can use to post-process documents in the model response so that they are in the format that neural search expects (OpenSearch 2.11 or later). For more information, see [built-in functions](#built-in-pre--and-post-processing-functions).  |
-
-## Built-in pre- and post-processing functions
-
-Call the built-in pre- and post-processing functions instead of writing a custom Painless script when connecting to the following text embedding models or your own text embedding models deployed on a remote server (for example, Amazon SageMaker):
-
-- [OpenAI models](https://platform.openai.com/docs/api-reference/embeddings)
-- [Cohere models](https://docs.cohere.com/reference/embed)
-
-OpenSearch provides the following pre- and post-processing functions:
-
-- OpenAI: `connector.pre_process.openai.embedding` and `connector.post_process.openai.embedding`
-- Cohere: `connector.pre_process.cohere.embedding` and `connector.post_process.cohere.embedding`
-- [Amazon SageMaker default functions for neural search](#amazon-sagemaker-default-pre--and-post-processing-functions-for-neural-search): `connector.pre_process.default.embedding` and `connector.post_process.default.embedding`
-
-### Amazon SageMaker default pre- and post-processing functions for neural search
-
-When you perform vector search using [neural search]({{site.url}}{{site.baseurl}}/search-plugins/neural-search/), the neural search request is routed first to ML Commons and then to the model. If the model is one of the [pretrained models provided by OpenSearch]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/), it can parse the ML Commons request and return the response in the format that ML Commons expects. However, for a model hosted on an external platform, the expected format may be different from the ML Commons format. The default pre- and post-processing functions translate between the format that the model expects and the format that neural search expects. 
-
-For the default functions to be applied, the model input and output must be in the format described in the following sections.
-
-#### Example request
-
-The following example request creates a SageMaker text embedding connector and calls the default post-processing function:
+The following request creates a connector using the complete blueprint. The custom post-processing function is provided as a string:
 
 ```json
 POST /_plugins/_ml/connectors/_create
 {
-  "name": "Sagemaker text embedding connector",
-  "description": "The connector to Sagemaker",
+  "name": "Embedding service connector",
+  "description": "The connector to a custom embedding service",
   "version": 1,
-  "protocol": "aws_sigv4",
-  "credential": {
-    "access_key": "<YOUR SAGEMAKER ACCESS KEY>",
-    "secret_key": "<YOUR SAGEMAKER SECRET KEY>",
-    "session_token": "<YOUR AWS SECURITY TOKEN>"
-  },
+  "protocol": "http",
   "parameters": {
-    "region": "ap-northeast-1",
-    "service_name": "sagemaker"
+    "model": "my-embedding-model"
+  },
+  "credential": {
+    "api_key": "<api_key>"
   },
   "actions": [
     {
       "action_type": "predict",
       "method": "POST",
-      "url": "sagemaker.ap-northeast-1.amazonaws.com/endpoints/",
+      "url": "https://embeddings.example.com/v1/embed",
       "headers": {
-        "content-type": "application/json"
+        "Authorization": "Bearer ${credential.api_key}"
       },
-      "post_process_function": "connector.post_process.default.embedding",
-      "request_body": "${parameters.input}"
+      "request_body": "{ \"texts\": ${parameters.texts}, \"model\": \"${parameters.model}\" }",
+      "pre_process_function": "connector.pre_process.cohere.embedding",
+      "post_process_function": "def sb = new StringBuilder(\"[\");\nfor (int i = 0; i < params.vectors.size(); i++) {\n  if (i > 0) { sb.append(\",\"); }\n  def v = params.vectors[i];\n  sb.append(\"{\\\"name\\\":\\\"sentence_embedding\\\",\\\"data_type\\\":\\\"FLOAT32\\\",\\\"shape\\\":[\" + v.size() + \"],\\\"data\\\":\" + v + \"}\");\n}\nsb.append(\"]\");\nreturn sb.toString();"
     }
   ]
 }
 ```
 {% include copy-curl.html %}
 
-The `request_body` template must be `${parameters.input}`. 
-{: .important}
+If you use Python, you can also create the connector from your blueprint using the custom connector option of the [`opensearch-py-ml`](https://github.com/opensearch-project/opensearch-py-ml) CLI. For more information, see the [CLI documentation](https://opensearch-project.github.io/opensearch-py-ml/cli/index.html#).
+{: .tip}
 
-### Preprocessing function 
-
-The `connector.pre_process.default.embedding` default preprocessing function parses the neural search request and transforms it into the format that the model expects as input.
-
-The ML Commons [Predict API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) provides parameters in the following format:
+Register a model using the connector. For more information, see [Step 2: Register an externally hosted model]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#step-2-register-an-externally-hosted-model). Then test the model using the input format that embedding features send:
 
 ```json
+POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_embedding
 {
-  "parameters": {
-    "input": ["hello", "world"]
-  }
+  "text_docs": ["red shoes", "blue hat"]
 }
 ```
+{% include copy-curl.html %}
 
-The default preprocessing function sends the `input` field contents to the model. Thus, the model input format must be a list of strings, for example:
+The preprocessing function converts the strings into the `texts` parameter, and OpenSearch sends the following request body to the model:
 
 ```json
-["hello", "world"]
+{ "texts": ["red shoes","blue hat"], "model": "my-embedding-model" }
 ```
 
-### Post-processing function 
-
-The `connector.post_process.default.embedding` default post-processing function parses the model response and transforms it into the format that neural search expects as input.
-
-The remote text embedding model output must be a two-dimensional float array, each element of which represents an embedding of a string from the input list. For example, the following two-dimensional array corresponds to the embedding of the list `["hello", "world"]`:
+The post-processing function converts the model response. The Predict API response contains one embedding for each string:
 
 ```json
-[
-  [
-    -0.048237994,
-    -0.07612697,
-    ...
-  ],
-  [
-    0.32621247,
-    0.02328475,
-    ...
-  ]
-]
-```
-
-## Custom pre- and post-processing functions
-
-You can write your own pre- and post-processing functions specifically for your model format. For example, the following Amazon Bedrock connector definition contains custom pre- and post-processing functions for the Amazon Bedrock Titan embedding model:
-
-```json
-POST /_plugins/_ml/connectors/_create
 {
-  "name": "Amazon Bedrock Connector: embedding",
-  "description": "The connector to the Bedrock Titan embedding model",
-  "version": 1,
-  "protocol": "aws_sigv4",
-  "parameters": {
-    "region": "<YOUR AWS REGION>",
-    "service_name": "bedrock"
-  },
-  "credential": {
-    "access_key": "<YOUR AWS ACCESS KEY>",
-    "secret_key": "<YOUR AWS SECRET KEY>",
-    "session_token": "<YOUR AWS SECURITY TOKEN>"
-  },
-  "actions": [
+  "inference_results": [
     {
-      "action_type": "predict",
-      "method": "POST",
-      "url": "https://bedrock-runtime.us-east-1.amazonaws.com/model/amazon.titan-embed-text-v1/invoke",
-      "headers": {
-        "content-type": "application/json",
-        "x-amz-content-sha256": "required"
-      },
-      "request_body": "{ \"inputText\": \"${parameters.inputText}\" }",
-      "pre_process_function": "\n    StringBuilder builder = new StringBuilder();\n    builder.append(\"\\\"\");\n    String first = params.text_docs[0];\n    builder.append(first);\n    builder.append(\"\\\"\");\n    def parameters = \"{\" +\"\\\"inputText\\\":\" + builder + \"}\";\n    return  \"{\" +\"\\\"parameters\\\":\" + parameters + \"}\";",
-      "post_process_function": "\n      def name = \"sentence_embedding\";\n      def dataType = \"FLOAT32\";\n      if (params.embedding == null || params.embedding.length == 0) {\n        return params.message;\n      }\n      def shape = [params.embedding.length];\n      def json = \"{\" +\n                 \"\\\"name\\\":\\\"\" + name + \"\\\",\" +\n                 \"\\\"data_type\\\":\\\"\" + dataType + \"\\\",\" +\n                 \"\\\"shape\\\":\" + shape + \",\" +\n                 \"\\\"data\\\":\" + params.embedding +\n                 \"}\";\n      return json;\n    "
+      "output": [
+        {
+          "name": "sentence_embedding",
+          "data_type": "FLOAT32",
+          "shape": [3],
+          "data": [0.1, 0.2, 0.3]
+        },
+        {
+          "name": "sentence_embedding",
+          "data_type": "FLOAT32",
+          "shape": [3],
+          "data": [0.2, 0.2, 0.3]
+        }
+      ],
+      "status_code": 200
     }
   ]
 }
 ```
-{% include copy-curl.html %}
+
+If the response contains `sentence_embedding` output objects, you can use the model with the `text_embedding` ingest processor and the `neural` query.
 
 ## Next steps
 
-- To learn more about connecting to external models, see [Connecting to externally hosted models]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/).
-- For connector examples, see [Connectors]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/).
+- For descriptions of all connector fields, see [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields).
+- To learn how a connector builds the request that it sends to the model and processes the model response, see [Connector input and output]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/).
+- To find an OpenSearch-provided blueprint, see [OpenSearch-provided connector blueprints]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/).

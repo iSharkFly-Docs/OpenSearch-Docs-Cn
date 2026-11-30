@@ -4,7 +4,7 @@ title: Debian
 parent: Installing OpenSearch
 redirect_from:
 - /opensearch/install/deb/
-nav_order: 55
+nav_order: 20
 ---
 
 {% comment %}
@@ -13,9 +13,9 @@ The following liquid syntax declares a variable, major_version_mask, which is tr
 {% assign version_parts = site.opensearch_major_minor_version | split: "." %}
 {% assign major_version_mask = version_parts[0] | append: ".x" %}
 
-# Debian
+# Installing OpenSearch on Debian
 
-Installing OpenSearch using the Advanced Packaging Tool (APT) package manager simplifies the process considerably compared to the [Tarball]({{site.url}}{{site.baseurl}}/opensearch/install/tar/) method. Several technical considerations, such as the installation path, location of configuration files, and creation of a service managed by `systemd`, as examples, are handled automatically by the package manager.
+Installing OpenSearch using the Advanced Packaging Tool (APT) package manager simplifies the process considerably compared to the [Tarball]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/tar/) method. Several technical considerations, such as the installation path, location of configuration files, and creation of a service managed by `systemd`, as examples, are handled automatically by the package manager.
 
 Generally speaking, installing OpenSearch from the Debian distribution can be broken down into a few steps:
 
@@ -34,39 +34,64 @@ This guide assumes that you are comfortable working from the Linux command line 
 
 ## Step 1: Download and install OpenSearch
 
+You can install OpenSearch from a package or an APT repository.
+
 ### Install OpenSearch from a package
 
 1. Download the Debian package for the desired version directly from the [OpenSearch downloads page](https://opensearch.org/downloads.html){:target='\_blank'}. The Debian package can be downloaded for both **x64** and **arm64** architectures.
-1. From the CLI, install using `dpkg`.
+1. From the CLI, install the package using `dpkg`.
+
+   For new installations of OpenSearch 3.7 and later, you can use the following installation-time environment variables to control the Security plugin behavior:
+   * `DISABLE_INSTALL_DEMO_CONFIG=true` -- Prevents the installer from setting up demo security configuration (certificates, users, and roles). Use this for installations where you will configure security manually.
+   * `DISABLE_SECURITY_PLUGIN=true` -- Disables the Security plugin entirely. Only use this for testing or development environments where security is not required.
+
+   To use these environment variables, add them before the installation command with the `env` keyword:
    ```bash
-   # x64
-   sudo dpkg -i opensearch-{{site.opensearch_version}}-linux-x64.deb
-   
-   # arm64
-   sudo dpkg -i opensearch-{{site.opensearch_version}}-linux-arm64.deb
+   sudo env DISABLE_INSTALL_DEMO_CONFIG=true dpkg -i opensearch-{{site.opensearch_version}}-linux-x64.deb
    ```
-   For OpenSearch 2.12 and greater, a custom admin password is required in order to set up a security demo configuration.  To set a custom admin password, use one the following commands:
+   {% include copy.html %}
+
+   For new installations of OpenSearch 2.12 and later, you must define a custom admin password in order to set up a demo security configuration. OpenSearch uses this password only when it sets up the demo security configuration. To change the admin password later, see [Changing the admin password]({{site.url}}{{site.baseurl}}/security/configuration/passwords/#changing-the-admin-password). Use one of the following commands to define a custom admin password:
+
+   x64:
    ```bash
-   # x64
    sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password> dpkg -i opensearch-{{site.opensearch_version}}-linux-x64.deb
-   
-   # arm64
+   ```
+   {% include copy.html %}
+
+   arm64:
+   ```bash
    sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password> dpkg -i opensearch-{{site.opensearch_version}}-linux-arm64.deb
    ```
+   {% include copy.html %}
 
-1. After the installation succeeds, enable OpenSearch as a service.
+   Use the following commands for OpenSearch versions 2.11 and earlier.
+
+   x64:
+   ```bash
+   sudo dpkg -i opensearch-<version>-linux-x64.deb
+   ```
+   {% include copy.html %}
+
+   arm64:
+   ```bash
+   sudo dpkg -i opensearch-<version>-linux-arm64.deb
+   ```
+   {% include copy.html %}
+
+1. After the installation succeeds, enable OpenSearch as a service:
     ```bash
     sudo systemctl enable opensearch
     ```
     {% include copy.html %}
 
-1. Start the OpenSearch service.
+1. Start the OpenSearch service:
     ```bash
     sudo systemctl start opensearch
     ```
     {% include copy.html %}
 
-1. Verify that OpenSearch launched correctly.
+1. Verify that OpenSearch launched correctly:
     ```bash
     sudo systemctl status opensearch
     ```
@@ -76,25 +101,25 @@ This guide assumes that you are comfortable working from the Linux command line 
 
 The Debian package is not signed. If you would like to verify the fingerprint, the OpenSearch Project provides a `.sig` file as well as the `.deb` package for use with GNU Privacy Guard (GPG).
 
-1. Download the desired Debian package.
+1. Download the desired Debian package:
    ```bash
    curl -SLO https://artifacts.opensearch.org/releases/bundle/opensearch/{{site.opensearch_version}}/opensearch-{{site.opensearch_version}}-linux-x64.deb
    ```
    {% include copy.html %}
 
-1. Download the corresponding signature file.
+1. Download the corresponding signature file:
    ```bash
    curl -SLO https://artifacts.opensearch.org/releases/bundle/opensearch/{{site.opensearch_version}}/opensearch-{{site.opensearch_version}}-linux-x64.deb.sig
    ```
    {% include copy.html %}
 
-1. Download and import the GPG key.
+1. Download and import the GPG key:
    ```bash
-   curl -o- https://artifacts.opensearch.org/publickeys/opensearch.pgp | gpg --import -
+   curl -o- https://artifacts.opensearch.org/publickeys/opensearch-release.pgp | gpg --import -
    ```
    {% include copy.html %}
 
-1. Verify the signature.
+1. Verify the signature:
    ```bash
    gpg --verify opensearch-{{site.opensearch_version}}-linux-x64.deb.sig opensearch-{{site.opensearch_version}}-linux-x64.deb
    ```
@@ -104,27 +129,41 @@ The Debian package is not signed. If you would like to verify the fingerprint, t
 
 APT, the primary package management tool for Debian–based operating systems, allows you to download and install the Debian package from the APT repository. 
 
-1. Install the necessary packages.
+1. Install the necessary packages:
    ```bash
    sudo apt-get update && sudo apt-get -y install lsb-release ca-certificates curl gnupg2
    ```
     {% include copy.html %}
 
+1. Create the keyrings directory if it doesn't already exist:
+   ```bash
+   sudo mkdir -p /etc/apt/keyrings
+   ```
+    {% include copy.html %}
+
 1. Import the public GPG key. This key is used to verify that the APT repository is signed.
     ```bash
-    curl -o- https://artifacts.opensearch.org/publickeys/opensearch.pgp | sudo gpg --dearmor --batch --yes -o /usr/share/keyrings/opensearch-keyring
+    curl -fsSL https://artifacts.opensearch.org/publickeys/opensearch-release.pgp \
+    | sudo gpg --dearmor -o /etc/apt/keyrings/opensearch.gpg
     ```
     {% include copy.html %}
 
 1. Create an APT repository for OpenSearch:
    ```bash
-   echo "deb [signed-by=/usr/share/keyrings/opensearch-keyring] https://artifacts.opensearch.org/releases/bundle/opensearch/2.x/apt stable main" | sudo tee /etc/apt/sources.list.d/opensearch-2.x.list
+   echo "deb [signed-by=/etc/apt/keyrings/opensearch.gpg] https://artifacts.opensearch.org/releases/bundle/opensearch/{{major_version_mask}}/apt stable main" \
+   | sudo tee /etc/apt/sources.list.d/opensearch-{{major_version_mask}}.list
    ```
    {% include copy.html %}
 
-1. Verify that the repository was created successfully.
+1. Verify that the repository was created successfully:
     ```bash
     sudo apt-get update
+    ```
+    {% include copy.html %}
+
+1. (Optional) As of May 22, 2024, the `Origin` and `Label` values of the APT repository were updated as part of [this change](https://github.com/opensearch-project/opensearch-build/issues/4485). If you created the APT repository before this date, run the following command to accept the updated release information:
+    ```bash
+    sudo apt-get update --allow-releaseinfo-change
     ```
     {% include copy.html %}
 
@@ -134,38 +173,58 @@ APT, the primary package management tool for Debian–based operating systems, a
    ```
    {% include copy.html %}
 
-1. Choose the version of OpenSearch you want to install: 
+1. Choose the version of OpenSearch you want to install:
    - Unless otherwise indicated, the latest available version of OpenSearch is installed.
+
+     For new installations of OpenSearch 2.12 and later, you must define a custom admin password in order to set up a demo security configuration:
+     ```bash
+     sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password> apt-get install opensearch
+     ```
+     {% include copy.html %}
+
+     For more information, see the [admin password requirements]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements).
+     {: .note}
+
+   - To install a specific version of OpenSearch.
+
+     For new installations of OpenSearch 2.12 and later, you must define a custom admin password in order to set up a demo security configuration:
+     ```bash
+     sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password> apt-get install opensearch={{site.opensearch_version}}
+     ```
+     {% include copy.html %}
+
+     Use the following command for OpenSearch versions 2.11 and earlier:
+     ```bash
+     sudo apt-get install opensearch=<version>
+     ```
+     {% include copy.html %}
+
+1. If the installation succeeds, it means APT has validated that the repository metadata was signed with a trusted GPG key. To manually confirm that the key you imported matches the official OpenSearch release key, execute the following command:
+
    ```bash
-   sudo apt-get install opensearch
+   gpg --no-default-keyring --keyring /etc/apt/keyrings/opensearch.gpg --fingerprint
    ```
    {% include copy.html %}
 
-   - To install a specific version of OpenSearch:
-   ```bash
-   # Specify the version manually using opensearch=<version>
-   sudo apt-get install opensearch={{site.opensearch_version}}
+   In the output you should see the following snippet:
+   ```text
+   pub   rsa4096 2025-03-06 [SC]
+         A8B2 D9E0 4CD5 1FEF 6AA2  DB53 BA81 D999 8119 1457
    ```
 
-1. During installation, the installer will present you with the GPG key fingerprint. Verify that the information matches the following:
-   ```bash
-   Fingerprint: c5b7 4989 65ef d1c2 924b a9d5 39d3 1987 9310 d3fc
-   ```
-   {% include copy.html %}
-
-1. Once complete, enable OpenSearch.
+1. Once complete, enable OpenSearch:
     ```bash
     sudo systemctl enable opensearch
     ```
     {% include copy.html %}
 
-1. Start OpenSearch.
+1. Start OpenSearch:
     ```bash
     sudo systemctl start opensearch
     ```
     {% include copy.html %}
 
-1. Verify that OpenSearch launched correctly.
+1. Verify that OpenSearch launched correctly:
     ```bash
     sudo systemctl status opensearch
     ```
@@ -177,7 +236,7 @@ Before proceeding with any configuration, you should test your installation of O
 
 When OpenSearch is installed using the Debian package, some demo security settings are automatically applied. This includes self-signed TLS certificates and several users and roles. If you would like to configure these yourself, see [Set up OpenSearch in your environment](#step-3-set-up-opensearch-in-your-environment).
 
-An OpenSearch node in its default configuration (with demo certificates and users with default passwords) is not suitable for a production environment. If you plan to use the node in a production environment, you should, at a minimum, replace the demo TLS certificates with your own TLS certificates and [update the list of internal users and passwords]({{site.url}}{{site.baseurl}}/security-plugin/configuration/yaml). See [Security configuration]({{site.url}}{{site.baseurl}}/security-plugin/configuration/index/) for additional guidance to ensure that your nodes are configured according to your security requirements.
+An OpenSearch node in its default configuration (with demo certificates and users with default passwords) is not suitable for a production environment. If you plan to use the node in a production environment, you should, at a minimum, replace the demo TLS certificates with your own TLS certificates and [update the list of internal users and passwords]({{site.url}}{{site.baseurl}}/security-plugin/configuration/yaml/). See [Security configuration]({{site.url}}{{site.baseurl}}/security-plugin/configuration/index/) for additional guidance to ensure that your nodes are configured according to your security requirements.
 {: .warning}
 
 1. Send requests to the server to verify that OpenSearch is running. Note the use of the `--insecure` flag, which is required because the TLS certificates are self-signed.
@@ -188,7 +247,7 @@ An OpenSearch node in its default configuration (with demo certificates and user
       {% include copy.html %}
 
       You should get a response that looks like this:
-      ```bash
+      ```json
       {
          "name":"hostname",
          "cluster_name":"opensearch",
@@ -214,16 +273,19 @@ An OpenSearch node in its default configuration (with demo certificates and user
     {% include copy.html %}
 
     The response should look like this:
-    ```bash
+    ```text
     name          component                            version
     hostname      opensearch-alerting                  {{site.opensearch_version}}
     hostname      opensearch-anomaly-detection         {{site.opensearch_version}}
     hostname      opensearch-asynchronous-search       {{site.opensearch_version}}
     hostname      opensearch-cross-cluster-replication {{site.opensearch_version}}
+    hostname      opensearch-custom-codecs             {{site.opensearch_version}}
+    hostname      opensearch-flow-framework            {{site.opensearch_version}}
     hostname      opensearch-geospatial                {{site.opensearch_version}}
     hostname      opensearch-index-management          {{site.opensearch_version}}
     hostname      opensearch-job-scheduler             {{site.opensearch_version}}
     hostname      opensearch-knn                       {{site.opensearch_version}}
+    hostname      opensearch-ltr                       {{site.opensearch_version}}
     hostname      opensearch-ml                        {{site.opensearch_version}}
     hostname      opensearch-neural-search             {{site.opensearch_version}}
     hostname      opensearch-notifications             {{site.opensearch_version}}
@@ -231,9 +293,14 @@ An OpenSearch node in its default configuration (with demo certificates and user
     hostname      opensearch-observability             {{site.opensearch_version}}
     hostname      opensearch-performance-analyzer      {{site.opensearch_version}}
     hostname      opensearch-reports-scheduler         {{site.opensearch_version}}
+    hostname      opensearch-search-relevance          {{site.opensearch_version}}
     hostname      opensearch-security                  {{site.opensearch_version}}
     hostname      opensearch-security-analytics        {{site.opensearch_version}}
+    hostname      opensearch-skills                    {{site.opensearch_version}}
     hostname      opensearch-sql                       {{site.opensearch_version}}
+    hostname      opensearch-system-templates          {{site.opensearch_version}}
+    hostname      opensearch-ubi                       {{site.opensearch_version}}
+    hostname      query-insights                       {{site.opensearch_version}}
     ```
 
 ## Step 3: Set up OpenSearch in your environment
@@ -254,41 +321,61 @@ If you ran the security demo script, then you will need to manually reconfigure 
 Before modifying any configuration files, it's always a good idea to save a backup copy before making changes. The backup file can be used to mitigate any issues caused by a bad configuration.
 {:.tip}
 
-1. Open `opensearch.yml`.
+1. Open `opensearch.yml`:
    ```bash
    sudo vi /etc/opensearch/opensearch.yml
    ```
    {% include copy.html %}
 
-1. Add the following lines:
-   ```bash
-   # Bind OpenSearch to the correct network interface. Use 0.0.0.0
-   # to include all available interfaces or specify an IP address
-   # assigned to a specific interface.
+1. Replace the content with the following lines.
+
+   Path to directory where to store the data (separate multiple locations by comma):
+   ```yaml
+   path.data: /var/lib/opensearch
+   ```
+   {% include copy.html %}
+
+   Path to log files:
+   ```yaml
+   path.logs: /var/log/opensearch
+   ```
+   {% include copy.html %}
+
+   Bind OpenSearch to the correct network interface. Use 0.0.0.0 to include all available interfaces or specify an IP address assigned to a specific interface:
+   ```yaml
    network.host: 0.0.0.0
+   ```
+   {% include copy.html %}
 
-   # Unless you have already configured a cluster, you should set
-   # discovery.type to single-node, or the bootstrap checks will
-   # fail when you try to start the service.
+   Unless you have already configured a cluster, you should set discovery.type to single-node, or the bootstrap checks will fail when you try to start the service:
+   ```yaml
    discovery.type: single-node
+   ```
+   {% include copy.html %}
 
-   # If you previously disabled the Security plugin in opensearch.yml,
-   # be sure to re-enable it. Otherwise you can skip this setting.
+   If you configure a multi-node cluster instead, set `vm.max_map_count` to at least `262144` on the host. Otherwise, the bootstrap checks fail when the service starts. For more information, see [Important settings]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#important-settings).
+
+   If you previously disabled the Security plugin in opensearch.yml, be sure to reenable it. Otherwise you can skip this setting:
+   ```yaml
    plugins.security.disabled: false
    ```
    {% include copy.html %}
 
+   The [Configure TLS](#configure-tls) section provides guidance on adding the custom TLS configuration.
+
 1. Save your changes and close the file.
 1. Specify initial and maximum JVM heap sizes.
-   1.  Open `jvm.options`.
+   1.  Open `jvm.options`:
+
          ```bash
-         vi /etc/opensearch/jvm.options
+         sudo vi /etc/opensearch/jvm.options
          ```
          {% include copy.html %}
 
    1. Modify the values for initial and maximum heap sizes. As a starting point, you should set these values to half of the available system memory. For dedicated hosts this value can be increased based on your workflow requirements.
       -  As an example, if the host machine has 8 GB of memory, then you might want to set the initial and maximum heap sizes to 4 GB:
-         ```bash
+
+         ```text
          -Xms4g
          -Xmx4g
          ```
@@ -300,79 +387,102 @@ Before modifying any configuration files, it's always a good idea to save a back
 
 TLS certificates provide additional security for your cluster by allowing clients to confirm the identity of hosts and encrypt traffic between the client and host. For more information, refer to [Configure TLS Certificates]({{site.url}}{{site.baseurl}}/security-plugin/configuration/tls/) and [Generate Certificates]({{site.url}}{{site.baseurl}}/security-plugin/configuration/generate-certificates/), which are included in the [Security plugin]({{site.url}}{{site.baseurl}}/security-plugin/index/) documentation. For work performed in a development environment, self-signed certificates are usually adequate. This section will guide you through the basic steps required to generate your own TLS certificates and apply them to your OpenSearch host.
 
-1. Navigate to the directory where the certificates will be stored.
-   ```bash
-   cd /etc/opensearch
-   ```
-   {% include copy.html %}
+1. Delete the demo certificates:
 
-1. Delete the demo certificates.
    ```bash
-   sudo rm -f *pem
+   sudo sh -c 'rm /etc/opensearch/*.pem'
    ```
    {% include copy.html %}
 
 1. Generate a root certificate. This is what you will use to sign your other certificates.
+
+   Create a private key for the root certificate:
    ```bash
-   # Create a private key for the root certificate
-   sudo openssl genrsa -out root-ca-key.pem 2048
-   
-   # Use the private key to create a self-signed root certificate. Be sure to
-   # replace the arguments passed to -subj so they reflect your specific host.
-   sudo openssl req -new -x509 -sha256 -key root-ca-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=ROOT" -out root-ca.pem -days 730
+   sudo openssl genrsa -out /etc/opensearch/root-ca-key.pem 2048
    ```
+   {% include copy.html %}
+
+   Use the private key to create a self-signed root certificate. Be sure to replace the arguments passed to -subj so they reflect your specific host:
+   ```bash
+   sudo openssl req -new -x509 -sha256 -key /etc/opensearch/root-ca-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=ROOT" -out /etc/opensearch/root-ca.pem -days 730
+   ```
+   {% include copy.html %}
+
 1. Next, create the admin certificate. This certificate is used to gain elevated rights for performing administrative tasks relating to the Security plugin.
-   ```bash
-   # Create a private key for the admin certificate.
-   sudo openssl genrsa -out admin-key-temp.pem 2048
 
-   # Convert the private key to PKCS#8.
-   sudo openssl pkcs8 -inform PEM -outform PEM -in admin-key-temp.pem -topk8 -nocrypt -v1 PBE-SHA1-3DES -out admin-key.pem
-   
-   # Create the certficiate signing request (CSR). A common name (CN) of "A" is acceptable because this certificate is
-   # used for authenticating elevated access and is not tied to a host.
-   sudo openssl req -new -key admin-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=A" -out admin.csr
-   
-   # Sign the admin certificate with the root certificate and private key you created earlier.
-   sudo openssl x509 -req -in admin.csr -CA root-ca.pem -CAkey root-ca-key.pem -CAcreateserial -sha256 -out admin.pem -days 730
+   Create a private key for the admin certificate:
+   ```bash
+   sudo openssl genrsa -out /etc/opensearch/admin-key-temp.pem 2048
    ```
+   {% include copy.html %}
+
+   Convert the private key to PKCS#8:
+   ```bash
+   sudo openssl pkcs8 -inform PEM -outform PEM -in /etc/opensearch/admin-key-temp.pem -topk8 -nocrypt -v1 PBE-SHA1-3DES -out /etc/opensearch/admin-key.pem
+   ```
+   {% include copy.html %}
+
+   Create the certificate signing request (CSR). A common name (CN) of "A" is acceptable because this certificate is used for authenticating elevated access and is not tied to a host:
+   ```bash
+   sudo openssl req -new -key /etc/opensearch/admin-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=A" -out /etc/opensearch/admin.csr
+   ```
+   {% include copy.html %}
+
+   Sign the admin certificate with the root certificate and private key you created earlier:
+   ```bash
+   sudo openssl x509 -req -in /etc/opensearch/admin.csr -CA /etc/opensearch/root-ca.pem -CAkey /etc/opensearch/root-ca-key.pem -CAcreateserial -sha256 -out /etc/opensearch/admin.pem -days 730
+   ```
+   {% include copy.html %}
+
 1. Create a certificate for the node being configured.
-   ```bash
-   # Create a private key for the node certificate.
-   sudo openssl genrsa -out node1-key-temp.pem 2048
-   
-   # Convert the private key to PKCS#8.
-   sudo openssl pkcs8 -inform PEM -outform PEM -in node1-key-temp.pem -topk8 -nocrypt -v1 PBE-SHA1-3DES -out node1-key.pem
 
-   # Create the CSR and replace the arguments passed to -subj so they reflect your specific host.
-   # The CN should match a DNS A record for the host-do not use the hostname.
-   sudo openssl req -new -key node1-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=node1.dns.a-record" -out node1.csr
-   
-   # Create an extension file that defines a SAN DNS name for the host. This
-   # should match the DNS A record of the host.
-   sudo sh -c 'echo subjectAltName=DNS:node1.dns.a-record > node1.ext'
-   
-   # Sign the node certificate with the root certificate and private key that you created earlier.
-   sudo openssl x509 -req -in node1.csr -CA root-ca.pem -CAkey root-ca-key.pem -CAcreateserial -sha256 -out node1.pem -days 730 -extfile node1.ext
-   ```
-1. Remove temporary files that are no longer required.
+   Create a private key for the node certificate:
    ```bash
-   sudo rm -f *temp.pem *csr *ext
+   sudo openssl genrsa -out /etc/opensearch/node1-key-temp.pem 2048
    ```
    {% include copy.html %}
 
-1. Make sure the remaining certificates are owned by the opensearch user.
+   Convert the private key to PKCS#8:
    ```bash
-   sudo chown opensearch:opensearch admin-key.pem admin.pem node1-key.pem node1.pem root-ca-key.pem root-ca.pem root-ca.srl
+   sudo openssl pkcs8 -inform PEM -outform PEM -in /etc/opensearch/node1-key-temp.pem -topk8 -nocrypt -v1 PBE-SHA1-3DES -out /etc/opensearch/node1-key.pem
    ```
    {% include copy.html %}
 
-1. Add these certificates to `opensearch.yml` as described in [Generate Certificates]({{site.url}}{{site.baseurl}}/security-plugin/configuration/generate-certificates/#add-distinguished-names-to-opensearchyml). Advanced users might also choose to append the settings using a script:
+   Create the CSR and replace the arguments passed to -subj so they reflect your specific host. The CN should match a DNS A record for the host-do not use the hostname:
+   ```bash
+   sudo openssl req -new -key /etc/opensearch/node1-key.pem -subj "/C=CA/ST=ONTARIO/L=TORONTO/O=ORG/OU=UNIT/CN=node1.dns.a-record" -out /etc/opensearch/node1.csr
+   ```
+   {% include copy.html %}
+
+   Create an extension file that defines a SAN DNS name for the host. This should match the DNS A record of the host:
+   ```bash
+   sudo sh -c 'echo subjectAltName=DNS:node1.dns.a-record > /etc/opensearch/node1.ext'
+   ```
+   {% include copy.html %}
+
+   Sign the node certificate with the root certificate and private key that you created earlier:
+   ```bash
+   sudo openssl x509 -req -in /etc/opensearch/node1.csr -CA /etc/opensearch/root-ca.pem -CAkey /etc/opensearch/root-ca-key.pem -CAcreateserial -sha256 -out /etc/opensearch/node1.pem -days 730 -extfile /etc/opensearch/node1.ext
+   ```
+   {% include copy.html %}
+
+1. Remove temporary files that are no longer required:
+
+   ```bash
+   sudo sh -c 'rm -f /etc/opensearch/*temp.pem /etc/opensearch/*.csr /etc/opensearch/*.ext'
+   ```
+   {% include copy.html %}
+
+1. Make sure the remaining certificates are owned by the `opensearch` user:
+
+   ```bash
+   sudo chown opensearch:opensearch /etc/opensearch/admin-key.pem /etc/opensearch/admin.pem /etc/opensearch/node1-key.pem /etc/opensearch/node1.pem /etc/opensearch/root-ca-key.pem /etc/opensearch/root-ca.pem /etc/opensearch/root-ca.srl
+   ```
+   {% include copy.html %}
+
+1. Add these certificates to `/etc/opensearch/opensearch.yml` as described in [Generate Certificates]({{site.url}}{{site.baseurl}}/security-plugin/configuration/generate-certificates/#add-distinguished-names-to-opensearchyml). Advanced users might also choose to append the settings using the following script. Before running this script, make sure to replace the CN in the node's distinguished name with a real DNS A record:
    ```bash
    #! /bin/bash
-
-   # Before running this script, make sure to replace the CN in the 
-   # node's distinguished name with a real DNS A record.
 
    echo "plugins.security.ssl.transport.pemcert_filepath: /etc/opensearch/node1.pem" | sudo tee -a /etc/opensearch/opensearch.yml
    echo "plugins.security.ssl.transport.pemkey_filepath: /etc/opensearch/node1-key.pem" | sudo tee -a /etc/opensearch/opensearch.yml
@@ -394,19 +504,25 @@ TLS certificates provide additional security for your cluster by allowing client
    {% include copy.html %}
 
 1. (Optional) Add trust for the self-signed root certificate.
+
+   Copy the root certificate to the correct directory:
    ```bash
-   # Copy the root certificate to the correct directory
-   sudo cp /etc/opensearch/root-ca.pem /etc/pki/ca-trust/source/anchors/
-   
-   # Add trust
-   sudo update-ca-trust
+   sudo install -m 0644 /etc/opensearch/root-ca.pem /usr/local/share/ca-certificates/root-ca.crt
    ```
+   {% include copy.html %}
+
+   Add trust:
+   ```bash
+   sudo update-ca-certificates
+   ```
+   {% include copy.html %}
 
 ### Configure a user
 
-Users are defined and authenticated by OpenSearch in a variety of ways. One method that does not require additional backend infrastructure is to manually configure users in `internal_users.yml`. See [YAML files]({{site.url}}{{site.baseurl}}/security-plugin/configuration/yaml/) for more information about configuring users. The following steps explain how to add a new internal user and how to replace the `admin` default password using a script.
+Users are defined and authenticated by OpenSearch in a variety of ways. One method that does not require additional backend infrastructure is manually configuring users in `internal_users.yml`. See [YAML files]({{site.url}}{{site.baseurl}}/security-plugin/configuration/yaml/) for more information about configuring users. The following steps explain how to replace the `admin` default password using a script:
 
-1. Navigate to the Security plugins tools directory.
+1. Navigate to the Security plugins tools directory:
+
    ```bash
    cd /usr/share/opensearch/plugins/opensearch-security/tools
    ```
@@ -414,15 +530,16 @@ Users are defined and authenticated by OpenSearch in a variety of ways. One meth
 
 1. Run `hash.sh` to generate a new password.
    - This script will fail if a path to the JDK has not been defined.
-      ```bash
-      # Example output if a JDK isn't found...
+
+      Example output if a JDK isn't found:
+      ```text
       $ ./hash.sh
       **************************************************************************
       ** This tool will be deprecated in the next major release of OpenSearch **
       ** https://github.com/opensearch-project/security/issues/1755           **
       **************************************************************************
       which: no java in (/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/user/.local/bin:/home/user/bin)
-      WARNING: nor OPENSEARCH_JAVA_HOME nor JAVA_HOME is set, will use 
+      WARNING: nor OPENSEARCH_JAVA_HOME nor JAVA_HOME is set, will use
       ./hash.sh: line 35: java: command not found
       ```
       {% include copy.html %}
@@ -434,14 +551,16 @@ Users are defined and authenticated by OpenSearch in a variety of ways. One meth
       {% include copy.html %}
 
    - Enter the desired password at the prompt and make a note of the output hash.
-1. Open `internal_users.yml`.
+1. Open `internal_users.yml`:
+
    ```bash
    sudo vi /etc/opensearch/opensearch-security/internal_users.yml
    ```
    {% include copy.html %}
 
-1. Add a new internal user and replace the hash inside `internal_users.yml` with the output provided by `hash.sh` in step 2. The file should look similar to the following example:
-   ```bash
+1. Replace the admin password hash in `internal_users.yml` with the output provided by `hash.sh` in step 2. The file should appear similar to the following example:
+
+   ```yaml
    ---
    # This is the internal user database
    # The hash value is a bcrypt hash and can be generated with plugin/tools/hash.sh
@@ -465,7 +584,7 @@ Users are defined and authenticated by OpenSearch in a variety of ways. One meth
       backend_roles: []
       description: "New internal user"
 
-   # Other users 
+   # Other users
    ...
    ```
    {% include copy.html %}
@@ -474,21 +593,21 @@ Users are defined and authenticated by OpenSearch in a variety of ways. One meth
 
 Now that TLS certificates are installed and demo users were removed or assigned new passwords, the last step is to apply the configuration changes. This last configuration step requires invoking `securityadmin.sh` while OpenSearch is running on the host.
 
-1. OpenSearch must be running for `securityadmin.sh` to apply changes. If you made changes to `opensearch.yml`, restart OpenSearch.
+1. OpenSearch must be running for `securityadmin.sh` to apply changes. If you made changes to `opensearch.yml`, restart OpenSearch:
    ```bash
    sudo systemctl restart opensearch
    ```
    {% include copy.html %}
 
-1. Open a separate terminal session with the host and navigate to the directory containing `securityadmin.sh`.
+1. Navigate to the directory containing `securityadmin.sh`:
    ```bash
-   # Change to the correct directory
    cd /usr/share/opensearch/plugins/opensearch-security/tools
    ```
-1. Invoke the script. See [Apply changes using securityadmin.sh]({{site.url}}{{site.baseurl}}/security-plugin/configuration/security-admin/) for definitions of the arguments you must pass.
+   {% include copy.html %}
+
+1. Invoke the script. See [Apply changes using securityadmin.sh]({{site.url}}{{site.baseurl}}/security-plugin/configuration/security-admin/) for definitions of the arguments you must pass. You can omit the environment variable if you declared this in your $PATH:
    ```bash
-   # You can omit the environment variable if you declared this in your $PATH.
-   OPENSEARCH_JAVA_HOME=/usr/share/opensearch/jdk ./securityadmin.sh -cd /etc/opensearch/opensearch-security/ -cacert /etc/opensearch/root-ca.pem -cert /etc/opensearch/admin.pem -key /etc/opensearch/admin-key.pem -icl -nhnv
+   sudo OPENSEARCH_JAVA_HOME=/usr/share/opensearch/jdk ./securityadmin.sh -cd /etc/opensearch/opensearch-security/ -cacert /etc/opensearch/root-ca.pem -cert /etc/opensearch/admin.pem -key /etc/opensearch/admin-key.pem -icl -nhnv
    ```
    {% include copy.html %}
 
@@ -502,7 +621,13 @@ You should add trust for the root certificate to your client before sending requ
 {:.tip}
 
 ```bash
-$ curl https://your.host.address:9200 -u admin:yournewpassword -k
+curl https://localhost:9200 -u admin:<yournewpassword> -k
+```
+{% include copy.html %}
+
+You should receive the following response:
+
+```json
 {
    "name":"hostname",
    "cluster_name":"opensearch",
@@ -526,33 +651,50 @@ $ curl https://your.host.address:9200 -u admin:yournewpassword -k
 
 OpenSearch instances installed using `dpkg` or `apt-get` can be easily upgraded to a newer version.
 
-### Manual upgrade with DPKG 
+### Upgrade manually using `dpkg`
 
-Download the Debian package for the desired upgrade version directly from the [OpenSearch downloads page](https://opensearch.org/downloads.html){:target='\_blank'}.
+Download the Debian package for the desired upgrade version directly from the [OpenSearch Project downloads page](https://opensearch.org/downloads.html){:target='\_blank'}.
 
 Navigate to the directory containing the distribution and run the following command:
+
 ```bash
 sudo dpkg -i opensearch-{{site.opensearch_version}}-linux-x64.deb
 ```
 {% include copy.html %}
 
-### APT-GET
+### Upgrade using `apt-get`
 
-To upgrade to the latest version of OpenSearch using `apt-get`:
+To upgrade to the newest available version of OpenSearch, run the following command:
+
 ```bash
-sudo apt-get upgrade opensearch
+sudo apt-get install --only-upgrade opensearch
 ```
 {% include copy.html %}
 
-You can also upgrade to a specific OpenSearch version:
+You can also upgrade to a specific OpenSearch version by providing the version number:
+
 ```bash
-sudo apt-get upgrade opensearch=<version>
+sudo apt-get install opensearch=<version>
 ```
 {% include copy.html %}
 
-## Related links
+The `apt-get upgrade` subcommand acts on every installed package on the host. The `--only-upgrade` option limits the operation to the `opensearch` package.
+{: .note}
 
+### Automatically restart the service after a package upgrade
+
+To automatically restart OpenSearch after a package upgrade, enable the `opensearch.service` through `systemd`:
+
+```bash
+sudo systemctl enable opensearch.service
+```
+{% include copy.html %}
+
+## Related documentation
+
+- [Preparing a cluster for production]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#preparing-a-cluster-for-production)
+- [Common installation issues]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#common-issues)
 - [OpenSearch configuration]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/)
 - [Install and configure OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/index/)
-- [OpenSearch plugin installation]({{site.url}}{{site.baseurl}}/opensearch/install/plugins/)
+- [OpenSearch plugin installation]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)
 - [About the Security plugin]({{site.url}}{{site.baseurl}}/security-plugin/index/)

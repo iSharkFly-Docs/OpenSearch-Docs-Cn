@@ -1,15 +1,37 @@
 ---
-title: 搜索相关性
+title: 优化搜索质量
 ---
 
-# 搜索相关性
+# 优化搜索质量
 
-搜索相关性（search relevance）用于评估查询返回的搜索结果的准确程度。相关性越高，搜索引擎就越好。 
+_搜索质量_是指搜索结果与用户意图和期望匹配的程度。OpenSearch 提供了多种功能和工具来帮助您衡量、分析和提高搜索结果的质量。
 
-OpenSearch 提供以下搜索相关性功能：
+OpenSearch 提供以下功能来帮助您优化搜索质量：
 
-- 在 OpenSearch Dashboards 中并排[比较两个查询的搜索结果](/search-plugins/search-relevance/compare-search-results)。 
+- **[用户行为洞察（UBI）](/search-plugins/ubi/)**：捕获和分析用户行为数据，了解用户如何与搜索结果交互并识别改进领域。
 
-- 使用交叉编码器（cross-encoder）重排序器[对搜索结果进行重排序](/search-plugins/search-relevance/reranking-search-results)。 
+- **[搜索相关性工作台](/search-plugins/search-relevance/using-search-relevance-workbench)**：一套全面的工具，通过查询比较、结果评估和 A/B 测试来实验和提高搜索相关性。
 
-- 使用 [Querqy](/search-plugins/querqy/) 改写查询。
+- **[相关性代理](/search-plugins/search-relevance/relevance-agent)**：专门设计用于持续改进搜索相关性的代理。
+
+- **[查询重写](/search-plugins/search-relevance/query-rewriting)**：转换用户查询以提高搜索准确性，处理同义词、拼写错误和其他查询变体。
+
+- **[学习排序（LTR）](/search-plugins/ltr/)**：使用基于行为数据训练的机器学习模型来改进搜索结果的排名。
+
+- **[重排序搜索结果](/search-plugins/search-relevance/reranking-search-results)**：应用机器学习模型重新排序搜索结果以提高相关性。
+
+## 搜索质量工作流程
+
+典型的搜索质量改进工作流程包括：
+
+1. **数据收集**：使用 UBI 捕获用户行为和交互数据。
+2. **分析**：分析用户行为模式以识别搜索质量问题。
+3. **实验**：使用搜索相关性工作台测试不同的方法。
+4. **模型训练**：使用行为数据训练 LTR 模型以改进排名。
+5. **查询增强**：应用查询重写规则以改进查询理解。
+6. **重排序**：应用基于 ML 的重排序以进一步优化结果。
+7. **评估**：持续监控和评估搜索性能。
+
+## 相关文档
+
+- [重排序搜索结果教程](/tutorials/reranking/)：了解如何使用各种机器学习模型和平台实现搜索结果重排序。

@@ -2,11 +2,11 @@
 layout: default
 title: Search message
 parent: Memory APIs
-grand_parent: ML Commons APIs
+grand_parent: ML APIs
 nav_order: 60
 ---
 
-# Search for a message
+# Search Message API
 **Introduced 2.12**
 {: .label .label-purple }
 
@@ -15,11 +15,11 @@ Retrieves message information for [conversational search]({{site.url}}{{site.bas
 When the Security plugin is enabled, all memories exist in a `private` security mode. Only the user who created a memory can interact with that memory and its messages.
 {: .important}
 
-## Path and HTTP methods
+## Endpoints
 
 ```json
-POST /_plugins/_ml/memory/<memory_id>/_search
-GET /_plugins/_ml/memory/<memory_id>/_search
+POST /_plugins/_ml/memory/{memory_id}/_search
+GET /_plugins/_ml/memory/{memory_id}/_search
 ```
 
 ### Path parameters
@@ -30,7 +30,24 @@ Parameter | Data type | Description
 :--- | :--- | :---
 `memory_id` | String | The ID of the memory used to search for messages matching the query.
 
-#### Example request
+## Response body fields
+
+The response uses the standard OpenSearch search response format. The `_id` of each hit is the message ID. The following table lists the fields in the `_source` object of each element in the `hits` array.
+
+| Field | Data type | Description |
+| :--- | :--- | :--- |
+| `memory_id` | String | The memory ID. |
+| `create_time` | String | The time at which the message was created. |
+| `updated_time` | String | The time at which the message was last updated. |
+| `input` | String | The question in the message (human input). |
+| `prompt_template` | String | The prompt template that was used for the message. |
+| `response` | String | The answer to the question (generative AI output). |
+| `origin` | String | The name of the AI or other system that generated the response. |
+| `additional_info` | Object | Any other information that was sent to the `origin`. |
+| `parent_message_id` | String | The ID of the parent message (for trace messages). |
+| `trace_number` | Integer | The trace number (for trace messages). |
+
+## Example request
 
 ```json
 GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
@@ -44,7 +61,7 @@ GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -75,6 +92,7 @@ GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
           "memory_id": "gW8Aa40BfUsSoeNTvOKI",
           "trace_number": null,
           "create_time": "2024-02-02T18:43:23.566994302Z",
+          "updated_time": "2024-02-02T18:43:23.566994302Z",
           "additional_info": {
             "suggestion": "api.openai.com"
           },
@@ -88,7 +106,3 @@ GET /_plugins/_ml/memory/gW8Aa40BfUsSoeNTvOKI/_search
   }
 }
 ```
-
-## Response fields
-
-For information about response fields, see [Create Message request fields]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/create-message#request-fields).

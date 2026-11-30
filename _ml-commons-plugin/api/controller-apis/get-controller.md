@@ -2,20 +2,20 @@
 layout: default
 title: Get controller
 parent: Controller APIs
-grand_parent: ML Commons APIs
+grand_parent: ML APIs
 nav_order: 20
 ---
 
-# Get a controller
+# Get Controller API
 **Introduced 2.12**
 {: .label .label-purple }
 
 Use this API to retrieve information about a controller for a model by model ID.
 
-### Path and HTTP methods
+## Endpoints
 
 ```json
-GET /_plugins/_ml/controllers/<model_id>
+GET /_plugins/_ml/controllers/{model_id}
 ```
 
 ## Path parameters
@@ -26,14 +26,14 @@ The following table lists the available path parameters.
 | :--- | :--- | :--- |
 | `model_id` | String | The model ID of the model for which to retrieve the controller. |
 
-#### Example request
+## Example request
 
 ```json
 GET /_plugins/_ml/controllers/T_S-cY0BKCJ3ot9qr0aP
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -59,19 +59,19 @@ If there is no controller defined for the model, OpenSearch returns an error:
     "root_cause": [
       {
         "type": "status_exception",
-        "reason": "Failed to find model controller with the provided model ID: T_S-cY0BKCJ3ot9qr0aP"
+        "reason": "Failed to find model controller with the provided model ID"
       }
     ],
     "type": "status_exception",
-    "reason": "Failed to find model controller with the provided model ID: T_S-cY0BKCJ3ot9qr0aP"
+    "reason": "Failed to find model controller with the provided model ID"
   },
   "status": 404
 }
 ```
 
-## Response fields
+## Response body fields
 
-For response field descriptions, see [Create Controller API request fields]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/controller-apis/create-controller#request-fields).
+For response field descriptions, see [Create Controller API request fields]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/controller-apis/create-controller#request-body-fields).
 
 ## Required permissions
 

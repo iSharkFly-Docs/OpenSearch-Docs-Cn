@@ -2,7 +2,8 @@
 // this repository (_about/, _api-reference/, ...) into src/, converting Jekyll Liquid
 // and kramdown extensions to VitePress Markdown.
 //
-// Usage: node scripts/import-jekyll.mjs
+// Usage: node scripts/import-jekyll.mjs          (Jekyll collections -> src/)
+//        node scripts/import-jekyll.mjs --zh     (convert i18n/zh/ translations in place)
 //
 // - The Jekyll sources stay untouched, so upstream changes can still be merged into
 //   them; re-run this script afterwards to refresh src/.
@@ -456,7 +457,8 @@ function convertKramdown(text, page) {
       .split(SITE_MARK).join('');
     result = rewriteLinks(rewriteImages(result, page), page);
     const heading = result.match(HEADING);
-    if (heading && !CUSTOM_ID.test(result)) {
+    // Translations get their heading ids from the English page (sync-zh.mjs).
+    if (heading && !page.translation && !CUSTOM_ID.test(result)) {
       const textValue = headingText(heading[2]);
       let kid = kramdownId(textValue);
       const n = usedIds.get(kid) ?? 0;
@@ -615,4 +617,41 @@ function main() {
   console.log(`[import] ${written} pages written to src/, ${redirectLines.length} redirects, nav in scripts/nav.json.`);
 }
 
-main();
+// ---------------------------------------------------------------------------
+// Translations (--zh)
+// ---------------------------------------------------------------------------
+
+const ZH_DIR = path.join(ROOT, 'i18n', 'zh');
+const JEKYLL_FRONT_MATTER = /^(layout|parent|grand_parent|nav_order|has_children|has_toc|redirect_from|permalink|nav_exclude):/m;
+const JEKYLL_SYNTAX = /\{%|\{\{\s*site\.|\{:|\{::/;
+
+// Translations copied from the Jekyll collections still use Liquid, kramdown and
+// just-the-docs front matter. Convert them in place the same way as the English pages.
+function convertTranslations() {
+  const pageByFile = new Map(livePages.map(page => [page.file, page]));
+  let converted = 0;
+  for (const rel of listMarkdown(ZH_DIR)) {
+    if (KEEP.has(rel)) continue;
+    const file = path.join(ZH_DIR, rel);
+    const text = fs.readFileSync(file, 'utf8');
+    const { data, lines, body } = parseFrontMatter(text);
+    const jekyllFrontMatter = JEKYLL_FRONT_MATTER.test(text.slice(0, text.length - body.length));
+    if (!jekyllFrontMatter && !JEKYLL_SYNTAX.test(body)) continue;
+    const source = pageByFile.get(rel);
+    const page = { source: `i18n/zh/${rel}`, url: source?.url ?? `/${rel.replace(/\.md$/, '')}/`, data, lines, translation: true };
+    const head = jekyllFrontMatter ? frontMatterFor(page) : text.slice(0, text.length - body.length).replace(/\s*$/, '\n\n');
+    const output = `${head}${convertKramdown(convertLiquid(body, page), page).trim()}\n`;
+    if (output !== text) {
+      fs.writeFileSync(file, output);
+      converted++;
+    }
+  }
+  if (unknownLiquid.size) {
+    console.warn(`[import] ${unknownLiquid.size} unhandled Liquid expressions (left as is or removed):`);
+    for (const key of [...unknownLiquid.keys()].slice(0, 20)) console.warn(`  ${key}`);
+  }
+  console.log(`[import] ${converted} translations in i18n/zh/ converted to VitePress Markdown.`);
+}
+
+if (process.argv.includes('--zh')) convertTranslations();
+else main();

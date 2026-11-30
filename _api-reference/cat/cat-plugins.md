@@ -1,66 +1,148 @@
 ---
 layout: default
 title: CAT plugins
-parent: CAT API
-
+parent: CAT APIs
 nav_order: 50
 has_children: false
 redirect_from:
 - /opensearch/rest-api/cat/cat-plugins/
 ---
 
-# CAT plugins
+# CAT Plugins API
 **Introduced 1.0**
 {: .label .label-purple }
 
 The CAT plugins operation lists the names, components, and versions of the installed plugins.
 
-## Example
-
+<!-- spec_insert_start
+api: cat.plugins
+component: endpoints
+-->
+## Endpoints
+```json
+GET /_cat/plugins
 ```
-GET _cat/plugins?v
+<!-- spec_insert_end -->
+
+
+<!-- spec_insert_start
+api: cat.plugins
+component: query_parameters
+columns: Parameter, Data type, Description, Default
+include_deprecated: false
+-->
+## Query parameters
+
+The following table lists the available query parameters. All query parameters are optional.
+
+| Parameter | Data type | Description | Default |
+| :--- | :--- | :--- | :--- |
+| `cluster_manager_timeout` | String | The amount of time allowed to establish a connection to the cluster manager node. | N/A |
+| `format` | String | A short version of the `Accept` header, such as `json` or `yaml`. <br> Valid values are: `cbor`, `json`, `smile`, `text`, and `yaml`. | `text` |
+| `h` | List | A comma-separated list of column names to display. | N/A |
+| `help` | Boolean | Returns help information. | `false` |
+| `limit` | Integer | The maximum number of rows to return. Must be greater than 0. Applied after sorting (`s`). | N/A |
+| `local` | Boolean | Returns local information but does not retrieve the state from the cluster manager node. | `false` |
+| `s` | List | A comma-separated list of column names or column aliases to sort by. | N/A |
+| `v` | Boolean | Enables verbose mode, which displays column headers. | `false` |
+
+<!-- spec_insert_end -->
+
+## Example request
+
+The following example request lists all installed plugins:
+
+<!-- spec_insert_start
+component: example_code
+rest: GET /_cat/plugins?v
+-->
+{% capture step1_rest %}
+GET /_cat/plugins?v
+{% endcapture %}
+
+{% capture step1_python %}
+
+
+response = client.cat.plugins(
+  params = { "v": "true" }
+)
+
+{% endcapture %}
+
+{% include code-block.html
+    rest=step1_rest
+    python=step1_python %}
+<!-- spec_insert_end -->
+
+## Example response
+
+```json
+name             component                            version
+opensearch-node1 analysis-icu                         3.3.2
+opensearch-node1 opensearch-alerting                  3.3.2.0
+opensearch-node1 opensearch-anomaly-detection         3.3.2.0
+opensearch-node1 opensearch-asynchronous-search       3.3.2.0
+opensearch-node1 opensearch-cross-cluster-replication 3.3.2.0
+opensearch-node1 opensearch-custom-codecs             3.3.2.0
+opensearch-node1 opensearch-flow-framework            3.3.2.0
+opensearch-node1 opensearch-geospatial                3.3.2.0
+opensearch-node1 opensearch-index-management          3.3.2.0
+opensearch-node1 opensearch-job-scheduler             3.3.2.0
+opensearch-node1 opensearch-knn                       3.3.2.0
+opensearch-node1 opensearch-ml                        3.3.2.0
+opensearch-node1 opensearch-neural-search             3.3.2.0
+opensearch-node1 opensearch-notifications             3.3.2.0
+opensearch-node1 opensearch-observability             3.3.2.0
+opensearch-node1 opensearch-security                  3.3.2.0
+opensearch-node1 opensearch-sql                       3.3.2.0
+```
+
+## Response columns
+
+The following table lists all response columns. In the `h` and `s` query parameters, specify either the column name or its alias. To return this list from your cluster, send `GET /_cat/plugins?help`.
+
+Column | Alias | Description
+:--- | :--- | :---
+`id` | - | The unique node identifier.
+`name` | `n` | The node name.
+`component` | `c` | The plugin component name.
+`version` | `v` | The plugin version.
+`description` | `d` | The plugin description and details.
+
+To display specific columns, use the `h` query parameter. The following example request returns only the node name, component, and version columns:
+
+```json
+GET /_cat/plugins?v&h=name,component,version
 ```
 {% include copy-curl.html %}
 
-## Path and HTTP methods
-
-```
-GET _cat/plugins
-```
-
-## URL parameters
-
-All CAT plugins URL parameters are optional.
-
-In addition to the [common URL parameters]({{site.url}}{{site.baseurl}}/api-reference/cat/index), you can specify the following parameters:
-
-Parameter | Type | Description
-:--- | :--- | :---
-local | Boolean | Whether to return information from the local node only instead of from the cluster_manager node. Default is false.
-cluster_manager_timeout | Time | The amount of time to wait for a connection to the cluster_manager node. Default is 30 seconds.
-
-## Response
+The response contains only the requested columns:
 
 ```json
-name       component                       version
-odfe-node2 opendistro-alerting             1.13.1.0
-odfe-node2 opendistro-anomaly-detection    1.13.0.0
-odfe-node2 opendistro-asynchronous-search  1.13.0.1
-odfe-node2 opendistro-index-management     1.13.2.0
-odfe-node2 opendistro-job-scheduler        1.13.0.0
-odfe-node2 opendistro-knn                  1.13.0.0
-odfe-node2 opendistro-performance-analyzer 1.13.0.0
-odfe-node2 opendistro-reports-scheduler    1.13.0.0
-odfe-node2 opendistro-sql                  1.13.2.0
-odfe-node2 opendistro_security             1.13.1.0
-odfe-node1 opendistro-alerting             1.13.1.0
-odfe-node1 opendistro-anomaly-detection    1.13.0.0
-odfe-node1 opendistro-asynchronous-search  1.13.0.1
-odfe-node1 opendistro-index-management     1.13.2.0
-odfe-node1 opendistro-job-scheduler        1.13.0.0
-odfe-node1 opendistro-knn                  1.13.0.0
-odfe-node1 opendistro-performance-analyzer 1.13.0.0
-odfe-node1 opendistro-reports-scheduler    1.13.0.0
-odfe-node1 opendistro-sql                  1.13.2.0
-odfe-node1 opendistro_security             1.13.1.0
+name             component                            version
+opensearch-node1 opensearch-alerting                  3.8.0.0
+opensearch-node1 opensearch-anomaly-detection         3.8.0.0
+opensearch-node1 opensearch-asynchronous-search       3.8.0.0
+...
 ```
+
+The following example request uses column aliases to return the node ID, component, and plugin description:
+
+```json
+GET /_cat/plugins?v&h=id,c,d
+```
+{% include copy-curl.html %}
+
+The response contains the requested columns:
+
+```json
+id                     c                                    d
+6It0uQ1AR06IDC4nMstPQw opensearch-alerting                  Amazon OpenSearch alerting plugin
+6It0uQ1AR06IDC4nMstPQw opensearch-anomaly-detection         OpenSearch anomaly detector plugin
+6It0uQ1AR06IDC4nMstPQw opensearch-asynchronous-search       Provides support for asynchronous search
+...
+```
+
+## Required permissions
+
+If you use the Security plugin, make sure you have the appropriate permissions: `cluster:monitor/nodes/info`.
