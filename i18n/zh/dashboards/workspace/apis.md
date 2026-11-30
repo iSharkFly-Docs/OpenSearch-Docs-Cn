@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 工作区 API
-parent: 工作区
-nav_order: 10
 ---
 
 # 工作区 API
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 使用工作区 API 管理 OpenSearch Dashboards 中的工作区。
 
@@ -20,7 +16,6 @@ nav_order: 10
 ```json
 POST {osd_host}:{port}/api/workspaces/_list
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -43,7 +38,6 @@ curl -k -u admin:admin \
   -X POST 'https://localhost:5601/api/workspaces/_list' \
   -d '{}'
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -77,7 +71,6 @@ curl -k -u admin:admin \
 ```json
 GET {osd_host}:{port}/api/workspaces/{id}
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。所有路径参数都是必需的。
 
@@ -90,7 +83,6 @@ GET {osd_host}:{port}/api/workspaces/{id}
 ```json
 curl -k -u admin:admin -X GET 'https://localhost:5601/api/workspaces/B9Le1w'
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -116,7 +108,6 @@ curl -k -u admin:admin -X GET 'https://localhost:5601/api/workspaces/B9Le1w'
 ```json
 POST {osd_host}:{port}/api/workspaces
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -142,7 +133,6 @@ curl -k -XPOST "https://localhost:5601/api/workspaces" \
     }
   }' -u admin:admin
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -162,7 +152,6 @@ curl -k -XPOST "https://localhost:5601/api/workspaces" \
 ```json
 PUT {osd_host}:{port}/api/workspaces/{id}
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -185,7 +174,6 @@ curl -k -XPUT "https://localhost:5601/api/workspaces/B9Le1w" \
     }
   }' -u admin:admin
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -217,9 +205,8 @@ curl -k -u admin:admin \
     }
   }'
 ```
-{% include copy.html %}
 
-有关权限模式及其提供的访问级别的完整列表，请参阅[定义工作区协作者]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#defining-workspace-collaborators)。
+有关权限模式及其提供的访问级别的完整列表，请参阅[定义工作区协作者](/dashboards/workspace/workspace-acl#defining-workspace-collaborators)。
 
 ## 删除工作区
 
@@ -228,7 +215,6 @@ curl -k -u admin:admin \
 ```json
 DELETE {osd_host}:{port}/api/workspaces/{id}
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。所有路径参数都是必需的。
 
@@ -243,7 +229,6 @@ curl -k -u admin:admin \
   -H 'osd-xsrf: true' \
   -X DELETE 'https://localhost:5601/api/workspaces/B9Le1w'
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -261,7 +246,6 @@ curl -k -u admin:admin \
 ```json
 POST {osd_host}:{port}/api/workspaces/_duplicate_saved_objects
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -292,7 +276,6 @@ curl -k -u admin:admin \
     "targetWorkspace": "9gt4lB"
   }'
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -321,7 +304,6 @@ curl -k -u admin:admin \
 ```json
 POST {osd_host}:{port}/api/workspaces/_associate
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -351,7 +333,6 @@ curl -k -u admin:admin \
     "workspaceId": "9gt4lB"
   }'
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 
@@ -373,7 +354,6 @@ curl -k -u admin:admin \
 ```json
 POST {osd_host}:{port}/api/workspaces/_dissociate
 ```
-{% include copy.html %}
 
 下表列出了可用的路径参数。
 
@@ -404,7 +384,6 @@ curl -k -u admin:admin \
   }'
 
 ```
-{% include copy.html %}
 
 以下示例响应显示成功的 API 调用:
 

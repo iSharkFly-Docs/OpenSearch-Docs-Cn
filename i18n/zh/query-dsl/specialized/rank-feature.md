@@ -1,15 +1,12 @@
 ---
-layout: default
 title: Rank feature
-parent: 专用查询
-nav_order: 75
 ---
 
 # Rank feature
 
-使用 `rank_feature` 查询根据文档中的数值（如相关性分数、流行度或新鲜度）来提升文档分数。如果您想使用数值特征微调相关性排名，此查询非常理想。与[全文查询]({{site.url}}{{site.baseurl}}/query-dsl/full-text/index/)不同，`rank_feature` 仅关注数值信号；当与复合查询（如 `bool`）中的其他查询组合时，它最为有效。
+使用 `rank_feature` 查询根据文档中的数值（如相关性分数、流行度或新鲜度）来提升文档分数。如果您想使用数值特征微调相关性排名，此查询非常理想。与[全文查询](/query-dsl/full-text/)不同，`rank_feature` 仅关注数值信号；当与复合查询（如 `bool`）中的其他查询组合时，它最为有效。
 
-`rank_feature` 查询期望目标字段被映射为 [`rank_feature` 字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/rank/)。这使内部优化的评分能够实现快速高效的提升。
+`rank_feature` 查询期望目标字段被映射为 [`rank_feature` 字段类型](/mappings/supported-field-types/rank/)。这使内部优化的评分能够实现快速高效的提升。
 
 分数影响取决于字段值和使用的可选 `saturation`、`log` 或 `sigmoid` 函数。这些函数在查询时动态应用以计算最终文档分数；它们不会更改或存储文档本身中的任何值。
 
@@ -45,7 +42,6 @@ PUT /products
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 索引示例文档
 
@@ -68,7 +64,6 @@ POST /products/_bulk
 { "index": { "_id": 7 } }
 { "title": "4K Monitor", "popularity": 500 }
 ```
-{% include copy-curl.html %}
 
 ### 基本 rank feature 查询
 
@@ -84,7 +79,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 此查询本身不执行过滤。相反，它根据 `popularity` 的值对所有文档进行评分。较高的值产生较高的分数：
 
@@ -136,8 +130,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
-
 
 ### boost 参数
 
@@ -165,8 +157,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
-
 
 ### 配置评分函数
 
@@ -191,7 +181,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `pivot` 定义评分增长减慢的点。高于 `pivot` 的值仍会增加分数，但回报递减。
 
@@ -212,7 +201,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### Sigmoid 函数
 
@@ -232,7 +220,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 反转分数影响
 
@@ -251,4 +238,3 @@ PUT /products_new
   }
 }
 ```
-{% include copy-curl.html %}

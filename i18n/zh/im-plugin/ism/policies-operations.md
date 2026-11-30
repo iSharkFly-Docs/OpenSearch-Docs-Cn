@@ -1,12 +1,6 @@
 ---
-layout: default
 title: ISM 支持的操作
-nav_order: 10
-parent: 策略
-grand_parent: 索引状态管理
-has_children: false
 ---
-
 
 # ISM 支持的操作
 
@@ -48,7 +42,6 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
 ## 只读
 
@@ -61,12 +54,12 @@ ISM 支持以下操作：
   "read_only": {}
 }
 ```
-{% include copy.html %}
 
 将托管索引的索引设置 `index.blocks.write` 设置为 `true`。
 
+::: info NOTE
 `index.blocks.write` 块不会阻止索引刷新。
-{: .note}
+:::
 
 ## 读写
 
@@ -79,13 +72,11 @@ ISM 支持以下操作：
   "read_write": {}
 }
 ```
-{% include copy.html %}
 
 ## 发布字段域
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
-计算托管索引的字段域并将其发布到索引元数据。OpenSearch 使用字段域进行[索引级搜索修剪]({{site.url}}{{site.baseurl}}/search-plugins/index-level-search-pruning/)。
+计算托管索引的字段域并将其发布到索引元数据。OpenSearch 使用字段域进行[索引级搜索修剪](/search-plugins/index-level-search-pruning)。
 
 字段域包含一个索引中字段的最小值和最大值。`date_range` 字段域类型适用于 `date` 和 `date_nanos` 字段。对于 `date` 字段，ISM 以纪元毫秒为单位存储边界；对于 `date_nanos` 字段，ISM 以纪元纳秒为单位存储边界。
 
@@ -111,7 +102,6 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
 托管索引必须在此操作运行之前被写入阻止，因此在 `publish_field_domains` 之前添加 `read_only` 操作：
 
@@ -134,10 +124,10 @@ ISM 支持以下操作：
   ]
 }
 ```
-{% include copy.html %}
 
+::: warning IMPORTANT
 仅对在发布后保持写入阻止的索引使用此操作。如果恢复写入，新文档可能超出已发布的字段域，修剪可能会跳过包含匹配文档的索引，从而静默地从搜索中删除结果。
-{: .important}
+:::
 
 如果启用了 Security 插件，ISM 执行用户必须具有使用 `indices:admin/field_domains/put` 操作发布字段域的权限。
 
@@ -158,9 +148,8 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
-有关设置副本的信息，请参阅[主分片和副本分片]({{site.url}}{{site.baseurl}}/intro/#primary-and-replica-shards)。
+有关设置副本的信息，请参阅[主分片和副本分片](/intro#primary-and-replica-shards)。
 
 ## 收缩
 
@@ -176,7 +165,7 @@ ISM 支持以下操作：
 "shrink": {
     "num_new_shards": 1,
     "target_index_name_template": {
-        "source": "{% raw %}{{ctx.index}}{% endraw %}_shrunken"
+        "source": "{{ctx.index}}_shrunken"
     },
     "aliases": [
       {
@@ -187,19 +176,18 @@ ISM 支持以下操作：
     "force_unsafe": false
 }
 ```
-{% include copy.html %}
 
 参数 | 描述 | 类型 | 示例 | 必需
 :--- | :--- |:--- |:--- |
 `num_new_shards` | 收缩索引中主分片的最大数量。 | Integer | `5` | 是。但是，它不能与 `max_shard_size` 或 `percentage_of_source_shards` 一起使用。
 `max_shard_size` | 目标索引的分片的最大大小（以字节为单位）。 | Keyword | `5gb` | 是，但是，它不能与 `num_new_shards` 或 `percentage_of_source_shards` 一起使用。
 `percentage_of_source_shards` | 要收缩的原始主分片数量的百分比。此参数指示收缩主分片数量时要使用的最小百分比。必须在 0.0 和 1.0 之间，不包括。  | Percentage | `0.5` | 是，但不能与 `max_shard_size` 或 `num_new_shards` 一起使用
-`target_index_name_template` | 收缩索引的名称。接受字符串和 Mustache 变量 `{% raw %}{{ctx.index}}{% endraw %}` 和 `{% raw %}{{ctx.indexUuid}}{% endraw %}`。 | String 或 Mustache 模板 | `{"source": "{% raw %}{{ctx.index}}_shrunken"}{% endraw %}` | 否
+`target_index_name_template` | 收缩索引的名称。接受字符串和 Mustache 变量 `{{ctx.index}}` 和 `{{ctx.indexUuid}}`。 | String 或 Mustache 模板 | `{"source": "{{ctx.index}}_shrunken"}` | 否
 `aliases` | 要添加到新索引的别名。 | Object | `myalias` | 否。它必须是别名对象的数组。
 `switch_aliases` | 如果为 `true`，则将别名从源索引复制到目标索引。如果与 `aliases` 字段中的别名存在名称冲突，则使用 `aliases` 字段中的别名。 | Boolean | `true` | 否。默认隐式值为 `false`，这意味着默认情况下不复制任何别名。
 `force_unsafe` | 如果为 `true`，即使索引没有副本也会收缩索引。 | Boolean | `false` | 否
 
-如果您想将 `aliases` 添加到操作中，参数必须包含一个[别名对象]({{site.url}}{{site.baseurl}}/api-reference/alias/)数组，如以下示例所示：
+如果您想将 `aliases` 添加到操作中，参数必须包含一个[别名对象](/api-reference/alias/)数组，如以下示例所示：
 
 ```json
 "aliases": [
@@ -221,7 +209,6 @@ ISM 支持以下操作：
   }
 ]
 ```
-{% include copy.html %}
 
 ## 关闭
 
@@ -234,7 +221,6 @@ ISM 支持以下操作：
   "close": {}
 }
 ```
-{% include copy.html %}
 
 关闭的索引仍保留在磁盘上，但不占用 CPU 或内存。您无法从关闭的索引读取、写入或搜索。
 
@@ -251,7 +237,6 @@ ISM 支持以下操作：
   "open": {}
 }
 ```
-{% include copy.html %}
 
 ## 删除
 
@@ -264,7 +249,6 @@ ISM 支持以下操作：
   "delete": {}
 }
 ```
-{% include copy.html %}
 
 ## 滚动
 
@@ -272,10 +256,11 @@ ISM 支持以下操作：
 
 <p id="important-note"></p>
 
+::: warning IMPORTANT
 > **重要**
 >
 >ISM 根据**设置的间隔**，在**策略的每次执行时**检查操作的条件，_而不是_连续检查。如果在执行检查时值**已达到**或_已超过_配置的限制，则将执行滚动。例如，如果 `min_size` 配置为 100 GiB 的值，ISM 可能会在 99 GiB 时检查索引并且不执行滚动。但是，如果到下一次检查时索引已超过限制（例如，到 105 GiB），则执行该操作。
-{: .important}
+:::
 
 如果您需要跳过滚动操作，可以将索引设置 `index.plugins.index_state_management.rollover_skip` 设置为 `true`。例如，如果您收到错误消息"Missing alias or not the write index..."，您可以将 `index.plugins.index_state_management.rollover_skip` 参数设置为 `true` 并重试以跳过滚动操作。
 
@@ -304,7 +289,6 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
 要要求同时满足多个条件，请使用 `any_of`。此参数接受一个条件组列表。组内的条件用 AND 组合，组之间用 OR 组合，因此当至少一个组中的每个条件都满足时，就会发生滚动。
 
@@ -325,10 +309,10 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
+::: info NOTE
 在混合版本集群中，每个节点都必须运行 OpenSearch 3.7 或更高版本才能评估分组条件。运行早期版本的节点不处理 `any_of`。
-{: .note}
+:::
 
 ## 通知
 
@@ -354,12 +338,11 @@ ISM 支持以下操作：
       }
     },
     "message_template": {
-      "source": "the index is {% raw %}{{ctx.index}}{% endraw %}"
+      "source": "the index is {{ctx.index}}"
     }
   }
 }
 ```
-{% include copy.html %}
 
 ### 示例 2：自定义 webhook 通知
 
@@ -374,12 +357,11 @@ ISM 支持以下操作：
       }
     },
     "message_template": {
-      "source": "the index is {% raw %}{{ctx.index}}{% endraw %}"
+      "source": "the index is {{ctx.index}}"
     }
   }
 }
 ```
-{% include copy.html %}
 
 ### 示例 3：Slack 通知
 
@@ -394,14 +376,13 @@ ISM 支持以下操作：
       }
     },
     "message_template": {
-      "source": "the index is {% raw %}{{ctx.index}}{% endraw %}"
+      "source": "the index is {{ctx.index}}"
     }
   }
 }
 ```
-{% include copy.html %}
 
-您可以在消息中使用 `ctx` 变量来表示基于策略过去执行的许多策略参数。例如，如果您的策略有滚动操作，您可以在消息中使用 `{% raw %}{{ctx.action.name}}{% endraw %}` 来表示滚动的名称。
+您可以在消息中使用 `ctx` 变量来表示基于策略过去执行的许多策略参数。例如，如果您的策略有滚动操作，您可以在消息中使用 `{{ctx.action.name}}` 来表示滚动的名称。
 
 以下 `ctx` 变量选项适用于每个策略：
 
@@ -415,14 +396,14 @@ ISM 支持以下操作：
 
 ## 快照
 
-备份集群的索引和状态。有关快照的更多信息，请参阅[拍摄和恢复快照]({{site.url}}{{site.baseurl}}/opensearch/snapshots/snapshot-restore/)。
+备份集群的索引和状态。有关快照的更多信息，请参阅[拍摄和恢复快照](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore)。
 
 `snapshot` 操作具有以下参数。
 
 参数 | 描述 | 类型 | 必需 | 默认值
 :--- | :--- |:--- |:--- |
 `repository` | 您通过本机快照 API 操作注册的存储库名称。  | String | 是 | -
-`snapshot` | 快照的名称。接受字符串和 Mustache 变量 `{% raw %}{{ctx.index}}{% endraw %}` 和 `{% raw %}{{ctx.indexUuid}}{% endraw %}`。如果 Mustache 变量无效，则快照名称默认为索引的名称。 | String 或 Mustache 模板 | 是 | -
+`snapshot` | 快照的名称。接受字符串和 Mustache 变量 `{{ctx.index}}` 和 `{{ctx.indexUuid}}`。如果 Mustache 变量无效，则快照名称默认为索引的名称。 | String 或 Mustache 模板 | 是 | -
 
 以下示例在 `my_backup` 存储库中拍摄索引的快照，并使用索引 UUID 命名快照：
 
@@ -430,11 +411,10 @@ ISM 支持以下操作：
 {
   "snapshot": {
     "repository": "my_backup",
-    "snapshot": "{% raw %}{{ctx.indexUuid}}{% endraw %}"
+    "snapshot": "{{ctx.indexUuid}}"
   }
 }
 ```
-{% include copy.html %}
 
 ## 将索引转换为远程
 
@@ -467,7 +447,7 @@ ISM 支持以下操作：
 - 只有在您将 `delete_original_index` 设置为 `true` 时，才会在远程快照恢复成功接受后删除原始索引。默认情况下，原始索引与可搜索快照版本一起保留。
 - `convert_index_to_remote` 操作中使用的存储库名称必须与快照操作期间指定的存储库名称匹配。
 - `actions` 数组中的每个对象都包含一个操作。将 `snapshot` 和 `convert_index_to_remote` 放在同一个对象中是可以接受的，但只会存储其中一个，因此永远不会拍摄快照。将每个操作列在自己的对象中。
-- 您可以使用 Mustache 变量（如 `{% raw %}{{ctx.index}}{% endraw %}` 或 `{% raw %}{{ctx.indexUuid}}{% endraw %}`）进行动态命名来引用快照。
+- 您可以使用 Mustache 变量（如 `{{ctx.index}}` 或 `{{ctx.indexUuid}}`）进行动态命名来引用快照。
 - 设置 `number_of_replicas` 时，请考虑集群的容量。如果没有足够的符合条件的节点用于副本恢复，集群可能会进入黄色状态。
 
 ### 基本示例
@@ -479,18 +459,17 @@ ISM 支持以下操作：
   {
     "snapshot": {
       "repository": "my_backup",
-      "snapshot": "{% raw %}{{ctx.index}}{% endraw %}"
+      "snapshot": "{{ctx.index}}"
     }
   },
   {
     "convert_index_to_remote": {
       "repository": "my_backup",
-      "snapshot": "{% raw %}{{ctx.index}}{% endraw %}"
+      "snapshot": "{{ctx.index}}"
     }
   }
 ]
 ```
-{% include copy.html %}
 
 ### 高级配置示例
 
@@ -508,7 +487,6 @@ ISM 支持以下操作：
    }
 }
 ```
-{% include copy.html %}
 
 ### 完整的策略示例
 
@@ -538,13 +516,13 @@ ISM 支持以下操作：
           {
             "snapshot": {
               "repository": "remote-repo",
-              "snapshot": "{% raw %}{{ctx.index}}{% endraw %}"
+              "snapshot": "{{ctx.index}}"
             }
           },
           {
             "convert_index_to_remote": {
               "repository": "remote-repo",
-              "snapshot": "{% raw %}{{ctx.index}}{% endraw %}",
+              "snapshot": "{{ctx.index}}",
               "include_aliases": true,
               "ignore_index_settings": "index.refresh_interval,index.number_of_replicas",
               "number_of_replicas": 0
@@ -557,7 +535,6 @@ ISM 支持以下操作：
   }
 }
 ```
-{% include copy.html %}
 
 ## 索引优先级
 
@@ -580,11 +557,10 @@ ISM 支持以下操作：
   }
 ]
 ```
-{% include copy.html %}
 
 ## 分配
 
-将索引分配到具有[这样]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/#advanced-step-7-set-up-a-hot-warm-architecture)设置的特定属性的节点。
+将索引分配到具有[这样](/tuning-your-cluster/creating-a-cluster/#advanced-step-7-set-up-a-hot-warm-architecture)设置的特定属性的节点。
 例如，将 `require` 设置为 `warm` 会将您的数据仅移动到"warm"节点。
 
 `allocation` 操作具有以下参数。必须指定 `require`、`include` 或 `exclude` 中的至少一个。
@@ -607,14 +583,14 @@ ISM 支持以下操作：
   }
 ]
 ```
-{% include copy.html %}
 
 ## 汇总
 
-[索引汇总]({{site.url}}{{site.baseurl}}/im-plugin/index-rollups/index/)允许您定期通过将旧数据汇总到摘要索引中来减少数据粒度。在 `ism_rollup` 对象中定义作业。有关它接受的字段，请参阅[创建或更新索引汇总作业]({{site.url}}{{site.baseurl}}/im-plugin/index-rollups/rollup-api/#create-or-update-an-index-rollup-job)。
+[索引汇总](/im-plugin/index-rollups/)允许您定期通过将旧数据汇总到摘要索引中来减少数据粒度。在 `ism_rollup` 对象中定义作业。有关它接受的字段，请参阅[创建或更新索引汇总作业](/im-plugin/index-rollups/rollup-api#create-or-update-an-index-rollup-job)。
 
+::: info NOTE
 汇总作业可以是连续的或非连续的。使用 ISM 策略创建的汇总作业只能是非连续的。
-{: .note }
+:::
 
 以下策略将 `opensearch_dashboards_sample_data_ecommerce` 字段汇总到 `target` 索引中的每小时存储桶中：
 
@@ -692,9 +668,8 @@ PUT _plugins/_ism/policies/sample_rollup_policy
     }
 }
 ```
-{% include copy-curl.html %}
 
-要在 OpenSearch Dashboards 中创建汇总作业，请参阅[创建汇总作业]({{site.url}}{{site.baseurl}}/im-plugin/index-rollups/index/#creating-a-rollup-job)。
+要在 OpenSearch Dashboards 中创建汇总作业，请参阅[创建汇总作业](/im-plugin/index-rollups/#creating-a-rollup-job)。
 
 ## 停止复制
 
@@ -707,24 +682,25 @@ PUT _plugins/_ism/policies/sample_rollup_policy
   "stop_replication": {}
 }
 ```
-{% include copy.html %}
 
 启用跨集群复制时，跟随者索引将变为只读，从而阻止所有写入操作。要管理跟随者集群上的复制索引，您可以在执行其他写入操作之前执行 `stop_replication` 操作。例如，您可以定义一个策略，该策略首先运行 `stop_replication`，然后通过运行 `delete` 操作删除索引。
 
-如果启用了安全性，除了[停止复制权限]({{site.url}}{{site.baseurl}}/tuning-your-cluster/replication-plugin/permissions/#replication-permissions)之外，您还必须具有 `indices:internal/plugins/replication/index/stop` 权限才能使用 `stop_replication` 操作。
-{: .note}
+::: info NOTE
+如果启用了安全性，除了[停止复制权限](/tuning-your-cluster/replication-plugin/permissions#replication-permissions)之外，您还必须具有 `indices:internal/plugins/replication/index/stop` 权限才能使用 `stop_replication` 操作。
+:::
 
 ## 仅搜索
 
 当索引进入 `search_only` 模式时，OpenSearch 会删除其主分片和常规副本分片，同时保留搜索副本用于查询操作。对索引的所有写入操作都被阻止。这对于日志生命周期管理很有用，其中较旧的索引不再需要写入功能，但应保持可搜索。
 
+::: info NOTE
 > 此操作需要以下先决条件：
 > - 必须在集群上启用远程存储。
 > - 必须在索引上启用分段复制。
 > - 必须在索引上配置搜索副本。
 >
-> 有关仅搜索模式和读取器/写入器分离的更多信息，请参阅[分离索引和搜索工作负载]({{site.url}}{{site.baseurl}}/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/)。
-{: .note}
+> 有关仅搜索模式和读取器/写入器分离的更多信息，请参阅[分离索引和搜索工作负载](/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/)。
+:::
 
 使用以下操作将索引设置为仅搜索模式：
 
@@ -733,12 +709,12 @@ PUT _plugins/_ism/policies/sample_rollup_policy
   "search_only": {}
 }
 ```
-{% include copy.html %}
 
 如果索引已处于仅搜索模式，则操作成功完成而不进行任何更改。
 
-您可以在 ISM 策略之外手动启用或禁用 `search_only` 模式，方法是调用 [Scale API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/scale/)。
-{: .tip}
+::: tip TIP
+您可以在 ISM 策略之外手动启用或禁用 `search_only` 模式，方法是调用 [Scale API](/api-reference/index-apis/scale)。
+:::
 
 以下示例策略在 7 天后将索引转换为 `search_only` 模式：
 
@@ -774,4 +750,3 @@ PUT _plugins/_ism/policies/hot-warm-search-only
   }
 }
 ```
-{% include copy-curl.html %}

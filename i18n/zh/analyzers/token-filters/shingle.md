@@ -1,18 +1,16 @@
 ---
-layout: default
 title: 瓦片
-parent: 词元过滤器
-nav_order: 370
 ---
 
 # Shingle token filter
 
 The `shingle` token filter is used to generate word n-grams, or _shingles_, from input text. For example, for the string `slow green turtle`, the `shingle` filter creates the following one- and two-word shingles: `slow`, `slow green`, `green`, `green turtle`, and `turtle`.
 
-This token filter is often used in conjunction with other filters to enhance search accuracy by indexing phrases rather than individual tokens. For more information, see [Phrase suggester]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/did-you-mean/#phrase-suggester).
+This token filter is often used in conjunction with other filters to enhance search accuracy by indexing phrases rather than individual tokens. For more information, see [Phrase suggester](/search-plugins/searching-data/did-you-mean#phrase-suggester).
 
-To accelerate phrase queries such as [`match_phrase`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match-phrase/), set the [`index_phrases`]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/index-phrases/) mapping parameter on the `text` field. OpenSearch then indexes two-word shingles in a separate subfield and uses them to run phrase queries, so you don't need a custom analyzer containing a `shingle` filter.
-{: .tip}
+::: tip TIP
+To accelerate phrase queries such as [`match_phrase`](/query-dsl/full-text/match-phrase), set the [`index_phrases`](/mappings/mapping-parameters/index-phrases/) mapping parameter on the `text` field. OpenSearch then indexes two-word shingles in a separate subfield and uses them to run phrase queries, so you don't need a custom analyzer containing a `shingle` filter.
+:::
 
 ## 参数
 
@@ -21,14 +19,15 @@ The `shingle` token filter can be configured with the following parameters.
 Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `min_shingle_size` | 可选 | Integer | The minimum number of tokens to concatenate. Default is `2`.
-`max_shingle_size` | 可选 | Integer | The maximum number of tokens to concatenate. The difference between `max_shingle_size` and `min_shingle_size`, plus 1 if `output_unigrams` is `true`, cannot exceed the [`index.max_shingle_diff`]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#dynamic-index-settings) index setting (default `3`). With the default settings, `max_shingle_size` can therefore exceed `min_shingle_size` by at most 2. Default is `2`.
+`max_shingle_size` | 可选 | Integer | The maximum number of tokens to concatenate. The difference between `max_shingle_size` and `min_shingle_size`, plus 1 if `output_unigrams` is `true`, cannot exceed the [`index.max_shingle_diff`](/install-and-configure/configuring-opensearch/index-settings#dynamic-index-settings) index setting (default `3`). With the default settings, `max_shingle_size` can therefore exceed `min_shingle_size` by at most 2. Default is `2`.
 `output_unigrams` | 可选 | Boolean | Whether to include unigrams (individual tokens) as output. Default is `true`.
 `output_unigrams_if_no_shingles` | 可选 | Boolean | Whether to output unigrams if no shingles are generated. Default is `false`.
 `token_separator` | 可选 | String |  A separator used to concatenate tokens into a shingle. Default is a space (`" "`).
-`filler_token` | 可选 | String | A token inserted into empty positions or gaps between tokens. Gaps occur when a preceding filter, such as [`stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/), removes a token. The filler token appears only within shingles and is never emitted as a separate token. For example, if `on` is a stopword and `filler_token` is `+`, the text `tent on sale` produces the tokens `tent`, `tent +`, `+ sale`, and `sale`. Default is an underscore (`_`).
+`filler_token` | 可选 | String | A token inserted into empty positions or gaps between tokens. Gaps occur when a preceding filter, such as [`stop`](/analyzers/token-filters/stop), removes a token. The filler token appears only within shingles and is never emitted as a separate token. For example, if `on` is a stopword and `filler_token` is `+`, the text `tent on sale` produces the tokens `tent`, `tent +`, `+ sale`, and `sale`. Default is an underscore (`_`).
 
+::: info NOTE
 If `output_unigrams` and `output_unigrams_if_no_shingles` are both set to `true`, `output_unigrams_if_no_shingles` is ignored.
-{: .note}
+:::
 
 ## 示例
 
@@ -61,7 +60,6 @@ PUT /my-shingle-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -74,7 +72,6 @@ GET /my-shingle-index/_analyze
   "text": "slow green turtle"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

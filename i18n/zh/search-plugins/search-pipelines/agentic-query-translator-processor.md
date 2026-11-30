@@ -1,28 +1,23 @@
 ---
-layout: default
 title: 代理查询翻译器
-nav_order: 5
-has_children: false
-parent: 搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 代理查询翻译器处理器
-**3.2 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.2 版本引入" />
 
-`agentic_query_translator` 搜索请求处理器通过使用机器学习（ML）代理将用户查询翻译为 OpenSearch 查询领域特定语言（DSL）查询来启用自然语言搜索。它与[代理搜索查询]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)配合使用，提供对话式搜索功能：
+`agentic_query_translator` 搜索请求处理器通过使用机器学习（ML）代理将用户查询翻译为 OpenSearch 查询领域特定语言（DSL）查询来启用自然语言搜索。它与[代理搜索查询](/vector-search/ai-search/agentic-search/index/)配合使用，提供对话式搜索功能：
 
 1. 处理器将用户的自然语言查询发送到指定的 ML 代理。
 2. 代理将查询翻译为 OpenSearch DSL。
 3. 原始查询被生成的 DSL 查询替换。
 
+::: info NOTE
 此处理器仅适用于作为顶级查询的 `agentic` 查询类型。
-{: .note}
+:::
 
 ## 先决条件
 
-在使用 `agentic_query_translator` 处理器之前，您必须配置对话代理或流程代理。有关更多信息，请参阅[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/index/)。
+在使用 `agentic_query_translator` 处理器之前，您必须配置对话代理或流程代理。有关更多信息，请参阅[代理](/ml-commons-plugin/agents-tools/agents/)。
 
 ## 请求正文字段
 
@@ -31,8 +26,7 @@ grand_parent: 搜索管道
 字段 | 数据类型 | 必需/可选 | 描述
 :--- | :--- | :--- | :---
 `agent_id` | 字符串 | 必需 | 将自然语言查询翻译为 DSL 查询的 ML 代理的 ID。
-`embedding_model_id` | 字符串 | 可选 | 生成向量嵌入以使用 `neural` 查询进行语义搜索的嵌入模型的 ID。此参数优先于代理配置中指定的 `embedding_model_id`。有关更多信息，请参阅[配置代理进行语义搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/neural-search/)。
-
+`embedding_model_id` | 字符串 | 可选 | 生成向量嵌入以使用 `neural` 查询进行语义搜索的嵌入模型的 ID。此参数优先于代理配置中指定的 `embedding_model_id`。有关更多信息，请参阅[配置代理进行语义搜索](/vector-search/ai-search/agentic-search/neural-search/)。
 
 ## 示例
 
@@ -50,7 +44,6 @@ PUT /_search/pipeline/agentic_search_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要启用语义搜索功能，您可以选择为将查询转换为向量嵌入的文本嵌入模型指定 `embedding_model_id`：
 
@@ -67,7 +60,6 @@ PUT /_search/pipeline/agentic_search_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 用法
 
@@ -83,7 +75,6 @@ POST /your-index/_search?search_pipeline=agentic_search_pipeline
     }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档：
 
@@ -145,7 +136,7 @@ POST /your-index/_search?search_pipeline=agentic_search_pipeline
 
 ## 相关文档
 
-- [代理搜索查询]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)
-- [代理查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/agentic/)
-- [配置代理进行语义搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/neural-search/)
-- [代理上下文处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-context-processor/)
+- [代理搜索查询](/vector-search/ai-search/agentic-search/index/)
+- [代理查询](/query-dsl/specialized/agentic)
+- [配置代理进行语义搜索](/vector-search/ai-search/agentic-search/neural-search/)
+- [代理上下文处理器](/search-plugins/search-pipelines/agentic-context-processor)

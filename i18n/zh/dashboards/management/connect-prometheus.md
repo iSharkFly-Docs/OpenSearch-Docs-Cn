@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 将 Prometheus 连接到 OpenSearch
-parent: 连接数据源
-nav_order: 60
 ---
 
 # 将 Prometheus 连接到 OpenSearch
-2.16 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.16 版本引入" />
 
 您可以将 OpenSearch 连接到 Prometheus 服务器并在 OpenSearch Dashboards 中查询其指标。OpenSearch 不会复制指标。相反，SQL 插件在您运行查询时将每个查询发送到 Prometheus，因此 Prometheus URI 必须可从 OpenSearch 节点访问。
 
@@ -15,8 +11,8 @@ nav_order: 60
 
 在创建连接之前，请确保已完成以下前提条件:
 
-- 在所有 OpenSearch 节点上设置 `plugins.query.datasources.encryption.masterkey` 设置。OpenSearch 使用此密钥加密存储的连接凭据，如果未设置密钥，则拒绝创建或更新连接的请求。有关更多信息，请参阅[前提条件]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/#prerequisites)。
-- 确认您具有所需的[权限]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/#permissions)。
+- 在所有 OpenSearch 节点上设置 `plugins.query.datasources.encryption.masterkey` 设置。OpenSearch 使用此密钥加密存储的连接凭据，如果未设置密钥，则拒绝创建或更新连接的请求。有关更多信息，请参阅[前提条件](/dashboards/management/data-sources#prerequisites)。
+- 确认您具有所需的[权限](/dashboards/management/data-sources#permissions)。
 
 ## 创建 Prometheus 连接
 
@@ -37,11 +33,11 @@ nav_order: 60
 
 新连接显示在数据源列表中。
 
-您也可以使用 `_plugins/_query/_datasources` API 创建连接。有关示例，请参阅[指标分析]({{site.url}}{{site.baseurl}}/observing-your-data/prometheusmetrics/#configuring-a-prometheus-connection-using-the-api)。
+您也可以使用 `_plugins/_query/_datasources` API 创建连接。有关示例，请参阅[指标分析](/observing-your-data/prometheusmetrics#configuring-a-prometheus-connection-using-the-api)。
 
 ## 查询 Prometheus 指标
 
-要查询指标，请在**数据源**页面上选择连接，然后选择**查询数据**。可观测性中的**指标**页面打开，您可以在其中可视化 Prometheus 指标。您也可以使用管道处理语言 (PPL) 查询它们。有关更多信息，请参阅[指标分析]({{site.url}}{{site.baseurl}}/observing-your-data/prometheusmetrics/)。
+要查询指标，请在**数据源**页面上选择连接，然后选择**查询数据**。可观测性中的**指标**页面打开，您可以在其中可视化 Prometheus 指标。您也可以使用管道处理语言 (PPL) 查询它们。有关更多信息，请参阅[指标分析](/observing-your-data/prometheusmetrics)。
 
 ## 更改连接的访问权限
 
@@ -60,19 +56,17 @@ PATCH _plugins/_query/_datasources
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 删除连接
 
-如果在 OpenSearch Dashboards 中启用了[多数据源]({{site.url}}{{site.baseurl}}/dashboards/management/multi-data-sources/)，您可以在**数据源**页面上删除连接。在**直接查询连接**选项卡上，选择连接，选择**删除 1 个连接**，然后确认删除。此选项卡仅列出在 OpenSearch Dashboards 中创建的连接。
+如果在 OpenSearch Dashboards 中启用了[多数据源](/dashboards/management/multi-data-sources)，您可以在**数据源**页面上删除连接。在**直接查询连接**选项卡上，选择连接，选择**删除 1 个连接**，然后确认删除。此选项卡仅列出在 OpenSearch Dashboards 中创建的连接。
 
 否则，使用 API 删除连接:
 
 ```json
 DELETE _plugins/_query/_datasources/my_prometheus
 ```
-{% include copy-curl.html %}
 
 ## 相关文档
 
-- [指标分析]({{site.url}}{{site.baseurl}}/observing-your-data/prometheusmetrics/)
+- [指标分析](/observing-your-data/prometheusmetrics)

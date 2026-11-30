@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 迁移协助
-nav_order: 110
 ---
 
 # 从 1.X 迁移到 2.X
@@ -24,7 +22,7 @@ datastore.password = <password>
 ...
 ```
 
-有关如何配置 OpenSearch Benchmark 的信息，请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+有关如何配置 OpenSearch Benchmark 的信息，请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 
 ## 更新外部指标数据存储
 

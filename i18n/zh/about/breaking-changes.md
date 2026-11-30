@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 重大变更
-nav_order: 5
-permalink: /breaking-changes/
 ---
 
 # 重大变更
@@ -20,7 +17,6 @@ OpenSearch 使用[语义化版本控制](https://semver.org/)，这意味着重�
 当集群包含任何跨所有字段包含超过 10,000 个嵌套 JSON 对象的文档时，从 Elasticsearch OSS 6.8 版本迁移到 OpenSearch 1.x 版本将失败。Elasticsearch 7.0 版本引入了 `index.mapping.nested_objects.limit` 设置以防止内存溢出错误，并将该设置的默认值设为 `10000`。OpenSearch 在其初始版本中采用了此设置并强制执行对嵌套 JSON 对象的限制。但是，由于该设置在 Elasticsearch 6.8 中不存在且不被此版本识别，因此当任何文档中的嵌套 JSON 对象数量超过默认限制时，迁移到 OpenSearch 1.x 可能会导致不兼容问题，从而阻止 Elasticsearch 6.8 和 OpenSearch 1.x 版本之间的分片重新分配。
 
 因此，我们建议在尝试从 Elasticsearch 6.8 迁移之前评估您的数据是否存在这些限制。
-
 
 ## 2.0.0
 
@@ -44,12 +40,11 @@ OpenSearch 使用[语义化版本控制](https://semver.org/)，这意味着重�
 ### 添加 OpenSearch Notifications 插件
 <!-- vale on -->
 
-在 OpenSearch 2.0 中，Alerting 插件现在与新的 Notifications 插件集成。如果您想继续在 Alerting 插件中使用通知操作，请安装新的后端插件 `notifications-core` 和 `notifications`。如果您想在 OpenSearch Dashboards 中管理通知，请使用新的 `notificationsDashboards` 插件。有关更多信息，请参阅 OpenSearch 文档页面上的 [Notifications]({{site.url}}{{site.baseurl}}/observing-your-data/notifications/index/)。
+在 OpenSearch 2.0 中，Alerting 插件现在与新的 Notifications 插件集成。如果您想继续在 Alerting 插件中使用通知操作，请安装新的后端插件 `notifications-core` 和 `notifications`。如果您想在 OpenSearch Dashboards 中管理通知，请使用新的 `notificationsDashboards` 插件。有关更多信息，请参阅 OpenSearch 文档页面上的 [Notifications](/observing-your-data/notifications/)。
 
 ### 停止支持 JDK 8
 
 Lucene 升级迫使 OpenSearch 停止支持 JDK 8。因此，Java 高级 REST 客户端不再支持 JDK 8。恢复 JDK 8 支持目前是 `opensearch-java` 提案 [#156](https://github.com/opensearch-project/opensearch-java/issues/156)，并且需要从 Java 客户端中移除 OpenSearch 核心作为依赖项（问题 [#262](https://github.com/opensearch-project/opensearch-java/issues/262)）。
-
 
 ## 2.5.0
 
@@ -88,11 +83,11 @@ OpenSearch 2.5 包含一个错误修复，该修复纠正了文本字段上 `wil
 
 有关更多信息，请参阅问题 [#18228](https://github.com/opensearch-project/OpenSearch/issues/18228)。
 
-有关替代方法，请参阅 [Agents and ingestion tools]({{site.url}}{{site.baseurl}}/tools/#agents-and-ingestion-tools)。
+有关替代方法，请参阅 [Agents and ingestion tools](/tools/#agents-and-ingestion-tools)。
 
 ### 索引版本
 
-不支持在早于 `2.x.x` 的版本中创建的索引（包括系统索引）。这些索引必须在**升级之前**重新索引。有关重新索引的信息，请参阅 [Reindex data]({{site.url}}{{site.baseurl}}/im-plugin/reindex-data/)。
+不支持在早于 `2.x.x` 的版本中创建的索引（包括系统索引）。这些索引必须在**升级之前**重新索引。有关重新索引的信息，请参阅 [Reindex data](/im-plugin/reindex-data)。
 
 有关更多信息，请参阅问题 [#18717](https://github.com/opensearch-project/OpenSearch/issues/18717)。
 
@@ -168,7 +163,7 @@ NMSLIB 引擎现已弃用。我们建议改用 Faiss 或 Lucene 引擎。
 
 ### Performance Analyzer 插件
 
-`performance-analyzer-rca` 代理已被移除。该代理在端口 9600 上提供 Performance Analyzer API 服务，因此指标、批量指标和根本原因分析 (RCA) API 以及 PerfTop 仪表板不再可用。Performance Analyzer 插件默认保持安装，并且可以使用[指标框架]({{site.url}}{{site.baseurl}}/tuning-your-cluster/monitoring/telemetry/metrics/)发布其指标，该框架使用 OpenTelemetry 导出指标。有关更多信息，请参阅 [Performance Analyzer]({{site.url}}{{site.baseurl}}/tuning-your-cluster/monitoring/telemetry/performance-analyzer/) 和问题 [#591](https://github.com/opensearch-project/performance-analyzer-rca/issues/591)。
+`performance-analyzer-rca` 代理已被移除。该代理在端口 9600 上提供 Performance Analyzer API 服务，因此指标、批量指标和根本原因分析 (RCA) API 以及 PerfTop 仪表板不再可用。Performance Analyzer 插件默认保持安装，并且可以使用[指标框架](/tuning-your-cluster/monitoring/telemetry/metrics/)发布其指标，该框架使用 OpenTelemetry 导出指标。有关更多信息，请参阅 [Performance Analyzer](/tuning-your-cluster/monitoring/telemetry/performance-analyzer/) 和问题 [#591](https://github.com/opensearch-project/performance-analyzer-rca/issues/591)。
 
 ### SQL 插件
 
@@ -230,7 +225,7 @@ NMSLIB 引擎现已弃用。我们建议改用 Faiss 或 Lucene 引擎。
 ### ML Commons 插件
 
 - `CatIndexTool` 已被移除，改用 `ListIndexTool`。
-- 异步批量摄取 API（`POST /_plugins/_ml/_batch_ingestion`）已被移除。要获得类似功能，请使用 [OpenSearch Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/)。有关更多信息，请参阅拉取请求 [#3688](https://github.com/opensearch-project/ml-commons/pull/3688)。
+- 异步批量摄取 API（`POST /_plugins/_ml/_batch_ingestion`）已被移除。要获得类似功能，请使用 [OpenSearch Data Prepper](/data-prepper/)。有关更多信息，请参阅拉取请求 [#3688](https://github.com/opensearch-project/ml-commons/pull/3688)。
 
 ### 罗马尼亚语分析
 
@@ -248,4 +243,4 @@ NMSLIB 引擎现已弃用。我们建议改用 Faiss 或 Lucene 引擎。
 - IPv6 唯一本地地址（`fc00::/7`）和本地使用 NAT64 范围（`64:ff9b:1::/48`）是私有地址。使用它们的连接器需要将 `plugins.ml_commons.connector.private_ip_enabled` 设置为 `true`，如果 `plugins.ml_commons.trusted_connector_private_endpoints_regex` 不为空，则需要在该列表中有匹配的表达式。
 - `plugins.ml_commons.connector.private_ip_enabled`、`plugins.ml_commons.trusted_connector_private_endpoints_regex` 和 `plugins.ml_commons.connector.restricted_ip_patterns` 设置也适用于使用 `openai/v1/chat/completions` 或 `gemini/v1beta/generatecontent` 接口的流式预测请求。这些请求直接连接，不使用 JVM 范围的 HTTP 代理，也不遵循重定向。
 
-有关更多信息，请参阅 [Connector endpoint settings]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#connector-endpoint-settings) 和拉取请求 [#5204](https://github.com/opensearch-project/ml-commons/pull/5204) 和 [#5206](https://github.com/opensearch-project/ml-commons/pull/5206)。
+有关更多信息，请参阅 [Connector endpoint settings](/ml-commons-plugin/cluster-settings#connector-endpoint-settings) 和拉取请求 [#5204](https://github.com/opensearch-project/ml-commons/pull/5204) 和 [#5206](https://github.com/opensearch-project/ml-commons/pull/5206)。

@@ -1,16 +1,5 @@
 ---
-layout: default
 title: 地图应用
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-has_children: true
-has_toc: false
-nav_order: 105
-redirect_from:
-  - /dashboards/visualize/maps/
-  - /dashboards/maps-plugin/
-  - /dashboards/maps/
 ---
 
 # 地图应用
@@ -19,7 +8,7 @@ redirect_from:
 
 ## 何时使用地图应用
 
-当您需要多层地理可视化来组合来自不同索引的数据、按地理形状过滤、自定义底图、工具提示或标签时，请使用地图应用。对于更简单的单层地理可视化，请考虑[坐标地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/coordinate-maps/)或[区域地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/region-maps/)。
+当您需要多层地理可视化来组合来自不同索引的数据、按地理形状过滤、自定义底图、工具提示或标签时，请使用地图应用。对于更简单的单层地理可视化，请考虑[坐标地图](/dashboards/visualize/visualize-app/coordinate-maps)或[区域地图](/dashboards/visualize/visualize-app/region-maps)。
 
 ## 创建新地图
 
@@ -40,10 +29,11 @@ redirect_from:
 
 要查看**默认地图**图层配置，请在地图左上角的**图层**面板中选择**默认地图**，如下图所示。
 
-![默认地图]({{site.url}}{{site.baseurl}}/images/maps/maps-default.png){: width="900" }
+![默认地图](/images/maps/maps-default.png)
 
+::: tip TIP
 要隐藏**图层**面板，请选择面板右上角的折叠（箭头）图标。
-{: .tip}
+:::
 
 ## 图层设置
 
@@ -57,7 +47,7 @@ redirect_from:
 
 要向地图添加图层，请在**图层**面板中选择**添加图层**按钮。**添加图层**对话框如下图所示。
 
-![添加图层]({{site.url}}{{site.baseurl}}/images/maps/add-layer.png){: width="450" }
+![添加图层](/images/maps/add-layer.png)
 
 您可以向地图添加**基础图层**或**数据图层**：
 
@@ -73,7 +63,7 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 1. 从**添加图层**对话框中，选择**基础图层 > 自定义地图**。
     按照**新建图层**对话框中的后续步骤操作，如下图所示。
 
-    ![添加自定义地图]({{site.url}}{{site.baseurl}}/images/maps/custom-map.png)
+    ![添加自定义地图](/images/maps/custom-map.png)
 
 1. 在**自定义类型**下拉列表中，选择**切片地图服务（TMS）**。
 1. 输入 TMS URL。
@@ -88,8 +78,9 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 
 添加文档图层让您可以可视化您的数据。每个文档图层可以添加一个索引模式。要查看多个索引模式，请创建多个图层。
 
+::: info NOTE
 文档图层可以显示地理点和地理形状文档字段。
-{: .note}
+:::
 
 以下示例假设您已安装 `opensearch_dashboards_sample_data_flights` 数据集。如果您没有安装此数据集，请执行以下步骤：
 
@@ -111,7 +102,7 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 
 您应该看到航班目的地数据，如下图所示。
 
-![航班目的地地图]({{site.url}}{{site.baseurl}}/images/maps/new-layer.png)
+![航班目的地地图](/images/maps/new-layer.png)
 
 ## 过滤数据
 
@@ -132,22 +123,23 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 1. 选择**保存**按钮。
 1. 选择**更新**按钮。
 
+::: tip TIP
 对于大型数据集，您可能希望避免加载完整地图的数据。要仅加载特定地理区域的数据，请选择**仅请求地图范围周围的数据**。
-{: .tip}
+:::
 
 ### 绘制形状以过滤数据
 
-您可以通过在地图上绘制[形状]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-shape/)来全局过滤数据。要在地图上绘制矩形或多边形，请执行以下步骤：
+您可以通过在地图上绘制[形状](/mappings/supported-field-types/geo-shape/)来全局过滤数据。要在地图上绘制矩形或多边形，请执行以下步骤：
 
 1. 选择地图右侧的**矩形**或**多边形**图标。
 1. 在**过滤器标签**字段中，输入过滤器的名称。
-1. 选择空间关系类型。默认选择**相交**。有关空间关系类型的更多信息，请参阅[空间关系]({{site.url}}{{site.baseurl}}/query-dsl/geo-and-xy/xy#spatial-relations)。
+1. 选择空间关系类型。默认选择**相交**。有关空间关系类型的更多信息，请参阅[空间关系](/query-dsl/geo-and-xy/xy#spatial-relations)。
 1. 选择**绘制矩形**或**绘制多边形**按钮。
 1. 在您要选择的地图区域上绘制形状：
   - 对于矩形，选择地图上的任意起点（此点成为矩形顶点）。然后悬停（不要拖动）到地图上的另一点并选择它（此点成为对角顶点）。
   - 对于多边形，选择地图上的任意起点（此点成为多边形顶点）并悬停（不要拖动）到每个后续顶点并选择该点。最后，确保再次选择起点以闭合多边形，如下图所示。
 
-![在地图上绘制多边形]({{site.url}}{{site.baseurl}}/images/maps/draw-shape.png)
+![在地图上绘制多边形](/images/maps/draw-shape.png)
 
 ### 为地图图层禁用形状过滤器
 
@@ -177,11 +169,11 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 
 要查看工具提示，请将鼠标悬停在您感兴趣的地理点上。一个工具提示可以显示多个数据点。例如，在**航班目的地**图层中，单个目的地城市有多个航班。要分页浏览航班，请选择您感兴趣的城市并使用工具提示中的箭头，如下图所示。
 
-![航班目的地工具提示]({{site.url}}{{site.baseurl}}/images/maps/tooltip.png){: width="450" }
+![航班目的地工具提示](/images/maps/tooltip.png)
 
 如果地图上的一个点包含来自多个图层的数据，一个工具提示可以显示来自多个图层的数据。要查看所有图层，请选择**所有图层**。要选择特定图层，请在工具提示图层选择面板中选择图层名称，如下图所示。
 
-![带有图层选择面板的工具提示]({{site.url}}{{site.baseurl}}/images/maps/layer-selection-panel.png){: width="450" }
+![带有图层选择面板的工具提示](/images/maps/layer-selection-panel.png)
 
 ## 向图层添加标签
 
@@ -197,7 +189,7 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 
 带有出发地天气的标签在地图上可见，也添加到工具提示中，如下图所示。
 
-![基于字段类型的标签添加到地图和工具提示]({{site.url}}{{site.baseurl}}/images/maps/label.png){: width="450" }
+![基于字段类型的标签添加到地图和工具提示](/images/maps/label.png)
 
 ## 重新排序、隐藏和删除图层
 
@@ -217,7 +209,7 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 1. 在**每隔刷新**下，选择或输入刷新间隔（例如 1 秒）。
 1. 选择**开始**按钮。
 
-![刷新地图]({{site.url}}{{site.baseurl}}/images/maps/refresh.png){: width="450" }
+![刷新地图](/images/maps/refresh.png)
 
 ## 保存地图
 
@@ -273,5 +265,5 @@ OpenSearch 支持 Web 地图服务（WMS）或切片地图服务（TMS）自定�
 
 ## 相关文档
 
-- [地图统计 API]({{site.url}}{{site.baseurl}}/dashboards/visualize/maps-stats-api/)
-- [配置地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-maps/)
+- [地图统计 API](/dashboards/visualize/maps-stats-api)
+- [配置地图](/dashboards/visualize/visualize-app/configuring-maps)

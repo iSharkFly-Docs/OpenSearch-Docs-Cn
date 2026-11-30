@@ -1,16 +1,9 @@
 ---
-layout: default
 title: Tasks APIs
-has_children: yes
-nav_order: 130
-redirect_from:
- - /opensearch/rest-api/tasks/
- - /api-reference/tasks/
 ---
 
 # 任务 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 _任务_是您在集群中运行的任何操作。例如，在您的图书数据集合中搜索书名或作者名称就是一个任务。当您运行 OpenSearch 时，会自动创建一个任务来监控集群的运行状况和性能。有关集群中当前执行的所有任务的更多信息，您可以使用 `tasks` API 操作。
 
@@ -23,7 +16,6 @@ _任务_是您在集群中运行的任何操作。例如，在您的图书数据
 ```bash
 curl -i -H "X-Opaque-Id: 111111" "https://localhost:9200/_tasks" -u 'admin:<custom-admin-password>' --insecure
 ```
-{% include copy.html %}
 
 `_tasks` 操作返回以下结果：
 
@@ -82,4 +74,3 @@ content-length: 768
 ```bash
 curl -i -H "X-Opaque-Id: 123456" "https://localhost:9200/_tasks?nodes=opensearch-node1" -u 'admin:<custom-admin-password>' --insecure
 ```
-{% include copy.html %}

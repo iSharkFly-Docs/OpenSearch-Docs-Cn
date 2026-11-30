@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 条形仪表图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 20
 ---
 
 # 可视化编辑器中的条形仪表图
@@ -13,7 +8,7 @@ nav_order: 20
 
 ## 创建条形仪表图
 
-以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本条形仪表图
 
@@ -22,7 +17,6 @@ nav_order: 20
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats avg(bytes) by machine.os
 ```
-{% include copy.html %}
 
 运行此查询后，选择**条形仪表**作为图表类型。字段映射如下：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes) by machine.os
 
 结果是一组垂直条形，每个操作系统一个，显示每个操作系统的平均字节数。**显示未填充区域**切换默认启用，在每个条形后面显示灰色背景以指示到最大值的剩余距离，如下图所示。
 
-![显示按操作系统划分的平均字节数的基本条形仪表]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-gauge/bar-gauge-initial.png){: width="100%" }
+*显示按操作系统划分的平均字节数的基本条形仪表*
 
 ### 添加阈值和显示样式
 
@@ -45,15 +39,15 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes) by machine.os
 
 **渐变**——每个条形填充通过其经过的阈值的平滑颜色过渡，如下图所示。
 
-![渐变显示样式的条形仪表]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-gauge/bar-gauge-gradient.png){: width="100%" }
+*渐变显示样式的条形仪表*
 
 **堆叠**——每个条形在阈值边界处分为不同的彩色段，如下图所示。
 
-![堆叠显示样式的条形仪表]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-gauge/bar-gauge-stack.png){: width="100%" }
+*堆叠显示样式的条形仪表*
 
 **基本**——每个条形根据值达到的最高阈值使用单一纯色，如下图所示。
 
-![基本显示样式的条形仪表]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-gauge/bar-gauge-basic.png){: width="100%" }
+*基本显示样式的条形仪表*
 
 ## 配置条形仪表图
 
@@ -70,21 +64,21 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes) by machine.os
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 值选项
 
 | 设置 | 描述 |
 | --- | --- |
-| **计算** | 确定如何将同一类别的多个数据点简化为单个值。支持的值：**最后 \***、**最后**、**第一 \***、**第一**、**最小**、**最大**、**平均**、**中位数**、**方差**、**计数**、**去重计数**、**总计**。有关更多信息，请参阅[值计算]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations/)。 |
+| **计算** | 确定如何将同一类别的多个数据点简化为单个值。支持的值：**最后 \***、**最后**、**第一 \***、**第一**、**最小**、**最大**、**平均**、**中位数**、**方差**、**计数**、**去重计数**、**总计**。有关更多信息，请参阅[值计算](/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations)。 |
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 条形仪表
 

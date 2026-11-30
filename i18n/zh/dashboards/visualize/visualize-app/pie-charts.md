@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 饼图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 130
-redirect_from:
-  - /dashboards/visualize/pie-charts/
 ---
 
 # 饼图
@@ -19,18 +12,21 @@ redirect_from:
 
 ## 创建饼图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建饼图，请按照以下步骤操作：
 
 1. 在**新建可视化**对话框中，选择**饼图**，然后选择您的索引模式（例如，**opensearch_dashboards_sample_data_flights**）。
 
+   ::: info NOTE
    可视化显示一个环形饼图，仅显示一个值。工具提示显示该值，即索引模式中文档的计数。对于 `opensearch_dashboards_sample_data_flights` 数据，如果日期范围包含所有文档，则为 `13059`。
-   {: .note}
+   :::
 
-   如果您的可视化显示不同的值，请确保您的[时间过滤器]({{site.url}}{{site.baseurl}}/dashboards/discover/time-filter/)窗口足够大以包含所有示例航班数据。
-   {: .note}
+   ::: info NOTE
+   如果您的可视化显示不同的值，请确保您的[时间过滤器](/dashboards/discover/time-filter)窗口足够大以包含所有示例航班数据。
+   :::
 
 2. 在**指标**下，展开**切片大小 count**。
 3. 将**聚合**设置为**唯一计数**，将**字段**设置为 **FlightNum**。
@@ -58,11 +54,11 @@ redirect_from:
 
    可视化显示前五个国家的楔形饼图，其他国家分组在一起，如下图所示。
 
-   ![按出发国家显示唯一航班的饼图]({{site.url}}{{site.baseurl}}/images/dashboards/example-pie-unique-flights.png)
+   *按出发国家显示唯一航班的饼图*
 
 ## 配置饼图
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 选项选项卡
 
@@ -74,5 +70,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

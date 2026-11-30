@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 工作负载参数
-parent: 工作负载详解
-nav_order: 60
 ---
 
 # 工作负载参数
@@ -16,13 +13,13 @@ OpenSearch 基准测试工作负载使用 [Jinja2](https://jinja.palletsprojects
 ```json
 {
   "settings": {
-    "index.number_of_shards": {% raw %}{{ number_of_shards | default(1) }}{% endraw %},
-    "index.number_of_replicas": {% raw %}{{ number_of_replicas | default(0) }}{% endraw %}
+    "index.number_of_shards": {{ number_of_shards | default(1) }},
+    "index.number_of_replicas": {{ number_of_replicas | default(0) }}
   }
 }
 ```
 
-当您使用 `--workload-params='{"number_of_shards": 3}'` 运行基准测试时，OpenSearch 基准测试会将 `{% raw %}{{ number_of_shards | default(1) }}{% endraw %}` 替换为 `3`。您不覆盖的参数使用其默认值。
+当您使用 `--workload-params='{"number_of_shards": 3}'` 运行基准测试时，OpenSearch 基准测试会将 `{{ number_of_shards | default(1) }}` 替换为 `3`。您不覆盖的参数使用其默认值。
 
 ## 传递参数
 
@@ -40,14 +37,12 @@ OpenSearch 基准测试工作负载使用 [Jinja2](https://jinja.palletsprojects
   "target_index_name": "my_index"
 }
 ```
-{% include copy.html %}
 
 然后按如下方式引用它：
 
 ```bash
 opensearch-benchmark run --workload=geonames --workload-params=my-params.json
 ```
-{% include copy.html %}
 
 ### 内联 JSON
 
@@ -56,7 +51,6 @@ opensearch-benchmark run --workload=geonames --workload-params=my-params.json
 ```bash
 opensearch-benchmark run --workload=geonames --workload-params='{"number_of_shards": 3, "bulk_size": 5000}'
 ```
-{% include copy.html %}
 
 ### 逗号分隔的键值对
 
@@ -65,17 +59,17 @@ opensearch-benchmark run --workload=geonames --workload-params='{"number_of_shar
 ```bash
 opensearch-benchmark run --workload=geonames --workload-params="number_of_shards:3,bulk_size:5000"
 ```
-{% include copy.html %}
 
+::: info NOTE
 逗号分隔的格式仅支持字符串值。对于数字、布尔值或嵌套对象，请使用 JSON 文件或内联 JSON。
-{: .note}
+:::
 
 ## 参数优先级
 
 当在多个来源中定义相同的参数时，OpenSearch 基准测试按以下顺序应用它们（优先级最高的优先）：
 
 1. **`--workload-params`**（CLI 标志）：覆盖所有其他值。
-1. **工作负载模板默认值**：在工作负载 JSON 文件中的 `{% raw %}{{ var | default(value) }}{% endraw %}` 表达式中指定的默认值（例如 `{% raw %}{{ number_of_shards | default(1) }}{% endraw %}`）。
+1. **工作负载模板默认值**：在工作负载 JSON 文件中的 `{{ var | default(value) }}` 表达式中指定的默认值（例如 `{{ number_of_shards | default(1) }}`）。
 1. **未定义**：如果未指定默认值且未提供参数，OpenSearch 基准测试会引发模板渲染错误。
 
 ## 模板语法
@@ -87,128 +81,118 @@ opensearch-benchmark run --workload=geonames --workload-params="number_of_shards
 使用 `default` 过滤器在未提供参数时指定回退值。例如，如果在 `--workload-params` 中未提供 `bulk_size`，则表达式将计算为 `5000`：
 
 ```json
-{% raw %}{{ bulk_size | default(5000) }}{% endraw %}
+{{ bulk_size | default(5000) }}
 ```
-{% include copy.html %}
 
 ### 布尔值
 
 对布尔值使用 `tojson` 过滤器以确保正确的 JSON 输出。例如，以下表达式计算为 `false`（不带引号），而不是 `"false"`：
 
 ```json
-{% raw %}{{ query_cache_enabled | default(false) | tojson }}{% endraw %}
+{{ query_cache_enabled | default(false) | tojson }}
 ```
-{% include copy.html %}
 
 ### 字符串值
 
 用引号包裹字符串变量：
 
 ```json
-{% raw %}"{{ conflicts | default('random') }}"{% endraw %}
+"{{ conflicts | default('random') }}"
 ```
-{% include copy.html %}
 
 ### 条件部分
 
-使用 `{% raw %}{% if %}{% endraw %}` 块根据参数是否定义或参数值来包含或排除部分。
+使用 `{% if %}` 块根据参数是否定义或参数值来包含或排除部分。
 
 #### 仅在定义时包含字段
 
 以下模板有条件地包含 `target-throughput` 字段。如果未使用 `--workload-params` 提供 `target_throughput`，则整个字段将从渲染输出中省略：
 
 ```json
-{% raw %}{% if target_throughput is defined %}
+{% if target_throughput is defined %}
 "target-throughput": {{ target_throughput }},
-{% endif %}{% endraw %}
+{% endif %}
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 #### If/else 用于替代值
 <!-- vale on -->
 
-使用 `{% raw %}{% else %}{% endraw %}` 提供回退。例如，如果在 `--workload-params` 中将 `use_zstd` 设置为 `true`，则渲染的输出会将 `source-file` 参数设置为 `documents.json.zst`。否则，它将 `source-file` 设置为 `documents.json.bz2`：
+使用 `{% else %}` 提供回退。例如，如果在 `--workload-params` 中将 `use_zstd` 设置为 `true`，则渲染的输出会将 `source-file` 参数设置为 `documents.json.zst`。否则，它将 `source-file` 设置为 `documents.json.bz2`：
 
 ```json
-{% raw %}{% if use_zstd %}
+{% if use_zstd %}
 "source-file": "documents.json.zst",
 {% else %}
 "source-file": "documents.json.bz2",
-{% endif %}{% endraw %}
+{% endif %}
 ```
-{% include copy.html %}
 
 #### 有条件地添加索引字段
 
-此模式通常用于在 `vectorsearch` 工作负载模板中定义可选字段。`{% raw %}{%- endif %}{% endraw %}`（带破折号）修剪尾随空格和换行符，防止出现空行并避免无效的 JSON 格式（如尾随逗号或错位的结构）：
+此模式通常用于在 `vectorsearch` 工作负载模板中定义可选字段。`{%- endif %}`（带破折号）修剪尾随空格和换行符，防止出现空行并避免无效的 JSON 格式（如尾随逗号或错位的结构）：
 
 ```json
 "properties": {
-  {% raw %}{% if id_field_name is defined and id_field_name != "_id" %}
+  {% if id_field_name is defined and id_field_name != "_id" %}
   "{{ id_field_name }}": {
     "type": "keyword"
   },
-  {%- endif %}{% endraw %}
+  {%- endif %}
   "embedding": {
     "type": "knn_vector",
-    "dimension": {% raw %}{{ target_index_dimension }}{% endraw %}
+    "dimension": {{ target_index_dimension }}
   }
 }
 ```
-{% include copy.html %}
 
 #### 基于版本的条件
 
 一些工作负载根据 `distribution_version` 调整其行为，OpenSearch 基准测试根据目标集群自动设置该版本。此模式允许单个工作负载通过有条件地包含特定于版本的操作或设置来支持多个 OpenSearch 版本：
 
 ```json
-{% raw %}{% if distribution_version is not defined %}
+{% if distribution_version is not defined %}
   {% set distribution_version = "2.11.0" %}
 {% endif %}
 
 {% if distribution_version.split('.') | map('int') | list >= "2.19.1".split('.') | map('int') | list %}
   {# 包含 2.19.1+ 中可用的功能 #}
-{% endif %}{% endraw %}
+{% endif %}
 ```
-{% include copy.html %}
 
 #### For 循环
 
-使用 `{% raw %}{% for %}{% endraw %}` 循环生成重复的结构：
+使用 `{% for %}` 循环生成重复的结构：
 
 ```json
-{% raw %}{% for i in range(1, 101) %}
+{% for i in range(1, 101) %}
 {
   "name": "query-{{ i }}",
   "operation-type": "search",
   "body": { ... }
 },
-{% endfor %}{% endraw %}
+{% endfor %}
 ```
-{% include copy.html %}
 
 ### 整数转换
 
 当参数必须是整数时，使用 `int` 过滤器：
 
 ```json
-{% raw %}{{ target_index_dimension | default(768) | int }}{% endraw %}
+{{ target_index_dimension | default(768) | int }}
 ```
-{% include copy.html %}
 
 ### 包含外部文件
 
-工作负载通常被组织成多个文件以提高可读性。`{% raw %}{{ benchmark.collect }}{% endraw %}` 助手在渲染时从多个 JSON 文件组成单个工作负载定义。
+工作负载通常被组织成多个文件以提高可读性。`{{ benchmark.collect }}` 助手在渲染时从多个 JSON 文件组成单个工作负载定义。
 
 #### 导入助手
 
 每个使用 `benchmark.collect` 的 `workload.json` 都必须在文件顶部导入它：
 
 ```json
-{% raw %}{% import "benchmark.helpers" as benchmark with context %}{% endraw %}
+{% import "benchmark.helpers" as benchmark with context %}
 ```
-{% include copy.html %}
 
 `with context` 子句确保所有工作负载参数在包含的文件中可用。
 
@@ -217,21 +201,20 @@ opensearch-benchmark run --workload=geonames --workload-params="number_of_shards
 典型的 `workload.json` 将其操作和测试程序委托给单独的文件：
 
 ```json
-{% raw %}{% import "benchmark.helpers" as benchmark with context %}{% endraw %}
+{% import "benchmark.helpers" as benchmark with context %}
 {
   "version": 2,
   "description": "My workload",
   "indices": [ ... ],
   "corpora": [ ... ],
   "operations": [
-    {% raw %}{{ benchmark.collect(parts="operations/*.json") }}{% endraw %}
+    {{ benchmark.collect(parts="operations/*.json") }}
   ],
   "test_procedures": [
-    {% raw %}{{ benchmark.collect(parts="test_procedures/*.json") }}{% endraw %}
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
   ]
 }
 ```
-{% include copy.html %}
 
 `parts` 参数接受 glob 模式。模式 `operations/*.json` 匹配 `operations/` 目录中的所有 JSON 文件，并包含其内容，用逗号分隔。这使主 `workload.json` 保持简洁，而操作和测试程序定义则在单独的文件中定义。
 
@@ -248,7 +231,6 @@ test_procedures/
     vespa-search-only-schedule.json
   default.json
 ```
-{% include copy.html %}
 
 `default.json` 中的测试程序从这些部分组成其调度：
 
@@ -257,15 +239,14 @@ test_procedures/
   "name": "no-train-test",
   "default": true,
   "schedule": [
-    {% raw %}{{ benchmark.collect(parts="common/index-only-schedule.json") }}{% endraw %},
-    {% raw %}{{ benchmark.collect(parts="common/force-merge-schedule.json") }}{% endraw %},
-    {% raw %}{{ benchmark.collect(parts="common/search-only-schedule.json") }}{% endraw %}
+    {{ benchmark.collect(parts="common/index-only-schedule.json") }},
+    {{ benchmark.collect(parts="common/force-merge-schedule.json") }},
+    {{ benchmark.collect(parts="common/search-only-schedule.json") }}
   ]
 }
 ```
-{% include copy.html %}
 
-每个收集的文件都包含一个或多个调度条目。这些文件中的参数（如 `{% raw %}{{ target_index_name }}{% endraw %}`）从在命令行上传递的相同 `--workload-params` 中解析，因为 `with context` 导入会将所有参数传播到包含的文件。
+每个收集的文件都包含一个或多个调度条目。这些文件中的参数（如 `{{ target_index_name }}`）从在命令行上传递的相同 `--workload-params` 中解析，因为 `with context` 导入会将所有参数传播到包含的文件。
 
 #### 索引主体文件
 
@@ -279,19 +260,17 @@ test_procedures/
   }
 ]
 ```
-{% include copy.html %}
 
 `index.json` 文件是一个 Jinja2 模板，就像任何其他工作负载文件一样，因此它可以使用参数：
 
 ```json
 {
   "settings": {
-    "index.number_of_shards": {% raw %}{{ number_of_shards | default(1) }}{% endraw %}
+    "index.number_of_shards": {{ number_of_shards | default(1) }}
   },
   "mappings": { ... }
 }
 ```
-{% include copy.html %}
 
 ## 发现可用参数
 
@@ -300,9 +279,8 @@ test_procedures/
 ```bash
 opensearch-benchmark info --workload=geonames
 ```
-{% include copy.html %}
 
-您还可以直接检查工作负载源。参数在工作负载 JSON 文件中显示为 `{% raw %}{{ variable_name | default(value) }}{% endraw %}`。主要工作负载文件如下：
+您还可以直接检查工作负载源。参数在工作负载 JSON 文件中显示为 `{{ variable_name | default(value) }}`。主要工作负载文件如下：
 
 - `workload.json` -- 顶级工作负载定义。
 - `index.json` -- 索引设置和映射。
@@ -380,7 +358,6 @@ opensearch-benchmark info --workload=geonames
   "neighbors_data_set_format": "hdf5"
 }
 ```
-{% include copy.html %}
 
 要使用此参数文件，请将其保存为 `params.json` 并使用 `--workload-params` 标志运行基准测试：
 
@@ -391,4 +368,3 @@ opensearch-benchmark run \
   --workload-params=params.json \
   --target-hosts=localhost:9200
 ```
-{% include copy.html %}

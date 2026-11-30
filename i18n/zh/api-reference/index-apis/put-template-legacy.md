@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 放置模板（已弃用）
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 80
 ---
 
 # 放置模板
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-放置模板 API 已被弃用。请使用新的[创建或更新索引模板]({{site.url}}{{site.baseurl}}/api-reference/index-apis/create-index-template/) API。
-{: .warning}
+::: danger WARNING
+放置模板 API 已被弃用。请使用新的[创建或更新索引模板](/api-reference/index-apis/create-index-template) API。
+:::
 
 放置模板 API 操作用于创建或更新索引模板。模板定义在创建匹配索引时自动应用的设置、映射和别名。
 
@@ -73,7 +69,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_template/logs_template
 {
   "index_patterns": [
@@ -96,10 +92,6 @@ PUT /_template/logs_template
     "logs": {}
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_template(
   name = "logs_template",
@@ -126,11 +118,6 @@ response = client.indices.put_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

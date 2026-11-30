@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 复合
-parent: 桶聚合
-nav_order: 17
-redirect_from:
-  - /query-dsl/aggregations/bucket/composite/
 ---
 
 # 复合聚合
@@ -46,8 +41,9 @@ redirect_from:
     ...
 ```
 
+::: warning IMPORTANT
 您必须为每个源分配一个唯一的键名。
-{: .important}
+:::
 
 生成的 `composite` 包含以下桶，按顺序排列：
 
@@ -75,15 +71,17 @@ redirect_from:
 | `order`   | 可选          | String     | 对于每个源，是按升序还是降序排列值。有效值为 `asc` 和 `desc`。默认值为 `asc`。 |
 | `missing_bucket` | 可选    | Boolean   | 对于每个源，是否包含具有缺失值的文档。默认值为 `false`。如果设置为 `true`，OpenSearch 将包含这些文档，并提供 `null` 作为字段的键。空值在升序中排名第一。 |
 
+::: info NOTE
 有关聚合特定参数，请参阅相应的聚合文档。
-{: .note}
+:::
 
 ## Terms
 
-使用 `terms` 聚合来聚合字符串或布尔数据。有关更多信息，请参阅 [Terms 聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/terms/)。
+使用 `terms` 聚合来聚合字符串或布尔数据。有关更多信息，请参阅 [Terms 聚合](/aggregations/bucket/terms)。
 
+::: info NOTE
 您可以使用 `terms` 源为任何类型的数据创建复合桶。但是，由于 `terms` 源为每个唯一值创建桶，因此您通常会为数值数据使用 `histogram` 源。
-{: .note}
+:::
 
 以下示例请求返回 OpenSearch Dashboards 示例电子商务数据中星期几和客户性别的前 `4` 个复合桶：
 
@@ -104,7 +102,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 由于此示例的数据集包含每个桶的有效数据，因此聚合为性别和星期几的每种组合生成一个桶，总共产生 14 个桶。
 
@@ -173,7 +170,7 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
 
 ## Histogram
 
-使用 `histogram` 源创建数值数据的复合聚合。有关更多信息，请参阅[直方图聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/histogram/)。
+使用 `histogram` 源创建数值数据的复合聚合。有关更多信息，请参阅[直方图聚合](/aggregations/bucket/histogram)。
 
 对于 `histogram` 源，每个 `composite` 桶键中使用的名称是键的直方图间隔中的最低值。每个源直方图间隔包含 `[lower_bound, lower_bound + interval)` 范围内的值。第一个间隔的名称是源字段中的最低值（对于升序值源）。
 
@@ -196,7 +193,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 聚合返回两个 `histogram` 源的前 `6` 个桶键和文档计数。与 `terms` 示例一样，桶在源字段内和跨源字段排序。但是，在这种情况下，顺序是数值的，并且基于每个直方图宽度的包含下界：
 
@@ -298,7 +294,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 只剩下两个桶：
 
@@ -349,7 +344,7 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
 
 ## Date histogram
 
-要创建日期范围的复合聚合，请使用 `date_histogram` 聚合。有关更多信息，请参阅[日期直方图聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/date-histogram/)。
+要创建日期范围的复合聚合，请使用 `date_histogram` 聚合。有关更多信息，请参阅[日期直方图聚合](/aggregations/bucket/date-histogram)。
 
 OpenSearch 将日期（包括 `date_interval` 桶键）表示为 `long` 整数，表示 [Unix 时间](https://en.wikipedia.org/wiki/Unix_time)中自纪元以来的毫秒数。您可以使用 `format` 参数格式化日期输出。这不会改变键的顺序。
 
@@ -374,7 +369,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 聚合返回格式化的基于日期的桶键和计数。对于 `date_interval` 复合聚合，字段排序按日期：
 
@@ -439,7 +433,7 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
 
 ## Geotile grid
 
-使用 `geotile_grid` 源将 `geo_point` 值聚合到表示地图瓦片的桶中。与其他复合聚合源一样，默认情况下，结果仅包含包含数据的桶。有关更多信息，请参阅[地理瓦片网格聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/geotile-grid/)。
+使用 `geotile_grid` 源将 `geo_point` 值聚合到表示地图瓦片的桶中。与其他复合聚合源一样，默认情况下，结果仅包含包含数据的桶。有关更多信息，请参阅[地理瓦片网格聚合](/aggregations/bucket/geotile-grid)。
 
 每个单元对应一个[地图瓦片](https://en.wikipedia.org/wiki/Tiled_web_map)。单元标签使用 `{zoom}/{x}/{y}` 格式。
 
@@ -461,7 +455,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 聚合返回指定的 `geo_tiles` 和点计数：
 
@@ -768,8 +761,9 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
 
 如果请求产生的桶数量超过 `size`，则返回 `size` 个桶。在这种情况下，结果包含一个 `after_key` 对象，其中包含列表中下一个桶的键。要检索请求的接下来的 `size` 个桶，请再次发送请求，在 `after` 参数中提供 `after_key`。有关示例，请参阅 [Histogram](#histogram) 中的请求。
 
+::: warning IMPORTANT
 始终使用 `after_key` 而不是复制最后一个桶来继续分页响应。两者有时不同。
-{: .important}
+:::
 
 ## 通过索引排序提高性能
 
@@ -801,7 +795,6 @@ PUT /my-sorted-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下请求在 `my-sorted-index` 索引上创建复合聚合。由于索引按 `customer_id` 升序和 `timestamp` 降序排序，并且聚合源与该排序顺序匹配，因此此查询运行更快，内存压力更小：
 
@@ -822,4 +815,3 @@ GET /my-sorted-index/_search
   }
 }
 ```
-{% include copy-curl.html %}

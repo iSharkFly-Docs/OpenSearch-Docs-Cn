@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 记录特征分数
-nav_order: 50
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 记录特征分数
@@ -29,7 +24,7 @@ PUT _ltr/_featureset/more_movie_features
                 ],
             "template": {
                 "match": {
-                    "overview": "{% raw %}{{keywords}}{% endraw %}"
+                    "overview": "{{keywords}}"
                 }
             }
         },
@@ -40,14 +35,13 @@ PUT _ltr/_featureset/more_movie_features
             ],
             "template": {
                 "match": {
-                    "title": "{% raw %}{{keywords}}{% endraw %}"
+                    "title": "{{keywords}}"
                 }
             }
         }
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 常见用例
 
@@ -64,7 +58,6 @@ grade,keywords,docId
 3,rambo,1369
 4,rocky,4241
 ```
-{% include copy-curl.html %}
 
 需要为每个搜索词检索所有具有判断的文档的特征值，一次一个搜索词。例如，从 `rambo` 搜索开始，可以为相关文档创建过滤器，如下所示：
 
@@ -77,7 +70,6 @@ grade,keywords,docId
     ]
 }
 ```
-{% include copy-curl.html %}
 
 学习排序插件必须指向要记录的特征。插件的一部分 `sltr` 查询可用于此目的。`sltr` 查询有一个 `_name`（命名查询特征）用于引用它，引用先前创建的特征集 `more_movie_features`，并传递搜索关键字 `rambo` 和任何其他必需的参数，如以下示例查询所示：
 
@@ -92,10 +84,10 @@ grade,keywords,docId
     }
 }
 ```
-{% include copy-curl.html %}
 
-[使用 LTR 搜索]({{site.url}}{{site.baseurl}}/search-plugins/ltr/searching-with-your-model/)提供了用于执行模型的 `sltr` 查询。此 `sltr` 查询用作指导学习排序插件到需要记录的特征集的机制。
-{: .note}    
+::: info NOTE
+[使用 LTR 搜索](/search-plugins/ltr/searching-with-your-model)提供了用于执行模型的 `sltr` 查询。此 `sltr` 查询用作指导学习排序插件到需要记录的特征集的机制。
+:::
 
 为了避免影响分数，`sltr` 查询作为过滤器注入，如以下示例所示：
 
@@ -127,7 +119,6 @@ grade,keywords,docId
     }
 }
 ```
-{% include copy-curl.html %}
 
 执行此查询将返回三个预期的命中。下一步是启用特征记录以引用要记录的 `sltr` 查询。
 
@@ -143,7 +134,6 @@ grade,keywords,docId
     }
 }
 ```
-{% include copy-curl.html %}
 
 日志扩展支持以下参数：
 
@@ -152,8 +142,10 @@ grade,keywords,docId
 - `rescore_index`：如果 `sltr` 查询在重新评分阶段，则这是重新评分列表中查询的索引。
 - `missing_as_zero`：为缺失的特征（当特征不匹配时）生成 `0`。默认为 `false`。
   
+
+::: info NOTE
 要使日志能够定位 `sltr` 查询（无论是在正常查询阶段还是在重新评分期间），必须设置 `named_query` 或 `rescore_index`。
-{: .note}
+:::
 
 完整示例请求如下：
 
@@ -189,7 +181,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 每个文档现在包含一个日志条目，如以下示例所示：
 
@@ -219,19 +210,18 @@ POST tmdb/_search
     ]
 }
 ```
-{% include copy-curl.html %}
 
 判断列表可以与特征值连接以生成训练集。对于关键字 `rambo` 对应文档 `1370` 的行，可以添加以下内容：
 
 ```
 > 4 qid:1 1:9.510193 2:10.7808075
 ```
-{% include copy-curl.html %}
 
 对所有查询重复此过程。
 
-对于大型判断列表，建议批量记录多个查询的日志。您可以为此目的使用[多搜索]({{site.url}}{{site.baseurl}}/api-reference/multi-search/)功能。
-{: .note}
+::: info NOTE
+对于大型判断列表，建议批量记录多个查询的日志。您可以为此目的使用[多搜索](/api-reference/multi-search)功能。
+:::
 
 ### 记录实时特征集的值
 
@@ -259,10 +249,10 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
-有关模型执行的信息，请参阅[使用 LTR 搜索]({{site.url}}{{site.baseurl}}/search-plugins/ltr/searching-with-your-model/)。
-{: .note}
+::: info NOTE
+有关模型执行的信息，请参阅[使用 LTR 搜索](/search-plugins/ltr/searching-with-your-model)。
+:::
 
 要记录查询的特征值，请应用适当的记录规范以引用 `sltr` 查询，如以下示例所示：
 
@@ -276,7 +266,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 该示例在响应中记录特征，从而使用相同的特征集进行未来的模型重新训练。
 
@@ -304,10 +293,10 @@ PUT _ltr/_feature/user_rating/_addfeatures
     ]
 }
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅[使用特征]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features/)。
-{: .note}
+::: info NOTE
+有关更多信息，请参阅[使用特征](/search-plugins/ltr/working-with-features)。
+:::
 
 执行记录时，新特征包含在输出中，如以下示例所示：
 
@@ -329,7 +318,6 @@ PUT _ltr/_feature/user_rating/_addfeatures
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 记录建议特征集的值
 
@@ -347,7 +335,7 @@ PUT _ltr/_featureset/other_movie_features
             ],
             "template": {
                 "match": {
-                    "cast.name": "{% raw %}{{keywords}}{% endraw %}"
+                    "cast.name": "{{keywords}}"
                 }
             }
         },
@@ -358,14 +346,13 @@ PUT _ltr/_featureset/other_movie_features
             ],
             "template": {
                 "match": {
-                    "genres.name": "{% raw %}{{keywords}}{% endraw %}"
+                    "genres.name": "{{keywords}}"
                 }
             }
         }
     ]
 }
 ```
-{% include copy-curl.html %}
 
 通过将特征集 `other_movie_features` 附加为另一个过滤器，可以与实时生产集 `more_movie_features` 一起记录，如以下示例请求所示：
 
@@ -402,7 +389,6 @@ POST tmdb/_search
 }
 }
 ```
-{% include copy-curl.html %}
 
 您可以继续根据需要添加任意数量的特征集进行记录。
 
@@ -418,4 +404,4 @@ POST tmdb/_search
 
 ## 后续步骤
 
-在[上传训练模型]({{site.url}}{{site.baseurl}}/search-plugins/ltr/training-models/)文档中了解有关训练模型的更多信息。
+在[上传训练模型](/search-plugins/ltr/training-models)文档中了解有关训练模型的更多信息。

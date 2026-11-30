@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 动态标头替换
-has_children: false
-nav_order: 70
-parent: 连接器
-grand_parent: 连接到外部托管的模型
-great_grand_parent: 集成 ML 模型
 ---
 
 # 动态标头替换
-**3.7 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.7 版本引入" />
 
 默认情况下，连接器标头在连接器创建时解析一次。动态连接器标头允许您在标头值中使用 `${parameters.*}` 占位符，以便在预测时替换每个请求的值。这对于将请求范围的元数据（如事务 ID、关联 ID 或跟踪令牌）传递给外部托管的模型端点很有用。
 
@@ -18,7 +11,7 @@ great_grand_parent: 集成 ML 模型
 
 要配置动态标头，请在连接器的 `actions[].headers` 字段中使用 `${parameters.*}` 占位符定义标头。您可以选择在顶级 `parameters` 字段中为参数设置默认值。
 
-以下示例使用占位符端点 `api.example.com`。连接器 URL 必须与 `plugins.ml_commons.trusted_connector_endpoints_regex` 中的模式匹配，因此请将端点替换为您的模型端点或将其添加到受信任的端点。有关更多信息，请参阅[添加受信任的端点]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#adding-trusted-endpoints)。
+以下示例使用占位符端点 `api.example.com`。连接器 URL 必须与 `plugins.ml_commons.trusted_connector_endpoints_regex` 中的模式匹配，因此请将端点替换为您的模型端点或将其添加到受信任的端点。有关更多信息，请参阅[添加受信任的端点](/ml-commons-plugin/remote-models/#adding-trusted-endpoints)。
 
 要创建包含动态标头的连接器，请发送以下请求：
 
@@ -48,7 +41,6 @@ POST /_plugins/_ml/connectors/_create
   }]
 }
 ```
-{% include copy-curl.html %}
 
 在预测时，在 `_predict` 请求的 `parameters` 字段中传递运行时值：
 
@@ -61,7 +53,6 @@ POST /_plugins/_ml/models/{model_id}/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 发送到远程端点的结果 HTTP 请求包括替换的标头：
 
@@ -115,5 +106,5 @@ X-Test-Request-Id: request-123
 
 ## 后续步骤
 
-- 有关所有连接器字段的描述，请参阅[创建连接器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields)。
-- 有关向连接器提供身份验证凭证的信息，请参阅[连接器身份验证]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-authentication/)中您平台协议的身份验证方法。
+- 有关所有连接器字段的描述，请参阅[创建连接器 API](/ml-commons-plugin/api/connector-apis/create-connector#request-body-fields)。
+- 有关向连接器提供身份验证凭证的信息，请参阅[连接器身份验证](/ml-commons-plugin/remote-models/connector-authentication)中您平台协议的身份验证方法。

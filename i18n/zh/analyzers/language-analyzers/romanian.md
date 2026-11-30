@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 罗马尼亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 270
 ---
 
 # 罗马尼亚语分析器
@@ -23,7 +19,6 @@ PUT /romanian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_romanian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 罗马尼亚语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /romanian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /romanian-index/_analyze
   "text": "Studenții învață la universitățile din România. Numerele lor sunt 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

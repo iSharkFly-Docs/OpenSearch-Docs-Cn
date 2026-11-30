@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 运行分布式负载
-nav_order: 32
-redirect_from:
-  - /benchmark/user-guide/optimizing-benchmarks/distributed-load/
-  - /benchmark/user-guide/distributed-load/
 ---
 
 # 运行分布式负载
@@ -18,7 +13,7 @@ OpenSearch Benchmark 负载始终在启动基准测试的同一台机器上运�
 - **节点 1**: 节点 1 充当_协调节点_，启用其他两个节点之间的分布和通信。
 - **节点 2** 和 **节点 3**: 集群中的其余节点用于生成基准测试的负载。
 
-必须在所有节点上安装 OpenSearch Benchmark。有关安装说明，请参阅[安装 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/user-guide/installing-benchmark/)。
+必须在所有节点上安装 OpenSearch Benchmark。有关安装说明，请参阅[安装 OpenSearch Benchmark](/benchmark/user-guide/installing-benchmark)。
 
 记下每个节点的 IP 地址。本教程使用以下 IP 地址:
 

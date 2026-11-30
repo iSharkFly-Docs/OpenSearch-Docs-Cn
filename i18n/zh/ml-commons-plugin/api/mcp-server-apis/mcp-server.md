@@ -1,20 +1,15 @@
 ---
-layout: default
 title: MCP 可流式 HTTP 服务器
-parent: MCP 服务器 API
-grand_parent: ML API
-nav_order: 50
 ---
 
 # MCP 可流式 HTTP 服务器 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 集群内模型上下文协议 (MCP) 服务器通过 `/_plugins/_ml/mcp` 端点公开，并实现了[可流式 HTTP 传输](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports)。MCP 客户端使用此端点发现并调用在您的集群中注册的工具。
 
 该服务器是无状态的：所有通信都通过单独的 HTTP `POST` 请求进行，服务器不会打开服务器发送事件 (SSE) 流。如果客户端发送 `GET` 请求，服务器将返回 `405 Method Not Allowed` 响应。
 
-要使用此端点，请启用 `plugins.ml_commons.mcp_server_enabled` 设置。有关设置说明和示例请求，请参阅[使用集群内 MCP 服务器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/mcp/in-cluster-mcp-server/)。
+要使用此端点，请启用 `plugins.ml_commons.mcp_server_enabled` 设置。有关设置说明和示例请求，请参阅[使用集群内 MCP 服务器](/ml-commons-plugin/mcp/in-cluster-mcp-server)。
 
 ## 端点
 
@@ -51,7 +46,6 @@ POST /_plugins/_ml/mcp
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -74,8 +68,8 @@ POST /_plugins/_ml/mcp
 }
 ```
 
-有关 MCP 客户端发送的完整请求序列，请参阅[手动发送 MCP 请求]({{site.url}}{{site.baseurl}}/ml-commons-plugin/mcp/in-cluster-mcp-server/#sending-mcp-requests-manually)。
+有关 MCP 客户端发送的完整请求序列，请参阅[手动发送 MCP 请求](/ml-commons-plugin/mcp/in-cluster-mcp-server#sending-mcp-requests-manually)。
 
 ## 所需权限
 
-如果您使用安全插件，请确保您具有适当的权限：`cluster:admin/opensearch/ml/mcp/server`。工具使用调用用户的权限运行，因此调用访问索引数据的工具还需要相应的索引权限。有关更多信息，请参阅[权限]({{site.url}}{{site.baseurl}}/ml-commons-plugin/mcp/in-cluster-mcp-server/#permissions)。
+如果您使用安全插件，请确保您具有适当的权限：`cluster:admin/opensearch/ml/mcp/server`。工具使用调用用户的权限运行，因此调用访问索引数据的工具还需要相应的索引权限。有关更多信息，请参阅[权限](/ml-commons-plugin/mcp/in-cluster-mcp-server#permissions)。

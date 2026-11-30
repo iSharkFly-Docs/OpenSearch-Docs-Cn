@@ -1,16 +1,11 @@
 ---
-layout: default
 title: UBI 查询 DSL 查询示例
-parent: 用户行为洞察
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 15
 ---
 
 # UBI 查询 DSL 查询示例
 
-您可以使用 OpenSearch 搜索查询语言 [查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/) 来编写用户行为洞察（UBI）查询。以下示例返回每个 `action_name` 事件发生的次数。
-有关更广泛的分析查询，请参阅 [UBI SQL 查询示例]({{site.url}}{{site.baseurl}}/search-plugins/ubi/sql-queries/)。
+您可以使用 OpenSearch 搜索查询语言 [查询 DSL](/query-dsl/) 来编写用户行为洞察（UBI）查询。以下示例返回每个 `action_name` 事件发生的次数。
+有关更广泛的分析查询，请参阅 [UBI SQL 查询示例](/search-plugins/ubi/sql-queries)。
 #### 示例请求
 ```json
 GET ubi_events/_search
@@ -26,7 +21,6 @@ GET ubi_events/_search
   }
 }
 ```
-{% include copy.html %}
 
 #### 示例响应
 
@@ -94,6 +88,5 @@ GET ubi_events/_search
   }
 }
 ```
-{% include copy.html %}
 
-您可以在 OpenSearch Dashboards [开发工具]({{site.url}}{{site.baseurl}}/dashboards/dev-tools/index/)控制台中运行上述查询。
+您可以在 OpenSearch Dashboards [开发工具](/dashboards/dev-tools/)控制台中运行上述查询。

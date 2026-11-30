@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 工作区
-nav_order: 120
-has_children: true
 ---
 
 # 工作区
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 工作区使您能够使用特定用例的配置来定制您的环境。例如，您可以为可观测性场景创建专用工作区，让您专注于相关功能。此外，您可以在具有隔离存储的工作区中组织可视化资产，如仪表板和可视化。
 
@@ -25,7 +21,6 @@ interface Workspace {
   uiSettings: Record<string, unknown>;
 }
 ```
-{% include copy.html %}
 
 工作区数据模型由以下关键属性组成:
 
@@ -48,7 +43,6 @@ interface Workspace {
   features: ["use-case-analytics"],
 }
 ```
-{% include copy.html %}
 
 该配置使用 `use-case-observability` 功能集创建 `Analytics team`。用例映射到特定功能组，将功能限制为每个工作区内定义的集合。
 
@@ -77,7 +71,6 @@ OpenSearch Dashboards 中的保存对象，如仪表板、可视化和索引模�
   workspaces: ["M5NqCu"]
 }
 ```
-{% include copy.html %}
 
 保存的对象支持与多个工作区关联，促进跨团队协作和资源共享。当对象与多个团队、项目或用例相关时，此功能非常有用。
 
@@ -90,7 +83,6 @@ OpenSearch Dashboards 中的保存对象，如仪表板、可视化和索引模�
   workspaces: ["M5NqCu", "<TeamA-workspace-id>", "<Analytics-workspace-id>"]
 }
 ```
-{% include copy.html %}
 
 ## 非工作区保存对象
 
@@ -108,13 +100,11 @@ uiSettings:
   overrides:
     "home:useNewHomePage": true
 ```
-{% include copy.html %}
 
 如果您的集群安装了安全插件，则必须禁用多租户以避免与类似工作区的冲突:
 
 ```yaml
 opensearch_security.multitenancy.enabled: false
 ```
-{% include copy.html %}
 
 更新配置文件后，重新启动 OpenSearch Dashboards 以使更改生效。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 创建自定义分析器
-nav_order: 40
-parent: 分析器
 ---
 
 # 创建自定义分析器
@@ -52,7 +49,6 @@ PUT simple_html_strip_analyzer_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -63,7 +59,6 @@ GET simple_html_strip_analyzer_index/_analyze
   "text": "<p>OpenSearch is <strong>awesome</strong>!</p>"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -131,7 +126,6 @@ PUT mapping_analyzer_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -142,7 +136,6 @@ GET mapping_analyzer_index/_analyze
   "text": "The slow_green_turtle is very large"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -195,7 +188,6 @@ PUT advanced_pattern_replace_analyzer_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -206,7 +198,6 @@ GET advanced_pattern_replace_analyzer_index/_analyze
   "text": "123-456 7890"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -288,7 +279,6 @@ PUT /fixed_custom_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 位置增量间隙
 
@@ -304,7 +294,6 @@ PUT /fixed_custom_analyzer
        "names": [ "Slow green", "turtle swims"]
      }
      ```
-     {% include copy-curl.html %}
 
 1. 使用 `match_phrase` 查询查询文档：
 
@@ -320,7 +309,6 @@ PUT /fixed_custom_analyzer
       }
     }
     ```
-    {% include copy-curl.html %}
     
     响应不返回任何命中，因为词元 `green` 和 `turtle` 之间的距离为 `100`（默认 `position_increment_gap`）。
 
@@ -339,7 +327,6 @@ PUT /fixed_custom_analyzer
       }
     }
     ```
-    {% include copy-curl.html %}
 
     响应包含匹配的文档：
 

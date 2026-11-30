@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 创建上下文管理
-parent: 上下文管理 API
-grand_parent: ML API
-nav_order: 10
 ---
 
 # 创建上下文管理 API
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
-使用此 API 来配置[上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)，该功能定义上下文管理器团队以在特定执行点优化代理上下文。
+使用此 API 来配置[上下文管理](/ml-commons-plugin/context-management)，该功能定义上下文管理器团队以在特定执行点优化代理上下文。
 
 ## 端点
 
@@ -87,7 +82,7 @@ POST /_plugins/_ml/context_management/{context_management_name}
 
 ### 激活规则
 
-激活规则确定何时应执行上下文管理器。如果省略，管理器将始终执行。多个规则使用 `AND` 逻辑---必须满足所有规则才能激活。有关更多信息和示例，请参阅[激活规则]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/#activation-rules)。
+激活规则确定何时应执行上下文管理器。如果省略，管理器将始终执行。多个规则使用 `AND` 逻辑---必须满足所有规则才能激活。有关更多信息和示例，请参阅[激活规则](/ml-commons-plugin/context-management#activation-rules)。
 
 字段 | 数据类型 | 必需/可选 | 说明
 :--- | :--- | :--- | :---
@@ -115,7 +110,6 @@ POST /_plugins/_ml/context_management/basic-sliding-window
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -128,4 +122,4 @@ POST /_plugins/_ml/context_management/basic-sliding-window
 
 ## 相关文档
 
-有关更多信息，请参阅[上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
+有关更多信息，请参阅[上下文管理](/ml-commons-plugin/context-management)。

@@ -1,17 +1,14 @@
 ---
-layout: default
 title: OTLP
-parent: 源
-grand_parent: 管道
-nav_order: 85
 ---
 
 # OTLP source
 
 The `otlp` source is a unified OpenTelemetry source that follows the [OpenTelemetry Protocol (OTLP) specification](https://opentelemetry.io/docs/specs/otlp/) and can receive logs, metrics, and traces through a single endpoint. This source consolidates the functionality of the individual `otel_logs_source`, `otel_metrics_source`, and `otel_trace_source` sources, providing a streamlined approach to ingesting all OpenTelemetry telemetry signals.
 
+::: info NOTE
 The `otlp` source supports both the `OTLP/gRPC` and `OTLP/HTTP` protocols. For `OTLP/HTTP`, only Protobuf encoding is supported. This makes it compatible with a wide range of OpenTelemetry collectors and instrumentation libraries.
-{: .note}
+:::
 
 ## Configuration
 
@@ -41,8 +38,9 @@ You can configure the `otlp` source with the following options.
 | `metrics_output_format` | String | Specifies the decoded output format specifically for metrics. Takes precedence over `output_format` for metrics. Valid values are `otel` and `opensearch`. Default is `otel`. |
 | `traces_output_format` | String | Specifies the decoded output format specifically for traces. Takes precedence over `output_format` for traces. Valid values are `otel` and `opensearch`. Default is `otel`. |
 
+::: info NOTE
 If an individual output format (for example, `logs_output_format`) is set, it takes precedence over the generic `output_format` for that signal type. If neither is set, the default is `otel`.
-{: .note}
+:::
 
 ### SSL/TLS configuration
 
@@ -71,7 +69,6 @@ source:
     authentication:
       unauthenticated:
 ```
-{% include copy.html %}
 
 To enable HTTP Basic authentication, specify the following settings:
 
@@ -83,13 +80,12 @@ source:
         username: my-user
         password: my_s3cr3t
 ```
-{% include copy.html %}
 
 This plugin uses pluggable authentication for gRPC servers. To provide custom authentication, create a plugin that implements [`GrpcAuthenticationProvider`](https://github.com/opensearch-project/data-prepper/blob/main/data-prepper-plugins/armeria-common/src/main/java/org/opensearch/dataprepper/armeria/authentication/GrpcAuthenticationProvider.java).
 
 ### Retry configuration
 
-To configure retry behavior, use the `retry_info` setting. The setting specifies the amount of time to wait before the next request when backpressure occurs, including when the [circuit breaker]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#circuit-breakers) is open. The retry mechanism applies exponential backoff with a configurable maximum delay:
+To configure retry behavior, use the `retry_info` setting. The setting specifies the amount of time to wait before the next request when backpressure occurs, including when the [circuit breaker](/data-prepper/managing-data-prepper/configuring-data-prepper#circuit-breakers) is open. The retry mechanism applies exponential backoff with a configurable maximum delay:
 
 ```yaml
 source:
@@ -98,7 +94,6 @@ source:
       min_delay: 100ms  # defaults to 100ms
       max_delay: 2s     # defaults to 2s
 ```
-{% include copy.html %}
 
 ## Usage
 
@@ -116,7 +111,6 @@ pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 ### Routing telemetry signals
 
@@ -182,7 +176,6 @@ otel-metrics:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}
 
 ### Using OpenSearch output format
 
@@ -193,7 +186,6 @@ source:
   otlp:
     output_format: opensearch
 ```
-{% include copy.html %}
 
 To use different output formats for different signal types, specify the following settings:
 
@@ -204,7 +196,6 @@ source:
     metrics_output_format: otel
     traces_output_format: opensearch
 ```
-{% include copy.html %}
 
 ### Configuring with SSL/TLS
 
@@ -217,7 +208,6 @@ source:
     ssl_certificate_file: "/path/to/certificate.crt"
     ssl_key_file: "/path/to/private-key.key"
 ```
-{% include copy.html %}
 
 To use the ACM, specify the following settings:
 
@@ -229,7 +219,6 @@ source:
     acm_certificate_arn: "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
     aws_region: "us-east-1"
 ```
-{% include copy.html %}
 
 ## Metrics
 
@@ -242,7 +231,7 @@ The following counters track request activity and errors in the `otlp` source.
 | Metric | Description |
 | :--- | :--- |
 | `requestTimeouts` | The total number of requests that timed out. |
-| `requestsRejectedByCircuitBreaker` | The total number of requests rejected because the [circuit breaker]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#circuit-breakers) is open. These requests are rejected before the request body is read and are not counted in `requestTimeouts`. |
+| `requestsRejectedByCircuitBreaker` | The total number of requests rejected because the [circuit breaker](/data-prepper/managing-data-prepper/configuring-data-prepper#circuit-breakers) is open. These requests are rejected before the request body is read and are not counted in `requestTimeouts`. |
 | `requestsReceived` | The total number of requests received by the `otlp` source. |
 | `successRequests` | The total number of requests successfully processed by the `otlp` source. |
 | `badRequests` | The total number of requests with an invalid format processed by the `otlp` source. |
@@ -332,11 +321,10 @@ otlp-pipeline:
           - traces
         index: traces
 ```
-{% include copy.html %}
 
 ## Related documentation
 
-- [OTel logs source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-logs-source/)
-- [OTel metrics source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-metrics-source/)
-- [OTel trace source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/)
-- [getEventType()]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/get-eventtype/)
+- [OTel logs source](/data-prepper/pipelines/configuration/sources/otel-logs-source)
+- [OTel metrics source](/data-prepper/pipelines/configuration/sources/otel-metrics-source)
+- [OTel trace source](/data-prepper/pipelines/configuration/sources/otel-trace-source)
+- [getEventType()](/data-prepper/pipelines/get-eventtype)

@@ -1,23 +1,17 @@
 ---
-layout: default
 title: AG-UI 代理
-has_children: false
-has_toc: false
-nav_order: 50
-parent: 代理
-grand_parent: 代理和工具
 ---
 
 # AG-UI 代理
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进度的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/) 上的讨论。
-{: .warning}
+:::
 
 Agent-User Interaction (AG-UI) 代理遵循 [AG-UI 协议](https://docs.ag-ui.com/introduction)，用于将 AI 代理与前端应用程序集成。此实现通过标准化的流式交互和复杂的工具执行，将实时 AI 代理功能直接带入用户界面。
 
-类似于[对话代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/conversational/)，AG-UI 代理配置有大型语言模型 (LLM) 和可选工具。在处理用户输入时，代理使用 LLM 推理请求，同时考虑对话历史和可用的前端上下文。然后代理确定要使用的工具并执行它们以提供适当的响应。
+类似于[对话代理](/ml-commons-plugin/agents-tools/agents/conversational)，AG-UI 代理配置有大型语言模型 (LLM) 和可选工具。在处理用户输入时，代理使用 LLM 推理请求，同时考虑对话历史和可用的前端上下文。然后代理确定要使用的工具并执行它们以提供适当的响应。
 
 AG-UI 代理可以使用两种类型的工具：
 - **后端工具**：向代理注册（如 `ListIndexTool` 或 `SearchIndexTool`），并查询 OpenSearch 数据和执行服务器端操作。
@@ -38,13 +32,12 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 创建 AG-UI 代理
 
 AG-UI 代理使用统一注册方法，将代理创建简化为单个 API 调用。要注册 AG-UI 代理，请将 `type` 字段设置为 `AG_UI` 并使用 Unified Agent API 配置您的模型。
 
-有关完整的注册说明、字段定义以及所有支持的模型提供程序（Amazon Bedrock、Google Gemini、OpenAI）的示例，请参阅[统一注册方法]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/#unified-agent-registration)。
+有关完整的注册说明、字段定义以及所有支持的模型提供程序（Amazon Bedrock、Google Gemini、OpenAI）的示例，请参阅[统一注册方法](/ml-commons-plugin/api/agent-apis/register-agent#unified-agent-registration)。
 
 <!-- vale off -->
 ### 示例请求：Amazon Bedrock Converse
@@ -82,7 +75,6 @@ POST /_plugins/_ml/agents/_register
   }
 }
 ```
-{% include copy-curl.html %}
 
 <!-- vale off -->
 ### 示例请求：OpenAI Chat Completion
@@ -118,11 +110,10 @@ POST /_plugins/_ml/agents/_register
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 执行代理流
 
-AG-UI 代理使用专为前端应用程序设计的专用执行协议。与使用 `input` 字段的常规代理执行（[Execute Agent API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/)）不同，AG-UI 代理使用 AG-UI 协议格式，包括前端上下文、工具和流式响应。
+AG-UI 代理使用专为前端应用程序设计的专用执行协议。与使用 `input` 字段的常规代理执行（[Execute Agent API](/ml-commons-plugin/api/agent-apis/execute-agent)）不同，AG-UI 代理使用 AG-UI 协议格式，包括前端上下文、工具和流式响应。
 
 ### AG-UI 协议格式
 
@@ -179,7 +170,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute/stream
     "forwardedProps": {}
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -235,8 +225,7 @@ AG-UI 代理在 `type` 字段中返回具有以下事件类型的 SSE。
 | `RUN_FINISHED` | 表示运行的完成 |
 
 ## 跟踪令牌使用情况
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 AG-UI 代理支持令牌使用跟踪，它为代理执行期间每次 LLM 调用提供有关令牌消耗的详细指标。令牌使用情况作为流式事件序列的一部分提供。
 
@@ -276,7 +265,6 @@ POST /_plugins/_ml/agents/_register
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 在注册期间启用令牌使用跟踪（常规方法）
 
@@ -304,7 +292,6 @@ POST /_plugins/_ml/agents/_register
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 流式响应中的令牌使用情况
 
@@ -340,12 +327,12 @@ data: {"type":"RUN_FINISHED","timestamp":1775501041116,"threadId":"thread-agui-n
 - **`per_turn_usage`**：代理执行期间每个单独轮次的令牌指标，包括 `turn` 编号、`model_id`、`model_name`、`model_url`、`input_tokens`、`output_tokens` 和 `total_tokens`。
 - **`per_model_usage`**：按模型分组的聚合令牌指标，包括 `model_id`、`model_name`、`model_url`、`call_count`、`input_tokens`、`output_tokens` 和 `total_tokens`。
 
-有关令牌使用字段的详细信息以及不同模型提供程序如何计算令牌，请参阅 Execute Agent API 文档中的[跟踪令牌使用情况]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#tracking-token-usage)。
+有关令牌使用字段的详细信息以及不同模型提供程序如何计算令牌，请参阅 Execute Agent API 文档中的[跟踪令牌使用情况](/ml-commons-plugin/api/agent-apis/execute-agent#tracking-token-usage)。
 
 ## 后续步骤
 
-- 有关 AG-UI 代理注册，请参阅[统一注册方法]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/#unified-registration-method)。
-- 有关统一代理执行，请参阅[统一代理执行]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#unified-agent-execution)。
+- 有关 AG-UI 代理注册，请参阅[统一注册方法](/ml-commons-plugin/agents-tools/agents/#unified-registration-method)。
+- 有关统一代理执行，请参阅[统一代理执行](/ml-commons-plugin/api/agent-apis/execute-agent#unified-agent-execution)。
 - 了解 [AG-UI 协议规范](https://docs.ag-ui.com/introduction)。
-- 探索可用于您的代理的后端[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
-- 查看[代理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/) 以获取其他功能。
+- 探索可用于您的代理的后端[工具](/ml-commons-plugin/agents-tools/tools/)。
+- 查看[代理 API](/ml-commons-plugin/api/agent-apis/) 以获取其他功能。

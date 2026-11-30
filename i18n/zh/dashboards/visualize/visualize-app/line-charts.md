@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 折线图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 100
-redirect_from:
-  - /dashboards/visualize/line-charts/
 ---
 
 # 折线图
@@ -19,8 +12,9 @@ redirect_from:
 
 ## 创建折线图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建折线图，请按照以下步骤操作：
 
@@ -32,8 +26,9 @@ redirect_from:
 
    图表显示一个高度略高于 `$600` 的单个条形，这是航班数据库中每个文档的平均票价。
 
+   ::: info NOTE
    如果您的可视化显示不同的值，请确保您的时间过滤器窗口足够大以包含所有示例航班数据。
-   {: .note}
+   :::
 
 6. 在**分桶**下，选择**添加** > **X 轴**。
 7. 将**聚合**设置为**直方图**，将**字段**设置为 **DistanceKilometers**。
@@ -49,11 +44,11 @@ redirect_from:
 
    平均票价按工作日值显示在七条不同的线中，如下图所示。工作日值键 5 和 6 的平均票价在大多数飞行距离上明显更高。
 
-   ![按星期几显示平均票价与距离比较的折线图]({{site.url}}{{site.baseurl}}/images/dashboards/example-line-cost-vs-distance.png)
+   *按星期几显示平均票价与距离比较的折线图*
 
 ## 配置折线图
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 指标和坐标轴选项卡
 
@@ -66,5 +61,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

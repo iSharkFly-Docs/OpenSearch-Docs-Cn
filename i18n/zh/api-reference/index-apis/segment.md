@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 索引段
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 90
 ---
 
 # 索引段 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 段 API 提供有关索引分片内 Lucene 段的详细信息以及数据流的后备索引信息。
-
 
 ## 端点
 
@@ -39,7 +33,6 @@ GET /_segments
 `ignore_unavailable` | Boolean | 当为 `true` 时，OpenSearch 忽略缺失或关闭的索引。如果为 `false`，则强制合并操作遇到缺失或关闭的索引时，OpenSearch 返回错误。默认值为 `false`。
 `verbose` | Boolean | 当为 `true` 时，提供有关 Lucene 内存使用情况的信息。默认值为 `false`。
 
-
 ## 示例请求
 
 以下示例请求展示了如何使用段 API。
@@ -50,22 +43,13 @@ GET /_segments
 component: example_code
 rest: GET /index1/_segments
 -->
-{% capture step1_rest %}
+
 GET /index1/_segments
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.segments(
   index = "index1"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 多个数据流和索引
@@ -74,22 +58,13 @@ response = client.indices.segments(
 component: example_code
 rest: GET /index1,index2/_segments
 -->
-{% capture step1_rest %}
+
 GET /index1,index2/_segments
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.segments(
   index = "index1,index2"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 集群中的所有数据流和索引
@@ -98,18 +73,11 @@ response = client.indices.segments(
 component: example_code
 rest: GET /_segments
 -->
-{% capture step1_rest %}
-GET /_segments
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_segments
 
 response = client.indices.segments()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

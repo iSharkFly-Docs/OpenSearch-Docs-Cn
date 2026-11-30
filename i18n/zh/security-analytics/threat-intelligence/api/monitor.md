@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 监控器 API
-parent: 威胁情报 API
-grand_parent: 威胁情报
-nav_order: 35
 ---
 
 # 监控器 API
 
-您可以使用威胁情报监控器 API 为威胁情报源创建、搜索和更新[监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)。
-
+您可以使用威胁情报监控器 API 为威胁情报源创建、搜索和更新[监控器](/observing-your-data/alerting/monitors)。
 
 ---
 ## 创建或更新威胁情报监控器
@@ -54,7 +49,6 @@ PUT _plugins/_security_analytics/threat_intel/monitors/{monitor_id}
 ### 请求示例
 
 以下部分提供了监控器 API 的请求示例。
-
 
 #### 创建监控器
 
@@ -146,7 +140,6 @@ PUT _plugins/_security_analytics/threat_intel/monitors/{monitor_id}
 }
 ```
 
-
 ### 响应示例
 
 ```json
@@ -218,7 +211,6 @@ DELETE /_plugins/_security_analytics/threat_intel/monitors/{monitor_id}
 ```json
 DELETE /_plugins/_security_analytics/threat_intel/monitors/B8p88ZAB1vBjq44wkjEy
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
@@ -231,7 +223,7 @@ DELETE /_plugins/_security_analytics/threat_intel/monitors/B8p88ZAB1vBjq44wkjEy
 
 ## 搜索监控器
 
-使用查询搜索现有监控器。请求体需要一个搜索查询。有关查询选项，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+使用查询搜索现有监控器。请求体需要一个搜索查询。有关查询选项，请参阅 [Query DSL](/query-dsl/)。
  
 ### 请求示例
 
@@ -247,7 +239,6 @@ POST /_plugins/_security_analytics/detectors/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 

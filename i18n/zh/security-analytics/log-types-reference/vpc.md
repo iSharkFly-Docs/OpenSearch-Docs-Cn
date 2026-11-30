@@ -1,8 +1,5 @@
 ---
-layout: default
 title: VPC Flow
-parent: 支持的日志类型
-nav_order: 90
 ---
 
 <!-- vale off -->

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 停用词
-parent: 词元过滤器
-nav_order: 410
 ---
 
 # Stop token filter
@@ -20,7 +17,7 @@ Parameter | 是否必需 | 数据类型 | Description
 `stopwords` | 可选 | String | Specifies either a custom array of stopwords or a [predefined stopword set for a language](#predefined-stopword-sets-by-language). Default is `_english_`.
 `stopwords_path` | 可选 | String | Specifies the file path (absolute or relative to the config directory) of the file containing custom stopwords.
 `ignore_case` | 可选 | Boolean | If `true`, stopwords will be matched regardless of their case. Default is `false`.
-`remove_trailing` | 可选 | Boolean | If `true`, a stopword at the end of the input is removed like any other stopword. If `false`, the last token is kept if it is a stopword that is not followed by a space or other separator, while all other stopwords are removed. Set to `false` when using the filter in a [completion suggester]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/autocomplete/#completion-suggester) analyzer. For more information, see [Using the stop filter with completion suggesters](#using-the-stop-filter-with-completion-suggesters). Default is `true`.
+`remove_trailing` | 可选 | Boolean | If `true`, a stopword at the end of the input is removed like any other stopword. If `false`, the last token is kept if it is a stopword that is not followed by a space or other separator, while all other stopwords are removed. Set to `false` when using the filter in a [completion suggester](/search-plugins/searching-data/autocomplete#completion-suggester) analyzer. For more information, see [Using the stop filter with completion suggesters](#using-the-stop-filter-with-completion-suggesters). Default is `true`.
 
 ## 示例
 
@@ -51,7 +48,6 @@ PUT /my-stopword-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -64,7 +60,6 @@ GET /my-stopword-index/_analyze
   "text": "A quick dog jumps over the turtle"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

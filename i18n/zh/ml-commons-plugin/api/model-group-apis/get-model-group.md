@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 获取模型组
-parent: 模型组 API
-grand_parent: ML API
-nav_order: 30
 ---
 
 # 获取模型组 API
 
-2.12 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.12 版本引入" />
 
 获取模型组 API 根据模型组的 ID 返回有关模型组的信息。
 
@@ -17,7 +12,7 @@ nav_order: 30
 
 如果在您的集群上禁用了模型访问控制，则具有 `get model group API` 权限的用户可以获取任何模型组。
 
-有关更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+有关更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 路径和 HTTP 方法
 
@@ -32,7 +27,6 @@ GET /_plugins/_ml/model_groups/{model_group_id}
 ```json
 GET /_plugins/_ml/model_groups/{model_group_id}
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 

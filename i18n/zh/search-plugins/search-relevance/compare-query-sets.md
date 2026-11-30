@@ -1,19 +1,14 @@
 ---
-layout: default
 title: 比较查询集
-nav_order: 12
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 比较搜索配置
 
 要比较两个不同搜索配置的结果，您可以运行成对实验。为此，您需要两个搜索配置和一个用于搜索配置的查询集。
 
-有关创建查询集的更多信息，请参阅[查询集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/query-sets/)。
+有关创建查询集的更多信息，请参阅[查询集](/search-plugins/search-relevance/query-sets)。
 
-有关创建搜索配置的更多信息，请参阅[搜索配置]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/search-configurations/)。
+有关创建搜索配置的更多信息，请参阅[搜索配置](/search-plugins/search-relevance/search-configurations)。
 
 ## 创建成对实验
 
@@ -32,7 +27,6 @@ PUT _plugins/_search_relevance/experiments
    	"type": "PAIRWISE_COMPARISON"
 }
 ```
-{% include copy-curl.html %}
 
 ### 请求正文字段
 
@@ -43,7 +37,7 @@ PUT _plugins/_search_relevance/experiments
 `querySetId` | 字符串 | 查询集 ID。
 `searchConfigurationList` | 列表 | 用于比较的搜索配置 ID 列表。
 `size` | 整数 | 要在结果中返回的文档数量。
-`type` | 字符串 | 定义要运行的实验类型。有效值为 `PAIRWISE_COMPARISON`、`HYBRID_OPTIMIZER` 或 `POINTWISE_EVALUATION`。根据实验类型，您必须在请求中提供不同的正文字段。`PAIRWISE_COMPARISON` 用于比较两个搜索配置与查询集，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/compare-query-sets/)使用。`HYBRID_OPTIMIZER` 用于组合结果，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/optimize-hybrid-search/)使用。`POINTWISE_EVALUATION` 用于根据判断评估搜索配置，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/)使用。
+`type` | 字符串 | 定义要运行的实验类型。有效值为 `PAIRWISE_COMPARISON`、`HYBRID_OPTIMIZER` 或 `POINTWISE_EVALUATION`。根据实验类型，您必须在请求中提供不同的正文字段。`PAIRWISE_COMPARISON` 用于比较两个搜索配置与查询集，在[这里](/search-plugins/search-relevance/compare-query-sets)使用。`HYBRID_OPTIMIZER` 用于组合结果，在[这里](/search-plugins/search-relevance/optimize-hybrid-search)使用。`POINTWISE_EVALUATION` 用于根据判断评估搜索配置，在[这里](/search-plugins/search-relevance/evaluate-search-quality)使用。
 
 响应包含创建的实验的实验 ID：
 

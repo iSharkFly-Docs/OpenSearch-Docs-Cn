@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 连接到外部 MCP 服务器
-parent: 使用 MCP 工具
-grand_parent: 代理和工具
-nav_order: 10
 ---
 
 # 连接到外部 MCP 服务器
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-OpenSearch 支持使用[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)的代理工作流。虽然 OpenSearch 提供了用于运行复杂查询的内置工具，但[模型上下文协议（MCP）](https://modelcontextprotocol.io/introduction)能够与外部工具和数据源集成。MCP 是一个开放协议标准，为 AI 模型连接到外部数据源和工具提供了标准化的方式，作为远程 MCP 服务器工具的"通用适配器"。
+OpenSearch 支持使用[代理](/ml-commons-plugin/agents-tools/agents/)的代理工作流。虽然 OpenSearch 提供了用于运行复杂查询的内置工具，但[模型上下文协议（MCP）](https://modelcontextprotocol.io/introduction)能够与外部工具和数据源集成。MCP 是一个开放协议标准，为 AI 模型连接到外部数据源和工具提供了标准化的方式，作为远程 MCP 服务器工具的"通用适配器"。
 
+::: info NOTE
 OpenSearch 支持使用服务器发送事件（SSE）协议或可流式 HTTP 协议的 MCP 服务器。不支持标准输入/输出（`stdio`）协议。
-{: .note}
+:::
 
 以下示例演示了在代理工作流中使用 MCP 工具。
 
@@ -40,7 +36,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 设置 MCP 服务器
 
@@ -71,7 +66,6 @@ POST /_plugins/_ml/connectors/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 要使用可流式 HTTP 创建 MCP 连接器，将 `protocol` 设置为 `mcp_streamable_http`。可选地，设置 `parameters.endpoint` 来覆盖默认端点（`/mcp/`）。例如，要连接到 OpenSearch MCP 服务器，将 `parameters.endpoint` 设置为 `/_plugins/_ml/mcp`。不需要 SSE 特定的端点：
 
@@ -94,9 +88,8 @@ POST /_plugins/_ml/connectors/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
-下表描述了连接器参数。有关标准连接器参数的更多信息，请参阅[创建连接器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields)。
+下表描述了连接器参数。有关标准连接器参数的更多信息，请参阅[创建连接器 API](/ml-commons-plugin/api/connector-apis/create-connector#request-body-fields)。
 
 | 参数 | 数据类型 | 必需 | 描述 |
 |:----------|:---------|:---|:------------|
@@ -118,7 +111,7 @@ POST /_plugins/_ml/connectors/_create
 
 ## 步骤 2：注册模型
 
-使用连接器注册任何外部托管的大型语言模型（LLM）。有关支持的模型列表，请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
+使用连接器注册任何外部托管的大型语言模型（LLM）。有关支持的模型列表，请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)。
 
 例如，要注册 OpenAI 聊天模型，请发送以下请求：
 
@@ -153,7 +146,6 @@ POST /_plugins/_ml/models/_register
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型 ID：
 
@@ -165,7 +157,7 @@ POST /_plugins/_ml/models/_register
 }
 ```
 
-要检查操作的状态，将任务 ID 提供给 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)。一旦注册完成，任务 `state` 将变为 `COMPLETED`。
+要检查操作的状态，将任务 ID 提供给 [Get ML Task API](/ml-commons-plugin/api/tasks-apis/get-task)。一旦注册完成，任务 `state` 将变为 `COMPLETED`。
 
 ## 步骤 3：注册用于访问 MCP 工具的代理
 
@@ -173,10 +165,10 @@ POST /_plugins/_ml/models/_register
 
 | 代理类型 | MCP 集成 |
 |:---|:---|
-| [`conversational`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/conversational/) | LLM 在运行时选择 MCP 工具。 |
-| [`plan_execute_and_reflect`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/plan-execute-reflect/) | LLM 在运行时选择 MCP 工具。 |
-| [`flow`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/flow/) | MCP 工具以固定的管道顺序运行。 |
-| [`conversational_flow`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/conversational-flow/) | MCP 工具以固定的管道顺序运行，并带有对话记忆。 |
+| [`conversational`](/ml-commons-plugin/agents-tools/agents/conversational) | LLM 在运行时选择 MCP 工具。 |
+| [`plan_execute_and_reflect`](/ml-commons-plugin/agents-tools/agents/plan-execute-reflect) | LLM 在运行时选择 MCP 工具。 |
+| [`flow`](/ml-commons-plugin/agents-tools/agents/flow) | MCP 工具以固定的管道顺序运行。 |
+| [`conversational_flow`](/ml-commons-plugin/agents-tools/agents/conversational-flow) | MCP 工具以固定的管道顺序运行，并带有对话记忆。 |
 
 对于所有支持的代理类型，在 `parameters.mcp_connectors` 中包含一个或多个 MCP 连接器。如何配置 `tools` 数组取决于代理类型。
 
@@ -227,7 +219,6 @@ POST /_plugins/_ml/agents/_register
   "app_type": "os_chat"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含代理 ID：
 
@@ -238,8 +229,7 @@ POST /_plugins/_ml/agents/_register
 ```
 
 ### 覆盖 MCP 工具描述
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
 每个 MCP 工具都包含一个描述，帮助 LLM 决定何时调用它。要在不修改 MCP 服务器的情况下替换工具的描述，请使用 `tool_descriptions` 参数。当服务器提供的描述太通用、使用内部命名或不匹配代理的域词汇表时，这很有用。
 
@@ -284,7 +274,6 @@ POST /_plugins/_ml/agents/_register
   "app_type": "os_chat"
 }
 ```
-{% include copy-curl.html %}
 
 要在不应用 `tool_filters` 的情况下覆盖多个工具的描述，请省略 `tool_filters` 参数或将其设置为空数组，以便所有连接器工具保持可用：
 
@@ -303,10 +292,9 @@ POST /_plugins/_ml/agents/_register
 连接器未暴露或 `tool_filters` 排除的工具名称的覆盖无效。对于没有有效覆盖的任何工具，代理继续使用 MCP 服务器的原始描述。
 
 ### 流代理和对话流代理
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
-对于 [`flow`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/flow/) 和 [`conversational_flow`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/conversational-flow/) 代理，MCP 工具以 `tools` 数组中定义的固定顺序运行。您必须显式声明每个 MCP 工具，并将工具 `type` 与连接器协议匹配。
+对于 [`flow`](/ml-commons-plugin/agents-tools/agents/flow) 和 [`conversational_flow`](/ml-commons-plugin/agents-tools/agents/conversational-flow) 代理，MCP 工具以 `tools` 数组中定义的固定顺序运行。您必须显式声明每个 MCP 工具，并将工具 `type` 与连接器协议匹配。
 
 | 连接器协议 | MCP 工具 `type` |
 |:---|:---|
@@ -326,7 +314,7 @@ POST /_plugins/_ml/agents/_register
 
 如果 MCP 工具在 `tools` 中列出，但配置的连接器无法使用，则代理执行失败，并显示指示该工具不可用的错误。如果多个 MCP 连接器暴露同名的工具，OpenSearch 使用 `mcp_connectors` 数组中第一个匹配连接器的工具。
 
-在注册流或对话流代理之前，使用 [List Connector MCP Tools API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/mcp-client-apis/list-connector-mcp-tools/) 从您的 MCP 连接器发现工具名称、类型、描述和输入模式。在代理中配置 MCP 工具时，使用响应中的 `name` 和 `type` 值，并从每个工具的 `input_schema` 构建 `parameters.input` JSON 字符串。
+在注册流或对话流代理之前，使用 [List Connector MCP Tools API](/ml-commons-plugin/api/mcp-client-apis/list-connector-mcp-tools) 从您的 MCP 连接器发现工具名称、类型、描述和输入模式。在代理中配置 MCP 工具时，使用响应中的 `name` 和 `type` 值，并从每个工具的 `input_schema` 构建 `parameters.input` JSON 字符串。
 
 以下示例注册一个 `flow` 代理，该代理依次调用 `search_documents` 和 `get_weather`，然后使用 `MLModelTool` 总结结果：
 
@@ -372,7 +360,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要使用带有对话记忆的相同 MCP 管道，将 `type` 设置为 `conversational_flow` 并在与 `parameters` 和 `tools` 相同级别添加 `memory` 块：
 
@@ -421,7 +408,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 4：运行代理
 
@@ -436,7 +422,6 @@ POST /_plugins/_ml/agents/{Agent_ID}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 代理使用 `tools` 数组中指定的 OpenSearch 工具和从 MCP 服务器选择的工具（基于您的工具过滤器）返回答案：
 

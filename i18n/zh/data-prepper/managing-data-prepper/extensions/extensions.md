@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 扩展
-parent: Managing OpenSearch Data Prepper
-has_children: true
-nav_order: 18
 ---
 
 # Data Prepper extensions
@@ -12,4 +8,3 @@ OpenSearch Data Prepper extensions provide Data Prepper functionality outside of
 Many extensions provide configuration options that give Data Prepper administrators greater flexibility over Data Prepper's functionality.
 
 Extension configurations can be configured in the `data-prepper-config.yaml` file under the `extensions:` YAML block.
-

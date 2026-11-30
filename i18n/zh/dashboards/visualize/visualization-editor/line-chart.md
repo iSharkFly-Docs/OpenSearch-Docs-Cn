@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 折线图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 40
 ---
 
 # 可视化编辑器中的折线图
@@ -13,7 +8,7 @@ nav_order: 40
 
 ## 创建折线图
 
-以下示例相互构建，从基本图表开始逐步增加复杂性。它们使用示例 Web 日志数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本图表开始逐步增加复杂性。它们使用示例 Web 日志数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本折线图
 
@@ -22,7 +17,6 @@ nav_order: 40
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timestamp, 1h)
 ```
-{% include copy.html %}
 
 运行此查询后，可视化编辑器会自动选择**折线**图并映射字段：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 
 结果是一条显示每小时事件数量的单线，如下图所示。
 
-![显示每小时事件数量的基本折线图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/line-chart-basic-result.png){: width="100%" }
+*显示每小时事件数量的基本折线图*
 
 ### 多系列折线图
 
@@ -40,13 +34,12 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timestamp, 1h), response
 ```
-{% include copy.html %}
 
 此查询按时间和 `response` 字段（HTTP 状态码）分组计数。选择 `response` 作为**颜色**字段，为每个状态码值（例如 200、404、503）渲染单独的线条。
 
 结果是一个多系列折线图，每个 HTTP 响应码以不同颜色显示，如下图所示。
 
-![按 HTTP 响应码显示计数的多系列折线图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/line-chart-multi-series.png){: width="100%" }
+*按 HTTP 响应码显示计数的多系列折线图*
 
 ### 多个 Y 轴字段
 
@@ -55,13 +48,12 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats avg(bytes), max(bytes) by SPAN(@timestamp, 1h)
 ```
-{% include copy.html %}
 
 此查询返回两个数值字段：`avg(bytes)` 和 `max(bytes)`。在 **Y 轴**字段列表中选择 `avg(bytes)` 和 `max(bytes)`，将它们作为同一刻度上的单独线条绘制。
 
 结果显示随时间变化的平均和最大字节值，如下图所示。
 
-![两个 Y 轴指标绘制在一起的折线图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/line-chart-multiple-y-result.png){: width="100%" }
+*两个 Y 轴指标绘制在一起的折线图*
 
 ### 辅助 Y 轴（双轴）
 
@@ -72,13 +64,12 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes), max(bytes) b
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats avg(bytes), max(bytes) by SPAN(@timestamp, 1h)
 ```
-{% include copy.html %}
 
 这次，将 `avg(bytes)` 分配给 **Y 轴**，将 `max(bytes)` 分配给 **Y 轴（第二）**。
 
 结果是一个双轴图表。左轴缩放到 `avg(bytes)`，右轴缩放到 `max(bytes)`，如下图所示。
 
-![avg(bytes) 作为线条和 max(bytes) 作为条形的双轴图表]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/line-chart-dual-axis-result.png){: width="100%" }
+*avg(bytes) 作为线条和 max(bytes) 作为条形的双轴图表*
 
 ## 配置折线图
 
@@ -97,7 +88,7 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes), max(bytes) b
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 线条
 
@@ -115,19 +106,19 @@ source = opensearch_dashboards_sample_data_logs | stats avg(bytes), max(bytes) b
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 图例
 
-有关配置图例的信息，请参阅[图例]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
+有关配置图例的信息，请参阅[图例](/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
 
 ### 工具提示
 

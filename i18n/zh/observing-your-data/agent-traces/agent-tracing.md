@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 查看代理追踪
-parent: 代理监控
-grand_parent: 可观测性工作区应用
-nav_order: 20
 ---
 
 # 查看代理追踪
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 OpenSearch Dashboards 中的**代理追踪**页面允许您探索、调试和监控大语言模型（LLM）代理执行追踪。您可以在多个同步可视化中查看追踪、检查 span 详细信息，并分析代理 AI 应用的指标。
 
@@ -21,12 +16,12 @@ workspace.enabled: true
 explore.enabled: true
 explore.agentTraces.enabled: true
 ```
-{% include copy.html %}
 
 更新配置后，重新启动 OpenSearch Dashboards 以使更改生效。
 
-默认的 OpenSearch 发行版默认启用 [PPL]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/) 查询支持。如果您运行的是最小发行版的 OpenSearch，请在使用代理追踪之前[安装 SQL 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
-{: .note}
+::: info NOTE
+默认的 OpenSearch 发行版默认启用 [PPL](/search-plugins/sql/ppl/) 查询支持。如果您运行的是最小发行版的 OpenSearch，请在使用代理追踪之前[安装 SQL 插件](/install-and-configure/plugins)。
+:::
 
 ## 理解追踪和 span
 
@@ -47,7 +42,7 @@ explore.agentTraces.enabled: true
 
 ### Span 属性
 
-当您使用 [`opensearch-genai-observability-sdk-py` SDK]({{site.url}}{{site.baseurl}}/observing-your-data/agent-traces/instrument/) 检测应用时，会自动创建具有所需属性的 span。下表列出了核心 OpenTelemetry 属性和生成式 AI 语义约定属性。
+当您使用 [`opensearch-genai-observability-sdk-py` SDK](/observing-your-data/agent-traces/instrument) 检测应用时，会自动创建具有所需属性的 span。下表列出了核心 OpenTelemetry 属性和生成式 AI 语义约定属性。
 
 #### 核心属性
 
@@ -86,7 +81,7 @@ explore.agentTraces.enabled: true
 
 1. 经过检测的 LLM 应用通过 gRPC 或 HTTP 发送 OpenTelemetry Protocol (OTLP) 数据。
 2. OpenTelemetry Collector 处理和路由数据。
-3. [Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/index/) 使用 `otel_trace_raw` 处理器将数据摄取到 OpenSearch。
+3. [Data Prepper](/data-prepper/) 使用 `otel_trace_raw` 处理器将数据摄取到 OpenSearch。
 4. OpenSearch 将追踪数据存储在 `otel-v1-apm-span-*` 索引中。
 5. OpenSearch Dashboards 在**代理追踪**页面中显示追踪。
 
@@ -102,7 +97,7 @@ explore.agentTraces.enabled: true
 
 下图显示了追踪选项卡。
 
-![显示根级代理追踪的追踪选项卡]({{site.url}}{{site.baseurl}}/images/agent-traces/traces-table.png)
+*显示根级代理追踪的追踪选项卡*
 
 ### Span 选项卡
 
@@ -110,7 +105,7 @@ Span 选项卡显示所有生成式 AI span，而不仅仅是根追踪。使用�
 
 下图显示了 Span 选项卡。
 
-![显示所有生成式 AI span 的 Span 选项卡]({{site.url}}{{site.baseurl}}/images/agent-traces/spans-table.png)
+*显示所有生成式 AI span 的 Span 选项卡*
 
 ## 追踪详细信息
 
@@ -122,7 +117,7 @@ Span 选项卡显示所有生成式 AI span，而不仅仅是根追踪。使用�
 
 下图显示了代理图视图。
 
-![显示 DAG 可视化的代理图]({{site.url}}{{site.baseurl}}/images/agent-traces/agent-graph.png)
+*显示 DAG 可视化的代理图*
 
 图中的每个节点包括以下元素：
 
@@ -151,7 +146,7 @@ Span 选项卡显示所有生成式 AI span，而不仅仅是根追踪。使用�
 
 下图显示了追踪树视图。
 
-![显示层次 span 结构的追踪树视图]({{site.url}}{{site.baseurl}}/images/agent-traces/trace-tree.png)
+*显示层次 span 结构的追踪树视图*
 
 ### 时间线视图
 
@@ -165,7 +160,7 @@ Span 选项卡显示所有生成式 AI span，而不仅仅是根追踪。使用�
 
 下图显示了时间线视图。
 
-![显示甘特图样式 span 图表的时间线视图]({{site.url}}{{site.baseurl}}/images/agent-traces/timeline.png)
+*显示甘特图样式 span 图表的时间线视图*
 
 ### Span 详细信息面板
 

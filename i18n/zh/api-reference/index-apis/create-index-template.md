@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 创建或更新索引模板
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 10
 ---
 
 # 创建或更新索引模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 使用创建或更新索引模板 API 创建具有预定义映射和设置的索引以及更新现有索引模板。
 
@@ -39,7 +34,6 @@ POST _index_template/{template-name}
 
 以下选项可用于请求正文中以自定义索引模板。
 
-
 参数 | 类型 | 描述
 :--- | :--- | :---
 `index_patterns` | String 数组 | 用于在创建数据流和索引时匹配其名称的通配符表达式数组。必需。
@@ -49,7 +43,7 @@ POST _index_template/{template-name}
 `priority` | Long | 确定在创建新索引或数据流期间哪些索引模板优先的数字。OpenSearch 选择具有最高优先级的模板。当未给出优先级时，模板被分配为 `0`，表示最低优先级。必须为 `0` 或更大。具有重叠索引模式的索引模板不能具有相同的优先级。可选。
 `template` | Object | 包含索引的 `aliases`、`mappings` 或 `settings` 的模板。有关更多信息，请参阅[模板](#模板)。可选。
 `version` | Long | 用于管理索引模板的版本号。版本号不会由 OpenSearch 自动设置。可选。
-`context` | Object | （实验性）`context` 参数提供可应用于索引的用例特定的预定义模板。在为模板声明的所有设置和映射中，上下文模板具有最高优先级。需要将 `cluster.application_templates.enabled` 设置为 `true`。该对象包含上下文的 `name`（String，必需）、上下文模板 `version`（String，默认 `_latest`）和可选 `params`（Object）。有关更多信息，请参阅[索引上下文]({{site.url}}{{site.baseurl}}/im-plugin/index-context/)。可选。
+`context` | Object | （实验性）`context` 参数提供可应用于索引的用例特定的预定义模板。在为模板声明的所有设置和映射中，上下文模板具有最高优先级。需要将 `cluster.application_templates.enabled` 设置为 `true`。该对象包含上下文的 `name`（String，必需）、上下文模板 `version`（String，默认 `_latest`）和可选 `params`（Object）。有关更多信息，请参阅[索引上下文](/im-plugin/index-context)。可选。
 
 ### 模板
 
@@ -72,11 +66,11 @@ POST _index_template/{template-name}
 
 #### `mappings`
 
-索引中存在的字段映射。有关更多信息，请参阅[映射和字段类型]({{site.url}}{{site.baseurl}}/mappings/)。可选。
+索引中存在的字段映射。有关更多信息，请参阅[映射和字段类型](/mappings/)。可选。
 
 #### `settings`
 
-索引的任何配置选项。有关更多信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)。
+索引的任何配置选项。有关更多信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
 ## 示例请求
 
@@ -109,7 +103,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/alias-template
 {
   "index_patterns": [
@@ -133,10 +127,6 @@ PUT /_index_template/alias-template
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "alias-template",
@@ -164,11 +154,6 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 使用多个匹配模板
@@ -193,7 +178,6 @@ PUT /_index_template/template_one
   }
 }
 ```
-{% include copy-curl.html %}
 
 第二个请求创建优先级为 `1` 的模板，该模板匹配以 `ha` 开头的更窄的索引名称集：
 
@@ -212,12 +196,12 @@ PUT /_index_template/template_two
   }
 }
 ```
-{% include copy-curl.html %}
 
 对于以 `ha` 开头的索引，`_source` 被启用。因为仅应用 `template_two`，索引将有两个主分片和一个副本。
 
+::: info NOTE
 不允许具有相同优先级的重叠索引模式。尝试创建与现有索引模板具有相同优先级的匹配索引模板时会发生错误。
-{: .note}
+:::
 
 ### 添加模板版本控制
 
@@ -238,7 +222,7 @@ body: |
   "version": 1
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/versioned-template
 {
   "index_patterns": [
@@ -253,10 +237,6 @@ PUT /_index_template/versioned-template
   },
   "version": 1
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "versioned-template",
@@ -275,13 +255,7 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ### 添加模板元数据
 
@@ -307,7 +281,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/metadata-template
 {
   "index_patterns": [
@@ -327,10 +301,6 @@ PUT /_index_template/metadata-template
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "metadata-template",
@@ -354,11 +324,6 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 数据流定义
@@ -374,7 +339,7 @@ body: |
   "data_stream": { }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/logs-template
 {
   "index_patterns": [
@@ -382,10 +347,6 @@ PUT /_index_template/logs-template
   ],
   "data_stream": {}
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "logs-template",
@@ -397,11 +358,6 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 使用多个组件模板
@@ -422,7 +378,6 @@ PUT /_component_template/template_with_1_shard
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，创建设置两个主分片的组件模板：
 
@@ -436,7 +391,6 @@ PUT /_component_template/template_with_2_shards
   }
 }
 ```
-{% include copy-curl.html %}
 
 最后，创建一个按顺序组合两个组件模板的索引模板：
 
@@ -447,8 +401,6 @@ PUT /_index_template/composed-template
   "composed_of": ["template_with_1_shard", "template_with_2_shards"]
 }
 ```
-{% include copy-curl.html %}
-
 
 递归合并用于映射定义和根选项（例如 `dynamic_templates` 和 `meta`），这意味着当较早的组件包含 `meta` 块时，新的 `meta` 条目将添加到索引元数据的末尾。包含预先存在的键的任何条目都会被覆盖。
 

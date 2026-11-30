@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 法语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 150
 ---
 
 # 法语分析器
@@ -23,7 +19,6 @@ PUT /french-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_french_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 法语分析器 internals
 
@@ -116,7 +110,6 @@ PUT /french-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -129,7 +122,6 @@ POST /french-index/_analyze
   "text": "Les étudiants étudient à Paris et dans les universités françaises. Leurs numéros sont 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

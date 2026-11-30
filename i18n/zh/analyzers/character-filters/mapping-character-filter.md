@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 映射
-parent: 字符过滤器
-nav_order: 120
 ---
 
 # 映射字符过滤器
@@ -36,7 +33,6 @@ GET /_analyze
   "text": "I have III apples and IV oranges"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含一个词元，其中罗马数字已被阿拉伯数字替换：
 
@@ -94,7 +90,6 @@ PUT /test-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -106,7 +101,6 @@ GET /text-index/_analyze
   "text": "FYI, updates to the workout schedule are posted. IDK when it takes effect, but we have some details. BTW, the finalized schedule will be released Monday."
 }
 ```
-{% include copy-curl.html %}
 
 响应显示缩写已被替换：
 

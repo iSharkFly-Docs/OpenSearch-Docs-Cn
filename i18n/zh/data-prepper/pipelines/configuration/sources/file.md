@@ -1,9 +1,5 @@
 ---
-layout: default
 title: File
-parent: 源
-grand_parent: 管道
-nav_order: 24
 ---
 
 # File source
@@ -28,7 +24,7 @@ Option | Required | Type | Description
 `exclude_paths` | No | List | A list of absolute file paths or glob patterns that specify files to skip among the files matched by `paths`.
 `format` | No | String | Specifies how to interpret the file content. Valid values are `json` and `plain`. Use `json` when your file has one JSON object per line or a JSON array. Use `plain` for raw text lines. Applies only when `path` is used without `paths`, `exclude_paths`, `codec`, or `tail`. This is a legacy setting; use `codec` for new configurations. Default is `plain`.
 `record_type` | No | String | The type of output record produced by the source. Valid values are `event` and `string`. Use `event` to produce structured events expected by downstream processors and the OpenSearch sink. Must be set to `event` when `codec` is configured. The `string` value is a legacy setting. Default is `string`.
-`codec` | No | Object | The codec used to parse the file content, for example, `ndjson`, `json`, `csv`, or `newline`. When `codec` is set, the source creates one event for each record parsed by the codec, and `record_type` must be set to `event`. For codec settings, see [codec]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/s3/#codec).
+`codec` | No | Object | The codec used to parse the file content, for example, `ndjson`, `json`, `csv`, or `newline`. When `codec` is set, the source creates one event for each record parsed by the codec, and `record_type` must be set to `event`. For codec settings, see [codec](/data-prepper/pipelines/configuration/sources/s3#codec).
 `compression` | No | String | The compression algorithm used to decompress the files. Valid values are `none`, `gzip`, `snappy`, and `zstd`. Applies only when `path` is used without `paths`, `exclude_paths`, `codec`, or `tail`, or when `codec` is set and `tail` is `false`. Default is `none`.
 `encoding` | No | String | The character encoding of the files, for example, `UTF-8` or `ISO-8859-1`. Not applied when `codec` is set. Default is `UTF-8`.
 `tail` | No | Boolean | When `true`, the source continuously monitors the files matched by `paths` and `path`, reads lines appended to them, and detects new, rotated, and removed files. When `false`, the source reads each file once. For more settings, see [Tail settings](#tail-settings). Default is `false`.
@@ -78,7 +74,7 @@ The following settings apply only when `paths`, `exclude_paths`, `codec`, or `ta
 
 Option | Required | Type | Description
 :--- | :--- | :--- | :---
-`acknowledgments` | No | Boolean | When `true`, enables [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines/#end-to-end-acknowledgments). The source groups events from each file into batches and records the position up to which the sinks have acknowledged the events. Default is `false`.
+`acknowledgments` | No | Boolean | When `true`, enables [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments). The source groups events from each file into batches and records the position up to which the sinks have acknowledged the events. Default is `false`.
 `batch_size` | No | Integer | The maximum number of events in an acknowledgment batch. Default is `100`.
 `batch_timeout` | No | Duration | The maximum amount of time that an acknowledgment batch remains open before the source completes it. Default is `5s`.
 `acknowledgment_timeout` | No | Duration | The amount of time that the source waits for the sinks to acknowledge a batch. Default is `60s`.
@@ -108,7 +104,7 @@ The following is an example event:
 }
 ```
 
-To parse structured lines, such as JSON, use a `codec` or a processor such as [`parse_json`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/parse-json/).
+To parse structured lines, such as JSON, use a `codec` or a processor such as [`parse_json`](/data-prepper/pipelines/configuration/processors/parse-json).
 
 ## Examples
 
@@ -133,7 +129,6 @@ file-to-opensearch:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}
 
 ### Plain text file
 
@@ -159,7 +154,6 @@ plain-file-to-opensearch:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}
 
 ### CSV file
 
@@ -183,7 +177,6 @@ csv-file-to-opensearch:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}
 
 ### Tailing log files
 
@@ -210,4 +203,3 @@ tail-logs-to-opensearch:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}

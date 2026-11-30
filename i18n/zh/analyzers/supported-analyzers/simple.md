@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 简单 analyzer
-parent: 分析器
-nav_order: 100
 ---
 
 # Simple analyzer
@@ -26,7 +23,6 @@ PUT /my_simple_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Configuring a custom analyzer
 
@@ -67,7 +63,6 @@ PUT /my_custom_simple_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -80,7 +75,6 @@ POST /my_custom_simple_index/_analyze
   "text": "<p>The slow turtle swims over to dogs &copy; 2024!</p>"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 代理上下文
-nav_order: 2
-has_children: false
-parent: 搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 代理上下文处理器
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-`agentic_context` 搜索响应处理器将代理执行上下文信息添加到搜索响应扩展中。此处理器与[代理查询翻译器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-query-translator-processor/)配合使用，以公开代理的查询翻译过程并维护对话连续性：
+`agentic_context` 搜索响应处理器将代理执行上下文信息添加到搜索响应扩展中。此处理器与[代理查询翻译器](/search-plugins/search-pipelines/agentic-query-translator-processor)配合使用，以公开代理的查询翻译过程并维护对话连续性：
 
 1. 处理器从管道处理上下文中检索代理上下文信息。
 2. 根据处理器配置，它有选择地在响应中包含代理步骤摘要和查询领域特定语言（DSL）查询。
@@ -19,7 +13,7 @@ grand_parent: 搜索管道
 4. 上下文信息被添加到搜索响应扩展中。
 5. 类型验证确保所有上下文属性都是字符串。
 
-此处理器适用于对话代理和流程代理，但可用的上下文信息因代理类型而异。流程代理仅提供 `dsl_query`（生成的 DSL），而对话代理提供 `dsl_query`、`memory_id` 和 `agent_steps_summary`。有关更多信息，请参阅[代理类型]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/#agent-types)。
+此处理器适用于对话代理和流程代理，但可用的上下文信息因代理类型而异。流程代理仅提供 `dsl_query`（生成的 DSL），而对话代理提供 `dsl_query`、`memory_id` 和 `agent_steps_summary`。有关更多信息，请参阅[代理类型](/vector-search/ai-search/agentic-search/index/#agent-types)。
 
 ## 请求正文字段
 
@@ -64,7 +58,6 @@ PUT /_search/pipeline/agentic_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用配置的管道执行搜索：
 
@@ -79,7 +72,6 @@ POST /your-index/_search?search_pipeline=agentic_search_pipeline
     }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含代理翻译查询所采取的步骤、内存 ID 和重写的 DSL 查询：
 
@@ -100,6 +92,6 @@ POST /your-index/_search?search_pipeline=agentic_search_pipeline
 
 ## 相关文档
 
-- [代理搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)
-- [代理查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/agentic/)
-- [代理查询翻译器处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-query-translator-processor/)
+- [代理搜索](/vector-search/ai-search/agentic-search/index/)
+- [代理查询](/query-dsl/specialized/agentic)
+- [代理查询翻译器处理器](/search-plugins/search-pipelines/agentic-query-translator-processor)

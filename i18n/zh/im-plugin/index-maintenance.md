@@ -1,21 +1,14 @@
 ---
-layout: default
 title: 索引维护
-nav_order: 10
-redirect_from:
-  - /dashboards/im-dashboards/forcemerge/
-  - /dashboards/im-dashboards/rollover/
-  - /dashboards/admin-ui-index/forcemerge/
-  - /dashboards/admin-ui-index/rollover/
 ---
 
 # 索引维护
 
 OpenSearch 在后台刷新索引、刷写事务日志并合并段，因此大多数集群从不需要手动运行这些操作。当您需要在特定时刻获得结果时手动运行它们：在索引文档后立即使其可搜索、在快照之前从已删除的文档中回收磁盘空间，或更改已超出其原始布局的索引的分片数。
 
-每个操作都可以通过[索引操作 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index-operations/) 和（除克隆外）OpenSearch Dashboards 中的**索引管理**页面使用。
+每个操作都可以通过[索引操作 API](/api-reference/index-apis/index-operations) 和（除克隆外）OpenSearch Dashboards 中的**索引管理**页面使用。
 
-有关生命周期操作（例如创建、打开、关闭和删除索引），请参阅[索引操作]({{site.url}}{{site.baseurl}}/im-plugin/index-operations/)。
+有关生命周期操作（例如创建、打开、关闭和删除索引），请参阅[索引操作](/im-plugin/index-operations)。
 
 本页上的示例对名为 `logs-2026` 的索引进行操作，该索引具有两个主分片，您可以使用以下请求创建：
 
@@ -28,7 +21,6 @@ PUT /logs-2026
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 刷新索引
 
@@ -37,9 +29,8 @@ PUT /logs-2026
 ```json
 POST /logs-2026/_refresh
 ```
-{% include copy-curl.html %}
 
-刷新每次运行时都会创建一个段，因此在批量加载期间频繁刷新会减慢索引速度。当您加载大量数据时，在加载期间将 `index.refresh_interval` 设置为 `-1`，并在结束时刷新一次。有关更多信息，请参阅[刷新索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/refresh/)。
+刷新每次运行时都会创建一个段，因此在批量加载期间频繁刷新会减慢索引速度。当您加载大量数据时，在加载期间将 `index.refresh_interval` 设置为 `-1`，并在结束时刷新一次。有关更多信息，请参阅[刷新索引](/api-reference/index-apis/refresh)。
 
 刷新仅适用于打开的索引。
 
@@ -50,9 +41,8 @@ POST /logs-2026/_refresh
 ```json
 POST /logs-2026/_flush
 ```
-{% include copy-curl.html %}
 
-在关闭节点进行维护之前手动刷写，以便恢复不必重放大型事务日志。有关更多信息，请参阅[刷写]({{site.url}}{{site.baseurl}}/api-reference/index-apis/flush/)。
+在关闭节点进行维护之前手动刷写，以便恢复不必重放大型事务日志。有关更多信息，请参阅[刷写](/api-reference/index-apis/flush)。
 
 刷写仅适用于打开的索引。
 
@@ -63,9 +53,8 @@ OpenSearch 缓存字段数据、查询结果和请求级聚合结果以加快重
 ```json
 POST /logs-2026/_cache/clear
 ```
-{% include copy-curl.html %}
 
-要清除一个缓存而不是全部，请使用 `fielddata`、`query` 或 `request` 查询参数。有关更多信息，请参阅[清除缓存]({{site.url}}{{site.baseurl}}/api-reference/index-apis/clear-index-cache/)。
+要清除一个缓存而不是全部，请使用 `fielddata`、`query` 或 `request` 查询参数。有关更多信息，请参阅[清除缓存](/api-reference/index-apis/clear-index-cache)。
 
 清除缓存仅适用于打开的索引。
 
@@ -76,9 +65,8 @@ OpenSearch 将索引存储为一组不可变段，并在后台将较小的段合
 ```json
 POST /logs-2026/_forcemerge?max_num_segments=1
 ```
-{% include copy-curl.html %}
 
-强制合并在 I/O 方面开销很大，并且可能产生自动合并策略永远不会再次合并的段。仅在不再接收写入的索引上运行它，例如滚动过的时间序列索引。有关更多信息，请参阅[强制合并]({{site.url}}{{site.baseurl}}/api-reference/index-apis/force-merge/)。
+强制合并在 I/O 方面开销很大，并且可能产生自动合并策略永远不会再次合并的段。仅在不再接收写入的索引上运行它，例如滚动过的时间序列索引。有关更多信息，请参阅[强制合并](/api-reference/index-apis/force-merge)。
 
 ## 收缩索引
 
@@ -92,7 +80,6 @@ PUT /logs-2026/_settings
   "index.blocks.write": true
 }
 ```
-{% include copy-curl.html %}
 
 然后收缩索引：
 
@@ -104,19 +91,18 @@ POST /logs-2026/_shrink/logs-2026-shrunk
   }
 }
 ```
-{% include copy-curl.html %}
 
 源索引必须满足以下条件：
 
-- 索引是只读的，设置了写入块。请参阅[块]({{site.url}}{{site.baseurl}}/api-reference/index-apis/blocks/)。
-- 每个分片的副本（主分片或副本分片）都驻留在同一节点上。使用[分片分配过滤]({{site.url}}{{site.baseurl}}/api-reference/index-apis/shard-allocation/)将副本移动到一起。
+- 索引是只读的，设置了写入块。请参阅[块](/api-reference/index-apis/blocks)。
+- 每个分片的副本（主分片或副本分片）都驻留在同一节点上。使用[分片分配过滤](/api-reference/index-apis/shard-allocation)将副本移动到一起。
 - 源索引的每个分片都已分配，即索引健康不是红色。
 - 目标索引尚不存在。
 - 源索引的主分片多于目标索引，并且目标分片数是源分片数的因子。例如，具有 8 个主分片的索引可以收缩为 4、2 或 1。具有质数个分片的索引（例如 7）只能收缩为 1。
 - 单个目标分片接收的文档不超过 2,147,483,519 个，这是 Lucene 分片可以容纳的最大值。
 - 执行收缩的节点有足够的可用磁盘空间用于索引的第二个副本。
 
-有关更多信息，请参阅[收缩索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/shrink-index/)。
+有关更多信息，请参阅[收缩索引](/api-reference/index-apis/shrink-index)。
 
 ## 拆分索引
 
@@ -128,7 +114,6 @@ PUT /logs-2026/_settings
   "index.blocks.write": true
 }
 ```
-{% include copy-curl.html %}
 
 然后拆分索引：
 
@@ -140,17 +125,16 @@ POST /logs-2026/_split/logs-2026-split
   }
 }
 ```
-{% include copy-curl.html %}
 
 源索引必须满足以下条件：
 
-- 索引是只读的，设置了写入块。请参阅[块]({{site.url}}{{site.baseurl}}/api-reference/index-apis/blocks/)。
+- 索引是只读的，设置了写入块。请参阅[块](/api-reference/index-apis/blocks)。
 - 源索引的每个分片都已分配，即索引健康不是红色。
 - 目标索引尚不存在。
 - 源索引的主分片少于目标索引，并且目标分片数是源分片数的倍数。例如，具有 2 个主分片的索引可以拆分为 4、6 或 8。具有 1 个主分片的索引可以拆分为任意数量的分片。
 - 执行拆分的节点有足够的可用磁盘空间用于索引的第二个副本。
 
-有关更多信息，请参阅[拆分索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/split/)。
+有关更多信息，请参阅[拆分索引](/api-reference/index-apis/split)。
 
 ## 克隆索引
 
@@ -162,24 +146,22 @@ PUT /logs-2026/_settings
   "index.blocks.write": true
 }
 ```
-{% include copy-curl.html %}
 
 然后克隆索引：
 
 ```json
 POST /logs-2026/_clone/logs-2026-copy
 ```
-{% include copy-curl.html %}
 
 完成后，通过将 `index.blocks.write` 设置为 `false` 来删除写入块。
 
-有关更多信息，请参阅[克隆索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/clone/)。克隆仅通过 API 可用。
+有关更多信息，请参阅[克隆索引](/api-reference/index-apis/clone)。克隆仅通过 API 可用。
 
 ## 滚动索引
 
 滚动创建一个新索引并将写入别名或数据流重定向到它，以便写入继续针对新索引，而前一个索引变为只读。这使各个时间序列索引保持在可管理的大小，并允许您通过删除整个索引来删除或归档旧数据。
 
-滚动目标必须是[数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)或具有指定写入索引的[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。创建一个名称以数字结尾的索引，并将写入别名指向它：
+滚动目标必须是[数据流](/im-plugin/data-streams)或具有指定写入索引的[索引别名](/im-plugin/index-alias)。创建一个名称以数字结尾的索引，并将写入别名指向它：
 
 ```json
 PUT /logs-000001
@@ -191,7 +173,6 @@ PUT /logs-000001
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下请求在 `logs` 别名的写入索引达到 50 GB、1000 万个文档或 7 天时滚动它：
 
@@ -205,19 +186,18 @@ POST /logs/_rollover
   }
 }
 ```
-{% include copy-curl.html %}
 
-在新索引上没有满足任何条件，因此响应报告 `"rolled_over": false`。有关更多信息，请参阅[滚动索引]({{site.url}}{{site.baseurl}}/api-reference/index-apis/rollover/)。
+在新索引上没有满足任何条件，因此响应报告 `"rolled_over": false`。有关更多信息，请参阅[滚动索引](/api-reference/index-apis/rollover)。
 
-要按计划滚动而不是在满足条件时调用 API，请定义一个带有 `rollover` 操作的 [Index State Management 策略]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)。ISM 为您评估条件并在满足条件时滚动索引。
+要按计划滚动而不是在满足条件时调用 API，请定义一个带有 `rollover` 操作的 [Index State Management 策略](/im-plugin/ism/)。ISM 为您评估条件并在满足条件时滚动索引。
 
 ## OpenSearch Dashboards 中的索引维护
 
 要导航到**索引管理**页面，请在顶部菜单上转到**管理 > 索引管理**。所选索引的维护操作在**索引**页面上的**操作**菜单中，如下图所示。
 
-![索引页面上的操作菜单]({{site.url}}{{site.baseurl}}/images/admin-ui-index/index-actions-menu.png)
+*索引页面上的操作菜单*
 
-这些过程作用于已存在的索引。要创建索引，请参阅[创建索引]({{site.url}}{{site.baseurl}}/im-plugin/index-operations/#creating-an-index-1)。
+这些过程作用于已存在的索引。要创建索引，请参阅[创建索引](/im-plugin/index-operations#creating-an-index-1)。
 
 ### 刷新、刷写或清除缓存
 
@@ -249,7 +229,7 @@ POST /logs/_rollover
 1. 在**配置目标索引**中，在**目标索引名称**中输入名称。
 1. 在**主分片数**中输入新的分片数，在**副本数**中输入副本数。
 1. 可选地，在**索引别名**中为目标索引选择或输入一个或多个别名。
-1. 可选地，展开**高级设置**以添加通知。请参阅[发送附加通知]({{site.url}}{{site.baseurl}}/im-plugin/notifications-settings/#sending-additional-notifications)。
+1. 可选地，展开**高级设置**以添加通知。请参阅[发送附加通知](/im-plugin/notifications-settings#sending-additional-notifications)。
 1. 选择**收缩**。
 
 如果源索引不满足[收缩条件](#shrinking-an-index)，界面会提示您解决它们，包括在索引上设置写入块。
@@ -261,7 +241,7 @@ POST /logs/_rollover
 1. 在**配置目标索引**中，在**目标索引名称**中输入名称。
 1. 在**主分片数**中输入新的分片数，在**副本数**中输入副本数。
 1. 可选地，在**索引别名**中为目标索引选择或输入一个或多个别名。
-1. 可选地，展开**高级设置**以添加通知。请参阅[发送附加通知]({{site.url}}{{site.baseurl}}/im-plugin/notifications-settings/#sending-additional-notifications)。
+1. 可选地，展开**高级设置**以添加通知。请参阅[发送附加通知](/im-plugin/notifications-settings#sending-additional-notifications)。
 1. 选择**拆分**。
 
 ### 滚动数据流
@@ -290,7 +270,7 @@ POST /logs/_rollover
 
 ## 相关文档
 
-- [索引操作 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index-operations/)
-- [索引操作]({{site.url}}{{site.baseurl}}/im-plugin/index-operations/)
-- [索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)
-- [长时间运行操作通知]({{site.url}}{{site.baseurl}}/im-plugin/notifications-settings/)
+- [索引操作 API](/api-reference/index-apis/index-operations)
+- [索引操作](/im-plugin/index-operations)
+- [索引状态管理](/im-plugin/ism/)
+- [长时间运行操作通知](/im-plugin/notifications-settings)

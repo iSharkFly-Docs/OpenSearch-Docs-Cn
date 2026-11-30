@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 跨集群搜索
-nav_order: 230
-redirect_from:
- - /security/access-control/cross-cluster-search/
- - /security-plugin/access-control/cross-cluster-search/
 ---
 
 # 跨集群搜索
@@ -14,9 +9,6 @@ redirect_from:
 ---
 
 #### 目录
-1. TOC
-{:toc}
-
 
 ---
 
@@ -29,7 +21,6 @@ redirect_from:
    ```yaml
    node.roles: [<other_roles>, remote_cluster_client]
    ```
-   {% include copy.html %}
 
 ## 身份验证流程
 
@@ -41,8 +32,7 @@ redirect_from:
 1. 在远程集群上评估用户的权限。
 
 ## 远程集群角色评估
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
 默认情况下，远程集群使用从协调集群传播的安全角色和自己的角色映射的组合来评估权限。因此，在协调集群上拥有广泛权限（例如 `all_access`）的用户在远程集群上也会获得这些相同的权限。
 
@@ -56,7 +46,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 当 `plugins.security.ccs.ignore_source_security_roles` 为 `true` 时，远程集群会剥离从协调集群传播的安全角色，并仅通过自己的 `roles_mapping.yml` 配置评估访问权限。然后，您可以在每个集群上独立定义 CCS 用户权限。该设置默认为 `false`，因此现有的 CCS 部署不受影响。
 
@@ -75,7 +64,7 @@ PUT /_cluster/settings
 indices:admin/shards/search_shards
 ```
 
-有关 `ccs_minimize_roundtrips` 参数的更多信息，请参阅搜索 API 的[参数]({{site.url}}{{site.baseurl}}/api-reference/search/#query-parameters)列表。
+有关 `ccs_minimize_roundtrips` 参数的更多信息，请参阅搜索 API 的[参数](/api-reference/search#query-parameters)列表。
 
 #### 示例 roles.yml 配置
 
@@ -90,11 +79,9 @@ humanresources:
         - indices:admin/shards/search_shards # 当搜索请求包含参数设置 'ccs_minimize_roundtrips=false' 时需要。
 ```
 
-
 #### OpenSearch Dashboards 中的示例角色
 
-![OpenSearch Dashboards 创建跨集群搜索角色面板]({{site.url}}{{site.baseurl}}/images/security-ccs.png)
-
+![OpenSearch Dashboards 创建跨集群搜索角色面板](/images/security-ccs.png)
 
 ## Docker 设置示例
 
@@ -104,7 +91,7 @@ humanresources:
 version: '3'
 services:
   opensearch-ccs-node1:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: opensearch-ccs-node1
     environment:
       - cluster.name=opensearch-ccs-cluster1
@@ -124,7 +111,7 @@ services:
       - opensearch-net
 
   opensearch-ccs-node2:
-    image: opensearchproject/opensearch:{{site.opensearch_version}}
+    image: opensearchproject/opensearch:2.12.0
     container_name: opensearch-ccs-node2
     environment:
       - cluster.name=opensearch-ccs-cluster2
@@ -174,14 +161,14 @@ curl -XGET -u 'admin:<custom-admin-password>' -k 'https://localhost:9250'
 ```bash
 docker ps
 CONTAINER ID    IMAGE                                       PORTS                                                      NAMES
-6fe89ebc5a8e    opensearchproject/opensearch:{{site.opensearch_version}}   0.0.0.0:9200->9200/tcp, 9600/tcp, 9300/tcp   opensearch-ccs-node1
-2da08b6c54d8    opensearchproject/opensearch:{{site.opensearch_version}}   9300/tcp, 0.0.0.0:9250->9200/tcp, 9600/tcp   opensearch-ccs-node2
+6fe89ebc5a8e    opensearchproject/opensearch:2.12.0   0.0.0.0:9200->9200/tcp, 9600/tcp, 9300/tcp   opensearch-ccs-node1
+2da08b6c54d8    opensearchproject/opensearch:2.12.0   9300/tcp, 0.0.0.0:9250->9200/tcp, 9600/tcp   opensearch-ccs-node2
 ```
 
 然后获取该容器的 IP 地址：
 
 ```bash
-docker inspect --format='{% raw %}{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}{% endraw %}' 6fe89ebc5a8e
+docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 6fe89ebc5a8e
 172.31.0.3
 ```
 
@@ -199,10 +186,13 @@ curl -k -XPUT -H 'Content-Type: application/json' -u 'admin:<custom-admin-passwo
   }
 }'
 ```
+
+::: tip TIP
 所有 cURL 请求也可以使用 OpenSearch Dashboards Dev Tools 发送。
-{: .tip }
+:::
+
 下图显示了使用 Dev Tools 的 cURL 请求示例。
-![用于配置跨集群搜索远程集群的 OpenSearch Dashboards Dev Tools 请求]({{site.url}}{{site.baseurl}}/images/ccs-devtools.png)
+*用于配置跨集群搜索远程集群的 OpenSearch Dashboards Dev Tools 请求*
 
 在远程集群上，索引一个文档：
 
@@ -260,8 +250,9 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' -H 'Content-Type: application/j
 curl -XPUT -k -u 'admin:<custom-admin-password>' -H 'Content-Type: application/json' 'https://localhost:9200/_plugins/_security/api/rolesmapping/booksrole' -d '{"users" : ["booksuser"]}'
 ```
 
+::: tip TIP
 两个集群都必须有用户角色，但只有远程集群需要角色和映射。在这种情况下，协调集群处理身份验证（即"此请求是否包含有效的用户凭据？"），而远程集群处理授权（即"此用户可以访问此数据吗？"）。
-{: .tip }
+:::
 
 最后，重复搜索：
 
@@ -297,8 +288,10 @@ curl -k -XPUT -H 'Content-Type: application/json' -u 'admin:<custom-admin-passwo
   }
 }'
 ```
+
+::: tip TIP
 仅指向远程集群上的一个节点 IP 就足够了，因为集群中的所有节点都将作为节点发现过程的一部分被查询。
-{: .tip }
+:::
 
 您现在可以跨两个集群运行查询：
 
@@ -318,7 +311,7 @@ curl -XGET -k -u 'admin:<custom-admin-password>' 'https://opensearch-domain-1:92
 ```
 
 ## Kubernetes/Helm 设置示例
-如果您使用 Kubernetes 集群部署 OpenSearch，您需要使用 `LoadBalancer` 或 `Ingress` 配置远程集群。使用以下 [Helm]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/helm/) 示例创建的 Kubernetes 服务是 `ClusterIP` 类型的，只能从集群内部访问；因此，您必须使用外部可访问的端点：
+如果您使用 Kubernetes 集群部署 OpenSearch，您需要使用 `LoadBalancer` 或 `Ingress` 配置远程集群。使用以下 [Helm](/install-and-configure/install-opensearch/helm) 示例创建的 Kubernetes 服务是 `ClusterIP` 类型的，只能从集群内部访问；因此，您必须使用外部可访问的端点：
 
 ```bash
 curl -k -XPUT -H 'Content-Type: application/json' -u 'admin:<custom-admin-password>' 'https://opensearch-domain-1:9200/_cluster/settings' -d '
@@ -335,7 +328,7 @@ curl -k -XPUT -H 'Content-Type: application/json' -u 'admin:<custom-admin-passwo
 
 ## 代理设置
 
-您可以在运行在代理后面的集群上配置跨集群搜索。有许多方法可以配置反向代理，并有各种代理可供选择。以下示例演示了没有 TLS 终止的基本 NGINX 反向代理配置，尽管有许多代理和反向代理可供选择。要使此示例工作，OpenSearch 必须同时启用传输和 HTTP TLS 加密。有关配置 TLS 加密的更多信息，请参阅[配置 TLS 证书]({{site.url}}{{site.baseurl}}/security/configuration/tls/)。
+您可以在运行在代理后面的集群上配置跨集群搜索。有许多方法可以配置反向代理，并有各种代理可供选择。以下示例演示了没有 TLS 终止的基本 NGINX 反向代理配置，尽管有许多代理和反向代理可供选择。要使此示例工作，OpenSearch 必须同时启用传输和 HTTP TLS 加密。有关配置 TLS 加密的更多信息，请参阅[配置 TLS 证书](/security/configuration/tls)。
 
 ### 先决条件
 
@@ -358,18 +351,18 @@ stream {
     }
     server {
         listen 8300;
-        ssl_certificate /.../{{site.opensearch_version}}/config/esnode.pem;
-        ssl_certificate_key /.../{{site.opensearch_version}}/config/esnode-key.pem;
-        ssl_trusted_certificate /.../{{site.opensearch_version}}/config/root-ca.pem;
+        ssl_certificate /.../2.12.0/config/esnode.pem;
+        ssl_certificate_key /.../2.12.0/config/esnode-key.pem;
+        ssl_trusted_certificate /.../2.12.0/config/root-ca.pem;
         proxy_pass opensearch-transport;
         ssl_preread on;
     }
     server {
         listen 443;
         listen [::]:443;
-        ssl_certificate /.../{{site.opensearch_version}}/config/esnode.pem;
-        ssl_certificate_key /.../{{site.opensearch_version}}/config/esnode-key.pem;
-        ssl_trusted_certificate /.../{{site.opensearch_version}}/config/root-ca.pem;
+        ssl_certificate /.../2.12.0/config/esnode.pem;
+        ssl_certificate_key /.../2.12.0/config/esnode-key.pem;
+        ssl_trusted_certificate /.../2.12.0/config/root-ca.pem;
         proxy_pass opensearch-http;
         ssl_preread on;
     }
@@ -396,9 +389,9 @@ curl -k -XPUT -H 'Content-Type: application/json' -u 'admin:<custom-admin-passwo
 }'
 ```
 
-请注意[代理配置]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/#proxy-configuration)部分中先前配置的端口 `8300`。
+请注意[代理配置](/search-plugins/cross-cluster-search#proxy-configuration)部分中先前配置的端口 `8300`。
 
 ## 相关文档
 
-- 要在 Event analytics 或 Observability 工作区中使用 PPL 查询远程集群，请参阅[使用可观测性应用进行跨集群搜索]({{site.url}}{{site.baseurl}}/observing-your-data/cross-cluster-search/)。
-- 要获取连接到集群的远程集群的信息，请参阅[远程集群信息]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/remote-info/)。
+- 要在 Event analytics 或 Observability 工作区中使用 PPL 查询远程集群，请参阅[使用可观测性应用进行跨集群搜索](/observing-your-data/cross-cluster-search)。
+- 要获取连接到集群的远程集群的信息，请参阅[远程集群信息](/api-reference/cluster-api/remote-info)。

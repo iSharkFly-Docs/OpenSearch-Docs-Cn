@@ -1,8 +1,5 @@
 ---
-layout: default
 title: ICU
-parent: 分词器
-nav_order: 45
 ---
 
 # ICU tokenizer
@@ -13,7 +10,7 @@ The `icu_tokenizer` employs dictionary-based tokenization for Chinese, Japanese,
 
 ## 安装
 
-The `icu_tokenizer` requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/).
+The `icu_tokenizer` requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer](/analyzers/language-analyzers/icu).
 
 ## 示例
 
@@ -33,7 +30,6 @@ PUT /icu-tokenizer-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Testing the tokenizer
 
@@ -46,7 +42,6 @@ POST /icu-tokenizer-index/_analyze
   "text": "สวัสดีOpenSearchเป็นเครื่องมือค้นหา"
 }
 ```
-{% include copy-curl.html %}
 
 The tokenizer correctly segments Thai text without spaces:
 
@@ -135,7 +130,6 @@ PUT /custom-icu-rules
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the custom tokenizer:
 
@@ -146,7 +140,6 @@ POST /custom-icu-rules/_analyze
   "text": "Custom tokenization rules"
 }
 ```
-{% include copy-curl.html %}
 
 ## 参数
 
@@ -158,5 +151,5 @@ Parameter | 数据类型 | Description
 
 ## 相关文档
 
-- [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)
-- [Standard tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/standard/)
+- [ICU analyzer](/analyzers/language-analyzers/icu)
+- [Standard tokenizer](/analyzers/tokenizers/standard)

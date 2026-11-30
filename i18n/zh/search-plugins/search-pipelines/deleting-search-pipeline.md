@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 删除搜索管道
-nav_order: 30
-has_children: false
-parent: 搜索管道
 ---
 
 # 删除搜索管道
@@ -15,11 +11,9 @@ parent: 搜索管道
 ```json
 DELETE /_search/pipeline/{pipeline-id}
 ```
-{% include copy-curl.html %}
 
 要删除集群中的所有搜索管道，请使用通配符（`*`）：
 
 ```json
 DELETE /_search/pipeline/*
 ```
-{% include copy-curl.html %}

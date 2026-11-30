@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 统一告警视图
-parent: 告警仪表板和可视化
-grand_parent: 告警
-nav_order: 10
 ---
 
 # 统一告警视图
-**3.7 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.7 版本引入" />
 
 统一告警视图将来自 OpenSearch 监控器和 Prometheus 告警规则的告警合并到单个视图中，因此您可以跨数据源分类告警，而无需在工具之间切换。在 OpenSearch Dashboards 中，该视图显示为**可观测性**下的**告警**页面。
 
@@ -21,7 +16,6 @@ nav_order: 10
 ```yaml
 observability.alertManager.enabled: true
 ```
-{% include copy.html %}
 
 然后重新启动 OpenSearch Dashboards。重新启动后，**可观测性**下的 OpenSearch Dashboards 主菜单中会出现一个**告警**选项。
 
@@ -47,8 +41,9 @@ observability.alertManager.enabled: true
 
 从**告警**选项卡，您可以确认一个或多个活动的 OpenSearch 告警。在表中选择告警，然后选择**确认**。
 
+::: info NOTE
 对于 Prometheus 数据源，视图是只读的。您无法从统一告警视图确认 Prometheus 告警。
-{: .note}
+:::
 
 ## 规则
 
@@ -92,8 +87,8 @@ observability.alertManager.enabled: true
 
 ## 相关文档
 
-- [告警]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/index/)
-- [告警仪表板和可视化]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/dashboards-alerting/)
-- [监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)
-- [异常检测]({{site.url}}{{site.baseurl}}/observing-your-data/ad/index/)
-- [预测]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/index/)
+- [告警](/observing-your-data/alerting/)
+- [告警仪表板和可视化](/observing-your-data/alerting/dashboards-alerting)
+- [监控器](/observing-your-data/alerting/monitors)
+- [异常检测](/observing-your-data/ad/)
+- [预测](/observing-your-data/forecast/)

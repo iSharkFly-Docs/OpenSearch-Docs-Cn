@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 配置可视化
-parent: 使用查询创建可视化
-grand_parent: 构建数据可视化
-nav_order: 90
-has_children: true
-has_toc: false
-redirect_from:
-  - /dashboards/visualize/visualization-editor/configuring-visualizations/
 ---
 
 # 在可视化编辑器中配置可视化
@@ -31,7 +23,6 @@ redirect_from:
    ```sql
    | stats count() by span(`@timestamp`, 1h), extension, `machine.os`
    ```
-   {% include copy.html %}
 
 1. 在时间过滤器中，选择**最近 15 天**。
 1. 将**可视化类型**设置为**折线**。
@@ -44,7 +35,7 @@ redirect_from:
 
 可视化为每个 `machine.os` 值（例如 `win xp`、`osx`、`win 7`、`win 8`、`ios`）显示单独的折线图，每个都显示随时间变化的事件数量，如下图所示。
 
-![显示每个 machine.os 值单独折线图的拆分可视化]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/split-example.png)
+*显示每个 machine.os 值单独折线图的拆分可视化*
 
 ## 坐标轴
 
@@ -76,7 +67,7 @@ X 轴和 Y 轴共享相同的配置选项。每个轴都可以独立自定义。
 
 ## 标准选项
 
-标准选项控制可视化中数值的格式化方式。有关详细信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+标准选项控制可视化中数值的格式化方式。有关详细信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ## 值选项
 
@@ -84,15 +75,15 @@ X 轴和 Y 轴共享相同的配置选项。每个轴都可以独立自定义。
 
 | 设置 | 描述 |
 | --- | --- |
-| **计算** | 用于将系列简化为单个值的函数（例如最后、平均、最大、最小）。有关详细信息，请参阅[值计算]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations/)。 |
+| **计算** | 用于将系列简化为单个值的函数（例如最后、平均、最大、最小）。有关详细信息，请参阅[值计算](/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations)。 |
 | **显示** | 控制是显示计算值、值名称还是两者。 |
 
 值选项在条形仪表图、仪表图和指标图中可用。
 
 ## 阈值
 
-阈值定义颜色编码的边界，指示值何时超过重要限制。有关详细信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+阈值定义颜色编码的边界，指示值何时超过重要限制。有关详细信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ## 值计算
 
-值计算确定如何将一系列值简化为单个数字进行显示（例如最后、平均、求和、最小、最大）。有关详细信息，请参阅[值计算]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations/)。
+值计算确定如何将一系列值简化为单个数字进行显示（例如最后、平均、求和、最小、最大）。有关详细信息，请参阅[值计算](/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations)。

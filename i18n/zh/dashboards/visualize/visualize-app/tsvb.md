@@ -1,12 +1,5 @@
 ---
-layout: default
 title: TSVB 可视化
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 170
-redirect_from:
-  - /dashboards/visualize/tsvb/
 ---
 
 # TSVB 可视化
@@ -18,8 +11,7 @@ redirect_from:
 当时间序列分析超出基本图表功能时使用 TSVB 可视化，包括高级数学函数、多指标比较和复杂的时间分析。
 
 ## 从多个数据源创建 TSVB 可视化
-2.14 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.14 版本引入" />
 
 在继续之前，请确保在 `config/opensearch_dashboards.yaml` 文件中启用了以下配置设置：
 
@@ -27,11 +19,10 @@ redirect_from:
 data_source.enabled: true
 vis_type_timeseries.enabled: true
 ```
-{% include copy.html %}
 
-在 OpenSearch Dashboards 中配置[多个数据源]({{site.url}}{{site.baseurl}}/dashboards/management/multi-data-sources/)后，您可以使用 TSVB 查询这些数据源。以下 GIF 显示了在 OpenSearch Dashboards 中创建 TSVB 可视化的过程。
+在 OpenSearch Dashboards 中配置[多个数据源](/dashboards/management/multi-data-sources)后，您可以使用 TSVB 查询这些数据源。以下 GIF 显示了在 OpenSearch Dashboards 中创建 TSVB 可视化的过程。
 
-![在 OpenSearch Dashboards 中创建 TSVB 可视化的过程]({{site.url}}{{site.baseurl}}/images/dashboards/configure-tsvb.gif)
+*在 OpenSearch Dashboards 中创建 TSVB 可视化的过程*
 
 **步骤 1：设置和连接数据源**
 
@@ -44,7 +35,7 @@ vis_type_timeseries.enabled: true
 
 以下 GIF 显示了设置和连接数据源所需的步骤。
 
-![创建数据源]({{site.url}}{{site.baseurl}}/images/dashboards/create-datasource.gif)
+*创建数据源*
 
 **步骤 2：创建可视化**
 
@@ -75,9 +66,9 @@ vis_type_timeseries.enabled: true
 
 可视化会自动更新以显示您的注释，如下图所示。
 
-  ![带有注释的 TSVB 可视化]({{site.url}}{{site.baseurl}}/images/dashboards/tsvb-with-annotations.png){: width="700" }
+  *带有注释的 TSVB 可视化*
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

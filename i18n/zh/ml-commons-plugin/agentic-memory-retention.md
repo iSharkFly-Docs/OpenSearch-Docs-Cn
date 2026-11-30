@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 代理记忆保留
-parent: 代理记忆
-grand_parent: 记忆和上下文
-nav_order: 30
 ---
 
 # 代理记忆保留
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/) 上的讨论。
-{: .warning}
+:::
 
-默认情况下，代理记忆会无限期累积，这会增加存储使用量并可能导致代理检索到过时的记忆。要自动删除旧的或过量的记忆，请为 [记忆容器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-containers) 定义一个_保留策略_。保留策略为每种记忆类型指定年龄限制、数量限制或两者兼有。后台作业按计划强制执行该策略。它删除超过数量限制的 `sessions`、`long-term` 和 `history` 记忆，或删除超过年龄限制的 `sessions` 和 `long-term` 记忆。相比之下，`working` 记忆不受保留策略约束，当其父会话不再存在时会被删除。要控制 `working` 记忆的保留时间，请为 `sessions` 配置保留策略。
+默认情况下，代理记忆会无限期累积，这会增加存储使用量并可能导致代理检索到过时的记忆。要自动删除旧的或过量的记忆，请为 [记忆容器](/ml-commons-plugin/agentic-memory#memory-containers) 定义一个_保留策略_。保留策略为每种记忆类型指定年龄限制、数量限制或两者兼有。后台作业按计划强制执行该策略。它删除超过数量限制的 `sessions`、`long-term` 和 `history` 记忆，或删除超过年龄限制的 `sessions` 和 `long-term` 记忆。相比之下，`working` 记忆不受保留策略约束，当其父会话不再存在时会被删除。要控制 `working` 记忆的保留时间，请为 `sessions` 配置保留策略。
 
 您可以通过固定 `sessions` 和 `long-term` 记忆，使其不受保留策略约束。有关更多信息，请参见[固定记忆](#pinning-memories)。
 
@@ -29,7 +25,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 定义保留策略
 
@@ -53,8 +48,9 @@ PUT /_cluster/settings
 `retention_days` | 整数 | `sessions`, `long-term` | 删除超过此天数的记忆，从记忆的 `last_updated_time` 开始计算。
 `max_count` | 整数 | `sessions`, `long-term`, `history` | 最多保留此数量的记忆，优先删除最旧的。会话和长期记忆按 `last_updated_time` 排序；历史记忆按 `created_time` 排序。
 
-保留规则仅在容器存储该记忆类型时才生效。要存储 `long-term` 和 `history` 记忆，您必须配置 `strategies`；否则，这些类型的保留规则将无效。有关更多信息，请参见[创建的索引]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/create-memory-container/#the-created-indexes)。
-{: .note}
+::: info NOTE
+保留规则仅在容器存储该记忆类型时才生效。要存储 `long-term` 和 `history` 记忆，您必须配置 `strategies`；否则，这些类型的保留规则将无效。有关更多信息，请参见[创建的索引](/ml-commons-plugin/api/agentic-memory-apis/create-memory-container#the-created-indexes)。
+:::
 
 ### 配置保留策略
 
@@ -87,7 +83,6 @@ POST /_plugins/_ml/memory_containers/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 您还可以随时通过在更新请求中发送 `retention_policy` 对象来为现有容器添加保留策略：
 
@@ -107,19 +102,18 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: danger WARNING
 策略适用于容器中的所有记忆，包括在您添加策略之前创建的记忆。例如，向持有 10,000 个会话的容器添加 `max_count` 为 100 将删除 9,900 个最近最少更新的会话。要保留特定记忆，请在添加策略之前[固定](#pinning-memories)它们。
-{: .warning}
+:::
 
 ### 查看保留策略
 
-要查看存储的策略，请使用 [获取记忆容器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/get-memory-container/) 检索容器：
+要查看存储的策略，请使用 [获取记忆容器 API](/ml-commons-plugin/api/agentic-memory-apis/get-memory-container) 检索容器：
 
 ```json
 GET /_plugins/_ml/memory_containers/{memory_container_id}
 ```
-{% include copy-curl.html %}
 
 ### 更新保留策略
 
@@ -139,7 +133,6 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 禁用容器的保留功能
 
@@ -153,7 +146,6 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}
   }
 }
 ```
-{% include copy-curl.html %}
 
 将 `retention_policy` 设置为 `null` 与省略它不同。省略策略会使容器符合[集群级别默认设置](#default-settings)的条件；将其设置为 `null` 会使容器免受这些默认设置的影响。即使在集群范围内禁用保留功能时，您也可以发送此请求。
 
@@ -177,7 +169,6 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}/memories/{memory_type}
   "pinned": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 保留作业
 
@@ -219,7 +210,7 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}/memories/{memory_type}
 
 默认设置适用于未设置自己保留策略的任何容器。它们仅在[为集群启用保留](#enabling-memory-retention)后生效；在此之前，它们会被存储但不起作用。一旦启用保留，下一个计划的作业将把它们应用于没有策略的容器，并删除超过默认值的任何记忆，包括在您设置默认值之前创建的记忆。
 
-默认值仅应用于容器一次；稍后更改这些设置不会更新已应用默认值的容器。要使容器免受默认值的影响，请将其 `retention_policy` 设置为 `null`。要在应用默认值后更新容器的策略，请使用[更新记忆容器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/update-memory-container/)。
+默认值仅应用于容器一次；稍后更改这些设置不会更新已应用默认值的容器。要使容器免受默认值的影响，请将其 `retention_policy` 设置为 `null`。要在应用默认值后更新容器的策略，请使用[更新记忆容器 API](/ml-commons-plugin/api/agentic-memory-apis/update-memory-container)。
 
 以下每个动态设置提供[保留策略](#defining-a-retention-policy)一个字段的默认值。默认值 `-1` 表示该字段不应用默认值：
 
@@ -241,5 +232,5 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}/memories/{memory_type}
 
 ## 下一步
 
-- 有关记忆容器和代理记忆的更多信息，请参见[代理记忆]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/)。
-- 有关容器创建 API 参考，请参见[创建记忆容器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/create-memory-container/)。
+- 有关记忆容器和代理记忆的更多信息，请参见[代理记忆](/ml-commons-plugin/agentic-memory)。
+- 有关容器创建 API 参考，请参见[创建记忆容器 API](/ml-commons-plugin/api/agentic-memory-apis/create-memory-container)。

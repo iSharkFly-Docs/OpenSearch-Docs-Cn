@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 简单模式分割
-parent: 分词器
-nav_order: 120
 ---
 
 # Simple pattern split tokenizer
@@ -44,7 +41,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -57,7 +53,6 @@ POST /my_index/_analyze
   "text": "OpenSearch-2024-10-09"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -102,4 +97,4 @@ The `simple_pattern_split` tokenizer can be configured with the following parame
 
 Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
-`pattern` | 可选 | String | The pattern used to split text into tokens, specified using a [Lucene regular expression](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/util/automaton/RegExp.html). Default is an empty string, which returns the input text as one token. 
+`pattern` | 可选 | String | The pattern used to split text into tokens, specified using a [Lucene regular expression](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/util/automaton/RegExp.html). Default is an empty string, which returns the input text as one token.

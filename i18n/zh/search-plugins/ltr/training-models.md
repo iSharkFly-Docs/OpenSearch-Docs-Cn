@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 上传训练模型
-nav_order: 60
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 上传训练模型
 
-虽然模型训练在学习排序插件之外进行，但您可以使用该插件[记录特征分数]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)。训练模型后，您可以以可用的序列化格式（例如 RankLib 和 XGBoost）将其上传到插件。
+虽然模型训练在学习排序插件之外进行，但您可以使用该插件[记录特征分数](/search-plugins/ltr/logging-features)。训练模型后，您可以以可用的序列化格式（例如 RankLib 和 XGBoost）将其上传到插件。
 
 ## RankLib 模型训练
 
@@ -278,8 +273,9 @@ GET _ltr/_model/my_linear_model
 DELETE _ltr/_model/my_linear_model
 ```
 
+::: info NOTE
 模型名称必须在所有特征集中全局唯一。
-{: .note}
+:::
 
 ### 模型持久性
 
@@ -331,4 +327,4 @@ DELETE _ltr/_model/my_linear_model
 
 ## 后续步骤
 
-了解[使用 LTR 搜索]({{site.url}}{{site.baseurl}}/search-plugins/ltr/searching-with-your-model/)。
+了解[使用 LTR 搜索](/search-plugins/ltr/searching-with-your-model)。

@@ -1,15 +1,9 @@
 ---
-layout: default
 title: Profile
-parent: Search APIs
-nav_order: 55
-redirect_from:
-  - /api-reference/profile/
 ---
 
 # Profile API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 Profile API 提供有关搜索请求各个组件执行的时间信息。使用 Profile API，您可以调试慢速请求并了解如何提高其性能。Profile API 不测量以下内容：
 
@@ -17,8 +11,9 @@ Profile API 提供有关搜索请求各个组件执行的时间信息。使用 P
 - 请求在队列中花费的时间
 - 在协调节点上合并分片响应时的空闲时间
 
+::: danger WARNING
 Profile API 是一项资源密集型操作，会为搜索操作增加开销。
-{: .warning}
+:::
 
 ## 端点
 
@@ -34,7 +29,7 @@ GET /testindex/_search
 
 ## 并发段搜索
 
-[并发段搜索]({{site.url}}{{site.baseurl}}/search-plugins/concurrent-segment-search/)允许每个分片级请求在查询阶段并行搜索段。Profile API 响应包含几个关于_切片_的统计信息的附加字段。
+[并发段搜索](/search-plugins/concurrent-segment-search)允许每个分片级请求在查询阶段并行搜索段。Profile API 响应包含几个关于_切片_的统计信息的附加字段。
 
 A slice is the unit of work that can be executed by a thread。响应中的每个 query can be partitioned into multiple slices, with each slice containing one or more segments。除了 the slices can be executed either in parallel or in some order depending on the available threads 指定为 pool。
 
@@ -55,7 +50,7 @@ body： |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /testindex/_search
 {
   "profile": true,
@@ -65,10 +60,6 @@ GET /testindex/_search
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client。search(
   index = "testindex",
@@ -82,11 +73,6 @@ response = client。search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block。html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 要开启人类可读格式，请在请求中包含 `?human=true` query parameter 指定为 request：
@@ -102,7 +88,7 @@ body： |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /testindex/_search?human=true
 {
   "profile": true,
@@ -112,10 +98,6 @@ GET /testindex/_search?human=true
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client。search(
   index = "testindex",
@@ -130,11 +112,6 @@ response = client。search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block。html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 响应包含一个附加的 `time` field with human-readable units, for example：
@@ -150,8 +127,9 @@ response = client。search(
 ]
 ```
 
+::: tip TIP
 Profile API 响应非常详细，因此如果您通过 `curl` 命令运行请求，请包含 `?pretty` query parameter to make the response easier to understand。
-{: .tip}
+:::
 
 ## 示例请求：聚合
 
@@ -180,7 +158,7 @@ body： |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /opensearch_dashboards_sample_data_ecommerce/_search
 {
   "profile": "true",
@@ -208,10 +186,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client。search(
   index = "opensearch_dashboards_sample_data_ecommerce",
@@ -243,11 +217,6 @@ response = client。search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block。html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 非全局聚合
@@ -267,7 +236,7 @@ body： |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /opensearch_dashboards_sample_data_ecommerce/_search
 {
   "size": 0,
@@ -279,10 +248,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client。search(
   index = "opensearch_dashboards_sample_data_ecommerce",
@@ -298,13 +263,7 @@ response = client。search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block。html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应：非并发搜索
 
@@ -314,7 +273,6 @@ The response contains profiling information：
   <summary>
     Response
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -465,7 +423,6 @@ The following is an example response for a concurrent segment search with three 
   <summary>
     Response
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -740,8 +697,9 @@ Field | Description
 `slice_count`	| 该total slice count for this query。This field is included only if you enable concurrent segment search。
 `reduce_time_in_nanos`	| 该amount of time taken to reduce results for all slice collectors, in nanoseconds。	This field is included only if you enable concurrent segment search。
 
+::: info NOTE
 Collector times are calculated, combined, and normalized independently, so they are independent of query times。
-{: .note}
+:::
 
 #### Collector 原因
 
@@ -770,7 +728,6 @@ The response contains profiling information：
   <summary>
     Response
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -1025,7 +982,6 @@ The response contains profiling information：
   <summary>
     Response
   </summary>
-  {: .text-delta}
 
 ```json
 {

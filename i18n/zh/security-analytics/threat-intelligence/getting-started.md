@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 入门指南
-parent: 威胁情报
-nav_order: 41
 ---
 
 # 威胁情报入门指南
 
-要开始使用威胁情报，您需要设置威胁情报源并设置监控器来扫描您的日志源。以下教程向您展示如何使用 OpenSearch 仪表板开始使用。或者，您可以使用 [API]({{site.url}}{{site.baseurl}}/security-analytics/threat-intelligence/api/threat-intel-api/)。
+要开始使用威胁情报，您需要设置威胁情报源并设置监控器来扫描您的日志源。以下教程向您展示如何使用 OpenSearch 仪表板开始使用。或者，您可以使用 [API](/security-analytics/threat-intelligence/api/threat-intel-api)。
 
 ## 威胁情报视图
 
@@ -17,7 +14,6 @@ nav_order: 41
 
 - **Threat intel sources**：显示所有活动和非活动威胁情报源的列表，包括默认的 IP 信誉源 [AlienVault OTX](https://otx.alienvault.com/)，它在下载 OpenSearch 时预先打包。
 - **Scan configuration**：显示您的扫描配置概览，包括配置的 **Log sources**、**Scan schedule** 和 **Alert triggers**。从 **Actions** 下拉列表中，您还可以 **Stop scan**、**Edit scan configuration** 或 **Delete scan configuration**。
-
 
 ## 步骤 1：设置威胁情报源
 
@@ -42,9 +38,8 @@ nav_order: 41
 
 作为威胁情报源上传的本地文件必须使用以下规范：
 
-- 以 `STIX2` 格式的 JSON 文件上传。有关 `STIX2` 文件示例，请下载[此文件]({{site.url}}{{site.baseurl}}/assets/examples/all-ioc-type-examples.json)，其中包含所有支持的 IOC 类型的示例格式。
+- 以 `STIX2` 格式的 JSON 文件上传。有关 `STIX2` 文件示例，请下载[此文件](/assets/examples/all-ioc-type-examples.json)，其中包含所有支持的 IOC 类型的示例格式。
 - 小于 500 kB。
-
 
 <!-- vale off -->
 ### S3_SOURCE 连接信息
@@ -90,7 +85,6 @@ nav_order: 41
       
 - 在权限策略页面上，添加 `AmazonS3ReadOnlyAccess` 权限。
 
-
 #### 跨账户 S3 存储桶连接
 
 由于角色 ARN 需要与 OpenSearch 域在同一账户中，因此需要配置信任策略，允许 OpenSearch 域从同一账户的 S3 存储桶下载。
@@ -131,7 +125,6 @@ nav_order: 41
 6. 输入设置后，选择 **Save and start monitoring**。
 
 当发现恶意 IOC 时，OpenSearch 会创建**发现**，提供有关威胁的信息。您还可以配置触发器来创建告警，将通知发送到配置的 webhook 或端点。
-
 
 ## 查看告警和发现
 

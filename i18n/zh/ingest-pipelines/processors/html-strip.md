@@ -1,8 +1,5 @@
 ---
-layout: default
 title: HTML strip 处理器
-parent: 摄取处理器
-nav_order: 140
 ---
 
 # HTML strip 处理器
@@ -18,7 +15,6 @@ nav_order: 140
   }  
 }  
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -31,9 +27,9 @@ nav_order: 140
 `ignore_missing` | 可选 | 指定处理器是否应忽略不包含指定字段或字段为 `null` 的文档。默认值为 `false`。
 `description` | 可选 | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`on_failure` | 可选 | 指定如果处理器在执行期间失败要运行的处理器列表。这些处理器按指定的顺序执行。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`on_failure` | 可选 | 指定如果处理器在执行期间失败要运行的处理器列表。这些处理器按指定的顺序执行。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -57,12 +53,12 @@ PUT _ingest/pipeline/strip-html-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -78,7 +74,6 @@ POST _ingest/pipeline/strip-html-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -112,7 +107,6 @@ PUT products/_doc/1?pipeline=strip-html-pipeline
   "description": "This is a <b>test</b> description with <i>some</i> HTML tags."
 }
 ```
-{% include copy-curl.html %}
 
 响应显示请求已将文档索引到 `products` 索引中,并将索引所有包含 HTML 标签的 `description` 字段的文档,同时将纯文本版本存储在 `cleaned_description` 字段中:
 
@@ -139,6 +133,5 @@ PUT products/_doc/1?pipeline=strip-html-pipeline
 ```json
 GET products/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。

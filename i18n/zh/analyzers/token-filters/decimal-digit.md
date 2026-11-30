@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 十进制数字
-parent: 词元过滤器
-nav_order: 80
 ---
 
 # Decimal digit token filter
 
 The `decimal_digit` token filter is used to normalize decimal digit characters (0--9) into their ASCII equivalents in various scripts. This is useful when you want to ensure that all digits are treated uniformly in text analysis, regardless of the script in which they are written.
-
 
 ## 示例
 
@@ -36,7 +32,6 @@ PUT /my_index
 }
 
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -49,7 +44,6 @@ POST /my_index/_analyze
   "text": "123 ١٢٣ १२३"
 }
 ```
-{% include copy-curl.html %}
 
 `text` breakdown:
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: hasTags()
-parent: Functions
-grand_parent: 管道
-nav_order: 20
 ---
 
 <!-- vale off -->
@@ -44,4 +40,3 @@ For example, if you use the expression `hasTags("tag1")` and the event contains 
   ]
 }
 ```
-{% include copy.html %}

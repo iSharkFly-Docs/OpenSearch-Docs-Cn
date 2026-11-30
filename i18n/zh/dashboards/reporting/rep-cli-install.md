@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 下载并安装报告 CLI 工具
-nav_order: 10
-parent: 使用 CLI 进行报告
-grand_parent: 报告
-redirect_from:
-  - /reporting/rep-cli-install/
-  - /dashboards/reporting-cli/rep-cli-install/
 ---
 
 # 下载并安装报告 CLI 工具
@@ -22,7 +15,6 @@ redirect_from:
 ```bash
 npm install -g @opensearch-project/reporting-cli
 ```
-{% include copy.html %}
 
 `-g` 选项全局安装报告 CLI，以便 `opensearch-reporting-cli` 命令在每个目录中都可用。如果您在没有 `-g` 的情况下安装包，请使用 `npx opensearch-reporting-cli` 从安装目录运行命令。
 
@@ -33,10 +25,10 @@ npm install -g @opensearch-project/reporting-cli
 ```bash
 npm install -g opensearch-reporting-cli-1.1.0.tgz
 ```
-{% include copy.html %}
 
+::: warning IMPORTANT
 要确认归档文件由 OpenSearch 项目发布且未被修改，请使用[报告 CLI 签名文件](https://artifacts.opensearch.org/reporting-cli/opensearch-reporting-cli-1.1.0.tgz.sig)验证其签名。
-{: .important }
+:::
 
 要了解有关验证签名的更多信息，请参阅[如何验证可下载工件的签名](https://opensearch.org/verify-signatures/)。
 
@@ -47,7 +39,6 @@ npm install -g opensearch-reporting-cli-1.1.0.tgz
 ```bash
 opensearch-reporting-cli -h
 ```
-{% include copy.html %}
 
 ## Chromium
 
@@ -60,4 +51,3 @@ opensearch-reporting-cli -h
 ```bash
 export CHROMIUM_PATH=<path-to-chromium-executable>
 ```
-{% include copy.html %}

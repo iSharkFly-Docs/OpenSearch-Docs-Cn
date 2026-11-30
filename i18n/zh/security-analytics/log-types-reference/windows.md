@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Windows
-parent: 支持的日志类型
-nav_order: 100
 ---
 
 # Windows 日志类型

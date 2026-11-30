@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 神经稀疏查询两阶段
-nav_order: 60
-parent: 用户定义的搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 神经稀疏查询两阶段处理器
-**2.15 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.15 版本引入" />
 
-`neural_sparse_two_phase_processor` 搜索处理器旨在为[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)提供更快的搜索管道。它通过将使用所有令牌对所有文档评分的原始方法分为两个步骤来加速神经稀疏查询：
+`neural_sparse_two_phase_processor` 搜索处理器旨在为[神经稀疏搜索](/search-plugins/neural-sparse-search)提供更快的搜索管道。它通过将使用所有令牌对所有文档评分的原始方法分为两个步骤来加速神经稀疏查询：
 
 1. 高权重令牌对文档评分并过滤出排名靠前的文档。
 2. 低权重令牌对排名靠前的文档重新评分。
@@ -23,7 +18,7 @@ grand_parent: 搜索管道
 :--- | :--- | :---
 `enabled` | 布尔值 | 控制是否启用两阶段处理器。默认为 `true`。
 `two_phase_parameter` | 对象 | 表示两阶段参数及其关联值的键值对映射。您可以指定 `prune_ratio`、`expansion_rate`、`max_window_size` 的值或这三个参数的任意组合。可选。
-`two_phase_parameter.prune_type` | 字符串 | 分离高权重和低权重令牌的剪枝策略。默认为 `max_ratio`。有关有效值，请参阅[剪枝稀疏向量]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/processors/sparse-encoding/#pruning-sparse-vectors)。
+`two_phase_parameter.prune_type` | 字符串 | 分离高权重和低权重令牌的剪枝策略。默认为 `max_ratio`。有关有效值，请参阅[剪枝稀疏向量](/ingest-pipelines/processors/sparse-encoding#pruning-sparse-vectors)。
 `two_phase_parameter.prune_ratio` | 浮点数 | 此比率定义如何分离高权重和低权重令牌。阈值通过将令牌的最大分数乘以其 `prune_ratio` 来计算。当 `prune_type` 设置为 `max_ratio` 时，有效值在 [0,1] 范围内。默认为 `0.4`。
 `two_phase_parameter.expansion_rate` | 浮点数 | 文档在第二阶段进行微调的速率。第二阶段文档数等于查询大小（默认为 10）乘以其扩展率。有效范围大于 1.0。默认为 `5.0`。
 `two_phase_parameter.max_window_size` | 整数 | 可以使用两阶段处理器处理的最大文档数。有效范围大于 50。默认为 `10000`。
@@ -57,7 +52,6 @@ PUT /_search/pipeline/two_phase_search_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 设置搜索管道
 
@@ -69,7 +63,6 @@ PUT /index-name/_settings
   "index.search.default_pipeline" : "two_phase_search_pipeline"
 }
 ```
-{% include copy-curl.html %}
 
 ## 限制
 
@@ -81,7 +74,7 @@ PUT /index-name/_settings
 
 ### 复合查询支持
 
-仅支持布尔[复合查询]({{site.url}}{{site.baseurl}}/query-dsl/compound/index/)。
+仅支持布尔[复合查询](/query-dsl/compound/)。
 
 还支持带有 boost 参数的神经稀疏查询和布尔查询（不是提升查询）。
 
@@ -104,7 +97,6 @@ GET /my-nlp-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 嵌套在布尔查询中的神经稀疏查询
 
@@ -128,7 +120,6 @@ GET /my-nlp-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
   
 ## P99 延迟指标
 使用在三个 m5.4xlarge Amazon Elastic Compute Cloud (Amazon EC2) 实例上设置的 OpenSearch 集群，OpenSearch 在超过 10 个数据集对应的索引上进行神经稀疏查询 P99 延迟测试。

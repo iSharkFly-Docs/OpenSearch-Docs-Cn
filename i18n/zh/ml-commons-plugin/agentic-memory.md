@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 代理记忆
-parent: 记忆和上下文
-has_children: true
-has_toc: false
-nav_order: 10
 ---
 
 # 代理记忆
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 代理记忆使 AI 代理能够在对话中学习、记忆和推理结构化信息。与只存储消息历史的简单对话记忆不同，代理记忆提供持久的智能存储，帮助代理维护上下文、学习用户偏好，并随时间改进其响应。
 
@@ -22,8 +16,9 @@ nav_order: 10
 - 跟踪代理执行轨迹以进行调试和分析
 - 在不同用户、会话或代理实例之间组织信息
 
-代理记忆旨在与 OpenSearch 的内部[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)和外部代理框架（如 LangChain 和 LangGraph）集成。
+代理记忆旨在与 OpenSearch 的内部[代理](/ml-commons-plugin/agents-tools/agents/)和外部代理框架（如 LangChain 和 LangGraph）集成。
 
+::: danger WARNING
 >   **重要**：
 >   
 >   OpenSearch 中的代理记忆功能作为一个框架提供，使您能够为 AI 代理构建和管理记忆。作为记忆容器的管理员或所有者，您负责实现的配置、管理和安全性。
@@ -31,7 +26,7 @@ nav_order: 10
 >   - 数据访问控制：为存储在记忆容器中的对话数据实施和强制执行所有必要的数据访问控制。这包括但不限于配置适当的索引级别权限、文档级别安全性（DLS）或其他限制访问的机制。当 use_system_index 选项设置为 false 时，这项责任尤其关键，因为数据将存储在需要明确权限管理的标准索引中。
 >   - 自定义系统提示管理：如果您选择使用自定义系统提示而不是默认提示，您需要负责该提示的内容、管理和行为。OpenSearch 不对用户定义的系统提示产生的输出或交互负责。
 >   未能正确配置和保护您的代理记忆实现可能导致未经授权的数据访问、数据泄露或意外的代理行为。
-{: .warning}
+:::
 
 ## 记忆容器
 
@@ -69,7 +64,6 @@ POST /_plugins/_ml/memory_containers/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 记忆类型
 
@@ -123,7 +117,6 @@ POST /_plugins/_ml/memory_containers/{container_id}/memories
   "infer": true
 }
 ```
-{% include copy-curl.html %}
 
 要添加代理状态数据，请发送以下请求：
 
@@ -143,7 +136,6 @@ POST /_plugins/_ml/memory_containers/{container_id}/memories
   "infer": false
 }
 ```
-{% include copy-curl.html %}
 
 ## 推理模式
 
@@ -184,7 +176,6 @@ GET /_plugins/_ml/memory_containers/{container_id}/memories/long-term/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例用例
 
@@ -218,30 +209,28 @@ GET /_plugins/_ml/memory_containers/{container_id}/memories/long-term/_search
 
 要在您的代理中实现代理记忆：
 
-1. **[创建记忆容器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/create-memory-container/)**，并配置适当的模型和策略。
-2. **[添加记忆]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/add-memory/)**在代理交互期间。
-3. **[搜索和检索]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/search-memory/)**相关记忆以为代理响应提供信息。
-4. **[更新记忆]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/update-memory/)**随着对话的发展。
+1. **[创建记忆容器](/ml-commons-plugin/api/agentic-memory-apis/create-memory-container)**，并配置适当的模型和策略。
+2. **[添加记忆](/ml-commons-plugin/api/agentic-memory-apis/add-memory)**在代理交互期间。
+3. **[搜索和检索](/ml-commons-plugin/api/agentic-memory-apis/search-memory)**相关记忆以为代理响应提供信息。
+4. **[更新记忆](/ml-commons-plugin/api/agentic-memory-apis/update-memory)**随着对话的发展。
 
-有关详细的 API 文档，请参见[代理记忆 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/)。
+有关详细的 API 文档，请参见[代理记忆 API](/ml-commons-plugin/api/agentic-memory-apis/)。
 
 ## 检查记忆数据（OpenSearch 代理）
 
-在执行配置了代理记忆的 OpenSearch 代理后，您可以使用[获取记忆 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/get-memory/) 或[搜索记忆 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/search-memory/) 检查会话和跟踪数据：
+在执行配置了代理记忆的 OpenSearch 代理后，您可以使用[获取记忆 API](/ml-commons-plugin/api/agentic-memory-apis/get-memory) 或[搜索记忆 API](/ml-commons-plugin/api/agentic-memory-apis/search-memory) 检查会话和跟踪数据：
 
 1. 通过 `memory_id` 检索会话：
 
 ```json
 GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/sessions/{memory_id}
 ```
-{% include copy-curl.html %}
 
 2. 通过交互 ID（代理执行输出中的 `parent_interaction_id`）检索消息：
 
 ```json
 GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/working/{interaction_id}
 ```
-{% include copy-curl.html %}
 
 3. 使用 `namespace.session_id = <memory_id>` 获取会话的完整工作记忆跟踪数据：
 
@@ -262,11 +251,10 @@ GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/working/_sear
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 下一步
 
-- 了解[代理记忆保留]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory-retention/)。
-- 探索[记忆容器配置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/create-memory-container/)选项。
-- 查看完整的[代理记忆 API 参考]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/)。
-- 有关使用代理记忆作为使用 Strands Agents 构建的代理的长期记忆的教程，请参见[将代理记忆与 Strands Agents 结合使用]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/agentic-memory-strands/)。
+- 了解[代理记忆保留](/ml-commons-plugin/agentic-memory-retention)。
+- 探索[记忆容器配置](/ml-commons-plugin/api/agentic-memory-apis/create-memory-container)选项。
+- 查看完整的[代理记忆 API 参考](/ml-commons-plugin/api/agentic-memory-apis/)。
+- 有关使用代理记忆作为使用 Strands Agents 构建的代理的长期记忆的教程，请参见[将代理记忆与 Strands Agents 结合使用](/tutorials/gen-ai/agents/agentic-memory-strands/)。

@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 获取数据流
-parent: 数据流 API
-nav_order: 20
 ---
 
 # 获取数据流 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 获取数据流 API 返回有关一个或多个数据流的信息，包括它们的后备索引、代数和状态。
 
@@ -48,7 +44,6 @@ component: path_parameters
 | `pretty` | Boolean | 是否对返回的 JSON 响应进行美化格式化。 | `false` |
 | `source` | String | URL 编码的请求定义。对于不接受非 POST 请求的请求体的库很有用。 | N/A |
 
-
 ## 示例请求
 
 以下示例请求返回集群中所有数据流的信息：
@@ -57,18 +52,11 @@ component: path_parameters
 component: example_code
 rest: GET /_data_stream
 -->
-{% capture step1_rest %}
-GET /_data_stream
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_data_stream
 
 response = client.indices.get_data_stream()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 要返回有关特定数据流的信息，请将其名称作为 `name` 路径参数提供：
@@ -77,22 +65,13 @@ response = client.indices.get_data_stream()
 component: example_code
 rest: GET /_data_stream/logs-app
 -->
-{% capture step1_rest %}
+
 GET /_data_stream/logs-app
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_data_stream(
   name = "logs-app"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -159,5 +138,5 @@ response = client.indices.get_data_stream(
 
 ## 相关文档
 
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [获取数据流统计信息]({{site.url}}{{site.baseurl}}/api-reference/data-stream/data-stream-stats/)
+- [数据流](/im-plugin/data-streams)
+- [获取数据流统计信息](/api-reference/data-stream/data-stream-stats)

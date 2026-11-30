@@ -1,25 +1,15 @@
 ---
-layout: default
 title: 集成
-nav_order: 100
-has_children: false
-redirect_from:
-  - /integrations/
-  - /integrations/index/
-  - /dashboards/integrations/
 ---
 
 # OpenSearch Dashboards 集成
-**2.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本引入" />
 
 OpenSearch Dashboards 中的**集成**应用程序提供了一个用户友好的平台，用于数据可视化、查询和投影资源数据，例如流日志。_集成资产_，如 NGINX 或 Amazon Virtual Private Cloud (VPC)，包含元数据、数据映射和可视化的捆绑包，简化了资源数据的监控，无需冗余的配置步骤。
 
 下图显示了 OpenSearch Dashboards 中可用的集成资产。
 
-![OpenSearch Dashboards 中可用的集成资产]({{site.url}}{{site.baseurl}}/images/dashboards/integrations-assets.png)
-
-
+*OpenSearch Dashboards 中可用的集成资产*
 
 ## 用例
 
@@ -31,9 +21,7 @@ OpenSearch Dashboards 中的**集成**应用程序提供了一个用户友好的
 
 OpenSearch 采用 [OpenTelemetry (OTel)](https://opentelemetry.io/) 协议作为其可观测性解决方案的基础。OTel 是一个社区驱动的标准，为指标、日志和跟踪定义了一致的模式和数据收集方法。它得到 API、SDK 和遥测收集器的广泛支持，支持自动仪器化等功能，实现无缝的可观测性集成。
 
-这种共享模式允许跨不同数据源的交叉关联和分析。为此，OpenSearch 派生了[简单可观测性模式](https://github.com/opensearch-project/opensearch-catalog/tree/main/docs/schema/observability)，它将 OTel 标准编码为 OpenSearch 映射。OpenSearch 还支持[管道处理语言 (PPL)]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/)，它专为可观测性用例中的高维查询而设计。
-
-
+这种共享模式允许跨不同数据源的交叉关联和分析。为此，OpenSearch 派生了[简单可观测性模式](https://github.com/opensearch-project/opensearch-catalog/tree/main/docs/schema/observability)，它将 OTel 标准编码为 OpenSearch 映射。OpenSearch 还支持[管道处理语言 (PPL)](/search-plugins/sql/ppl/)，它专为可观测性用例中的高维查询而设计。
 
 ## 摄取数据
 
@@ -55,8 +43,6 @@ OpenSearch 采用 [OpenTelemetry (OTel)](https://opentelemetry.io/) 协议作为
 * 用于测试功能的示例数据
 * 资产，如仪表板、索引模式、查询或警报
 
-
-
 ## 安装集成资产
 
 集成资产可以直接从每个 OpenSearch 版本附带的[默认目录](https://github.com/opensearch-project/opensearch-catalog/blob/main/docs/integrations/Release.md)安装。
@@ -76,7 +62,7 @@ OpenSearch 采用 [OpenTelemetry (OTel)](https://opentelemetry.io/) 协议作为
 3. 从**资产列表**中选择一个资产。资产包括仪表板、索引模式和可视化。
 4. 预览数据可视化和示例数据详细信息。下图显示了一个示例。
 
-  ![带有可视化的集成仪表板]({{site.url}}{{site.baseurl}}/images/integrations/nginx-integration-dashboard.png)
+  *带有可视化的集成仪表板*
 
 ## 加载自定义集成资产
 
@@ -85,11 +71,9 @@ OpenSearch 采用 [OpenTelemetry (OTel)](https://opentelemetry.io/) 协议作为
 1. 从[目录存储库](https://github.com/opensearch-project/opensearch-catalog/blob/main/docs/integrations/Release.md)下载集成工件。
 2. 转到 **Dashboards 管理** > **保存的对象**。
 3. 在右上角工具栏菜单上选择**导入**，导航到保存集成工件的文件夹，然后选择文件(扩展名为 .ndjson 的文件)。下图显示了此步骤的示例。
-  ![导入文件夹窗口]({{site.url}}{{site.baseurl}}/images/integrations/integration-import-file.png)
+  *导入文件夹窗口*
 4. 选择您上传的保存的对象以确认它已上传到**保存的对象**。下图显示了此步骤的示例。
-  ![集成保存的对象列表]({{site.url}}{{site.baseurl}}/images/integrations/select-uploaded-integration.png)
-
-
+  *集成保存的对象列表*
 
 ## 开发者资源
 

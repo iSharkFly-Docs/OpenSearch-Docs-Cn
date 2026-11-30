@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Apache Access
-parent: 支持的日志类型
-nav_order: 25
 ---
 
 # Apache Access 日志类型

@@ -1,12 +1,5 @@
 ---
-layout: default
 title: Markdown 可视化
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 110
-redirect_from:
-  - /dashboards/visualize/markdown/
 ---
 
 # Markdown 可视化
@@ -31,7 +24,7 @@ Markdown 可视化不需要数据源。
 2. 在**数据**选项卡的 **Markdown** 文本框中，输入您的 Markdown 内容。
 3. 选择**更新**以预览渲染输出，如下图所示。
 
-![显示仪表板指南的 Markdown 可视化]({{site.url}}{{site.baseurl}}/images/dashboards/markdown-example.png)
+*显示仪表板指南的 Markdown 可视化*
 
 4. （可选）选择**选项**选项卡以调整基本字体大小或启用**在新标签页中打开链接**。
 
@@ -48,5 +41,5 @@ Markdown 可视化不需要数据源。
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

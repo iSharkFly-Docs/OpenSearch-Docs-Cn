@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 模式捕获
-parent: 词元过滤器
-nav_order: 310
 ---
 
 # Pattern capture token filter
@@ -17,7 +14,6 @@ Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `patterns` | 必需 | Array of strings | An array of regular expressions used to capture parts of text.
 `preserve_original` | 必需 | Boolean| Whether to keep the original token in the output. Default is `true`.
-
 
 ## 示例
 
@@ -51,7 +47,6 @@ PUT /email_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -64,7 +59,6 @@ POST /email_index/_analyze
   "analyzer": "email_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

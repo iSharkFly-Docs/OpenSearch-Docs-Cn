@@ -1,20 +1,14 @@
 ---
-layout: default
 title: 日志模式工具
-has_children: false
-has_toc: false
-nav_order: 37
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 日志模式工具
-**2.19 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.19 版本引入" />
+
 <!-- vale on -->
 
-`LogPatternTool` 分析使用[查询领域特定语言（DSL）]({{site.url}}{{site.baseurl}}/query-dsl/)或[管道处理语言（PPL）]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/)查询检索的日志数据，以提取和识别日志消息中重复出现的结构模式。在根据共享模板对相似日志进行分组后，它会返回最常见的模式。每个模式包括代表性的示例日志以及数据集中与该模式匹配的日志条目总数。
+`LogPatternTool` 分析使用[查询领域特定语言（DSL）](/query-dsl/)或[管道处理语言（PPL）](/search-plugins/sql/ppl/)查询检索的日志数据，以提取和识别日志消息中重复出现的结构模式。在根据共享模板对相似日志进行分组后，它会返回最常见的模式。每个模式包括代表性的示例日志以及数据集中与该模式匹配的日志条目总数。
 
 OpenSearch 根据请求中存在的 `input` 或 `ppl` 参数来确定您使用的是 DSL 还是 PPL 查询：
 
@@ -46,7 +40,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -60,7 +53,7 @@ OpenSearch 返回一个代理 ID：
 
 ## 步骤 2：运行代理
 
-以下示例搜索 OpenSearch Dashboards 示例 Web 日志。要添加示例 Web 日志，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。该查询不按时间过滤，因此无论何时添加示例数据，它都会返回示例响应中显示的模式。要在您自己的日志上运行示例，请更改 `index` 和查询。
+以下示例搜索 OpenSearch Dashboards 示例 Web 日志。要添加示例 Web 日志，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。该查询不按时间过滤，因此无论何时添加示例数据，它都会返回示例响应中显示的模式。要在您自己的日志上运行示例，请更改 `index` 和查询。
 
 通过发送以下请求运行代理：
 
@@ -73,7 +66,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回一个 JSON 响应，其中包含在您的数据中找到的最常见日志模式，最多达到指定的限制。每个识别的模式都表示为一个 JSON 对象，具有三个关键组件：模式模板、一组与模式匹配的代表性示例日志以及一个计数，指示该模式在数据集中出现的频率。结构遵循格式 `{"pattern": "...", "sample logs": [...], "total count": N}`，如以下示例响应所示：
 
@@ -108,7 +100,6 @@ OpenSearch 返回一个 JSON 响应，其中包含在您的数据中找到的最
 | `pattern_field` | 字符串 | 可选 | 要分析以进行模式检测的字段。如果未指定,工具会从第一个文档中选择最长的文本字段。 |
 | `variable_count_threshold` | 整数 | 可选 | 日志解析器在将日志分组为模式时用于识别变量标记的阈值。默认为 `5`。 |
 
-
 ## 执行参数
 
 下表列出了运行代理时可用的工具参数。
@@ -124,4 +115,4 @@ OpenSearch 返回一个 JSON 响应，其中包含在您的数据中找到的最
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。

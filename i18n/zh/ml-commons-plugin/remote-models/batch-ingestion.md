@@ -1,27 +1,16 @@
 ---
-layout: default
 title: 批处理摄取
-has_children: false
-has_toc: false
-nav_order: 80
-parent: 连接到外部托管的模型
-grand_parent: 集成 ML 模型
-redirect_from:
-  - /ml-commons-plugin/remote-models/async-batch-ingestion/
-  - /ml-commons-plugin/api/async-batch-ingest/
 ---
 
 # 使用外部托管的 ML 模型进行批处理摄取
 
-**2.15 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.15 版本引入" />
 
 如果您正在摄取多个文档并通过调用外部托管的模型来生成嵌入，则可以使用批处理摄取来提高性能。
 
-使用 [Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 摄取文档时，支持批处理摄取的处理器会将文档分成批次，并在单个请求中将每批文档发送到外部托管的模型。
+使用 [Bulk API](/api-reference/document-apis/bulk) 摄取文档时，支持批处理摄取的处理器会将文档分成批次，并在单个请求中将每批文档发送到外部托管的模型。
 
-[`text_embedding`]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/text-embedding/) 和 [`sparse_encoding`]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/sparse-encoding/) 处理器支持批处理摄取。
-
+[`text_embedding`](/ingest-pipelines/processors/text-embedding) 和 [`sparse_encoding`](/ingest-pipelines/processors/sparse-encoding) 处理器支持批处理摄取。
 
 ## 步骤 1：注册模型组
 
@@ -39,7 +28,6 @@ POST /_plugins/_ml/model_groups/_register
   "description": "A model group for external models"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它将模型注册到此模型组：
 
@@ -50,11 +38,11 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解有关模型组的更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解有关模型组的更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ## 步骤 2：创建连接器
 
-您可以创建一个独立的连接器，该连接器可以被 OpenSearch 中共享相同外部端点和配置的多个模型注册重复使用。或者，您可以在创建模型时指定连接器，以便它只能用于该模型。有关更多信息和示例连接器，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+您可以创建一个独立的连接器，该连接器可以被 OpenSearch 中共享相同外部端点和配置的多个模型注册重复使用。或者，您可以在创建模型时指定连接器，以便它只能用于该模型。有关更多信息和示例连接器，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 
 连接器创建 API `/_plugins/_ml/connectors/_create` 创建连接器，以便在 OpenSearch 中注册和部署外部模型。使用 `endpoint` 参数，您可以通过使用其特定的 API 端点将 OpenSearch 连接到任何支持的 ML 工具。例如，您可以使用 `api.openai.com` 端点连接到 OpenAI 文本嵌入模型：
 
@@ -88,7 +76,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 `parameters.input_docs_processed_step_size` 参数用于设置发送到远程服务器的文档的最大批处理大小。您可以将此参数设置为远程服务器支持的最大批处理大小或更小的数字以获得最佳性能。
 
@@ -114,7 +101,6 @@ POST /_plugins/_ml/models/_register
     "connector_id": "a1eMb4kBJ1eYAeTMAljY"
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回注册操作的任务 ID：
 
@@ -126,12 +112,11 @@ OpenSearch 返回注册操作的任务 ID：
 }
 ```
 
-要检查操作的状态，请向 [获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 提供任务 ID：
+要检查操作的状态，请向 [获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 提供任务 ID：
 
 ```json
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态更改为 `COMPLETED`：
 
@@ -164,14 +149,12 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
-要手动部署模型，请使用[部署 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/deploy-model/)：
+要手动部署模型，请使用[部署 API](/ml-commons-plugin/api/model-apis/deploy-model)：
 
 ```json
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```
-{% include copy-curl.html %}
 
 响应包含任务 ID，您可以使用它来检查部署操作的状态：
 
@@ -183,12 +166,11 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 }
 ```
 
-与上一步一样，通过调用[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 检查操作的状态：
+与上一步一样，通过调用[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 检查操作的状态：
 
 ```json
 GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态更改为 `COMPLETED`：
 
@@ -228,7 +210,6 @@ PUT /_ingest/pipeline/nlp-ingest-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 6：执行批量索引
 
@@ -256,4 +237,3 @@ POST _bulk?pipeline=nlp-ingest-pipeline
 { "passage_text": "fantastic" }
 
 ```
-{% include copy-curl.html %}

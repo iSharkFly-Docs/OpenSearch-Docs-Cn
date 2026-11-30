@@ -1,8 +1,5 @@
 ---
-layout: default
 title: UAX URL 邮箱
-parent: 分词器
-nav_order: 150
 ---
 
 # UAX URL email tokenizer
@@ -41,7 +38,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -54,7 +50,6 @@ POST /my_index/_analyze
   "text": "Contact us at support@example.com or visit https://example.com for details."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -81,4 +76,3 @@ The `uax_url_email` tokenizer can be configured with the following parameter.
 Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `max_token_length` | 可选 | Integer | Sets the maximum length of the produced token. If this length is exceeded, the token is split into multiple tokens at the length configured in `max_token_length`. Default is `255`.
-

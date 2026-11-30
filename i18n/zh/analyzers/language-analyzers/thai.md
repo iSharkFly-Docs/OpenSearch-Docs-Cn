@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 泰语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 320
 ---
 
 # 泰语分析器
@@ -23,7 +19,6 @@ PUT /thai-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_thai_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 泰语分析器 internals
 
@@ -100,7 +94,6 @@ PUT /thai-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -113,7 +106,6 @@ POST /thai-index/_analyze
   "text": "นักเรียนกำลังศึกษาอยู่ที่มหาวิทยาลัยไทย หมายเลข 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

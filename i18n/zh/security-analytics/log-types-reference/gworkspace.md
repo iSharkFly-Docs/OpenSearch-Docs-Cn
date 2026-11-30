@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Google Workspace
-parent: 支持的日志类型
-nav_order: 45
 ---
 
 # Google Workspace 日志类型

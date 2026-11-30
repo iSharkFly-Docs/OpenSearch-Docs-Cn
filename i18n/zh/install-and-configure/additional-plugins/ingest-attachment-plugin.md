@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Ingest-attachment 插件
-parent: 附加插件
-grand_parent: 管理 OpenSearch 插件
-nav_order: 20
-
 ---
 
 # Ingest-attachment 插件

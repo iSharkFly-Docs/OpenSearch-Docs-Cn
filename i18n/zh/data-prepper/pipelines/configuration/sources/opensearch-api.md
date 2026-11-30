@@ -1,14 +1,10 @@
 ---
-layout: default
 title: OpenSearch API
-parent: 源
-grand_parent: 管道
-nav_order: 55
 ---
 
 # OpenSearch API source
 
-The `opensearch_api` source accepts HTTP requests compatible with the [OpenSearch Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/). Standard OpenSearch clients like [Apache Flink OpenSearch Connector](https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/opensearch/), Logstash, and [`opensearch-py`]({{site.url}}{{site.baseurl}}/clients/python-low-level/) can send data to Data Prepper through this source.
+The `opensearch_api` source accepts HTTP requests compatible with the [OpenSearch Bulk API](/api-reference/document-apis/bulk). Standard OpenSearch clients like [Apache Flink OpenSearch Connector](https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/opensearch/), Logstash, and [`opensearch-py`](/clients/python-low-level) can send data to Data Prepper through this source.
 
 Unlike the OpenSearch Bulk API, this source writes asynchronously. Events are buffered for downstream processing rather than written directly to OpenSearch. When the `zero` buffer is used, events pass directly to the sink. Regardless of buffer type, the response is synthetic and does not reflect actual indexing results from OpenSearch.
 
@@ -57,7 +53,6 @@ source:
     authentication:
       unauthenticated:
 ```
-{% include copy.html %}
 
 ### HTTP basic authentication
 
@@ -71,7 +66,6 @@ source:
         username: my-user
         password: my_s3cr3t
 ```
-{% include copy.html %}
 
 ### Custom authentication
 
@@ -129,8 +123,8 @@ The `opensearch_api` source works with the following buffer types.
 
 | Buffer | Supported | Notes |
 |--------|-----------|-------|
-| [`bounded_blocking`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/bounded-blocking/) | Yes | Default. Events are stored in an in-memory blocking queue. |
-| [`kafka`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/kafka/) | Yes | Requires Data Prepper 2.x. Events are serialized to Apache Kafka and reconstructed on the consumer side. |
+| [`bounded_blocking`](/data-prepper/pipelines/configuration/buffers/bounded-blocking) | Yes | Default. Events are stored in an in-memory blocking queue. |
+| [`kafka`](/data-prepper/pipelines/configuration/buffers/kafka) | Yes | Requires Data Prepper 2.x. Events are serialized to Apache Kafka and reconstructed on the consumer side. |
 | `zero` | Yes | Events pass directly to the sink with no buffering. |
 
 ## Metrics
@@ -189,7 +183,6 @@ opensearch-pipeline:
         routing: "${getMetadata(\"opensearch_routing\")}"
         action: "${getMetadata(\"opensearch_action\")}"
 ```
-{% include copy.html %}
 
 ### SSL enabled
 
@@ -213,7 +206,6 @@ opensearch-pipeline:
         index: "${getMetadata(\"opensearch_index\")}"
         action: "${getMetadata(\"opensearch_action\")}"
 ```
-{% include copy.html %}
 
 ### Sending data using cURL
 
@@ -227,7 +219,6 @@ curl -XPOST "http://localhost:9202/opensearch/_bulk" \
 {"delete":{"_index":"movies","_id":"2"}}
 '
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### Sending data using opensearch-py
@@ -249,4 +240,3 @@ client.bulk(body=[
     {"title": "Rush", "year": 2013},
 ])
 ```
-{% include copy.html %}

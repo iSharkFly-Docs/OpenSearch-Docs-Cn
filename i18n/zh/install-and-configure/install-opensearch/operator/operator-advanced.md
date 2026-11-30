@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 高级管理
-parent: OpenSearch Kubernetes 操作器
-grand_parent: 安装 OpenSearch
-nav_order: 70
 ---
 
 # OpenSearch 操作器高级管理
@@ -17,7 +13,7 @@ nav_order: 70
 默认情况下，使用 admin 用户访问监控 API。要使用具有有限权限的单独用户，可以使用以下选项之一创建该用户：
 
 - 使用 OpenSearch API 或 Dashboards 创建用户，创建包含 `username` 和 `password` 键的 Kubernetes Secret，并在 `monitoringUserSecret` 字段中提供该 Secret 名称。
-- 使用 `OpenSearchUser` CRD 创建用户，并在 `monitoringUserSecret` 字段中提供该 Secret。有关详细信息，请参阅[用户和角色管理]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-security/)。
+- 使用 `OpenSearchUser` CRD 创建用户，并在 `monitoringUserSecret` 字段中提供该 Secret。有关详细信息，请参阅[用户和角色管理](/install-and-configure/install-opensearch/operator/operator-security)。
 
 要配置监控，请在集群 `spec` 中添加以下字段：
 
@@ -42,7 +38,6 @@ spec:
         insecureSkipVerify: true # 操作器目前不允许使用证书配置 ServiceMonitor，因此需要设置此项
   # ...
 ```
-{% include copy.html %}
 
 ## 使用 Kubernetes 资源管理 ISM 策略
 
@@ -82,7 +77,6 @@ spec:
       actions:
         - delete: {}
 ```
-{% include copy.html %}
 
 `OpenSearchISMPolicy` 必须在与 OpenSearch 集群相同的命名空间中创建。`policyId` 字段是可选的；如果未提供，操作器会使用 `metadata.name`。
 
@@ -124,7 +118,6 @@ spec:
   _meta: # 可选
     description: example description
 ```
-{% include copy.html %}
 
 以下索引模板使用前面定义的组件模板（参见 `composedOf`），适用于所有匹配 `logs-2020-01-*` 模式的索引：
 
@@ -149,10 +142,10 @@ spec:
   version: 1 # 可选
   _meta: {} # 可选
 ```
-{% include copy.html %}
 
+::: info NOTE
 索引模板的 `.spec.name` 字段是不可变的，部署后无法更改。
-{: .note}
+:::
 
 ## 将 ISM 策略应用于现有索引
 
@@ -186,10 +179,10 @@ spec:
         - replicaCount:
             numberOfReplicas: 1
 ```
-{% include copy.html %}
 
+::: info NOTE
 如果省略，`applyToExistingIndices` 字段默认为 `false`。
-{: .note}
+:::
 
 设置为 `true` 时，操作器会将 ISM 策略应用于所有匹配指定索引模式的现有索引。如果多个 ISM 策略以启用此标志的方式针对相同的索引模式，则每个策略必须具有不同的优先级。
 
@@ -238,11 +231,11 @@ spec:
     metadata:
       createdBy: "sample-operator"
 ```
-{% include copy.html %}
 
 请注意以下注意事项：
 
+::: info NOTE
 - `OpensearchSnapshotPolicy` 必须在目标 OpenSearch 集群所在的命名空间中创建。
 - `policyName` 是可选的。如果未提供，操作器会使用 `metadata.name`。
-- `repository` 字段必须引用 OpenSearch 集群中配置的现有快照仓库。有关配置快照仓库的信息，请参阅[配置快照仓库]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-opensearch-config/#配置快照仓库)。
-{: .note}
+- `repository` 字段必须引用 OpenSearch 集群中配置的现有快照仓库。有关配置快照仓库的信息，请参阅[配置快照仓库](/install-and-configure/install-opensearch/operator/operator-opensearch-config#配置快照仓库)。
+:::

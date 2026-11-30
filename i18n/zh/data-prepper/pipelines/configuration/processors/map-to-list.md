@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Map to list
-parent: 处理器
-grand_parent: 管道
-nav_order: 200
 ---
 
 # Map to list processor
@@ -23,7 +19,7 @@ Option | Required | Type | Description
 `exclude_keys` | No | List | The keys in the source map that will be excluded from processing. Default is an empty list (`[]`).
 `remove_processed_fields` | No | Boolean | When `true`, the processor will remove the processed fields from the source map. Default is `false`.
 `convert_field_to_list` | No | Boolean | If `true`, the processor will convert the fields from the source map into lists and place them in fields in the target list. Default is `false`.
-`map_to_list_when` | No | String | A [conditional expression]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/), such as `/some-key == "test"'`, that will be evaluated to determine whether the processor will be run on the event. Default is `null`. All events will be processed unless otherwise stated.
+`map_to_list_when` | No | String | A [conditional expression](/data-prepper/pipelines/expression-syntax), such as `/some-key == "test"'`, that will be evaluated to determine whether the processor will be run on the event. Default is `null`. All events will be processed unless otherwise stated.
 `tags_on_failure` | No | List | A list of tags to add to the event metadata when the event fails to process.
 
 ## Usage
@@ -42,7 +38,6 @@ The following example shows the `map_to_list` processor with only the required p
         target: "my-list"
 ...
 ```
-{% include copy.html %}
 
 When the input event contains the following data:
 
@@ -55,7 +50,6 @@ When the input event contains the following data:
   }
 }
 ```
-
 
 The processed event will contain the following output:
 
@@ -97,7 +91,6 @@ The following example shows how to configure a custom key name and value name:
         value_name: "data"
 ...
 ```
-{% include copy.html %}
 
 When the input event contains the following data:
 
@@ -151,7 +144,6 @@ The following example shows how to exclude specific keys and remove any processe
         remove_processed_fields: true
 ...
 ```
-{% include copy.html %}
 
 When the input event contains the following data:
 ```json
@@ -197,7 +189,6 @@ The following example shows how to use the `convert_field_to_list` option in the
         convert_field_to_list: true
 ...
 ```
-{% include copy.html %}
 
 When the input event contains the following data:
 
@@ -240,7 +231,6 @@ The following example shows how you can use an event's root as the source by set
         target: "my-list"
 ...
 ```
-{% include copy.html %}
 
 When the input event contains the following data:
 

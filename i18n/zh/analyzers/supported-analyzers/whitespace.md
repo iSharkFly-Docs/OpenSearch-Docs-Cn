@@ -1,8 +1,5 @@
 ---
-layout: default
 title: White space analyzer
-parent: 分析器
-nav_order: 120
 ---
 
 # White space analyzer
@@ -26,7 +23,6 @@ PUT /my_whitespace_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Configuring a custom analyzer
 
@@ -56,7 +52,6 @@ PUT /my_custom_whitespace_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -69,7 +64,6 @@ POST /my_custom_whitespace_index/_analyze
   "text": "The SLOW turtle swims away! 123"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

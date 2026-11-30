@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Hadoop 连接器
-nav_order: 110
 ---
 
 # Hadoop 连接器
@@ -19,21 +17,18 @@ OpenSearch Hadoop 连接器允许您在 [Apache Spark](http://spark.apache.org)�
 ```bash
 pyspark --packages org.opensearch.client:opensearch-spark-30_2.12:2.0.0
 ```
-{% include copy.html %}
 
 - 对于 Spark 3.5.x，运行以下命令：
 
 ```bash
 pyspark --packages org.opensearch.client:opensearch-spark-35_2.12:2.0.0
 ```
-{% include copy.html %}
 
 - 对于 Spark 4.x，运行以下命令：
 
 ```bash
 pyspark --packages org.opensearch.client:opensearch-spark-40_2.13:2.0.0
 ```
-{% include copy.html %}
 
 或者，在您的构建文件中将 Spark 添加为依赖项：
 
@@ -44,7 +39,6 @@ pyspark --packages org.opensearch.client:opensearch-spark-40_2.13:2.0.0
     <version>2.0.0</version>
 </dependency>
 ```
-{% include copy.html %}
 
 选择与您的 Spark 和 Scala 版本匹配的构件，如下表所列。
 
@@ -79,7 +73,6 @@ filtered = spark.read \
     .option("opensearch.query", '{"query":{"match":{"name":"John"}}}') \
     .load("people")
 ```
-{% include copy.html %}
 
 ### Scala
 
@@ -102,7 +95,6 @@ val filtered = spark.read
   .option("opensearch.query", """{"query":{"match":{"name":"John"}}}""")
   .load("people")
 ```
-{% include copy.html %}
 
 ### Java
 
@@ -119,7 +111,6 @@ JavaOpenSearchSparkSQL.saveToOpenSearch(df, "people");
 Dataset<Row> result = spark.read().format("opensearch").load("people");
 result.show();
 ```
-{% include copy.html %}
 
 ### Spark SQL
 
@@ -134,7 +125,6 @@ spark.sql("""
 
 spark.sql("SELECT * FROM people WHERE age > 25").show()
 ```
-{% include copy.html %}
 
 ## 写入操作
 
@@ -149,7 +139,6 @@ df.write.format("opensearch") \
     .option("opensearch.mapping.id", "id") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 ### 写入模式
 
@@ -162,7 +151,6 @@ df.write.format("opensearch").mode("append").save("my-index")
 # 覆盖：删除索引并使用新数据重新创建它
 df.write.format("opensearch").mode("overwrite").save("my-index")
 ```
-{% include copy.html %}
 
 ### Upsert
 
@@ -174,7 +162,6 @@ df.write.format("opensearch") \
     .option("opensearch.write.operation", "upsert") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 ### 动态索引路由
 
@@ -192,7 +179,6 @@ df.saveToOpenSearch("logs-{env}")
 // 日期格式化：{"timestamp": "2026-02-16T10:30:00.000Z", "msg": "ok"} -> 索引 "logs-2026.02.16"
 df.saveToOpenSearch("logs-{timestamp|yyyy.MM.dd}")
 ```
-{% include copy.html %}
 
 ## 读取操作
 
@@ -213,7 +199,6 @@ df = spark.read.format("opensearch") \
     .option("opensearch.query", "?q=name:John") \
     .load("my-index")
 ```
-{% include copy.html %}
 
 ### 选择字段
 
@@ -224,7 +209,6 @@ df = spark.read.format("opensearch") \
     .option("opensearch.read.field.include", "name,age") \
     .load("my-index")
 ```
-{% include copy.html %}
 
 ## 安全性
 
@@ -240,7 +224,6 @@ df.write.format("opensearch") \
     .option("opensearch.net.http.auth.pass", "<password>") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 ### HTTPS
 
@@ -251,7 +234,6 @@ df.write.format("opensearch") \
     .option("opensearch.net.ssl", "true") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 ## 高级 Spark 功能
 
@@ -278,7 +260,6 @@ rdd.collect().foreach(println)
 // 使用查询读取
 val filtered = sc.opensearchRDD("people", "?q=name:John")
 ```
-{% include copy.html %}
 
 ### Spark Structured Streaming
 
@@ -290,7 +271,6 @@ val query = streamingDF.writeStream
   .option("checkpointLocation", "/tmp/checkpoint")
   .start("streaming-index")
 ```
-{% include copy.html %}
 
 ## 替代接口
 
@@ -315,7 +295,6 @@ Job job = new Job(conf);
 job.setInputFormatClass(OpenSearchInputFormat.class);
 job.waitForCompletion(true);
 ```
-{% include copy.html %}
 
 ### Apache Hive
 
@@ -332,7 +311,6 @@ TBLPROPERTIES('opensearch.resource' = 'people');
 
 SELECT * FROM people;
 ```
-{% include copy.html %}
 
 ## 连接到 Amazon OpenSearch Service
 
@@ -348,7 +326,6 @@ df.write.format("opensearch") \
     .option("opensearch.aws.sigv4.region", "us-east-1") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 `classpath` 上需要以下 AWS SDK v2 依赖项：
 - `software.amazon.awssdk:auth:2.31.59`（或更高版本）
@@ -374,7 +351,6 @@ df.write.format("opensearch") \
     .option("opensearch.serverless", "true") \
     .save("my-index")
 ```
-{% include copy.html %}
 
 ## 配置属性
 

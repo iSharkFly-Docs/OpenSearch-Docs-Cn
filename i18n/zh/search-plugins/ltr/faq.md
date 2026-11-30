@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 常见问题
-nav_order: 1000
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 常见问题

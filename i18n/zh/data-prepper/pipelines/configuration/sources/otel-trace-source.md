@@ -1,13 +1,6 @@
 ---
-layout: default
 title: OTel trace
-parent: 源
-grand_parent: 管道
-nav_order: 80
-redirect_from:
-  - /data-prepper/pipelines/configuration/sources/otel-trace/
 ---
-
 
 # OTel trace source 
 
@@ -52,7 +45,6 @@ To use the `otel-metrics` source, create the following `pipeline.yaml` file with
 source:
   otel_trace_source:
 ```
-{% include copy.html %}
 
 If you want to use the OpenTelemetry format for your output, set the `output_format` to `otel`, as shown in the following example:
 
@@ -61,7 +53,6 @@ source:
   otel_trace_source:
     output_format: otel
 ```
-{% include copy.html %}
 
 ## Example
 
@@ -89,7 +80,6 @@ otel-traces-https:
         password: "<custom-admin-password>"
         insecure: true
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -127,7 +117,6 @@ curl -s -X POST "https://localhost:21890/ingest/otel-traces-https/v1/traces" \
   --insecure \
   --data-binary @/tmp/otel-trace3.json.gz
 ```
-{% include copy.html %}
 
 The document stored in OpenSearch contains the following information:
 
@@ -196,7 +185,7 @@ The `otel_trace_source` source includes the following metrics.
 ### Counters
 
 - `requestTimeouts`: Measures the total number of requests that time out.
-- `requestsRejectedByCircuitBreaker`: Measures the total number of requests rejected because the [circuit breaker]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#circuit-breakers) is open. These requests are rejected before the request body is read and are not counted in `requestTimeouts`.
+- `requestsRejectedByCircuitBreaker`: Measures the total number of requests rejected because the [circuit breaker](/data-prepper/managing-data-prepper/configuring-data-prepper#circuit-breakers) is open. These requests are rejected before the request body is read and are not counted in `requestTimeouts`.
 - `requestsReceived`: Measures the total number of requests received by the `otel_trace` source.
 - `successRequests`: Measures the total number of requests successfully processed by the `otel_trace` source plugin.
 - `badRequests`: Measures the total number of requests with an invalid format processed by the `otel_trace` source plugin.

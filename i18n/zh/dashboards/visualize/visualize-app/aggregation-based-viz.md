@@ -1,24 +1,20 @@
 ---
-layout: default
 title: 创建基于聚合的可视化
-parent: 在可视化应用中创建可视化
-grand_parent: 构建数据可视化
-nav_order: 10
 ---
 
 # 创建基于聚合的可视化
 
-[聚合]({{site.url}}{{site.baseurl}}/aggregations/)是 OpenSearch Dashboards 中大多数可视化背后的分析引擎。它们计算统计信息（指标）并将数据分组到类别（分桶）中，以便结果可以显示为图表、表格和地图。当您在**可视化**应用中配置可视化时，OpenSearch Dashboards 会自动将您的选择转换为聚合查询。
+[聚合](/aggregations/)是 OpenSearch Dashboards 中大多数可视化背后的分析引擎。它们计算统计信息（指标）并将数据分组到类别（分桶）中，以便结果可以显示为图表、表格和地图。当您在**可视化**应用中配置可视化时，OpenSearch Dashboards 会自动将您的选择转换为聚合查询。
 
 以下可视化类型使用聚合：**面积图**、**水平条形图**、**垂直条形图**、**坐标地图**、**数据表**、**仪表图**、**目标图**、**热力图**、**折线图**、**指标**、**饼图**、**区域地图**和**标签云**。
 
-有关可用指标和分桶的完整列表，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/#data-tab)。
+有关可用指标和分桶的完整列表，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz#data-tab)。
 
 在本教程中，您将使用示例航班数据创建垂直条形图可视化，并学习如何使用指标聚合、分桶聚合、拆分系列、百分位数、管道聚合和 Top Hit。
 
 ## 先决条件
 
-本页面上的示例使用**示例航班数据**数据集。如果您尚未添加示例数据，请参阅[准备您的数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
+本页面上的示例使用**示例航班数据**数据集。如果您尚未添加示例数据，请参阅[准备您的数据](/dashboards/getting-started/data-setup#add-sample-data)。
 
 ## 示例 1：随时间变化的航班计数
 
@@ -37,7 +33,7 @@ nav_order: 10
 
 图表显示每 3 小时间隔的航班数量。Y 轴显示 **Count**——每个时间桶中的文档（航班）数量。因为 **Count** 是默认指标，所以不需要选择字段。
 
-![使用 Count 指标和日期直方图分桶的随时间变化航班计数]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-count-date-histogram.png)
+*使用 Count 指标和日期直方图分桶的随时间变化航班计数*
 
 ## 示例 2：随时间变化的平均票价
 
@@ -52,7 +48,7 @@ nav_order: 10
 
 Y 轴现在显示美元值而不是文档计数。每个条形代表该时间间隔内所有航班的平均票价。
 
-![随时间变化的平均票价]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-avg-ticket-price.png)
+*随时间变化的平均票价*
 
 ## 示例 3：按承运人划分的航班计数
 
@@ -68,7 +64,7 @@ Y 轴现在显示美元值而不是文档计数。每个条形代表该时间间
 
 图表现在显示堆叠条形，每种颜色代表不同的航空公司。图例标识每个承运人。此配置创建嵌套聚合：**日期直方图**将航班分组到时间桶中，**词条**聚合按承运人细分每个桶。
 
-![按承运人拆分的航班计数]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-split-series-carrier.png)
+*按承运人拆分的航班计数*
 
 ## 示例 4：随时间变化的票价百分位数
 
@@ -85,7 +81,7 @@ Y 轴现在显示美元值而不是文档计数。每个条形代表该时间间
 
 图表显示三个堆叠系列——每个百分位数一个。第 50 百分位数（中位数）显示中间值，而第 25 和第 75 百分位数之间的差距显示每个时间桶中票价的分布。
 
-![随时间变化的票价百分位数]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-percentiles.png)
+*随时间变化的票价百分位数*
 
 ## 示例 5：累计航班计数
 
@@ -103,7 +99,7 @@ Y 轴现在显示美元值而不是文档计数。每个条形代表该时间间
 
 图表将每个间隔的 **Count** 显示为底部的条形，将 **Cumulative Sum** 显示为上升的线。该线显示随时间累积的航班总数。
 
-![累计航班计数]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-cumulative-sum.png)
+*累计航班计数*
 
 ## 示例 6：随时间变化的最新票价
 
@@ -123,9 +119,9 @@ Y 轴现在显示美元值而不是文档计数。每个条形代表该时间间
 
 图表显示每个 3 小时间隔内最新（最高时间戳）的票价。与 **Average**（将所有值平滑在一起）不同，**Top Hit** 显示单个文档的实际值，这对于跟踪每个时间窗口的最新状态非常有用。
 
-![使用 Top Hit 显示随时间变化的最新票价]({{site.url}}{{site.baseurl}}/images/dashboards/aggregation-viz-top-hit.png)
+*使用 Top Hit 显示随时间变化的最新票价*
 
 ## 后续步骤
 
-- 要了解所有可用的指标和分桶聚合，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/#data-tab)。
-- 要了解聚合在 API 中的工作方式，请参阅[聚合]({{site.url}}{{site.baseurl}}/aggregations/)。
+- 要了解所有可用的指标和分桶聚合，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz#data-tab)。
+- 要了解聚合在 API 中的工作方式，请参阅[聚合](/aggregations/)。

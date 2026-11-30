@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 父文档
-parent: 桶聚合
-nav_order: 145
 ---
 
 # 父文档聚合
 
 `parent` 聚合是一种桶聚合,它根据索引中定义的父子关系创建包含父文档的单个桶。此聚合使您能够对具有相同匹配子文档的父文档执行分析，从而实现强大的分层数据分析。
 
-`parent` 聚合与 [`join` 字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/)一起使用，该类型在同一索引内的文档之间建立父子关系。
+`parent` 聚合与 [`join` 字段类型](/mappings/supported-field-types/join/)一起使用，该类型在同一索引内的文档之间建立父子关系。
 
-`parent` 聚合标识具有匹配子文档的父文档，而 [`children` 聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/children/)则标识与特定子关系匹配的子文档。两种聚合都将子关系名称作为输入。
-
+`parent` 聚合标识具有匹配子文档的父文档，而 [`children` 聚合](/aggregations/bucket/children)则标识与特定子关系匹配的子文档。两种聚合都将子关系名称作为输入。
 
 ## 参数
 
@@ -55,7 +51,6 @@ PUT /company
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，使用三个部门和三名员工填充数据。父子分配如下表所示。
 
@@ -82,7 +77,6 @@ POST _bulk?routing=1
 { "create": { "_index": "company", "_id": "6" } }
 { "type": "employee", "employee_name": "Carl Carter", "salary": 140000, "hire_date": "2020-06-06",  "join_field": { "name": "employee",  "parent": "2" } }
 ```
-{% include copy-curl.html %}
 
 最后，运行对所有与一个或多个员工具有父关系的部门的聚合：
 
@@ -106,7 +100,6 @@ GET /company/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 德语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 170
 ---
 
 # 德语分析器
@@ -23,7 +19,6 @@ PUT /german-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_german_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 德语分析器 internals
 
@@ -107,7 +101,6 @@ PUT /german-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -120,7 +113,6 @@ POST /german-index/_analyze
   "text": "Die Studenten studieren an den deutschen Universitäten. Ihre Nummern sind 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

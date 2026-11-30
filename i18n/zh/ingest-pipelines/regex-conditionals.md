@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 正则表达式条件
-parent: 条件执行
-nav_order: 70
 ---
 
 # 正则表达式条件
 
-摄取管道支持使用正则表达式（regex）和 Painless 脚本语言的条件逻辑。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。这允许基于文本字段的结构和内容进行细粒度控制，以确定哪些文档被处理。可以在 `if` 参数中使用正则表达式来评估字符串模式。这对于匹配 IP 格式、验证电子邮件地址、识别 UUID 或处理具有特定关键字的日志特别有用。
+摄取管道支持使用正则表达式（regex）和 Painless 脚本语言的条件逻辑。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。这允许基于文本字段的结构和内容进行细粒度控制，以确定哪些文档被处理。可以在 `if` 参数中使用正则表达式来评估字符串模式。这对于匹配 IP 格式、验证电子邮件地址、识别 UUID 或处理具有特定关键字的日志特别有用。
 
-正则表达式的评估可能很昂贵。为了限制它们的 CPU 消耗，OpenSearch 根据 `script.painless.regex.enabled` 和 `script.painless.regex.limit-factor` 设置限制 Painless 正则表达式可以读取的字符数。有关更多信息，请参阅[控制正则表达式]({{site.url}}{{site.baseurl}}/scripting/painless/#controlling-regular-expressions)。
+正则表达式的评估可能很昂贵。为了限制它们的 CPU 消耗，OpenSearch 根据 `script.painless.regex.enabled` 和 `script.painless.regex.limit-factor` 设置限制 Painless 正则表达式可以读取的字符数。有关更多信息，请参阅[控制正则表达式](/scripting/painless/#controlling-regular-expressions)。
 
 ## 示例：电子邮件域过滤
 
@@ -29,7 +26,6 @@ PUT _ingest/pipeline/tag_example_com_users
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求模拟管道：
 
@@ -42,7 +38,6 @@ POST _ingest/pipeline/tag_example_com_users/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 只有第一个文档添加了 `user_domain`：
 
@@ -86,7 +81,6 @@ PUT _ingest/pipeline/ipv6_flagger
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求模拟管道：
 
@@ -99,7 +93,6 @@ POST _ingest/pipeline/ipv6_flagger/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 第一个文档包含添加的设置为 `IPv6` 的 `ip_type` 字段：
 
@@ -143,7 +136,6 @@ PUT _ingest/pipeline/uuid_checker
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求模拟管道：
 
@@ -156,7 +148,6 @@ POST _ingest/pipeline/uuid_checker/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 第一个文档被标记为新的 `valid_uuid` 字段：
 
@@ -200,6 +191,5 @@ PUT _ingest/pipeline/tag_example_com_users
   ]
 }
 ```
-{% include copy-curl.html %}
 
 其他可以替代常见正则表达式的字符串方法包括 `startsWith` 和 `contains`。

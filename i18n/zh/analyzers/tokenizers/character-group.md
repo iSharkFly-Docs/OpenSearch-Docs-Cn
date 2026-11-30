@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 字符组
-parent: 分词器
-nav_order: 20
-has_children: false
-has_toc: false
 ---
 
 # Character group tokenizer
@@ -48,7 +43,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -61,7 +55,6 @@ POST /my_index/_analyze
   "text": "Fast-driving cars: they drive fast!"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

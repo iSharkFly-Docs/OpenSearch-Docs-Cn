@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 多重搜索
-nav_order: 45
-redirect_from: 
- - /opensearch/rest-api/multi-search/
 ---
 
 # 多重搜索 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 顾名思义，多重搜索操作允许你将多个搜索请求打包到单个请求中。然后 OpenSearch 并行执行这些搜索，因此与每次搜索发送一个请求相比，你可以更快地获得响应。OpenSearch 独立执行每个搜索，因此一个搜索的失败不会影响其他搜索。
-
 
 ## 端点
 ```json
@@ -23,7 +17,6 @@ POST /{index}/_msearch
 
 在路径中指定索引会为元数据行中不包含 `index` 字段的任何搜索设置默认目标。如果你省略路径参数且搜索的元数据行也未指定 `index`，则搜索将针对所有索引运行。
 
-
 ## 查询参数和元数据选项
 
 所有参数都是可选的。某些参数也可以作为每个元数据行的一部分按搜索应用。
@@ -31,7 +24,7 @@ POST /{index}/_msearch
 参数 | 类型 | 描述 | 元数据行支持
 :--- | :--- | :--- | :---
 `allow_no_indices` | 布尔值 | 是否忽略不匹配任何索引的通配符。默认为 `true`。 | 是
-`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间。支持父级和子级请求级别。优先级顺序为：<br> 1. 子级参数<br> 2. 父级参数<br> 3. [集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-settings/)。<br>默认为 -1。 | 是
+`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间。支持父级和子级请求级别。优先级顺序为：<br> 1. 子级参数<br> 2. 父级参数<br> 3. [集群设置](/api-reference/cluster-api/cluster-settings)。<br>默认为 -1。 | 是
 `ccs_minimize_roundtrips` | 布尔值 | OpenSearch 是否应尝试最小化协调节点和远程集群之间的网络往返次数（仅适用于跨集群搜索请求）。默认为 `true`。 | 否
 `expand_wildcards` | 枚举 | 将通配符表达式扩展为具体索引。用逗号组合多个值。支持的值为 `all`、`open`、`closed`、`hidden` 和 `none`。默认为 `open`。 | 是
 `ignore_unavailable` | 布尔值 | 如果索引列表中的索引或分片不存在，是否忽略它而不是使查询失败。默认为 `false`。 | 是
@@ -43,7 +36,6 @@ POST /{index}/_msearch
 `routing` | 字符串 | 逗号分隔的自定义路由值，用于将请求中的所有搜索路由到特定分片。要为单个搜索设置路由，请改用元数据行中的 `routing` 选项。 | 否
 `search_type` | 字符串 | 影响相关性分数。有效选项为 `query_then_fetch` 和 `dfs_query_then_fetch`。`query_then_fetch` 使用分片的词项和文档频率对文档评分（更快，准确性较低），而 `dfs_query_then_fetch` 使用所有分片的词项和文档频率（较慢，准确性较高）。默认为 `query_then_fetch`。 | 是
 `typed_keys` | 布尔值 | 是否在响应中为聚合名称添加其内部类型前缀。默认为 `false`。 | 否
-
 
 ## 仅元数据选项
 
@@ -69,27 +61,27 @@ Query\n
 ```
 
 - 元数据行包含选项，例如要搜索哪些索引以及搜索类型。如果不需要按搜索覆盖，元数据行可以为空（`{}`）。
-- 查询行使用[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/)。
+- 查询行使用[查询 DSL](/query-dsl/)。
 
-与[批量]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/)操作一样，JSON 不需要压缩——空格是可以的——但它确实需要在单行上。OpenSearch 使用换行符来解析多重搜索请求，并要求请求体以换行符结尾。
+与[批量](/api-reference/document-apis/bulk)操作一样，JSON 不需要压缩——空格是可以的——但它确实需要在单行上。OpenSearch 使用换行符来解析多重搜索请求，并要求请求体以换行符结尾。
 
+::: info NOTE
 向此端点发送请求时，请将 `Content-Type` 标头设置为 `application/x-ndjson`。
-{: .note}
+:::
 
 ### 查询体字段
 
-每个查询行接受与[搜索 API]({{site.url}}{{site.baseurl}}/api-reference/search/) 请求体相同的参数。下表列出了最常用的字段。
+每个查询行接受与[搜索 API](/api-reference/search) 请求体相同的参数。下表列出了最常用的字段。
 
 | 字段 | 数据类型 | 描述 |
 | :--- | :--- | :--- |
-| `query` | 对象 | 要执行的查询 DSL 表达式。请参见[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/)。 |
-| `aggregations` | 对象 | 与搜索一起运行的聚合。请参见[聚合]({{site.url}}{{site.baseurl}}/aggregations/)。 |
+| `query` | 对象 | 要执行的查询 DSL 表达式。请参见[查询 DSL](/query-dsl/)。 |
+| `aggregations` | 对象 | 与搜索一起运行的聚合。请参见[聚合](/aggregations/)。 |
 | `from` | 整数 | 返回命中的起始偏移量。默认为 `0`。 |
 | `size` | 整数 | 要返回的命中数。默认为 `10`。 |
 | `sort` | 数组或对象 | 用于排序结果的字段和顺序。 |
 | `_source` | 布尔值、字符串或对象 | 控制每个命中的 `_source` 中包含哪些字段。 |
 | `highlight` | 对象 | 匹配字段的高亮配置。 |
-
 
 ## 示例：搜索多个索引
 
@@ -103,8 +95,6 @@ GET /_msearch
 { "query": { "match_all": {} } }
 
 ```
-{% include copy-curl.html %}
-
 
 ## 示例：使用默认索引
 
@@ -118,11 +108,10 @@ GET /products/_msearch
 {"query": {"range": {"price": {"gte": 30, "lte": 50}}}}
 
 ```
-{% include copy-curl.html %}
 
 ## 使用搜索模板
 
-多重搜索 API 通过 `_msearch/template` 端点支持[搜索模板]({{site.url}}{{site.baseurl}}/search-plugins/search-template/)。这允许你执行参数化搜索，将查询结构与搜索时传递的值分开。
+多重搜索 API 通过 `_msearch/template` 端点支持[搜索模板](/api-reference/search-apis/search-template/)。这允许你执行参数化搜索，将查询结构与搜索时传递的值分开。
 
 ### 示例：内联模板
 
@@ -136,7 +125,6 @@ GET _msearch/template
 {"source": {"query": {"range": {"price": {"lte": "{{max_price}}"}}}}, "params": {"max_price": "75"}}
 
 ```
-{% include copy-curl.html %}
 
 ### 示例：存储模板
 
@@ -159,7 +147,6 @@ POST _scripts/product_search_template
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 POST _scripts/price_range_template
@@ -180,7 +167,6 @@ POST _scripts/price_range_template
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后在多重搜索请求中使用存储的模板：
 
@@ -192,7 +178,6 @@ GET _msearch/template
 {"id": "price_range_template", "params": {"min_price": "20", "max_price": "100", "result_count": "3"}}
 
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

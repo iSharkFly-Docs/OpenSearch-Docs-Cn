@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 模式 analyzer
-parent: 分析器
-nav_order: 90
 ---
 
 # Pattern analyzer
 
 The `pattern` analyzer allows you to define a custom analyzer that uses a regular expression (regex) to split input text into tokens. The regex matches the separators between tokens, not the tokens themselves. It also provides options for applying regex flags, converting tokens to lowercase, and filtering out stopwords.
 
-The `pattern` analyzer consists of a [`pattern`]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/pattern/) tokenizer followed by the [`lowercase`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/lowercase/) and [`stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/) token filters. The `stop` filter removes no tokens unless you specify `stopwords` or `stopwords_path`.
+The `pattern` analyzer consists of a [`pattern`](/analyzers/tokenizers/pattern) tokenizer followed by the [`lowercase`](/analyzers/token-filters/lowercase) and [`stop`](/analyzers/token-filters/stop) token filters. The `stop` filter removes no tokens unless you specify `stopwords` or `stopwords_path`.
 
 ## 参数
 
@@ -23,8 +20,9 @@ Parameter | 是否必需 | 数据类型 | Description
 `stopwords` | 可选 | String or list of strings | A string specifying a predefined list of stopwords (such as `_english_`) or an array specifying a custom list of stopwords. Default is `_none_`.
 `stopwords_path` | 可选 | String | The path (absolute or relative to the config directory) to the file containing a list of stopwords.
 
-A poorly written regular expression can make analysis very slow and, in extreme cases, cause a `StackOverflowError` that stops the node. Avoid patterns that can match the same text in many ways, such as nested quantifiers like `(a+)+`, and test new patterns on representative text using the [Analyze API]({{site.url}}{{site.baseurl}}/api-reference/analyze-apis/).
-{: .warning}
+::: danger WARNING
+A poorly written regular expression can make analysis very slow and, in extreme cases, cause a `StackOverflowError` that stops the node. Avoid patterns that can match the same text in many ways, such as nested quantifiers like `(a+)+`, and test new patterns on representative text using the [Analyze API](/api-reference/analyze-apis).
+:::
 
 ## 示例
 
@@ -55,7 +53,6 @@ PUT /my_pattern_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -68,7 +65,6 @@ POST /my_pattern_index/_analyze
   "text": "OpenSearch is fast and scalable"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -119,7 +115,6 @@ PUT /source-code
   }
 }
 ```
-{% include copy-curl.html %}
 
 In JSON, each backslash in the pattern must be escaped as `\\`.
 
@@ -132,7 +127,6 @@ POST /source-code/_analyze
   "text": "XMLHttpRequest2Handler.sendJSONPayload"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the individual words, converted to lowercase:
 
@@ -227,6 +221,5 @@ PUT /custom-pattern-index
   }
 }
 ```
-{% include copy-curl.html %}
 
-Add more token filters after `lowercase` in the `filter` array. To remove stopwords, add a [`stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/) filter.
+Add more token filters after `lowercase` in the `filter` array. To remove stopwords, add a [`stop`](/analyzers/token-filters/stop) filter.

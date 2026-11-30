@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 迭代标记
-parent: 字符过滤器
-nav_order: 115
 ---
 
 # Kuromoji 迭代标记字符过滤器
@@ -19,7 +16,7 @@ nav_order: 115
 
 ## 安装
 
-`kuromoji_iteration_mark` 字符过滤器需要 `analysis-kuromoji` 插件。有关安装说明，请参阅 [Kuromoji 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)。
+`kuromoji_iteration_mark` 字符过滤器需要 `analysis-kuromoji` 插件。有关安装说明，请参阅 [Kuromoji 分析器](/analyzers/language-analyzers/kuromoji)。
 
 ## 参数
 
@@ -57,7 +54,6 @@ PUT /iteration-mark-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用包含汉字迭代标记的文本测试分析器。名称 佐々木（Sasaki）使用 々 重复前面的汉字 佐：
 
@@ -68,7 +64,6 @@ POST /iteration-mark-index/_analyze
   "text": "佐々木さんは元気です"
 }
 ```
-{% include copy-curl.html %}
 
 字符过滤器在分词之前将 佐々木 扩展为 佐佐木：
 
@@ -116,5 +111,5 @@ POST /iteration-mark-index/_analyze
 
 ## 相关文档
 
-- [Kuromoji 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji 分词器]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
+- [Kuromoji 分析器](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji 分词器](/analyzers/tokenizers/kuromoji)

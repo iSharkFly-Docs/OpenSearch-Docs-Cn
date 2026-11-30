@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 经典
-parent: 分词器
-nav_order: 35
-
 ---
 
 # Classic tokenizer
@@ -15,8 +11,9 @@ The `classic` tokenizer parses text, applying English language grammatical rules
 - Domain names
 - Certain types of punctuation
 
+::: info NOTE
 This tokenizer works best with the English language. It may not produce optimal results for other languages, especially those with different grammatical structures.
-{: .note}
+:::
 
 The `classic` tokenizer parses text as follows:
 
@@ -51,7 +48,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -64,7 +60,6 @@ POST /my_index/_analyze
   "text": "For product AB3423, visit X&Y at example.com, email info@example.com, or call the operator's phone number 1-800-555-1234. P.S. 你好."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -222,4 +217,4 @@ The `classic` tokenizer produces the following token types.
 | `<HOST>`      | Tokens matching website or host names, often containing `www.` or a domain suffix like `.com` (for example, `www.example.com` or `example.org`).  |
 | `<NUM>`       | Tokens containing only numbers or numeric-like sequences (for example, `1-800`, `12345`, or `3.14`).     |
 | `<CJ>`        | Tokens representing Chinese or Japanese characters.   |
-| `<ACRONYM_DEP>` | Deprecated acronym handling (for example, acronyms with different parsing rules in older versions). Rarely used---exists primarily for backward compatibility with legacy tokenizer rules. | 
+| `<ACRONYM_DEP>` | Deprecated acronym handling (for example, acronyms with different parsing rules in older versions). Rarely used---exists primarily for backward compatibility with legacy tokenizer rules. |

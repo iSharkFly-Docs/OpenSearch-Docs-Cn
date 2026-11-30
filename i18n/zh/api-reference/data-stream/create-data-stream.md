@@ -1,15 +1,11 @@
 ---
-layout: default
 title: 创建数据流
-parent: 数据流 API
-nav_order: 10
 ---
 
 # 创建数据流 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-创建数据流 API 创建一个数据流。在创建数据流之前，您必须创建一个将一组索引配置为数据流的索引模板。有关更多信息，请参阅[索引数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)。
+创建数据流 API 创建一个数据流。在创建数据流之前，您必须创建一个将一组索引配置为数据流的索引模板。有关更多信息，请参阅[索引数据流](/im-plugin/data-streams)。
 
 <!-- spec_insert_start
 api: indices.create_data_stream
@@ -47,7 +43,6 @@ component: path_parameters
 | `pretty` | Boolean | 是否对返回的 JSON 响应进行美化格式化。 | `false` |
 | `source` | String | URL 编码的请求定义。对于不接受非 POST 请求的请求体的库很有用。 | N/A |
 
-
 ## 示例请求
 
 以下示例请求使用先前创建的匹配索引模板创建 `logs-app` 数据流：
@@ -57,24 +52,15 @@ component: example_code
 rest: PUT /_data_stream/logs-app
 body: {}
 -->
-{% capture step1_rest %}
+
 PUT /_data_stream/logs-app
 {}
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.create_data_stream(
   name = "logs-app",
   body =   {}
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -91,6 +77,6 @@ response = client.indices.create_data_stream(
 
 ## 相关文档
 
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [获取数据流]({{site.url}}{{site.baseurl}}/api-reference/data-stream/data-stream-info/)
-- [删除数据流]({{site.url}}{{site.baseurl}}/api-reference/data-stream/delete-data-stream/)
+- [数据流](/im-plugin/data-streams)
+- [获取数据流](/api-reference/data-stream/data-stream-info)
+- [删除数据流](/api-reference/data-stream/delete-data-stream)

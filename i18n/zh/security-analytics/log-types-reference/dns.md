@@ -1,8 +1,5 @@
 ---
-layout: default
 title: DNS
-parent: 支持的日志类型
-nav_order: 35
 ---
 
 # DNS 日志类型

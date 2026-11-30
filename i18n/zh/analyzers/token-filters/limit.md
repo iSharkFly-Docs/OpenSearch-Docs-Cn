@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Limit
-parent: 词元过滤器
-nav_order: 250
 ---
 
 # Limit token filter
@@ -43,7 +40,6 @@ PUT my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -56,7 +52,6 @@ GET /my_index/_analyze
   "text": "OpenSearch is a powerful and flexible search engine."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

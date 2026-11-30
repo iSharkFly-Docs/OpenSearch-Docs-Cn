@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 模板存在（已弃用）
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 100
 ---
 
 # 模板存在
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-模板存在 API 已被弃用。请使用新的[索引模板存在]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index-template-exists/) API。
-{: .warning}
+::: danger WARNING
+模板存在 API 已被弃用。请使用新的[索引模板存在](/api-reference/index-apis/index-template-exists) API。
+:::
 
 模板存在 API 操作用于验证使用旧版 `/_template` 端点创建的一个或多个索引模板是否存在。
 
@@ -45,25 +41,15 @@ HEAD /_template/{template-name}
 component: example_code
 rest: HEAD /_template/logging_template
 -->
-{% capture step1_rest %}
+
 HEAD /_template/logging_template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.exists_template(
   name = "logging_template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
 
 如果模板存在，则返回 `200 OK` 状态且没有响应体。如果模板不存在，则返回 `404 Not Found`。
-

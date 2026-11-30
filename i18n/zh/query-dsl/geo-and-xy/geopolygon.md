@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Geopolygon
-parent: 地理和 xy 查询
-nav_order: 30
 ---
 
 # Geopolygon 查询
@@ -11,8 +8,9 @@ geopolygon 查询返回包含位于指定多边形内的地理点的文档。如
 
 多边形由坐标形式的顶点列表指定。与为地理形状字段指定多边形不同，多边形不必闭合（不需要将第一个和最后一个点指定为相同）。尽管点不必按顺时针或逆时针顺序排列，但建议您按这两种顺序之一列出它们。这将确保捕获正确的多边形。
 
+::: info NOTE
 搜索的文档字段必须映射为 `geo_point`。
-{: .note}
+:::
 
 ## 示例
 
@@ -30,7 +28,6 @@ PUT /testindex1
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引一个地理点，指定其纬度和经度：
 
@@ -43,7 +40,6 @@ PUT testindex1/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 搜索 `point` 对象位于指定 `geo_polygon` 内的文档：
 
@@ -71,11 +67,10 @@ GET /testindex1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 前面请求中指定的多边形是下图中描绘的四边形。匹配的文档位于此四边形内。四边形顶点的坐标以 `(纬度, 经度)` 格式指定。
 
-![在指定的四边形内搜索点]({{site.url}}{{site.baseurl}}/images/geopolygon-query.png)
+*在指定的四边形内搜索点*
 
 响应包含匹配的文档：
 
@@ -173,4 +168,4 @@ Geopolygon 查询接受以下参数。
 
 ## 接受的格式
 
-您可以在索引文档和搜索文档时以地理点字段类型接受的任何[格式]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)指定地理点坐标。
+您可以在索引文档和搜索文档时以地理点字段类型接受的任何[格式](/field-types/supported-field-types/geo-point#formats)指定地理点坐标。

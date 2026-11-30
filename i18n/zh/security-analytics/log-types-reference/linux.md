@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Linux
-parent: 支持的日志类型
-nav_order: 50 
 ---
 
 # Linux 日志类型

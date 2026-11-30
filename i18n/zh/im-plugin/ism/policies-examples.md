@@ -1,16 +1,10 @@
 ---
-layout: default
 title: 策略示例
-nav_order: 20
-parent: 策略
-grand_parent: 索引状态管理
-has_children: false
 ---
 
 # 策略示例
 
-以下示例是完整的 JSON 格式策略。有关策略的组成部分，请参阅[策略]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/)。要在 OpenSearch Dashboards 中创建策略，请参阅[创建策略]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/#creating-a-policy)。要使用 API 创建策略，请参阅 [ISM API]({{site.url}}{{site.baseurl}}/im-plugin/ism/api/)。
-
+以下示例是完整的 JSON 格式策略。有关策略的组成部分，请参阅[策略](/im-plugin/ism/policies)。要在 OpenSearch Dashboards 中创建策略，请参阅[创建策略](/im-plugin/ism/policies#creating-a-policy)。要使用 API 创建策略，请参阅 [ISM API](/im-plugin/ism/api)。
 
 ## 使用 ISM 模板自动滚动的示例策略
 
@@ -46,7 +40,6 @@ has_children: false
      }
    }
    ```
-   {% include copy-curl.html %}
 
    您需要指定 `index_patterns` 字段。如果您不指定 `priority` 的值，它将默认为 0。
 
@@ -63,7 +56,6 @@ has_children: false
     }
    }
    ```
-   {% include copy-curl.html %}
 
 3. 使用 `log` 别名创建一个索引：
 
@@ -77,7 +69,6 @@ has_children: false
      }
    }
    ```
-   {% include copy-curl.html %}
 
 4. 索引一个文档以触发滚动条件：
 
@@ -87,14 +78,12 @@ has_children: false
      "message": "dummy"
    }
    ```
-   {% include copy-curl.html %}
 
 5. 验证策略是否已附加到 `log-000001` 索引：
 
    ```json
    GET _plugins/_ism/explain/log-000001?pretty
    ```
-   {% include copy-curl.html %}
 
 ## 使用 ISM 模板进行别名操作的示例策略
 
@@ -151,10 +140,10 @@ PUT /_plugins/_ism/policies/rollover_alias_policy
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 如果一个 `ism_template` 的索引模式与相同优先级的现有策略的索引模式重叠，则会被拒绝，因此此策略使用自己的 `alias-log*` 模式，而不是前面示例的 `log*` 模式。
-{: .note}
+:::
 
 接下来，创建一个索引模板以启用该策略：
 
@@ -169,7 +158,6 @@ PUT /_index_template/ism_rollover_alias
  }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，更改集群设置以每分钟触发一次作业：
 
@@ -181,7 +169,6 @@ PUT /_cluster/settings?pretty=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，创建一个新索引：
 
@@ -195,7 +182,6 @@ PUT /alias-log-000001
   }
 }
 ```
-{% include copy-curl.html %}
 
 最后，向索引添加一个文档以触发作业：
 
@@ -205,22 +191,20 @@ POST /alias-log-000001/_doc
   "message": "dummy"
 }
 ```
-{% include copy-curl.html %}
 
 您可以使用别名和索引 API 验证这些步骤：
 
 ```json
 GET /_cat/indices?pretty
 ```
-{% include copy-curl.html %}
 
 ```json
 GET /_cat/aliases?pretty
 ```
-{% include copy-curl.html %}
 
+::: danger WARNING
 别名操作策略不允许使用 `index` 和 `remove_index` 参数。只允许使用 `add` 和 `remove` 别名操作参数。
-{: .warning }
+:::
 
 完成后，将作业间隔恢复为其默认值，以便缩短的间隔不会应用于集群中的每个托管索引：
 
@@ -232,7 +216,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例策略
 
@@ -301,7 +284,7 @@ PUT _plugins/_ism/policies/hot_warm_delete_policy
                 }
               },
               "message_template": {
-                "source": "The index {% raw %}{{ctx.index}}{% endraw %} is being deleted"
+                "source": "The index {{ctx.index}} is being deleted"
               }
             }
           },
@@ -318,8 +301,7 @@ PUT _plugins/_ism/policies/hot_warm_delete_policy
   }
 }
 ```
-{% include copy-curl.html %}
 
 此图将前面策略的 `states`、`transitions` 和 `actions` 显示为有限状态机。有关有限状态机的更多信息，请参阅[维基百科](https://en.wikipedia.org/wiki/Finite-state_machine)。
 
-![Policy State Machine]({{site.url}}{{site.baseurl}}/images/ism.png)
+![Policy State Machine](/images/ism.png)

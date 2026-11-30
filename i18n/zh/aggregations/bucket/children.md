@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 子文档
-parent: 桶聚合
-nav_order: 15
 ---
 
 # 子文档聚合
 
 `children` 聚合是一种桶聚合，它根据索引中定义的父子关系创建包含子文档的单个桶。
 
-`children` 聚合与[联接字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/)一起使用，以聚合与父文档关联的子文档。
+`children` 聚合与[联接字段类型](/mappings/supported-field-types/join/)一起使用，以聚合与父文档关联的子文档。
 
-`children` 聚合标识与特定子关系名称匹配的子文档，而 [`parent` 聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/parent/)则标识具有匹配子文档的父文档。两种聚合都将子关系名称作为输入。
+`children` 聚合标识与特定子关系名称匹配的子文档，而 [`parent` 聚合](/aggregations/bucket/parent)则标识具有匹配子文档的父文档。两种聚合都将子关系名称作为输入。
 
 ## 参数
 
@@ -20,7 +17,6 @@ nav_order: 15
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               | :--             | :--         |
 | `type`                | 必需          | String          | 联接字段中子类型的名称。这标识要使用的父子关系。 |
-
 
 ## 示例
 
@@ -55,7 +51,6 @@ PUT /company
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，使用三个部门和三名员工填充数据。父子分配如下表所示。
 
@@ -82,7 +77,6 @@ POST _bulk?routing=1
 { "create": { "_index": "company", "_id": "6" } }
 { "type": "employee", "employee_name": "Carl Carter", "salary": 140000, "hire_date": "2020-06-06",  "join_field": { "name": "employee",  "parent": "2" } }
 ```
-{% include copy-curl.html %}
 
 以下请求查询所有部门，然后过滤名为 `Accounting` 的部门。然后使用 `children` 聚合选择与 `Accounting` 部门具有子关系的两个文档。最后，`avg` 子聚合返回 `Accounting` 员工薪水的平均值：
 
@@ -122,7 +116,6 @@ GET /company/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

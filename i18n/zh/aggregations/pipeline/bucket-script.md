@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 桶脚本
-parent: 管道聚合
-nav_order: 20
 ---
 
 # 桶脚本聚合
@@ -21,15 +18,16 @@ nav_order: 20
 | :--                   | :--               |  :--            | :--         |
 | `buckets_path`        | 必需          | Object          | 变量名称到分桶指标的映射，用于标识要在脚本中使用的指标。指标必须是数值。请参阅[脚本变量](#脚本变量)。 |
 | `script`              | 必需          | String 或 Object | 要执行的脚本。可以是内联脚本、存储脚本或脚本文件。脚本可以访问在 `buckets_path` 参数中定义的变量名称。必须返回数值。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#数据间隙)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#数据间隙)。 |
 | `format`              | 可选          | String          | 一个 [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 参数中返回格式化的输出。 |
 
 ## 脚本变量
 
 `buckets_path` 参数将脚本变量名称映射到父聚合的指标。然后可以在脚本中使用这些变量。
 
-对于 `bucket_script` 和 `bucket_selector` 聚合，`buckets_path` 参数是对象而不是字符串，因为它必须引用多个桶指标。有关 `buckets_path` 的字符串版本的描述，请参阅[管道聚合]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#桶路径)页面。
-{: .note}
+::: info NOTE
+对于 `bucket_script` 和 `bucket_selector` 聚合，`buckets_path` 参数是对象而不是字符串，因为它必须引用多个桶指标。有关 `buckets_path` 的字符串版本的描述，请参阅[管道聚合](/aggregations/pipeline/#桶路径)页面。
+:::
 
 以下 `buckets_path` 将 `sales_sum` 指标映射到 `total_sales` 脚本变量，并将 `item_count` 指标映射到 `item_count` 脚本变量：
 
@@ -93,7 +91,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

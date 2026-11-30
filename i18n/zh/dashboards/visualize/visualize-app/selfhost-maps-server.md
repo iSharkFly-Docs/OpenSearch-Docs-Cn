@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 使用自托管地图服务器
-parent: 配置地图
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 40
-redirect_from:
-  - /dashboards/visualize/selfhost-maps-server/
-  - /dashboards/selfhost-maps-server/
 ---
 
 # 使用自托管地图服务器
@@ -16,8 +8,9 @@ OpenSearch Dashboards 的自托管地图服务器提供在离线环境中访问�
 
 以下部分提供了设置和使用 OpenSearch Dashboards 自托管地图服务器的步骤。
 
+::: info NOTE
 您可以从官方 OpenSearch [Docker Hub 仓库](https://hub.docker.com/u/opensearchproject)访问 `maps-server` 镜像。
-{: .note}
+:::
 
 ## 拉取 Docker 镜像
 
@@ -40,8 +33,9 @@ OpenSearch Dashboards 的自托管地图服务器提供在离线环境中访问�
 - 缩放级别 8 (https://maps.opensearch.org/offline/planet-osm-default-z0-z8.tar.gz)
 - 缩放级别 10 (https://maps.opensearch.org/offline/planet-osm-default-z0-z10.tar.gz)
 
+::: info NOTE
 缩放级别 10 的行星切片集（压缩后 2 GB/解压后 6.8 GB）大约是缩放级别 8 切片集（压缩后 225 MB/解压后 519 MB）的 10 倍大小。
-{: .note}
+:::
 
 ```
 docker run \
@@ -105,6 +99,6 @@ docker run \
 
 ## 相关文档
 
-* [配置 Web 地图服务（WMS）]({{site.url}}{{site.baseurl}}/dashboards/visualize/maptiles/)
-* [坐标地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/coordinate-maps/)
-* [区域地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/region-maps/)
+* [配置 Web 地图服务（WMS）](/dashboards/visualize/maptiles)
+* [坐标地图](/dashboards/visualize/visualize-app/coordinate-maps)
+* [区域地图](/dashboards/visualize/visualize-app/region-maps)

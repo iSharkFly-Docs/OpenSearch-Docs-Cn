@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 条件执行
-has_children: true
-nav_order: 40
 ---
 
 # 条件执行
 
-在摄取管道中，您可以使用可选的 `if` 参数控制处理器是否运行。这允许根据传入文档内容有条件地执行处理器。条件被编写为 Painless 脚本，并针对文档上下文（`ctx`）进行评估。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。
+在摄取管道中，您可以使用可选的 `if` 参数控制处理器是否运行。这允许根据传入文档内容有条件地执行处理器。条件被编写为 Painless 脚本，并针对文档上下文（`ctx`）进行评估。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。
 
 ## 基本条件执行
 
@@ -31,7 +28,6 @@ PUT _ingest/pipeline/drop_debug_logs
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例索引请求
 
@@ -42,7 +38,6 @@ POST logs/_doc/1?pipeline=drop_debug_logs
   "log_level": "debug"
 }
 ```
-{% include copy-curl.html %}
 
 由于条件评估为 `true`，此文档被丢弃：
 
@@ -80,7 +75,6 @@ PUT _ingest/pipeline/drop_debug_env
   ]
 }
 ```
-{% include copy-curl.html %}
 
 如果未配置空安全的 `?.` 运算符，索引任何不包含 `app` 对象的文档都会触发以下空指针异常：
 
@@ -93,7 +87,7 @@ PUT _ingest/pipeline/drop_debug_env
 
 ## 处理扁平化字段
 
-如果您的文档有扁平化字段，例如 `"app.env": "debug"`，请使用 [`dot_expander`]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/dot-expander/) 处理器将其转换为嵌套结构：
+如果您的文档有扁平化字段，例如 `"app.env": "debug"`，请使用 [`dot_expander`](/ingest-pipelines/processors/dot-expander) 处理器将其转换为嵌套结构：
 
 ```json
 PUT _ingest/pipeline/drop_debug_env
@@ -112,7 +106,6 @@ PUT _ingest/pipeline/drop_debug_env
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 条件中的安全方法调用
 
@@ -172,7 +165,6 @@ PUT _ingest/pipeline/logs_processing
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 模拟管道
 
@@ -204,7 +196,6 @@ POST _ingest/pipeline/logs_processing/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应演示了处理器如何根据每个条件做出响应：
 
@@ -244,4 +235,3 @@ POST _ingest/pipeline/logs_processing/_simulate
   ]
 }
 ```
-

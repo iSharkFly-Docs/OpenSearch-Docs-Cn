@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 更新代理搜索模板
-parent: 代理搜索模板 API
-grand_parent: ML API
-nav_order: 20
 ---
 
 # 更新代理搜索模板 API
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/opensearch-agent-server/issues/150)。
-{: .warning}
+:::
 
 使用此 API 更新已注册的代理搜索模板的描述或参数架构。要更改查询本身，请更新存储的脚本。要更改模板搜索的索引，请删除模板并重新注册。
 
@@ -38,7 +34,7 @@ PUT /_plugins/_ml/agentic_search_templates/{template_id}
 字段 | 数据类型 | 必需/可选 | 描述
 :--- | :--- | :--- | :---
 `description` | String | 可选 | 模板搜索内容的描述。
-`param_schema` | Object | 可选 | 对参数架构的更改。对于您指定的每个参数，您提供的字段将替换存储的字段，而其他字段保持不变。您不能添加不在存储架构中的参数。OpenSearch 在保存之前会根据模板验证合并的架构。请参阅[`param_schema` 对象]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-search-template-apis/register-agentic-search-template/#the-param_schema-object)。
+`param_schema` | Object | 可选 | 对参数架构的更改。对于您指定的每个参数，您提供的字段将替换存储的字段，而其他字段保持不变。您不能添加不在存储架构中的参数。OpenSearch 在保存之前会根据模板验证合并的架构。请参阅[`param_schema` 对象](/ml-commons-plugin/api/agentic-search-template-apis/register-agentic-search-template#the-param_schema-object)。
 
 ## 示例请求
 
@@ -54,7 +50,6 @@ PUT /_plugins/_ml/agentic_search_templates/product_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

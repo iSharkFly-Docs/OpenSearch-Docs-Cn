@@ -1,24 +1,22 @@
 ---
-layout: default
 title: 使用面积图
-parent: 构建数据可视化
-nav_order: 5
 ---
 
 # 使用面积图
 
 面积图是一种折线图，折线与坐标轴之间的区域用颜色填充，是用于显示时间序列数据的主要可视化类型。您可以在 Dashboards 中使用面积图可视化类型或使用时间序列可视化构建器（TSVB）、Vega 或 VisBuilder 可视化工具创建面积图。在本教程中，您将使用面积图可视化类型。
 
-![面积图教程步骤演示]({{site.url}}{{site.baseurl}}/images/dashboards/area-tutorial.gif)
+![面积图教程步骤演示](/images/dashboards/area-tutorial.gif)
 
 # 试一试：创建一个简单的基于聚合的面积图
 
 在本教程中，您将在 OpenSearch Dashboards 中使用示例数据和聚合创建一个简单的面积图，方法是通过浏览器连接到 [http://localhost:5601](http://localhost:5601)。
 
-Dashboards 中有多种聚合选项，选择会影响您的分析。聚合的用例从实时分析数据到使用 Dashboards 创建可视化仪表板不等。如果您需要 OpenSearch 中聚合的概述，请在开始本教程之前参阅[聚合]({{site.url}}{{site.baseurl}}/opensearch/aggregations/)。
+Dashboards 中有多种聚合选项，选择会影响您的分析。聚合的用例从实时分析数据到使用 Dashboards 创建可视化仪表板不等。如果您需要 OpenSearch 中聚合的概述，请在开始本教程之前参阅[聚合](/aggregations/)。
 
+::: info NOTE
 在继续本教程之前，请确保您已[安装最新版本的 Dashboards](https://opensearch.org/docs/latest/install-and-configure/install-dashboards/index/) 并添加了示例数据。_本教程使用 Dashboards 2.4.1 版本_。
-{: .note}
+:::
 
 ## 设置面积图
 
@@ -50,11 +48,11 @@ Dashboards 中有多种聚合选项，选择会影响您的分析。聚合的用
 
 您现在已经创建了以下基于聚合的面积图。
 
-![生成的基于聚合的面积图]({{site.url}}{{site.baseurl}}/images/area-aggregation-tutorial.png)
+![生成的基于聚合的面积图](/images/area-aggregation-tutorial.png)
 
 # 相关链接
 
-- [可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/viz-index/)
-- [OpenSearch Dashboards 中的可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/viz-index/)
-- [安装和配置 OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/index/)
-- [聚合]({{site.url}}{{site.baseurl}}/opensearch/aggregations/)
+- [可视化](/dashboards/visualize/viz-index)
+- [OpenSearch Dashboards 中的可视化类型](/dashboards/visualize/viz-index)
+- [安装和配置 OpenSearch Dashboards](/install-and-configure/install-dashboards/)
+- [聚合](/aggregations/)

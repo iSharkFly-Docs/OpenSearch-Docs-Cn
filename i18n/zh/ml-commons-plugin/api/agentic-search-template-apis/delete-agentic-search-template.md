@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 删除代理搜索模板
-parent: 代理搜索模板 API
-grand_parent: ML API
-nav_order: 50
 ---
 
 # 删除代理搜索模板 API
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/opensearch-agent-server/issues/150)。
-{: .warning}
+:::
 
 使用此 API 删除已注册的代理搜索模板。删除代理搜索模板不会删除存储的脚本。
 
@@ -34,7 +30,6 @@ DELETE /_plugins/_ml/agentic_search_templates/{template_id}
 ```json
 DELETE /_plugins/_ml/agentic_search_templates/similar_search
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

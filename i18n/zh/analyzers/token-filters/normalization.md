@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 规范化
-parent: 词元过滤器
-nav_order: 300
 ---
 
 # Normalization token filter
@@ -11,16 +8,15 @@ The `normalization` token filter is designed to adjust and simplify text in a wa
 
 The following `normalization` token filters are available:
 
-- [arabic_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/ar/ArabicNormalizationFilter.html)
-- [german_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/de/GermanNormalizationFilter.html)
-- [hindi_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/hi/HindiNormalizationFilter.html)
-- [indic_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/in/IndicNormalizationFilter.html)
-- [sorani_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/ckb/SoraniNormalizationFilter.html)
-- [persian_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/fa/PersianNormalizationFilter.html)
-- [scandinavian_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/miscellaneous/ScandinavianNormalizationFilter.html)
-- [scandinavian_folding](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/miscellaneous/ScandinavianFoldingFilter.html)
-- [serbian_normalization](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/sr/SerbianNormalizationFilter.html)
-
+- [arabic_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/ar/ArabicNormalizationFilter.html)
+- [german_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/de/GermanNormalizationFilter.html)
+- [hindi_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/hi/HindiNormalizationFilter.html)
+- [indic_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/in/IndicNormalizationFilter.html)
+- [sorani_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/ckb/SoraniNormalizationFilter.html)
+- [persian_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/fa/PersianNormalizationFilter.html)
+- [scandinavian_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/miscellaneous/ScandinavianNormalizationFilter.html)
+- [scandinavian_folding](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/miscellaneous/ScandinavianFoldingFilter.html)
+- [serbian_normalization](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/sr/SerbianNormalizationFilter.html)
 
 ## 示例
 
@@ -49,7 +45,6 @@ PUT /german_normalizer_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -62,7 +57,6 @@ POST /german_normalizer_example/_analyze
   "analyzer": "german_normalizer_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

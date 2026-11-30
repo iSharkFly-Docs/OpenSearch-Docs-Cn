@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 使用自定义逻辑生成数据
-nav_order: 35
-parent: 合成数据生成
-grand_parent: 其他功能
 ---
 
 # 使用自定义逻辑生成数据
@@ -43,7 +39,6 @@ def generate_synthetic_document(providers, **custom_lists):
 
     return document
 ```
-{% include copy.html %}
 
 有关更多信息，请参阅 [Mimesis 文档](https://mimesis.name/master/api.html)。
 
@@ -166,7 +161,6 @@ def generate_synthetic_document(providers, **custom_lists):
 
     return document
 ```
-{% include copy.html %}
 
 ## 生成数据
 
@@ -175,9 +169,8 @@ def generate_synthetic_document(providers, **custom_lists):
 ```shell
 osb generate-data --custom-module ~/pawber.py --index-name pawber-data --output-path ~/Desktop/sdg_outputs/ --total-size 2
 ```
-{% include copy.html %}
 
-有关可用参数及其描述的完整列表，请参阅 [`generate-data` 命令参考]({{site.url}}{{site.baseurl}}/benchmark/reference/commands/generate-data/)。
+有关可用参数及其描述的完整列表，请参阅 [`generate-data` 命令参考](/benchmark/reference/commands/generate-data)。
 
 ## 示例输出
 
@@ -190,7 +183,6 @@ osb generate-data --custom-module ~/pawber.py --index-name pawber-data --output-
 / /_/ / /_/ /  __/ / / /__/ /  __/ /_/ / /  / /__/ / / /  / /_/ /  __/ / / / /__/ / / / / / / / / /_/ / /  / ,<
 \____/ .___/\___/_/ /_/____/\___/\__,_/_/   \___/_/ /_/  /_____/\___/_/ /_/\___/_/ /_/_/ /_/ /_/\__,_/_/  /_/|_|
     /_/
-
 
 [NOTE] ✨ Dashboard link to monitor processes and task streams: [http://127.0.0.1:8787/status]
 [NOTE] ✨ For users who are running generation on a virtual machine, consider SSH port forwarding (tunneling) to localhost to view dashboard.
@@ -239,8 +231,6 @@ CustomGenerationValues:
     - NumericString
     - MultipleChoices
 ```
-{% include copy.html %}
-
 
 ### 使用配置
 
@@ -249,9 +239,8 @@ CustomGenerationValues:
 ```shell
 osb generate-data --custom-module ~/pawber.py --index-name pawber-data --output-path ~/Desktop/sdg_outputs/ --total-size 2 --custom-config ~/Desktop/sdg-config.yml
 ```
-{% include copy.html %}
 
 ## 相关文档
 
-- [`generate-data` 命令参考]({{site.url}}{{site.baseurl}}/benchmark/reference/commands/generate-data/)
-- [使用索引映射生成数据]({{site.url}}{{site.baseurl}}/benchmark/features/synthetic-data-generation/mapping-sdg/)
+- [`generate-data` 命令参考](/benchmark/reference/commands/generate-data)
+- [使用索引映射生成数据](/benchmark/features/synthetic-data-generation/mapping-sdg)

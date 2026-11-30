@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 工作负载类型
-nav_order: 20
-has_children: true
-has_toc: false
 ---
 
 # 工作负载类型
 
-[`opensearch-benchmark-workloads`](https://github.com/opensearch-project/opensearch-benchmark-workloads) 存储库包含可以针对您的集群运行的预打包工作负载。本页介绍每个工作负载的数据、集群要求和查询类型。要确定哪个适合您的集群,请参阅[选择工作负载]({{site.url}}{{site.baseurl}}/benchmark/choosing-a-workload/)。
+[`opensearch-benchmark-workloads`](https://github.com/opensearch-project/opensearch-benchmark-workloads) 存储库包含可以针对您的集群运行的预打包工作负载。本页介绍每个工作负载的数据、集群要求和查询类型。要确定哪个适合您的集群,请参阅[选择工作负载](/benchmark/choosing-a-workload)。
 
 ## 通用搜索用例:`nyc_taxis`
 
@@ -29,7 +25,7 @@ has_toc: false
 [`vectorsearch`](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/vectorsearch) 工作负载旨在对向量搜索功能(包括性能和准确性)进行基准测试。它包含以下内容:
 
 - **数据类型**:高维向量数据,通常表示文本或图像的嵌入。
-- **集群要求**:需要启用了[向量搜索功能]({{site.url}}{{site.baseurl}}/vector-search/)的集群。
+- **集群要求**:需要启用了[向量搜索功能](/vector-search/)的集群。
 
 此工作负载测试以下查询和搜索功能:
 
@@ -37,7 +33,7 @@ has_toc: false
 - 结合向量相似性和元数据过滤的混合搜索
 - 高维向量数据的索引性能
 
-有关支持的参数、测试程序和示例结果,请参阅[向量搜索工作负载]({{site.url}}{{site.baseurl}}/benchmark/workloads/vectorsearch/)。
+有关支持的参数、测试程序和示例结果,请参阅[向量搜索工作负载](/benchmark/workloads/vectorsearch)。
 
 ## 综合搜索解决方案:`big5`
 
@@ -59,7 +55,7 @@ has_toc: false
 [percolator](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/percolator) 工作负载旨在测试 `percolator` 查询类型的性能。它包含以下内容:
 
 - **数据类型**:一组存储的查询和要与这些查询匹配的文档。
-- **集群要求**:适用于大量使用 [percolator]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/percolator/) 功能的集群。
+- **集群要求**:适用于大量使用 [percolator](/mappings/supported-field-types/percolator/) 功能的集群。
 
 此工作负载测试以下查询和搜索功能:
 
@@ -83,5 +79,5 @@ has_toc: false
 
 ## 后续步骤
 
-- 要将这些工作负载与集群的用例进行比较,请参阅[选择工作负载]({{site.url}}{{site.baseurl}}/benchmark/choosing-a-workload/)。
-- 要为没有预打包工作负载匹配的数据构建工作负载,请参阅[创建自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)。
+- 要将这些工作负载与集群的用例进行比较,请参阅[选择工作负载](/benchmark/choosing-a-workload)。
+- 要为没有预打包工作负载匹配的数据构建工作负载,请参阅[创建自定义工作负载](/benchmark/creating-custom-workloads)。

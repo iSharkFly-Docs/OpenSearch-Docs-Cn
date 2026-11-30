@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 模板查询
-nav_order: 70
-parent: 查询重写
-grand_parent: 优化搜索质量
-has_children: false
-has_toc: false
 ---
 
 # 模板查询
-**2.19 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.19 版本引入" />
 
 模板查询允许您创建带有动态占位符的查询，这些占位符在查询执行期间由搜索请求处理器解析。当您的查询参数需要在搜索过程中生成或转换时（例如使用机器学习（ML）推理将文本转换为向量嵌入时），这特别有用。
 
@@ -24,11 +17,11 @@ has_toc: false
 
 ## 示例
 
-以下示例演示如何将模板查询与 [`ml_inference` 搜索请求处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/ml-inference-search-request/)结合用于语义搜索。
+以下示例演示如何将模板查询与 [`ml_inference` 搜索请求处理器](/search-plugins/search-pipelines/ml-inference-search-request)结合用于语义搜索。
 
 ### 先决条件
 
-在使用 `ml_inference` 搜索请求处理器之前，您必须配置 ML 模型。有关本地模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。有关外部托管模型的更多信息，请参阅[连接到外部托管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+在使用 `ml_inference` 搜索请求处理器之前，您必须配置 ML 模型。有关本地模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型](/ml-commons-plugin/using-ml-models)。有关外部托管模型的更多信息，请参阅[连接到外部托管模型](/ml-commons-plugin/remote-models/)。
 
 配置模型后，您可以通过发送 Predict API 请求来测试模型：
 
@@ -40,7 +33,6 @@ POST /_plugins/_ml/models/mBGzipQB2gmRjlv_dOoB/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含一个 `embedding` 字段，其中包含从 `inputText` 生成的向量嵌入：
 
@@ -100,7 +92,6 @@ PUT /_ingest/pipeline/knn_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：索引文档
 
@@ -112,14 +103,12 @@ PUT /template-knn-1/_doc/1
   "text": "red shoes"
 }
 ```
-{% include copy-curl.html %}
 
 要查看文档，请发送 GET 请求：
 
 ```json
 GET /template-knn-1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应显示模型生成的嵌入与原始 `text` 一起存储在 `text_embedding` 字段中：
 
@@ -170,7 +159,6 @@ GET /template-knn-1/_search?search_pipeline=my_knn_pipeline
   }
 }
 ```
-{% include copy-curl.html %}
    
 响应包含匹配的文档：
 
@@ -211,5 +199,5 @@ GET /template-knn-1/_search?search_pipeline=my_knn_pipeline
 
 ## 相关文档
 
-- [模板查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/template/)
-- [ML 推理搜索请求处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/ml-inference-search-request/)
+- [模板查询](/query-dsl/specialized/template)
+- [ML 推理搜索请求处理器](/search-plugins/search-pipelines/ml-inference-search-request)

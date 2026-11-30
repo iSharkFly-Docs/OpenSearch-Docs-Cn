@@ -1,15 +1,11 @@
 ---
-layout: default
 title: Rethrottle task
-parent: Tasks APIs
-nav_order: 50
 ---
 
 # 重新限流任务 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-您可以使用以下 API 动态更改已经运行的 [`_reindex`]({{site.url}}{{site.baseurl}}/api-reference/document-apis/reindex/)、[`_update_by_query`]({{site.url}}{{site.baseurl}}/api-reference/document-apis/update-by-query/) 或 [`_delete_by_query`]({{site.url}}{{site.baseurl}}/api-reference/document-apis/delete-by-query/) 操作的 `requests_per_second`。
+您可以使用以下 API 动态更改已经运行的 [`_reindex`](/api-reference/document-apis/reindex)、[`_update_by_query`](/api-reference/document-apis/update-by-query) 或 [`_delete_by_query`](/api-reference/document-apis/delete-by-query) 操作的 `requests_per_second`。
 
 ## 端点
 
@@ -37,25 +33,15 @@ POST /_update_by_query/{task_id}/_rethrottle
 component: example_code
 rest: POST /_delete_by_query/<YOUR_TASK_ID>/_rethrottle?requests_per_second=10
 -->
-{% capture step1_rest %}
+
 POST /_delete_by_query/<YOUR_TASK_ID>/_rethrottle?requests_per_second=10
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.delete_by_query_rethrottle(
   task_id = "<YOUR_TASK_ID>",
   params = { "requests_per_second": "10" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ### 示例请求：重新限流正在运行的重新索引任务
 
@@ -63,23 +49,14 @@ response = client.delete_by_query_rethrottle(
 component: example_code
 rest: POST /_reindex/<YOUR_TASK_ID>/_rethrottle?requests_per_second=20
 -->
-{% capture step1_rest %}
+
 POST /_reindex/<YOUR_TASK_ID>/_rethrottle?requests_per_second=20
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.reindex_rethrottle(
   task_id = "<YOUR_TASK_ID>",
   params = { "requests_per_second": "20" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：重新限流正在运行的按查询更新任务
@@ -88,23 +65,14 @@ response = client.reindex_rethrottle(
 component: example_code
 rest: POST /_update_by_query/<YOUR_TASK_ID>/_rethrottle?requests_per_second=5
 -->
-{% capture step1_rest %}
+
 POST /_update_by_query/<YOUR_TASK_ID>/_rethrottle?requests_per_second=5
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.update_by_query_rethrottle(
   task_id = "<YOUR_TASK_ID>",
   params = { "requests_per_second": "5" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

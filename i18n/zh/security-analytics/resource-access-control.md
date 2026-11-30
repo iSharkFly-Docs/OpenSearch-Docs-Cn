@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 安全分析资源访问控制
-nav_order: 3
-has_children: false
 ---
 
 # 安全分析资源访问控制
 
 安全分析与安全插件的资源共享和访问控制框架集成，为检测器和关联规则提供文档级授权。这取代了传统的 `plugins.security_analytics.filter_by_backend_roles` 设置，提供了一个更灵活的共享系统，允许资源所有者向用户、角色或后端角色授予特定的访问级别。
 
-有关端到端框架概念和 API，请参阅[资源共享和访问控制]({{site.url}}{{site.baseurl}}/security/access-control/resources/)。
-{: .note}
+::: info NOTE
+有关端到端框架概念和 API，请参阅[资源共享和访问控制](/security/access-control/resources/)。
+:::
 
 ## 资源配置
 
@@ -27,8 +25,9 @@ has_children: false
 
 要为安全分析启用资源共享，需要将安全分析资源类型添加到受保护类型列表，并在集群范围内启用资源共享。
 
+::: warning IMPORTANT
 仅管理员：这些设置只能由具有超级管理员权限的集群管理员配置。
-{: .important }
+:::
 
 ### 使用 opensearch.yml 配置
 
@@ -41,7 +40,6 @@ plugins.security.resource_sharing.protected_types:
   - "detector"
   - "correlation-rule"
 ```
-{% include copy.html %}
 
 ### 使用集群设置 API 配置
 
@@ -56,10 +54,10 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 在向现有配置添加安全分析资源类型时，请在 `protected_types` 数组中包含所有先前配置的资源类型。
-{: .note}
+:::
 
 ## 安全分析访问级别
 
@@ -77,7 +75,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/securityanalytics/mapping/get'
 - 'cluster:admin/opensearch/securityanalytics/mapping/view/get'
 ```
-{% include copy.html %}
 
 对于关联规则，此访问级别包括以下权限：
 
@@ -87,7 +84,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/securityanalytics/correlations/findings'
 - 'cluster:admin/opensearch/securityanalytics/correlationAlerts/get'
 ```
-{% include copy.html %}
 
 ### sa_read_write
 
@@ -100,7 +96,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/securityanalytics/mapping/*'
 - 'cluster:admin/opensearch/securityanalytics/rule/*'
 ```
-{% include copy.html %}
 
 对于关联规则，此访问级别包括以下权限：
 
@@ -110,7 +105,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/securityanalytics/correlations/*'
 - 'cluster:admin/opensearch/securityanalytics/correlationAlerts/*'
 ```
-{% include copy.html %}
 
 ### sa_full_access
 
@@ -119,17 +113,18 @@ PUT _cluster/settings
 ```yaml
 - 'cluster:admin/security/resource/share'
 ```
-{% include copy.html %}
 
+::: info NOTE
 这些访问级别是预定义的，不能修改。要请求额外的访问级别，请在[安全分析 GitHub 存储库](https://github.com/opensearch-project/security-analytics/)中创建一个问题。
-{: .note}
+:::
 
 ## 从旧框架迁移
 
 在启用资源共享并将安全分析资源类型标记为受保护后，集群管理员必须运行迁移 API，将现有的检测器和关联规则共享信息从旧框架传输到新的资源共享系统。每个资源索引运行一次迁移。
 
+::: warning IMPORTANT
 仅管理员：迁移 API 只能由具有超级管理员或 REST 管理员权限的集群管理员执行。
-{: .important }
+:::
 
 使用以下 API 调用将旧的检测器共享数据迁移到资源共享框架：
 
@@ -145,7 +140,6 @@ POST _plugins/_security/api/resources/migrate
   }
 }
 ```
-{% include copy-curl.html %}
 
 再次运行迁移来处理关联规则索引，使用 `.opensearch-sap-correlation-rules-config` 作为 `source_index`，使用 `correlation-rule` 作为 `default_access_level` 键。
 
@@ -153,7 +147,7 @@ POST _plugins/_security/api/resources/migrate
 
 ## 相关文档
 
-- [资源共享和访问控制]({{site.url}}{{site.baseurl}}/security/access-control/resources/) -- 后端概念、配置和设置
-- [资源共享 API]({{site.url}}{{site.baseurl}}/security/access-control/resource-sharing-api/) -- 用于程序化管理的 REST API 参考
-- [资源访问管理]({{site.url}}{{site.baseurl}}/dashboards/management/resource-sharing/) -- UI 工作流程和用户指南
-- [OpenSearch 安全分析的安全性]({{site.url}}{{site.baseurl}}/security-analytics/security/) -- 基本权限和旧的后端角色过滤
+- [资源共享和访问控制](/security/access-control/resources/) -- 后端概念、配置和设置
+- [资源共享 API](/security/access-control/resource-sharing-api/) -- 用于程序化管理的 REST API 参考
+- [资源访问管理](/dashboards/management/resource-sharing) -- UI 工作流程和用户指南
+- [OpenSearch 安全分析的安全性](/security-analytics/security) -- 基本权限和旧的后端角色过滤

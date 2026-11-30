@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Truncate
-parent: 处理器
-grand_parent: 管道
-nav_order: 410
 ---
 
 # Truncate processor
@@ -76,7 +72,6 @@ The `truncate` processor produces the following output, where:
 ```json
 {"message1":"hello", "message2":"test ", "info":"inform", "log": "log message"}
 ```
-
 
 ## Example: Using `truncate_when`
 

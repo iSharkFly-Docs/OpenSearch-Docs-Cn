@@ -1,11 +1,5 @@
 ---
-layout: default
 title: AWS 签名版本 4 身份验证
-has_children: false
-nav_order: 50
-parent: 连接器
-grand_parent: 连接到外部托管的模型
-great_grand_parent: 集成 ML 模型
 ---
 
 # AWS 签名版本 4 身份验证
@@ -43,9 +37,8 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
-有关您的服务和模型的完整请求（包括 `url`、`request_body` 和任何处理函数），请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/) 中您的平台和模型的蓝图。
+有关您的服务和模型的完整请求（包括 `url`、`request_body` 和任何处理函数），请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors) 中您的平台和模型的蓝图。
 
 ## 请求体字段
 
@@ -66,5 +59,5 @@ POST /_plugins/_ml/connectors/_create
 
 ## 后续步骤
 
-- 要查找您的服务和模型的蓝图，请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
-- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+- 要查找您的服务和模型的蓝图，请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)。
+- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。

@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 远程集群信息
-parent: 集群 API
-nav_order: 67
-redirect_from: 
- - /opensearch/rest-api/remote-info/
- - /api-reference/remote-info/
 ---
 
 # 远程集群信息 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 远程集群信息 API 检索在本地集群上配置的所有远程 OpenSearch 集群的连接详细信息。使用此 API 验证连接状态、检查连接模式（`sniff` 或 `proxy`）以及查看跨集群搜索配置的超时设置。
 
@@ -34,18 +27,11 @@ GET /_remote/info
 component: example_code
 rest: GET /_remote/info
 -->
-{% capture step1_rest %}
-GET /_remote/info
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_remote/info
 
 response = client.cluster.remote_info()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

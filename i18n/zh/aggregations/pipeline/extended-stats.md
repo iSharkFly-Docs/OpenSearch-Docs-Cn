@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 扩展统计桶
-parent: 管道聚合
-nav_order: 80
 ---
 
 # 扩展统计桶聚合
 
-`extended_stats_bucket` 聚合是 [`stats_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/stats-bucket/) 同级聚合的更全面版本。除了 `stats_bucket` 提供的基本统计度量外，`extended_stats_bucket` 还计算以下指标：
+`extended_stats_bucket` 聚合是 [`stats_bucket`](/aggregations/pipeline/stats-bucket) 同级聚合的更全面版本。除了 `stats_bucket` 提供的基本统计度量外，`extended_stats_bucket` 还计算以下指标：
 
 - 平方和
 - 方差
@@ -36,10 +33,10 @@ nav_order: 80
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#data-gaps)。|
+| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。|
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `<stat>_as_string` 属性中返回格式化输出。 |
-| `sigma`   | 可选          | Double（非负） | 用于计算 `std_deviation_bounds` 区间的平均值上下的标准差数量。默认值为 `2`。请参阅 `extended_stats` 中的[定义边界]({{site.url}}{{site.baseurl}}/aggregations/metric/extended-stats#defining-bounds)。 |
+| `sigma`   | 可选          | Double（非负） | 用于计算 `std_deviation_bounds` 区间的平均值上下的标准差数量。默认值为 `2`。请参阅 `extended_stats` 中的[定义边界](/aggregations/metric/extended-stats#defining-bounds)。 |
 
 ## 示例
 
@@ -73,7 +70,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

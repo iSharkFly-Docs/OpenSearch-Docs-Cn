@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 搜索记忆容器
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 25
 ---
 
 # 搜索记忆容器 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 使用此 API 通过 OpenSearch 查询领域特定语言 (DSL) 搜索记忆容器。
 
@@ -21,7 +16,7 @@ POST /_plugins/_ml/memory_containers/_search
 
 ## 请求字段
 
-请求体支持标准的 OpenSearch 查询 DSL。有关更多信息，请参阅[查询 DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+请求体支持标准的 OpenSearch 查询 DSL。有关更多信息，请参阅[查询 DSL](/query-dsl/)。
 
 ## 示例请求
 
@@ -33,7 +28,6 @@ GET /_plugins/_ml/memory_containers/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

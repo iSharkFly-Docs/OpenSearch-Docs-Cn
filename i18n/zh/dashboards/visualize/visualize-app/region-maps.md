@@ -1,14 +1,5 @@
 ---
-layout: default
 title: 区域地图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 145
-redirect_from:
-  - /dashboards/visualize/region-maps/
-  - /dashboards/visualize/geojson-regionmaps/
-  - /dashboards/geojson-regionmaps/
 ---
 
 # 区域地图
@@ -17,12 +8,13 @@ redirect_from:
 
 ## 何时使用区域地图
 
-使用区域地图比较按地理边界聚合的数据值，例如按国家的销售额、按州的人口或按县的事件。对于多图层地理可视化，请使用[地图应用]({{site.url}}{{site.baseurl}}/dashboards/visualize/maps/)。
+使用区域地图比较按地理边界聚合的数据值，例如按国家的销售额、按州的人口或按县的事件。对于多图层地理可视化，请使用[地图应用](/dashboards/visualize/maps)。
 
 ## 创建区域地图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建区域地图，请按照以下步骤操作：
 
@@ -34,7 +26,7 @@ redirect_from:
 
 地图按航班计数为每个国家着色，如下图所示。
 
-![按出发国家显示航班计数的区域地图]({{site.url}}{{site.baseurl}}/images/dashboards/region-map-example.png)
+*按出发国家显示航班计数的区域地图*
 
 ### 自定义地图显示
 
@@ -48,10 +40,11 @@ redirect_from:
 
 如果内置矢量地图不包含您需要的区域（例如，美国县或邮政编码），您可以上传自定义 GeoJSON 文件。
 
+::: info NOTE
 要使用带有 GeoJSON 的自定义矢量地图，请安装以下插件：
 - OpenSearch Dashboards Maps [`dashboards-maps`](https://github.com/opensearch-project/dashboards-maps) 前端插件
 - OpenSearch [`geospatial`](https://github.com/opensearch-project/geospatial) 后端插件
-{: .note}
+:::
 
 ### 上传自定义 GeoJSON 文件
 
@@ -102,11 +95,11 @@ redirect_from:
 | `plugins.geospatial.geojson.max_multi_geometries` | `100` | 多几何体对象中的最大几何体数。 |
 | `plugins.geospatial.geojson.max_geometry_collection_nested_depth` | `5` | 几何体集合的最大嵌套深度。 |
 
-有关更新动态设置的更多信息，请参阅[动态设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/#dynamic-settings)。
+有关更新动态设置的更多信息，请参阅[动态设置](/install-and-configure/configuring-opensearch/#dynamic-settings)。
 
 ## 配置区域地图
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 选项选项卡
 
@@ -119,5 +112,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

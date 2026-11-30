@@ -1,13 +1,9 @@
 ---
-layout: default
 title: Field capabilities
-parent: Search APIs
-nav_order: 45
 ---
 
 # Field capabilities API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 `_field_caps` API 提供有关一个或多个索引中字段功能的信息。它通常由客户端用于确定字段的映射方式以及它们是否可用于跨多个索引的搜索、排序和聚合。
 
@@ -65,7 +61,6 @@ PUT /store-west
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /store-east
@@ -78,7 +73,6 @@ PUT /store-east
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询两个索引的字段功能：
 
@@ -86,23 +80,14 @@ PUT /store-east
 component: example_code
 rest: GET /store-west,store-east/_field_caps?fields=product,price
 -->
-{% capture step1_rest %}
+
 GET /store-west,store-east/_field_caps?fields=product,price
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.field_caps(
   index = "store-west,store-east",
   params = { "fields": "product,price" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例响应
@@ -161,7 +146,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /_field_caps?fields=product,price
 {
   "index_filter": {
@@ -170,10 +155,6 @@ POST /_field_caps?fields=product,price
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.field_caps(
   params = { "fields": "product,price" },
@@ -186,11 +167,6 @@ response = client.field_caps(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例响应
@@ -242,7 +218,7 @@ response = client.field_caps(
 | `indices` | 列表 | 响应中包含的索引列表。                                                                            |
 | `fields` | Object | 类型到字段功能的映射，其中每个键是字段名称，其值是一个对象。                  |
 | `fields.<field>.<type>.type` | String | 字段的数据类型（例如，`float`、`text`、`keyword`）。                                                           |
-| `fields.<field>.<type>.searchable` | Boolean | 字段是否可搜索。在使用可插拔数据格式的索引中，数值、`date`、`date_nanos`、`ip` 和 `boolean` 字段不被索引，但 OpenSearch 仍然可以使用 doc values 对它们运行 `range`、`term` 和 `terms` 查询。从 OpenSearch 3.10 开始，当启用 `doc_values` 时，这些字段的 `searchable` 为 `true`。有关更多信息，请参阅[可插拔数据格式索引]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/index-parameter/#pluggable-data-format-indexes)。 |
+| `fields.<field>.<type>.searchable` | Boolean | 字段是否可搜索。在使用可插拔数据格式的索引中，数值、`date`、`date_nanos`、`ip` 和 `boolean` 字段不被索引，但 OpenSearch 仍然可以使用 doc values 对它们运行 `range`、`term` 和 `terms` 查询。从 OpenSearch 3.10 开始，当启用 `doc_values` 时，这些字段的 `searchable` 为 `true`。有关更多信息，请参阅[可插拔数据格式索引](/mappings/mapping-parameters/index-parameter/#pluggable-data-format-indexes)。 |
 | `fields.<field>.<type>.aggregatable` | Boolean | 字段是否可用于聚合，如 `sum` 或 `terms`。                                                  |
 | `fields.<field>.<type>.indices` | 列表 | 此字段以相应类型出现的索引列表。                                                  |
 | `fields.<field>.<type>.non_searchable_indices` | 列表或 null | 字段*不*可搜索的索引列表。`null` 表示该字段在任何索引中都不可搜索。                                   |

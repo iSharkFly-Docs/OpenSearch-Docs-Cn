@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 星树索引
-parent: 改进搜索性能
-nav_order: 50
 ---
 
 # 星树索引
@@ -69,7 +66,7 @@ _星节点_（在下图中标记为 `*`）聚合特定维度的所有值。如�
 
 下图显示了为此示例创建的星树索引和三个示例查询路径。在图中，请注意每个分支对应一个维度（`status` 和 `port`）。某些节点包含预计算的聚合值（例如 `Sum(size)`），允许 OpenSearch 在查询时跳过不必要的计算。
 
-![包含两个维度和两个指标的星树索引]({{site.url}}{{site.baseurl}}/images/star-tree-index.png)
+*包含两个维度和两个指标的星树索引*
 
 彩色箭头显示了三个查询示例：
 
@@ -100,7 +97,7 @@ _星节点_（在下图中标记为 `*`）聚合特定维度的所有值。如�
 - 星树索引不支持更新或删除。要使用星树索引，数据应该是仅追加的。请参阅[启用星树索引](#启用星树索引)。
 - 星树索引仅适用于过滤索引星树配置中定义的维度字段并聚合指标字段的聚合查询。
 - 对星树配置的任何更改都需要重新索引。
-- 不支持[数组值]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/index/#arrays)。
+- 不支持[数组值](/mappings/supported-field-types/index/#arrays)。
 - 仅支持[特定查询和聚合](#支持的查询和聚合)。
 - 避免使用像 `_id` 这样的高基数字段作为维度，因为它们会显著增加存储使用和查询延迟。
 
@@ -115,8 +112,9 @@ _星节点_（在下图中标记为 `*`）聚合特定维度的所有值。如�
 | `index.append_only.enabled`                 | 索引   | None      | 星树索引所必需的。防止更新和删除。必须为 `true`。                                                      |
 | `index.search.star_tree_index.enabled`      | 索引   | `true`  | 为索引上的搜索查询启用或禁用星树索引的使用。                                                 |
 
+::: info NOTE
 将 `indices.composite_index.star_tree.enabled` 设置为 `false` 会阻止 OpenSearch 在搜索期间使用星树优化，但星树索引结构仍会创建。要完全删除星树结构，您必须在没有星树映射的情况下重新索引数据。
-{: .note}
+:::
 
 ## 高级星树索引设置
 
@@ -131,7 +129,6 @@ _星节点_（在下图中标记为 `*`）聚合特定维度的所有值。如�
 | `index.composite_index.star_tree.field.max_date_intervals` | `3`     | `1` 到 `3`   | 指定可以为星树日期字段配置的最大日期间隔数。控制时间粒度选项。 |
 | `index.composite_index.star_tree.max_fields`              | `1`     | `1` 到 `1`   | 控制每个索引的最大星树字段数。每个索引仅支持一个星树字段。            |
 
-
 要创建使用星树索引的索引，请发送以下请求：
 
 ```json
@@ -143,9 +140,8 @@ PUT /logs
   }
 }
 ```
-{% include copy-curl.html %}
 
-确保为星树映射中使用的维度和指标字段启用 `doc_values` 参数。对于大多数字段类型，这是默认启用的。有关更多信息，请参阅 [Doc values]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/doc-values/)。
+确保为星树映射中使用的维度和指标字段启用 `doc_values` 参数。对于大多数字段类型，这是默认启用的。有关更多信息，请参阅 [Doc values](/mappings/mapping-parameters/doc-values/)。
 
 ### 禁用星树使用
 
@@ -225,9 +221,8 @@ PUT /logs
   }
 }
 ```
-{% include copy.html %}
 
-有关星树索引映射和参数的更多信息，请参阅[星树字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/star-tree/)。
+有关星树索引映射和参数的更多信息，请参阅[星树字段类型](/mappings/supported-field-types/star-tree/)。
 
 ## 支持的查询和聚合
 
@@ -237,11 +232,11 @@ PUT /logs
 
 没有聚合的查询不能使用星树优化。查询的字段必须存在于星树配置的 `ordered_dimensions` 部分。支持以下查询：
 
-- [Term 查询]({{site.url}}{{site.baseurl}}/query-dsl/term/term/)
-- [Terms 查询]({{site.url}}{{site.baseurl}}/query-dsl/term/terms/)
-- [Match all docs 查询]({{site.url}}{{site.baseurl}}/query-dsl/match-all/)
-- [Range 查询]({{site.url}}{{site.baseurl}}/query-dsl/term/range/)
-- [Boolean 查询]({{site.url}}{{site.baseurl}}/query-dsl/compound/bool/)
+- [Term 查询](/query-dsl/term/term)
+- [Terms 查询](/query-dsl/term/terms)
+- [Match all docs 查询](/query-dsl/match-all)
+- [Range 查询](/query-dsl/term/range)
+- [Boolean 查询](/query-dsl/compound/bool)
 
 #### 布尔查询限制
 
@@ -283,7 +278,6 @@ PUT /logs
   }
 }
 ```
-{% include copy.html %}
 
 以下布尔查询**不受支持**，因为它们违反了这些限制：
 
@@ -319,11 +313,11 @@ PUT /logs
  
 支持以下指标聚合：
 
-- [Sum]({{site.url}}{{site.baseurl}}/aggregations/metric/sum/)
-- [Minimum]({{site.url}}{{site.baseurl}}/aggregations/metric/minimum/)
-- [Maximum]({{site.url}}{{site.baseurl}}/aggregations/metric/maximum/)
-- [Value count]({{site.url}}{{site.baseurl}}/aggregations/metric/value-count/)
-- [Average]({{site.url}}{{site.baseurl}}/aggregations/metric/average/)
+- [Sum](/aggregations/metric/sum)
+- [Minimum](/aggregations/metric/minimum)
+- [Maximum](/aggregations/metric/maximum)
+- [Value count](/aggregations/metric/value-count)
+- [Average](/aggregations/metric/average)
 
 要在星树索引中使用可搜索聚合，请确保满足以下先决条件：
 
@@ -349,13 +343,12 @@ POST /logs/_search
   }
 }
 ```
-{% include copy.html %}
 
 使用星树索引，结果将从单个聚合文档中检索，因为它遍历 `status=500` 节点，而不是扫描所有匹配的文档。这会降低查询延迟。
 
 #### 带指标聚合的日期直方图
 
-您可以在日历间隔上使用带有指标子聚合的[日期直方图]({{site.url}}{{site.baseurl}}/aggregations/bucket/date-histogram/)。
+您可以在日历间隔上使用带有指标子聚合的[日期直方图](/aggregations/bucket/date-histogram)。
 
 要使用日期直方图聚合并使其在星树索引中可搜索，请记住以下要求：
 
@@ -393,11 +386,10 @@ POST /logs/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 #### 关键字和数字术语聚合
 
-您可以在关键字和数字字段上使用[术语聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/terms/)与星树索引搜索。
+您可以在关键字和数字字段上使用[术语聚合](/aggregations/bucket/terms)与星树索引搜索。
 
 对于与术语聚合的星树搜索兼容性，请记住以下行为：
 
@@ -419,7 +411,6 @@ POST /logs/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 以下示例按 `order_quantity` 聚合订单并计算每个数量的平均 `total_price`：
 
@@ -443,11 +434,10 @@ POST /orders/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 #### 范围聚合
 
-您可以在数字字段上使用[范围聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/range/)与星树索引搜索。
+您可以在数字字段上使用[范围聚合](/aggregations/bucket/range)与星树索引搜索。
 
 要使范围聚合有效地与星树索引一起工作，请记住以下行为：
 
@@ -474,7 +464,6 @@ POST /sensors/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 以下示例按价格范围聚合销售数据并计算每个范围内销售的总 `quantity`：
 
@@ -503,16 +492,15 @@ POST /sales/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 #### 嵌套聚合
 
-您可以在嵌套结构中组合多个支持的桶聚合（例如 `terms` 和 `range`），星树索引将优化这些嵌套聚合。有关嵌套聚合的更多信息，请参阅[嵌套聚合]({{site.url}}{{site.baseurl}}/aggregations/#nested-aggregations)。
+您可以在嵌套结构中组合多个支持的桶聚合（例如 `terms` 和 `range`），星树索引将优化这些嵌套聚合。有关嵌套聚合的更多信息，请参阅[嵌套聚合](/aggregations/#nested-aggregations)。
 
 #### 多术语聚合
 
-当聚合字段定义为星树配置中的维度时，星树索引会优化 `multi_terms` 聚合。有关多术语聚合的更多信息，请参阅[多术语聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/multi-terms/)。
+当聚合字段定义为星树配置中的维度时，星树索引会优化 `multi_terms` 聚合。有关多术语聚合的更多信息，请参阅[多术语聚合](/aggregations/bucket/multi-terms)。
 
 ## 后续步骤
 
-- [星树字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/star-tree/)
+- [星树字段类型](/mappings/supported-field-types/star-tree/)

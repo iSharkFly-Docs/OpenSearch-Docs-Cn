@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 省略
-parent: 词元过滤器
-nav_order: 130
 ---
 
 # Elision token filter
 
 The `elision` token filter is used to remove elided characters from words in certain languages. Elision typically occurs in languages such as French, in which words are often contracted and combined with the following word, typically by omitting a vowel and replacing it with an apostrophe. 
 
-The `elision` token filter is already preconfigured in the following [language analyzers]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/): `catalan`, `french`, `irish`, and `italian`.
-{: .note}
+::: info NOTE
+The `elision` token filter is already preconfigured in the following [language analyzers](/analyzers/language-analyzers): `catalan`, `french`, `irish`, and `italian`.
+:::
 
 ## 参数
 
@@ -57,7 +55,6 @@ PUT /french_texts
 }
 
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -70,7 +67,6 @@ POST /french_texts/_analyze
   "text": "L'étudiant aime l'école et le travail."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

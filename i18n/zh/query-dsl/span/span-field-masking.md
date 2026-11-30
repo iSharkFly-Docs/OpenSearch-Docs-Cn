@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span field masking
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 20
 ---
 
 # Span field masking 查询
@@ -15,13 +11,15 @@ nav_order: 20
 - 在单个 span 操作中组合不同字段上的 span 查询。
 - 使用不同分析器处理索引的相同内容。
 
+::: info NOTE
 使用字段掩码时，相关性分数是使用掩码字段的特征（规范）而不是正在搜索的实际字段计算的。这意味着如果掩码字段具有与正在搜索的字段不同的属性（如长度或提升值），您可能会收到意外的评分结果。
-{: .note}
+:::
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询在词干字段中搜索单词"long"靠近单词"sleeve"的变体：
 
@@ -54,7 +52,6 @@ GET /clothing/_search
 }
 
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1 和 4：
 - 词项"long"在两个文档的 `description` 字段中出现。
@@ -66,7 +63,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

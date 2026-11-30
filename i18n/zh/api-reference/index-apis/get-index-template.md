@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取索引模板
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 30
 ---
 
 # 获取索引模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取索引模板 API 返回有关一个或多个索引模板的信息。
 
@@ -68,7 +63,6 @@ PUT /_index_template/hotels-template
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下示例请求使用通配符表达式获取有关索引模板的信息。如果没有索引模板与指定名称匹配，API 将返回 `404` 状态码：
 
@@ -76,22 +70,13 @@ PUT /_index_template/hotels-template
 component: example_code
 rest: GET /_index_template/h*
 -->
-{% capture step1_rest %}
+
 GET /_index_template/h*
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_index_template(
   name = "h*"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 以下示例请求获取有关所有索引模板的信息：
@@ -100,18 +85,11 @@ response = client.indices.get_index_template(
 component: example_code
 rest: GET /_index_template
 -->
-{% capture step1_rest %}
-GET /_index_template
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_index_template
 
 response = client.indices.get_index_template()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

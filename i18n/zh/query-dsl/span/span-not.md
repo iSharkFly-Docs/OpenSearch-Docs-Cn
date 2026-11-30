@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span not
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 60
 ---
 
 # Span not 查询
@@ -17,8 +13,9 @@ nav_order: 60
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询搜索单词"dress"，但当它出现在短语"dress shirt"中时除外：
 
@@ -54,7 +51,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 2，因为它包含单词"dress"（"Beautiful long dress..."）。文档 1 不匹配，因为它包含短语"dress shirt"，该短语被排除。文档 3 和 4 不匹配，因为它们包含单词"dress"的变体（"dressed"和"dresses"），而查询是在原始字段上搜索的。
 
@@ -62,7 +58,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 

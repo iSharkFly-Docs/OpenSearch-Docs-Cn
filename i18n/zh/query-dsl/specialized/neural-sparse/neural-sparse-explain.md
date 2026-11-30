@@ -1,24 +1,21 @@
 ---
-layout: default
 title: Neural sparse ANN 解释
-parent: Neural sparse
-grand_parent: AI 和向量搜索查询
-nav_order: 10
 ---
 
 # Neural sparse ANN 查询解释
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
-您可以提供 `explain` 参数来了解 neural sparse 近似最近邻 (ANN) 查询中分数的计算方式。启用后，它会为每个搜索结果提供有关评分过程的详细信息，包括查询词元剪枝、量化点积计算、量化重新缩放和过滤器应用。这种全面的洞察使理解和优化 neural sparse ANN 查询结果变得更加容易。有关 `explain` 的更多信息，请参阅 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 参数来了解 neural sparse 近似最近邻 (ANN) 查询中分数的计算方式。启用后，它会为每个搜索结果提供有关评分过程的详细信息，包括查询词元剪枝、量化点积计算、量化重新缩放和过滤器应用。这种全面的洞察使理解和优化 neural sparse ANN 查询结果变得更加容易。有关 `explain` 的更多信息，请参阅 [Explain API](/api-reference/explain)。
 
+::: danger WARNING
 `explain` 在资源和时间方面都是昂贵的操作。对于生产集群，我们建议仅在故障排除时谨慎使用它。
-{: .warning }
+:::
 
-本页面上的示例和字段描述描述了 Lucene 引擎的解释输出，这是 `sparse_vector` 字段的默认引擎。原生引擎的解释报告查询词元剪枝和精确点积分数，不包括量化重新缩放组件。两种引擎都使用 `quantization_ceiling_ingest` 和 `quantization_ceiling_search` 映射参数将词元权重量化为 8 位，因此这两个参数对任一引擎都有意义。引擎仅在解释分解方面有所不同。有关引擎的更多信息，请参阅 [Engines]({{site.url}}{{site.baseurl}}/vector-search/ai-search/neural-sparse-ann/#engines)。
+本页面上的示例和字段描述描述了 Lucene 引擎的解释输出，这是 `sparse_vector` 字段的默认引擎。原生引擎的解释报告查询词元剪枝和精确点积分数，不包括量化重新缩放组件。两种引擎都使用 `quantization_ceiling_ingest` 和 `quantization_ceiling_search` 映射参数将词元权重量化为 8 位，因此这两个参数对任一引擎都有意义。引擎仅在解释分解方面有所不同。有关引擎的更多信息，请参阅 [Engines](/vector-search/ai-search/neural-sparse-ann/#engines)。
 
-解释仅对包含至少 `approximate_threshold` 个文档（默认为 `1000000`）的分段包含本页描述的 neural sparse ANN 组件。对较小分段的查询返回标准的 `rank_features` 解释。有关更多信息，请参阅 [Hybrid indexing]({{site.url}}{{site.baseurl}}/vector-search/ai-search/neural-sparse-ann/#hybrid-indexing)。
-{: .note}
+::: info NOTE
+解释仅对包含至少 `approximate_threshold` 个文档（默认为 `1000000`）的分段包含本页描述的 neural sparse ANN 组件。对较小分段的查询返回标准的 `rank_features` 解释。有关更多信息，请参阅 [Hybrid indexing](/vector-search/ai-search/neural-sparse-ann/#hybrid-indexing)。
+:::
 
 在运行 neural sparse ANN 查询时，可以使用以下语法在 URL 中提供 `explain` 参数：
 
@@ -53,7 +50,6 @@ GET my-sparse-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 或者，您可以在请求正文中提供 `explain` 参数：
 
@@ -77,7 +73,6 @@ GET my-sparse-index/_search
   "explain": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：基本 neural sparse ANN 搜索
 
@@ -102,13 +97,11 @@ GET my-sparse-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 <details markdown="block">
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -239,13 +232,11 @@ GET hotels-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 <details markdown="block">
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -385,6 +376,6 @@ Neural sparse ANN 搜索使用无符号字节量化来减少内存使用并提�
 
 ## 后续步骤
 
-- 有关 neural sparse ANN 搜索的更多信息，请参阅 [Neural sparse ANN search]({{site.url}}{{site.baseurl}}/vector-search/ai-search/neural-sparse-ann/)。
-- 有关 Explain API 的更多信息，请参阅 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
-- 有关 neural sparse ANN 搜索中过滤的信息，请参阅 [Filtering in neural sparse ANN search]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/filtering-in-sparse-search/)。
+- 有关 neural sparse ANN 搜索的更多信息，请参阅 [Neural sparse ANN search](/vector-search/ai-search/neural-sparse-ann/)。
+- 有关 Explain API 的更多信息，请参阅 [Explain API](/api-reference/explain)。
+- 有关 neural sparse ANN 搜索中过滤的信息，请参阅 [Filtering in neural sparse ANN search](/vector-search/filter-search-knn/filtering-in-sparse-search/)。

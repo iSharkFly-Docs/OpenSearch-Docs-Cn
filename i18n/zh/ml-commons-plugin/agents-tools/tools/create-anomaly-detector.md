@@ -1,26 +1,22 @@
 ---
-layout: default
 title: 创建异常检测器工具
-has_children: false
-has_toc: false
-nav_order: 22
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 创建异常检测器工具
-**2.16 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.16 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/skills/issues/337)。
-{: .warning}
+:::
 
 `CreateAnomalyDetectorTool` 帮助根据您提供的索引创建异常检测器。此工具检索索引映射，并使大语言模型（LLM）能够推荐类别字段、聚合字段及其相应的聚合方法，这些都是创建异常检测器 API 所需的。
 
-有关异常检测器的全面信息，请参阅[异常检测]({{site.url}}{{site.baseurl}}/observing-your-data/ad/index/)。
-{: .tip}
+::: tip TIP
+有关异常检测器的全面信息，请参阅[异常检测](/observing-your-data/ad/)。
+:::
 
 ## 步骤 1：注册将运行 CreateAnomalyDetectorTool 的流式代理
 
@@ -43,7 +39,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回一个代理 ID，例如：
 
@@ -65,7 +60,6 @@ POST /_plugins/_ml/agents/EuJYYo0B9RaBCvhuy1q8/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回一个 JSON 字符串，其中包含创建异常检测器的所有推荐参数，例如以下示例响应中所示的字符串：
 
@@ -144,7 +138,6 @@ POST _plugins/_anomaly_detection/detectors
   }
 }
 ```
-{% include copy-curl.html %} 
 
 ## 注册参数
 
@@ -166,4 +159,4 @@ POST _plugins/_anomaly_detection/detectors
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。

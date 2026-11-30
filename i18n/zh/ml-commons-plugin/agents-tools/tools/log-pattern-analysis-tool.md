@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 日志模式分析工具
-has_children: false
-has_toc: false
-nav_order: 38
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 日志模式分析工具
-**3.3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3.0 版本引入" />
+
 <!-- vale on -->
 
 `LogPatternAnalysisTool` 通过在基线和选择时间范围之间进行比较分析来检测异常的日志模式和序列，从而执行高级日志分析。它支持以下分析模式：
@@ -48,7 +42,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 注册工具不需要任何参数。工具在执行时使用动态参数验证。
 
@@ -76,7 +69,6 @@ GET /opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `value_as_string` 字段包含最早和最新的时间戳：
 
@@ -117,7 +109,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回与基线模式显著不同的异常跟踪序列：
 
@@ -138,7 +129,7 @@ OpenSearch 返回与基线模式显著不同的异常跟踪序列：
 
 ### 日志模式差异分析
 
-以下示例使用 OpenSearch Dashboards 示例 Web 日志。要添加示例 Web 日志，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。当您添加示例数据时，OpenSearch Dashboards 会相对于您添加数据的日期移动其时间戳，因此您的副本不包含本示例中使用的 2018 年日期。将 `2018-07-22` 替换为前面聚合返回的最早时间戳的日期。
+以下示例使用 OpenSearch Dashboards 示例 Web 日志。要添加示例 Web 日志，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。当您添加示例数据时，OpenSearch Dashboards 会相对于您添加数据的日期移动其时间戳，因此您的副本不包含本示例中使用的 2018 年日期。将 `2018-07-22` 替换为前面聚合返回的最早时间戳的日期。
 
 要执行模式比较分析，请提供 `baseTimeRangeStart` 和 `baseTimeRangeEnd`：
 
@@ -156,7 +147,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回时间段之间频率发生重大变化的模式。`base` 和 `selection` 字段包含在基线和选择时间范围内匹配模式的日志比例，`lift` 是较大比例与较小比例的比率。工具返回 `lift` 大于 3 的模式以及仅出现在选择时间范围内的模式。仅出现在选择时间范围内的模式的 `base` 为 `0.0`，`lift` 为 `null`，如以下响应所示：
 
@@ -191,7 +181,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回带有示例日志的错误模式：
 
@@ -228,7 +217,7 @@ OpenSearch 返回带有示例日志的错误模式：
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
 
 ## 限制
 

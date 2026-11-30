@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 热力图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 90
-redirect_from:
-  - /dashboards/visualize/heat-map/
 ---
 
 # 热力图
@@ -19,8 +12,9 @@ redirect_from:
 
 ## 创建热力图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建热力图，请按照以下步骤操作：
 
@@ -42,7 +36,7 @@ redirect_from:
 
    热力图显示映射到出发地和目的地天气组合的平均航班延误，如下图所示。
 
-   ![按天气条件显示航班延误的热力图]({{site.url}}{{site.baseurl}}/images/dashboards/example-heatmap-flight-delay.png)
+   *按天气条件显示航班延误的热力图*
 
    注意以下几点：
    - 热力图数据被组织成四个象限，对应于目的地和出发地"好"（多云、雨、晴朗、晴天）和"坏"（冰雹、大雾、破坏性风、雷暴）天气条件的四种组合。
@@ -50,8 +44,9 @@ redirect_from:
 
 ### 使用拆分图表过滤
 
-您可以使用[过滤工具]({{site.url}}{{site.baseurl}}/dashboards/discover/filter-tool/)过滤数据，但如果可视化在仪表板中，这也会过滤其他可视化的数据。以下过程仅限制此可视化的数据。
-{: .note}
+::: info NOTE
+您可以使用[过滤工具](/dashboards/discover/filter-tool)过滤数据，但如果可视化在仪表板中，这也会过滤其他可视化的数据。以下过程仅限制此可视化的数据。
+:::
 
 要将热力图限制为特定条件（例如，仅取消的航班）：
 
@@ -59,18 +54,19 @@ redirect_from:
 2. 将**子聚合**设置为**过滤器**。
 3. 在**过滤器 1** 框中，输入 `Cancelled: true`。
 
+   ::: tip TIP
    过滤器词条区分大小写。
-   {: .tip}
+   :::
 
 4. 选择**更新**。
 
    热力图现在仅显示取消的航班。它显示当航班两端天气都好时没有发生取消，如下图所示。
 
-   ![按天气条件显示取消航班的热力图]({{site.url}}{{site.baseurl}}/images/dashboards/example-heatmap-cancellation.png)
+   *按天气条件显示取消航班的热力图*
 
 ## 配置热力图
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 选项选项卡
 
@@ -84,5 +80,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

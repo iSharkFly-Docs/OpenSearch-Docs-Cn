@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Atlassian Jira
-parent: 源
-grand_parent: 管道
-nav_order: 7
 ---
 
 # Atlassian Jira source
@@ -39,18 +35,18 @@ atlassian-jira-pipeline:
         # Provide one of the authentication method to use. Supported methods are 'basic' and 'oauth2'.
         # For basic authentication, password is the API key that you generate using your jira account
         basic:
-          username: {% raw %}  ${{aws_secrets:jira-account-credentials:username}} {% endraw %} 
-          password: {% raw %}  ${{aws_secrets:jira-account-credentials:password}} {% endraw %} 
+          username:   ${{aws_secrets:jira-account-credentials:username}}  
+          password:   ${{aws_secrets:jira-account-credentials:password}}  
           # For OAuth 2.0-based authentication, we require the following 4 key values stored in the secret
           # Follow atlassian instructions at the following link to generate these keys
           # https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/
           # If you are using OAuth 2.0 authentication, we also require, write permission to your aws secret to
           # be able to write the renewed tokens back into the secret
           # oauth2:
-          # client_id: {% raw %} ${{aws_secrets:jira-account-credentials:clientId}} {% endraw %} 
-          # client_secret: {% raw %} ${{aws_secrets:jira-account-credentials:clientSecret}} {% endraw %} 
-          # access_token: {% raw %} ${{aws_secrets:jira-account-credentials:accessToken}} {% endraw %} 
-          # refresh_token: {% raw %} ${{aws_secrets:jira-account-credentials:refreshToken}} {% endraw %} 
+          # client_id:  ${{aws_secrets:jira-account-credentials:clientId}}  
+          # client_secret:  ${{aws_secrets:jira-account-credentials:clientSecret}}  
+          # access_token:  ${{aws_secrets:jira-account-credentials:accessToken}}  
+          # refresh_token:  ${{aws_secrets:jira-account-credentials:refreshToken}}  
       filter:
         project:
           key:
@@ -77,7 +73,6 @@ atlassian-jira-pipeline:
             # exclude:
             # - "Backlog"
 ```
-{% include copy.html %}
 
 ## Configuration options
 
@@ -86,7 +81,7 @@ The `jira` source supports the following configuration options.
 | Option            | Required | Type                              | Description                                                                                                                                                                                                                   |
 |:------------------|:---------|:----------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `hosts`           | Yes      | List                              | The Atlassian Jira hostname. Currently, only one host is supported, so this list is expected to be of size 1.                                                                                                                        |
-| `acknowledgments` | No       | Boolean                           | When set to `true`, enables the `jira` source to receive [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. |
+| `acknowledgments` | No       | Boolean                           | When set to `true`, enables the `jira` source to receive [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. |
 | `authentication`  | Yes      | [authentication](#Authentication) | Configures the authentication method used to access `jira` source records from the specified host.                                                                                                                                         |
 | `filter`          | No       | [filter](#Filter)                 | Applies specific filter criteria while extracting Jira tickets.                                                                                                                                                     |
 

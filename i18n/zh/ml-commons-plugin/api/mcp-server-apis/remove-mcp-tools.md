@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 移除 MCP 工具
-parent: MCP 服务器 API
-grand_parent: ML API
-nav_order: 40
 ---
 
 # 移除 MCP 工具 API
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
 使用此 API 按名称删除一个或多个基于模型上下文协议 (MCP) 的工具。
 
@@ -26,7 +21,6 @@ POST /_plugins/_ml/mcp/tools/_remove
  "GoogleSearchTool", "ListIndexTool"
 ]
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

@@ -1,16 +1,10 @@
 ---
-layout: default
 title: geoip_service
-nav_order: 5
-parent: 扩展
-grand_parent: Managing OpenSearch Data Prepper
-redirect_from:
-  - /data-prepper/managing-data-prepper/extensions/geoip_service/
 ---
 
 # GeoIP service extension
 
-The `geoip_service` extension configures all [`geoip`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/geoip) processors in OpenSearch Data Prepper.
+The `geoip_service` extension configures all [`geoip`](/data-prepper/pipelines/configuration/processors/geoip) processors in OpenSearch Data Prepper.
 
 ## Usage
 
@@ -61,7 +55,6 @@ Option | Required | Type | Description
 `country` | No | String | The URL of the country in which the database resides. Can be an HTTP URL for a manifest file, an MMDB file, or an S3 URL.
 `asn` | No | String | The URL of the Autonomous System Number (ASN) of where the database resides. Can be an HTTP URL for a manifest file, an MMDB file, or an S3 URL.
 `enterprise` | No | String | The URL of the enterprise in which the database resides. Can be an HTTP URL for a manifest file, an MMDB file, or an S3 URL.
-
 
 <!-- vale off -->
 ## aws

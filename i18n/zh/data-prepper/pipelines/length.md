@@ -1,9 +1,5 @@
 ---
-layout: default
 title: length()
-parent: Functions
-grand_parent: 管道
-nav_order: 30
 ---
 
 <!-- vale off -->
@@ -23,4 +19,3 @@ The `length()` function takes one argument of the JSON pointer type and returns 
   "expected_output": 10
 }
 ```
-{% include copy.html %}

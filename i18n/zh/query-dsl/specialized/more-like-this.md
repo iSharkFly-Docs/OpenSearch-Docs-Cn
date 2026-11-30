@@ -1,9 +1,5 @@
 ---
-layout: default
 title: More like this
-parent: 专用查询
-nav_order: 45
-has_math: false
 ---
 
 # More like this
@@ -14,12 +10,13 @@ has_math: false
 
 ## 先决条件
 
-在使用 `more_like_this` 查询之前，请确保您定位的字段已被索引，并且其数据类型是 [`text`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/) 或 [`keyword`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/keyword/)。
+在使用 `more_like_this` 查询之前，请确保您定位的字段已被索引，并且其数据类型是 [`text`](/mappings/supported-field-types/text/) 或 [`keyword`](/mappings/supported-field-types/keyword/)。
 
-如果您在 `like` 部分引用文档，OpenSearch 需要访问其内容。这通常通过默认启用的 `_source` 字段完成。如果禁用了 `_source`，您必须单独存储字段或将其配置为保存 [`term_vector`]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/term-vector/) 数据。
+如果您在 `like` 部分引用文档，OpenSearch 需要访问其内容。这通常通过默认启用的 `_source` 字段完成。如果禁用了 `_source`，您必须单独存储字段或将其配置为保存 [`term_vector`](/mappings/mapping-parameters/term-vector/) 数据。
 
-在索引文档时保存 [`term_vector`]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/term-vector/) 信息可以大大加速 `more_like_this` 查询，因为引擎可以直接检索重要词项，而无需在查询时重新分析字段文本。
-{: .note}
+::: info NOTE
+在索引文档时保存 [`term_vector`](/mappings/mapping-parameters/term-vector/) 信息可以大大加速 `more_like_this` 查询，因为引擎可以直接检索重要词项，而无需在查询时重新分析字段文本。
+:::
 
 ## 示例：无词项向量优化
 
@@ -36,7 +33,6 @@ PUT /articles-basic
   }
 }
 ```
-{% include copy-curl.html %}
 
 添加示例文档：
 
@@ -49,7 +45,6 @@ POST /articles-basic/_bulk
 { "index": { "_id": 3 }}
 { "title": "Mountain Adventures", "content": "Snowy peaks and hiking trails." }
 ```
-{% include copy-curl.html %}
 
 使用以下请求查询：
 
@@ -66,7 +61,6 @@ GET /articles-basic/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `more_like_this` 查询在 `content` 字段中搜索词项 `jungle` 和 `wildlife`，仅匹配一个文档：
 
@@ -119,7 +113,6 @@ PUT /articles-optimized
   }
 }
 ```
-{% include copy-curl.html %}
 
 将示例文档插入优化的索引：
 
@@ -132,7 +125,6 @@ POST /articles-optimized/_bulk
 { "index": { "_id": "a3" } }
 { "name": "Bruce", "alias": "Batman", "quote": "I am vengeance. I am the night. I am Batman!" }
 ```
-{% include copy-curl.html %}
 
 查找 `quote` 字段包含与"dark"和"night"相似词项的文档：
 
@@ -149,7 +141,6 @@ GET /articles-optimized/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `more_like_this` 查询搜索词项 `dark` 和 `night` 并返回以下命中：
 
@@ -210,7 +201,6 @@ GET /articles-optimized/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 返回的结果包含与查询中提供的 `name` 和 `alias` 字段最相似的文章：
 
@@ -249,8 +239,9 @@ GET /articles-optimized/_search
 }
 ```
 
+::: info NOTE
 当您想基于尚未完全索引的新概念提升结果，同时又想结合现有索引文档的知识时，请使用此模式。
-{: .note}
+:::
 
 # 参数
 

@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 滚动索引
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 70
 ---
 
 # 滚动索引 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 滚动索引 API 为数据流或索引别名创建新索引，可以是无条件的，也可以在当前写索引满足指定条件时创建。
 
@@ -41,7 +36,7 @@ POST /{rollover-target}/_rollover/{target-index}
 
 ## 在索引滚动中使用日期数学
 
-当将索引别名用于时间序列数据时，您可以在索引名称中使用[日期数学]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/)来跟踪滚动日期。例如，您可以创建一个指向 `my-index-{now/d}-000001` 的别名。如果您在 2029 年 6 月 11 日创建别名，则索引名称将为 `my-index-2029.06.11-000001`。对于 2029 年 6 月 12 日的滚动，新索引将命名为 `my-index-2029.06.12-000002`。有关实际示例，请参阅[滚动具有写索引的索引别名](#rolling-over-an-index-alias-with-a-write-index)。有关完整的日期数学索引名称语法以及必须在请求 URL 中编码的字符，请参阅[索引名称中的日期数学]({{site.url}}{{site.baseurl}}/api-reference/index-name-syntax/#date-math-in-index-names)。
+当将索引别名用于时间序列数据时，您可以在索引名称中使用[日期数学](/mappings/supported-field-types/date/)来跟踪滚动日期。例如，您可以创建一个指向 `my-index-{now/d}-000001` 的别名。如果您在 2029 年 6 月 11 日创建别名，则索引名称将为 `my-index-2029.06.11-000001`。对于 2029 年 6 月 12 日的滚动，新索引将命名为 `my-index-2029.06.12-000002`。有关实际示例，请参阅[滚动具有写索引的索引别名](#rolling-over-an-index-alias-with-a-write-index)。有关完整的日期数学索引名称语法以及必须在请求 URL 中编码的字符，请参阅[索引名称中的日期数学](/api-reference/index-name-syntax#date-math-in-index-names)。
 
 ## 路径参数
 
@@ -71,7 +66,6 @@ POST /{rollover-target}/_rollover/{target-index}
 
 `aliases` 参数指定要添加到新索引的别名。它是可选的。`aliases` 对象按别名名称键控。每个别名对象支持以下可选参数。
 
-
 参数 | 类型 | 描述
 :--- | :--- | :---
 `filter` | Query DSL object | 限制别名可以访问的文档数量的查询。
@@ -83,7 +77,7 @@ POST /{rollover-target}/_rollover/{target-index}
 
 ### `mappings`
 
-`mappings` 参数指定索引字段映射。它是可选的。有关更多信息，请参阅[映射和字段类型]({{site.url}}{{site.baseurl}}/mappings/)。
+`mappings` 参数指定索引字段映射。它是可选的。有关更多信息，请参阅[映射和字段类型](/mappings/)。
 
 ### `conditions`
 
@@ -99,7 +93,7 @@ POST /{rollover-target}/_rollover/{target-index}
 
 ### `settings`
 
-`settings` 参数指定索引配置选项。有关更多信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)。
+`settings` 参数指定索引配置选项。有关更多信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
 ## 示例请求
 
@@ -120,16 +114,14 @@ PUT _index_template/my-data-stream-template
   "data_stream": {}
 }
 ```
-{% include copy-curl.html %}
 
 然后创建数据流：
 
 ```json
 PUT _data_stream/my-data-stream
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅[数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)。
+有关更多信息，请参阅[数据流](/im-plugin/data-streams)。
 
 如果当前写索引满足任何指定条件，以下请求将滚动数据流：
 
@@ -145,7 +137,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /my-data-stream/_rollover
 {
   "conditions": {
@@ -154,10 +146,6 @@ POST /my-data-stream/_rollover
     "max_size": "100gb"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.rollover(
   alias = "my-data-stream",
@@ -170,11 +158,6 @@ response = client.indices.rollover(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 滚动具有写索引的索引别名
@@ -191,7 +174,6 @@ PUT %3Cmy-index-%7Bnow%2Fd%7D-000001%3E
   }
 }
 ```
-{% include copy-curl.html %}
 
 下一个请求使用别名执行滚动：
 
@@ -207,7 +189,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /my-alias/_rollover
 {
   "conditions": {
@@ -216,10 +198,6 @@ POST /my-alias/_rollover
     "max_size": "100gb"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.rollover(
   alias = "my-alias",
@@ -232,11 +210,6 @@ response = client.indices.rollover(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 在滚动期间指定设置
@@ -253,17 +226,13 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /my-alias/_rollover
 {
   "settings": {
     "index.number_of_shards": 4
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.rollover(
   alias = "my-alias",
@@ -274,13 +243,7 @@ response = client.indices.rollover(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应
 

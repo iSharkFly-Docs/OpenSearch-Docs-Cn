@@ -1,13 +1,5 @@
 ---
-layout: default
 title: 创建自定义工作负载
-nav_order: 35
-has_children: true
-has_toc: false
-redirect_from:
-  - /benchmark/user-guide/creating-custom-workloads/
-  - /benchmark/user-guide/creating-osb-workloads/
-  - /benchmark/user-guide/working-with-workloads/creating-custom-workloads/
 ---
 
 # 创建自定义工作负载
@@ -26,7 +18,7 @@ OpenSearch Benchmark 包含一组[工作负载](https://github.com/opensearch-pr
 在创建自定义 OpenSearch Benchmark 工作负载之前，请确保您具备以下先决条件:
 
 - 一个包含至少 1000 个文档的索引的 OpenSearch 集群。如果您的集群索引不包含至少 1000 个文档，工作负载仍然可以运行测试，但是，您不能使用 `--test-mode` 运行工作负载。
-- 您必须具有访问 OpenSearch 集群的正确权限。有关集群权限的更多信息，请参阅[权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)。
+- 您必须具有访问 OpenSearch 集群的正确权限。有关集群权限的更多信息，请参阅[权限](/security/access-control/permissions)。
 
 ### 自定义工作负载
 
@@ -241,8 +233,6 @@ corpora 部分引用第一步中创建的源文件 `movie-documents.json`，并�
    - 将 `workload.json` 中的数据语料库提取到集群中。
    - 查询结果。
 
-
-
 对于创建的所有工作负载文件，通过运行测试来验证工作负载是否正常工作。要验证工作负载，请运行以下命令，将 `--workload-path` 替换为工作负载目录的路径:
 
 ```bash
@@ -297,7 +287,6 @@ opensearch-benchmark run \
 - `name`: 测试程序的名称。
 - `default`: 当设置为 `true` 时，如果没有指定其他测试程序，OpenSearch Benchmark 默认为工作负载中指定为 `default` 的测试程序。
 - `schedule`: 测试程序将运行的所有操作。
-
 
 ```json
 "test_procedures": [
@@ -368,17 +357,17 @@ opensearch-benchmark run \
 
     ```json
     "operations": [
-        {% raw %}{{ benchmark.collect(parts="operations/*.json") }}{% endraw %}
+        {{ benchmark.collect(parts="operations/*.json") }}
     ]
     # Reference test procedure files in workload.json
     "test_procedures": [
-        {% raw %}{{ benchmark.collect(parts="test_procedures/*.json") }}{% endraw %}
+        {{ benchmark.collect(parts="test_procedures/*.json") }}
     ]
     ```
 
 ## 下一步
 
-- 要调整工作负载以使其更接近您的生产环境，请参阅[微调自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/finetune-workloads/)。
-- 要将您的工作负载贡献给 OpenSearch 项目，请参阅[共享自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/contributing-workloads/)。
-- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/configuring-benchmark/)。
+- 要调整工作负载以使其更接近您的生产环境，请参阅[微调自定义工作负载](/benchmark/finetune-workloads)。
+- 要将您的工作负载贡献给 OpenSearch 项目，请参阅[共享自定义工作负载](/benchmark/contributing-workloads)。
+- 有关配置 OpenSearch Benchmark 的更多信息，请参阅[配置 OpenSearch Benchmark](/benchmark/user-guide/configuring-benchmark)。
 - 要显示 OpenSearch Benchmark 的预打包工作负载列表，请参阅 [`opensearch-benchmark-workloads`](https://github.com/opensearch-project/opensearch-benchmark-workloads) 仓库。

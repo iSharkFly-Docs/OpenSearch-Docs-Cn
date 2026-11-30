@@ -1,19 +1,16 @@
 ---
-layout: default
 title: 预测安全性
-nav_order: 10
-parent: 预测
-has_children: false
 ---
 
 # 预测安全性
 
 预测使用与异常检测相同的安全框架。本页说明如何为用户配置权限以创建、运行和查看预测器；如何限制对系统索引的访问；以及如何跨团队隔离预测结果。
 
-要使用资源共享控制对单个预测器的访问，请参阅[预测器访问控制]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/forecaster-access-control/)。
+要使用资源共享控制对单个预测器的访问，请参阅[预测器访问控制](/observing-your-data/forecast/forecaster-access-control)。
 
+::: info NOTE
 在所有示例中，将凭据、索引名称和角色名称替换为适合您环境的值。
-{: .note}
+:::
 
 ## 预测创建的索引
 
@@ -28,10 +25,9 @@ has_children: false
 
 用户不需要直接访问 `.opensearch-forecast-checkpoints`；它由预测内部使用。  
 
-要查看 `.opensearch-forecasters`，请使用[获取预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/api/#get-forecaster)或[搜索预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/api/#search-forecasters) API。
+要查看 `.opensearch-forecasters`，请使用[获取预测器](/observing-your-data/forecast/api#get-forecaster)或[搜索预测器](/observing-your-data/forecast/api#search-forecasters) API。
 
-要查看 `.opensearch-forecast-state`，请使用带 `?task=true` 查询参数的[获取预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/api/#get-forecaster) API，或直接调用[搜索任务]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/api/#search-tasks) API。
-
+要查看 `.opensearch-forecast-state`，请使用带 `?task=true` 查询参数的[获取预测器](/observing-your-data/forecast/api#get-forecaster) API，或直接调用[搜索任务](/observing-your-data/forecast/api#search-tasks) API。
 
 ## 集群权限
 
@@ -70,17 +66,15 @@ has_children: false
 | **数据源读取** | 授予预测器查询用于训练和预测的原始指标索引的权限。 | 自定义角色，例如 `data_source_read` |
 | **结果读取** | 授予用户和告警监视器访问 `opensearch-forecast-result*` 中文档的权限。 | 自定义角色，例如 `forecast_result_read` |
 
-
+::: info NOTE
 内置角色 `forecast_full_access` 和 `forecast_read_access` 仅适用于预测 API。它们**不**包括源或结果索引的权限——必须单独授予这些权限。
-{: .note}
-
+:::
 
 ### 预测器控制角色
 
 预测 API 包括两个内置角色，您可以按原样使用它们，或将其用作创建自定义角色的模板：
 
 - `forecast_read_access` – 适用于需要对预测器进行只读访问的分析师。此角色允许用户查看预测器详细信息和结果，但不能创建、修改、启动、停止或删除预测器。
-
 
 - `forecast_full_access` – 适用于负责管理预测器整个生命周期的用户，包括创建、编辑、启动、停止和删除它们。此角色**不**授予对源索引的访问权限。要创建预测器，用户还必须具有索引级权限，包括对预测器读取的任何索引或别名的 `search` 操作。
 
@@ -129,7 +123,6 @@ forecast_full_access:
         - 'indices:data/write*'
         - 'indices_monitor'
 ```
-{% include copy.html %}
 
 这些角色不包括特定源或结果索引的默认 `index_permissions`。这是有意为之的，允许您根据数据访问要求添加自己的模式。
 
@@ -148,7 +141,6 @@ PUT _plugins/_security/api/roles/data_source_read
   }]
 }
 ```
-{% include copy-curl.html %}
 
 您可以修改 `index_patterns` 以匹配您的实际数据源。
 
@@ -167,7 +159,6 @@ PUT _plugins/_security/api/roles/forecast_result_read
   }]
 }
 ```
-{% include copy-curl.html %}
 
 如果您需要在团队之间隔离结果数据，可以使用带有后端角色过滤器的文档级安全性（DLS）增强此角色，如以下部分所示。
 
@@ -186,7 +177,6 @@ PUT _plugins/_security/api/internalusers/devOpsEngineer
   ]
 }
 ```
-{% include copy-curl.html %}
 
 此配置启用以下功能：
 
@@ -236,7 +226,6 @@ PUT _plugins/_security/api/internalusers/bob
 
 要按团队隔离预测器配置，请在集群级别启用后端角色过滤：
 
-
 ```bash
 PUT _cluster/settings
 {
@@ -245,7 +234,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 启用此设置后，OpenSearch 在每个预测器文档中记录创建者的后端角色。只有具有匹配后端角色的用户才能查看、编辑或删除该预测器。
 
@@ -254,7 +242,6 @@ PUT _cluster/settings
 预测结果存储在共享索引中，因此使用 DLS 按后端角色限制访问。
 
 以下示例请求创建了一个角色，该角色允许具有 `analyst` 后端角色的用户仅读取和写入其团队的预测结果：
-
 
 ```json
 PUT _plugins/_security/api/roles/forecast_analyst_result_access
@@ -281,7 +268,6 @@ PUT _plugins/_security/api/roles/forecast_analyst_result_access
   }]
 }
 ```
-{% include copy-curl.html %}
 
 要为另一个团队（例如 `human-resources`）隔离结果，请创建一个单独的角色（例如，`forecast_human_resources_result_access`）并更新术语值以匹配适当的后端角色。
 
@@ -307,7 +293,6 @@ PUT _plugins/_security/api/internalusers/alice
   ]
 }
 ```
-{% include copy-curl.html %}
 
 通过此配置，Alice 可以：
 
@@ -325,7 +310,7 @@ PUT _plugins/_security/api/internalusers/alice
 
 ## 使用细粒度访问控制选择远程索引
 
-要将远程索引用作预测器的数据源，请按照[跨集群搜索]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/)文档的[身份验证流程]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/#authentication-flow)部分中概述的步骤操作。
+要将远程索引用作预测器的数据源，请按照[跨集群搜索](/search-plugins/cross-cluster-search)文档的[身份验证流程](/search-plugins/cross-cluster-search#authentication-flow)部分中概述的步骤操作。
 
 要成功，用户必须：
 
@@ -342,7 +327,6 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' \
   -H 'Content-Type: application/json' \
   -d '{"password":"password"}'
 ```
-{% include copy.html %}
 
 使用以下命令，将新用户映射到 `forecast_full_access` 角色：
 
@@ -352,7 +336,6 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' \
   -H 'Content-Type: application/json' \
   -d '{"users":["forecastuser"]}'
 ```
-{% include copy.html %}
 
 在远程集群中，创建相同的用户并将 `forecast_full_access` 映射到该角色，如以下命令所示：
 
@@ -369,12 +352,10 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' \
   -H 'Content-Type: application/json' \
   -d '{"users":["forecastuser"]}'
 ```
-{% include copy-curl.html %}
 
 ### 在两个集群中授予源索引读取访问权限
 
-要创建预测器，用户还需要对预测器读取的每个源索引、别名或模式的 `search` 或 `read` [操作组]({{site.url}}{{site.baseurl}}/security/access-control/default-action-groups/)的索引级权限。读取远程索引时，权限检查在两个集群中都会发生。在两个位置定义和映射相同的角色。
-
+要创建预测器，用户还需要对预测器读取的每个源索引、别名或模式的 `search` 或 `read` [操作组](/security/access-control/default-action-groups)的索引级权限。读取远程索引时，权限检查在两个集群中都会发生。在两个位置定义和映射相同的角色。
 
 在本地集群中，定义一个授予对源索引访问权限的 `read` 角色，并将其映射到预测用户，如以下命令所示：
 
@@ -396,7 +377,6 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' \
   -H 'Content-Type: application/json' \
   -d '{"users":["forecastuser"]}'
 ```
-{% include copy-curl.html %}
 
 在远程集群中，定义相同的角色并将其映射到相同的用户以确保权限跨集群镜像，如以下命令所示：
 
@@ -418,8 +398,6 @@ curl -XPUT -k -u 'admin:<custom-admin-password>' \
   -H 'Content-Type: application/json' \
   -d '{"users":["forecastuser"]}'
 ```
-{% include copy-curl.html %}
-
 
 ### 向本地集群注册远程集群
 
@@ -441,12 +419,11 @@ curl -X PUT "https://localhost:9200/_cluster/settings" \
     }
   }'
 ```
-{% include copy.html %}
 
-
+::: info NOTE
 - 如果远程节点位于不同的主机上，请将 `127.0.0.1` 替换为远程节点的传输层 IP。
 - 别名 `follower` 可以是您选择的任何名称，并将在引用远程索引或配置跨集群复制时使用。
-{: .note}
+:::
 
 ---
 
@@ -467,4 +444,4 @@ curl -X PUT "https://localhost:9200/_cluster/settings" \
 
 ## 下一步
 
-有关 TLS、身份验证后端、租户隔离和审计日志记录的更多信息，请参阅[安全插件文档]({{site.url}}{{site.baseurl}}/security/)。
+有关 TLS、身份验证后端、租户隔离和审计日志记录的更多信息，请参阅[安全插件文档](/security/)。

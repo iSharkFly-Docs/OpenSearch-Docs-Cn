@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 暂停摄取
-parent: 基于拉取的摄取管理
-grand_parent: 索引 API
-nav_order: 10
 ---
 
 # 暂停摄取 API
-**引入版本 3.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 3.0" />
 
-暂停一个或多个索引的摄取。暂停后，OpenSearch 停止从流源消费指定索引中所有分片的数据。要重启摄取，使用[恢复摄取 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/resume-ingestion/)。
+暂停一个或多个索引的摄取。暂停后，OpenSearch 停止从流源消费指定索引中所有分片的数据。要重启摄取，使用[恢复摄取 API](/api-reference/index-apis/resume-ingestion)。
 
 ## 端点
 
@@ -41,22 +36,13 @@ POST /{index}/ingestion/_pause
 component: example_code
 rest: POST /my-index/ingestion/_pause
 -->
-{% capture step1_rest %}
+
 POST /my-index/ingestion/_pause
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.pause(
   index = "my-index"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

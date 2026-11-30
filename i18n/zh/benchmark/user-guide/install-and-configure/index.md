@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 安装和配置 OpenSearch Benchmark
-nav_order: 5
-parent: 用户指南
-has_children: true
-redirect_from:
-  - /benchmark/user-guide/install-and-configure/
 ---
 
 # 安装和配置 OpenSearch Benchmark

@@ -1,15 +1,10 @@
 ---
-layout: default
 title: join()
-parent: Functions
-grand_parent: 管道
-nav_order: 25
 ---
 
 <!-- vale off -->
 # join() function
 <!-- vale on -->
-
 
 The `join()` function joins elements of a list to form a string. The function takes a JSON pointer, which represents the key to a list or map where values are of the list type, and joins the lists as strings using a delimiter. The default delimiter is a comma (`,`).
 
@@ -40,7 +35,6 @@ processor:
         - key: labels_csv
           value_expression: join(" | ", /labels)
 ```
-{% include copy.html %}
 
 ## Example
 
@@ -68,7 +62,6 @@ join-demo:
         index_type: custom
         insecure: true  # set to true for self-signed local clusters
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -80,7 +73,6 @@ curl "http://localhost:2021/events" \
     {"message":"world","labels":["stage","etl"],"authors":["Marie","Alan"]}
   ]'
 ```
-{% include copy.html %}
 
 The document stored in OpenSearch contains the following information:
 

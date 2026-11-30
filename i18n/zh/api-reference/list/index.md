@@ -1,22 +1,16 @@
 ---
-layout: default
 title: List API
-nav_order: 20
-has_children: true
-redirect_from:
-  - /api-reference/list/
 ---
 
 # List API
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 List API 以分页格式检索有关索引和分片的统计信息。这简化了处理包含许多索引的响应的任务。
 
 List API 支持两种操作：
 
-- [列出索引]({{site.url}}{{site.baseurl}}/api-reference/list/list-indices/)
-- [列出分片]({{site.url}}{{site.baseurl}}/api-reference/list/list-shards/)
+- [列出索引](/api-reference/list/list-indices)
+- [列出分片](/api-reference/list/list-shards)
 
 ## 共享查询参数
 
@@ -33,12 +27,11 @@ List API 支持两种操作：
 `size` | 单页返回的最大条目数。
 `sort` | 基于索引创建时间返回条目的顺序。有效值为 `asc`（最旧的优先）和 `desc`（最近创建的优先）。默认为 `asc`。
 
-`size` 的默认值和允许值因操作而异。有关更多信息，请参阅[列出索引]({{site.url}}{{site.baseurl}}/api-reference/list/list-indices/)和[列出分片]({{site.url}}{{site.baseurl}}/api-reference/list/list-shards/)。
+`size` 的默认值和允许值因操作而异。有关更多信息，请参阅[列出索引](/api-reference/list/list-indices)和[列出分片](/api-reference/list/list-shards)。
 
 ## 示例
 
 以下示例展示如何使用可选查询参数来自定义所有 List API 响应。
-
 
 ### 获取详细输出
 
@@ -50,22 +43,13 @@ List API 支持两种操作：
 component: example_code
 rest: GET /_list/indices?v
 -->
-{% capture step1_rest %}
+
 GET /_list/indices?v
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.list.indices(
   params = { "v": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 响应
@@ -77,7 +61,6 @@ yellow open   sample-index-2 n9sq3RtJR2mMmTqJF2Xh6w   1   1          5          
 next_token null
 ```
 
-
 ### 获取所有可用标题
 
 要查看所有可用标题，请使用 `help` 参数，语法如下：
@@ -85,7 +68,6 @@ next_token null
 ```json
 GET _list/{operation_name}?help
 ```
-{% include copy-curl.html %}
 
 #### 请求
 
@@ -95,22 +77,13 @@ GET _list/{operation_name}?help
 component: example_code
 rest: GET /_list/indices?help
 -->
-{% capture step1_rest %}
+
 GET /_list/indices?help
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.list.indices(
   params = { "help": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 响应
@@ -139,7 +112,6 @@ pri.store.size                         |                                        
 ```json
 GET _list/{operation_name}?h={header_name_1},{header_name_2}&v
 ```
-{% include copy-curl.html %}
 
 对于任何操作，您可以使用 `help` 参数确定哪些标题可用，然后使用 `h` 参数将输出限制为仅标题子集。
 
@@ -151,22 +123,13 @@ GET _list/{operation_name}?h={header_name_1},{header_name_2}&v
 component: example_code
 rest: GET /_list/indices?h=health,index
 -->
-{% capture step1_rest %}
+
 GET /_list/indices?h=health,index
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.list.indices(
   params = { "h": "health,index" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 响应
@@ -177,7 +140,6 @@ yellow sample-index-2
 next_token null
 ```
 
-
 ### 按标题排序
 
 要在单个页面上按标题对输出进行排序，请使用 `s` 参数，语法如下：
@@ -185,7 +147,6 @@ next_token null
 ```json
 GET _list/{operation_name}?s={header_name_1},{header_name_2}
 ```
-{% include copy-curl.html %}
 
 #### 请求
 
@@ -195,22 +156,13 @@ GET _list/{operation_name}?s={header_name_1},{header_name_2}
 component: example_code
 rest: GET /_list/indices?s=h,i&h=health,index
 -->
-{% capture step1_rest %}
+
 GET /_list/indices?s=h,i&h=health,index
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.list.indices(
   params = { "s": "h,i", "h": "health,index" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 响应
@@ -225,16 +177,15 @@ next_token null
 
 默认情况下，List API 以 `text/plain` 格式返回数据。其他支持的格式有 [YAML](https://yaml.org/)、[CBOR](https://cbor.io/) 和 [Smile](https://github.com/FasterXML/smile-format-specification)。
 
-
 要以 JSON 格式检索数据，请使用 `format=json` 参数，语法如下：
 
 ```json
 GET _list/{operation_name}?format=json
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 如果您使用 Security 插件，请确保您具有适当的权限。
-{: .note }
+:::
 
 #### 请求
 
@@ -242,22 +193,13 @@ GET _list/{operation_name}?format=json
 component: example_code
 rest: GET /_list/indices?format=json
 -->
-{% capture step1_rest %}
+
 GET /_list/indices?format=json
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.list.indices(
   params = { "format": "json" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 响应

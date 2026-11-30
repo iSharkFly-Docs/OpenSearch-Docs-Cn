@@ -1,15 +1,11 @@
 ---
-layout: default
 title: 工作区访问控制列表
-parent: 工作区
-nav_order: 3
 ---
 
 # 工作区访问控制列表
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
-工作区访问控制列表 (ACL) 管理保存对象的授权，同时依赖[安全插件]({{site.url}}{{site.baseurl}}/security/)进行身份验证。
+工作区访问控制列表 (ACL) 管理保存对象的授权，同时依赖[安全插件](/security/)进行身份验证。
 
 ## 角色
 
@@ -20,12 +16,13 @@ nav_order: 3
 * **工作区内容制作者:** 可以查看、创建和更新工作区内的保存对象。
 * **工作区查看者:** 对工作区中的保存对象具有只读访问权限。
 
+ ::: info NOTE
  角色是特定于工作区的，允许用户在不同工作区承担不同角色。
- {: .note}
+ :::
 
 ## 启用权限控制
 
-有关说明，请参阅[启用 ACL 功能]({{site.url}}{{site.baseurl}}/dashboards/management/acl#enabling-the-acl-feature)。
+有关说明，请参阅[启用 ACL 功能](/dashboards/management/acl#enabling-the-acl-feature)。
 
 ## 配置仪表板管理员
 
@@ -36,7 +33,6 @@ opensearchDashboards.dashboardAdmin.users: ["UserID"]
 opensearchDashboards.dashboardAdmin.groups: ["BackendRole"]
 savedObjects.permission.enabled: true
 ```
-{% include copy.html %}
 
 默认情况下，配置设置为 `[]`，表示没有用户被指定为管理员。如果未安装安全插件且 `savedObjects.permission.enabled: false`，则所有用户都被授予管理员权限。
 
@@ -47,7 +43,6 @@ savedObjects.permission.enabled: true
 ```yaml
 opensearchDashboards.dashboardAdmin.users: ["*"]
 ```
-{% include copy.html %}
 
 ### 为单个用户配置管理员访问
 
@@ -56,7 +51,6 @@ opensearchDashboards.dashboardAdmin.users: ["*"]
 ```yaml
 opensearchDashboards.dashboardAdmin.users: ["admin-user-id"]
 ```
-{% include copy.html %}
 
 ### 按后端角色配置管理员访问
 
@@ -65,7 +59,6 @@ opensearchDashboards.dashboardAdmin.users: ["admin-user-id"]
 ```yaml
 opensearchDashboards.dashboardAdmin.groups: ["admin-role"]
 ```
-{% include copy.html %}
 
 ### 管理员限制操作
 
@@ -86,7 +79,7 @@ opensearchDashboards.dashboardAdmin.groups: ["admin-role"]
 
 #### 权限模式
 
-当您通过 UI 分配协作者时，访问级别会自动应用。当您通过[工作区 API]({{site.url}}{{site.baseurl}}/dashboards/workspace/apis/) 分配协作者时，每个访问级别对应于特定的权限模式组合。下表描述了可用的权限模式。
+当您通过 UI 分配协作者时，访问级别会自动应用。当您通过[工作区 API](/dashboards/workspace/apis) 分配协作者时，每个访问级别对应于特定的权限模式组合。下表描述了可用的权限模式。
 
 | 权限模式 | 目标 | 描述 |
 | :--- | :--- | :--- |
@@ -158,7 +151,7 @@ opensearchDashboards.dashboardAdmin.groups: ["admin-role"]
 
 要删除单个协作者，请执行以下步骤:
 
-1. 选择表格行右侧的 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>{:/} 图标以显示下拉菜单。
+1. 选择表格行右侧的 <img src="/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/> 图标以显示下拉菜单。
 2. 从下拉菜单中选择**删除协作者**。将出现确认模态框以验证您的操作。
 3. 在模态框中选择**确认**以从表中移除协作者。
 

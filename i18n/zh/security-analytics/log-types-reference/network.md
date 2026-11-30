@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Network
-parent: 支持的日志类型
-nav_order: 70
 ---
 
 # Network 日志类型

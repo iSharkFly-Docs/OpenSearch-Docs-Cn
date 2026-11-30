@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 加权平均
-parent: 指标聚合
-nav_order: 150
-has_math: true
 ---
 
 # 加权平均聚合
@@ -33,7 +29,6 @@ has_math: true
 | `missing`  | 可选 | 字段缺失时使用的默认值或权重。请参阅[缺失值](#缺失值)。|
 | `script`   | 可选 | 提供值或权重的脚本。与 `field` 互斥。 |
 
-
 ## 示例
 
 首先，创建一个索引并添加一些数据。产品 C 缺少 `rating` 和 `num_reviews` 字段：
@@ -47,7 +42,6 @@ POST _bulk
 { "index": { "_index": "products" } }
 { "name": "Product C"}
 ```
-{% include copy-curl.html %}
 
 以下请求计算加权平均产品评分，其中每个产品的评分由其 `num_reviews` 加权。评论数量较多的产品对最终平均值的影响更大：
 
@@ -70,7 +64,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -118,7 +111,6 @@ POST /products/_doc?refresh=true
   "num_reviews": 2
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 GET /products/_search
@@ -141,7 +133,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 三个值（`1`、`2` 和 `3`）每个都由 `2` 加权，结果为 `((1*2) + (2*2) + (3*2)) / (2+2+2) = 2.0`：
 
@@ -178,7 +169,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 缺失值
 
@@ -207,7 +197,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 应用缺失值后，加权平均值计算为 `(4.5 * 100 + 3.8 * 50 + 3.0 * 1) / (100 + 50 + 1) = 4.26`：
 

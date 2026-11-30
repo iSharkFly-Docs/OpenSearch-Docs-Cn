@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 指纹
-parent: 词元过滤器
-nav_order: 140
 ---
 
 # Fingerprint token filter
@@ -54,7 +51,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -67,7 +63,6 @@ POST /my_index/_analyze
   "text": "OpenSearch is a powerful search engine that scales easily"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

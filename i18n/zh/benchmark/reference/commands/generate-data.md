@@ -1,18 +1,12 @@
 ---
-layout: default
 title: generate-data
-nav_order: 50
-parent: 命令参考
-grand_parent: 参考
-redirect_from:
-  - /benchmark/commands/generate-data/
 ---
 
 <!-- vale off -->
 # generate-data 命令
 <!-- vale on -->
 
-`generate-data` 命令为基准测试和测试创建合成数据集。OpenSearch Benchmark 支持两种数据生成方法:使用 OpenSearch 索引映射或使用用户定义逻辑的自定义 Python 模块。有关更多信息,请参阅[合成数据生成]({{site.url}}{{site.baseurl}}/benchmark/features/synthetic-data-generation/)。
+`generate-data` 命令为基准测试和测试创建合成数据集。OpenSearch Benchmark 支持两种数据生成方法:使用 OpenSearch 索引映射或使用用户定义逻辑的自定义 Python 模块。有关更多信息,请参阅[合成数据生成](/benchmark/features/synthetic-data-generation/)。
 
 ## 用法
 
@@ -67,7 +61,6 @@ osb generate-data --index-name my-index --custom-module custom.py --output-path 
 \____/ .___/\___/_/ /_/____/\___/\__,_/_/   \___/_/ /_/  /_____/\___/_/ /_/\___/_/ /_/_/ /_/ /_/\__,_/_/  /_/|_|
     /_/
 
-
 [NOTE] ✨ Dashboard link to monitor processes and task streams: [http://127.0.0.1:8787/status]
 [NOTE] ✨ For users who are running generation on a virtual machine, consider SSH port forwarding (tunneling) to localhost to view dashboard.
 [NOTE] Example of localhost command for SSH port forwarding (tunneling) from an AWS EC2 instance:
@@ -89,5 +82,5 @@ Generated 24271844660 docs in 12000 seconds. Total dataset size is 100.21GB.
 
 ## 相关文档
 
-- [使用索引映射生成数据]({{site.url}}{{site.baseurl}}/benchmark/features/synthetic-data-generation/mapping-sdg/)
-- [使用自定义逻辑生成数据]({{site.url}}{{site.baseurl}}/benchmark/features/synthetic-data-generation/custom-logic-sdg/)
+- [使用索引映射生成数据](/benchmark/features/synthetic-data-generation/mapping-sdg)
+- [使用自定义逻辑生成数据](/benchmark/features/synthetic-data-generation/custom-logic-sdg)

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 意大利语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 220
 ---
 
 # 意大利语分析器
@@ -23,7 +19,6 @@ PUT /italian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_italian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 意大利语分析器 internals
 
@@ -117,7 +111,6 @@ PUT /italian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -130,7 +123,6 @@ POST /italian-index/_analyze
   "text": "Gli studenti studiano nelle università italiane. I loro numeri sono 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

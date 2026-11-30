@@ -1,13 +1,9 @@
 ---
-layout: default
 title: CAT PIT 分段
-parent: CAT API
-nav_order: 46
 ---
 
 # CAT Pit Segments API
-**2.4 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.4 版本引入" />
 
 CAT 时间点（Point in Time，PIT）分段操作通过描述其 Lucene 分段来提供有关 PIT 磁盘利用率的低级信息。PIT Segments API 支持通过 ID 列出特定 PIT 的分段信息，或一次列出所有 PIT 的分段信息。
 
@@ -59,7 +55,7 @@ include_deprecated: false
 
 字段 | 数据类型 | 描述  
 :--- | :--- | :---
-`pit_id` | [Base64 编码的二进制]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/)或二进制数组 | 要列出其分段的 PIT 的 PIT ID。必需。
+`pit_id` | [Base64 编码的二进制](/field-types/supported-field-types/binary)或二进制数组 | 要列出其分段的 PIT 的 PIT ID。必需。
 
 ## 示例请求：所有 PIT 的 PIT 分段
 
@@ -67,18 +63,11 @@ include_deprecated: false
 component: example_code
 rest: GET /_cat/pit_segments/_all
 -->
-{% capture step1_rest %}
-GET /_cat/pit_segments/_all
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_cat/pit_segments/_all
 
 response = client.cat.all_pit_segments()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 如果没有分段（没有存储的数据），API 不会返回任何信息。
@@ -98,7 +87,7 @@ body: |
     ]
 }
 -->
-{% capture step1_rest %}
+
 GET /_cat/pit_segments
 {
   "pit_id": [
@@ -106,10 +95,6 @@ GET /_cat/pit_segments
     "o463QQEPbXktaW5kZXgtMDAwMDAxFkhGN09fMVlPUkVPLXh6MUExZ1hpaEEAFjBGbmVEZHdGU1EtaFhhUFc4ZkR5cWcAAAAAAAAAAAIWaXBPNVJtZEhTZDZXTWFFR05waXdWZwEWSEY3T18xWU9SRU8teHoxQTFnWGloQQAA"
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cat.pit_segments(
   body =   {
@@ -120,11 +105,6 @@ response = client.cat.pit_segments(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

@@ -1,17 +1,11 @@
 ---
-layout: default
 title: CSP 规则
-parent: 设置和管理
-nav_order: 60
-has_children: false
 ---
 
 # CSP 规则
-2.13 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.13 版本引入" />
 
 内容安全策略 (CSP) 是一种旨在防止跨站点脚本 (XSS)、点击劫持和其他代码注入攻击的安全标准。OpenSearch Dashboards 通过在每次页面加载时发送 `Content-Security-Policy` 响应标头来执行 CSP。
-
 
 ## 配置
 
@@ -34,7 +28,6 @@ csp.allowedImgSources: ["https://cdn.example.com"]
 # 同时保持策略的其余部分严格。
 csp.loosenCspDirectives: ["style-src"]
 ```
-{% include copy.html %}
 
 然后重新启动 OpenSearch 以使更改生效。
 
@@ -57,7 +50,6 @@ csp.loosenCspDirectives: ["style-src"]
 ```yaml
 csp.allowedFrameAncestorSources: ["https://portal.example.com"]
 ```
-{% include copy.html %}
 
 这会在响应标头中生成以下 `frame-ancestors` 指令:
 
@@ -75,7 +67,6 @@ csp-report-only.allowedFrameAncestorSources: ["https://portal.example.com"]
 csp-report-only.allowedConnectSources: ["https://api.example.com"]
 csp-report-only.allowedImgSources: ["https://cdn.example.com"]
 ```
-{% include copy.html %}
 
 ## 使用 applicationConfig 配置 CSP 规则(已弃用)
 

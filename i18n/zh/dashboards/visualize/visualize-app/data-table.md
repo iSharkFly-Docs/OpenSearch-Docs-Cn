@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 数据表
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 60
-redirect_from:
-  - /dashboards/visualize/data-table/
 ---
 
 # 数据表
@@ -19,8 +12,9 @@ redirect_from:
 
 ## 创建数据表
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建数据表，请按照以下步骤操作：
 
@@ -28,8 +22,9 @@ redirect_from:
 
    默认情况下，可视化选择 `Count` 作为要显示的唯一指标。由于数据未分桶，因此显示总文档计数。
 
-   对于此数据集，如果没有数据被过滤掉，计数为 `13,059`。如果您的可视化显示不同的值，请确保您的时间过滤器窗口足够大以包含所有示例航班数据。请参阅[时间过滤器]({{site.url}}{{site.baseurl}}/dashboards/discover/time-filter/)。
-   {: .note}
+   ::: info NOTE
+   对于此数据集，如果没有数据被过滤掉，计数为 `13,059`。如果您的可视化显示不同的值，请确保您的时间过滤器窗口足够大以包含所有示例航班数据。请参阅[时间过滤器](/dashboards/discover/time-filter)。
+   :::
 
 2. 在**指标**面板中，展开**指标 Count**。
 3. 将**聚合**设置为**平均值**，将**字段**设置为 **FlightDelayMin**。
@@ -42,8 +37,9 @@ redirect_from:
 7. 将**聚合**设置为**词条**，将**字段**设置为 **FlightDelay**。
 8. 选择**更新**。
 
+   ::: info NOTE
    表格显示未延误航班的平均延误时间为零分钟。非零航班延误桶明显高于总体值，因为零延误不再是该平均值的一部分。
-   {: .note}
+   :::
 
 9. 通过从**聚合**下拉列表中选择**范围**，从**字段**下拉列表中选择 **DistanceMiles** 来更改行分桶。
 10. 配置以下范围（为第三行选择**添加范围**）：
@@ -56,14 +52,15 @@ redirect_from:
 
 11. 在**指标**面板中，选择**添加** > **指标**并将**聚合**设置为 **Count**。
 
+    ::: tip TIP
     在**指标**面板中选择**添加**，而不是**分桶**面板。
-    {: .tip}
+    :::
 
 12. 选择**更新**。
 
     表格显示每个距离范围的平均航班延误和计数，如下图所示。
 
-    ![按距离范围显示航班延误的数据表]({{site.url}}{{site.baseurl}}/images/dashboards/example-table-flightdelay.png)
+    *按距离范围显示航班延误的数据表*
 
 ## 显示多列
 
@@ -73,8 +70,9 @@ redirect_from:
 
 每个**拆分行**分桶向表格添加一列。
 
+::: info NOTE
 此示例从使用默认 **Count** 指标的新数据表开始。如果您从上一个过程继续，表格将保留 **DistanceMiles** 分桶和两个指标，因此会显示额外的列。
-{: .note}
+:::
 
 要按承运人和目的地国家分组航班，请按照以下步骤操作：
 
@@ -98,20 +96,21 @@ redirect_from:
 
 表格现在显示四列：**Carrier: 降序**、**DestCountry: 降序**、**Count** 和 **Last DestCityName**。每行报告承运人运营到该国家的航班数量以及其最近航班降落的城市，例如 `罗马` 或 `圣安东尼奥`。要为每个额外字段添加一列，请重复这些步骤并选择不同的字段。
 
+::: info NOTE
 **Top Hit** 返回每行桶中文档的值，因此表格仍然对文档进行分组。增加**大小**会在一个单元格中返回那么多值，但桶中的文档通常重复相同的值，因此单元格会多次列出一个城市。要让每个文档拥有自己的行，请参阅[列出单个文档](#列出单个文档)。
-{: .note}
+:::
 
 ## 列出单个文档
 
 要构建一个每行是单个文档、每列是一个字段的表格，请在**发现**应用中保存搜索，而不是创建数据表。发现返回文档而不聚合它们，保存的搜索可以在与可视化相同的**添加面板**对话框中添加到仪表板。
 
-要选择哪些字段显示为列，请参阅[使用字段选择工具]({{site.url}}{{site.baseurl}}/dashboards/discover/field-select/)。要将保存的搜索放置到仪表板上，请参阅[将可视化添加到仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/adding-a-viz/#adding-a-panel-to-a-dashboard)。
+要选择哪些字段显示为列，请参阅[使用字段选择工具](/dashboards/discover/field-select)。要将保存的搜索放置到仪表板上，请参阅[将可视化添加到仪表板](/dashboards/dashboard/adding-a-viz#adding-a-panel-to-a-dashboard)。
 
 ## 配置数据表
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

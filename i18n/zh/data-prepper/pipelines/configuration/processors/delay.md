@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Delay
-parent: 处理器
-grand_parent: 管道
-nav_order: 100
 ---
 
 # Delay processor
@@ -25,4 +21,3 @@ processor:
   - delay:
       for: 2s
 ```
-{% include copy.html %}

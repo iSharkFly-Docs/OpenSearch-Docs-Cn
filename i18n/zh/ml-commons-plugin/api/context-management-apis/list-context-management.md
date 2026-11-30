@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 列出上下文管理
-parent: 上下文管理 API
-grand_parent: ML API
-nav_order: 50
 ---
 
 # 列出上下文管理 API
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 使用此 API 检索集群中所有上下文管理配置的列表。
 
@@ -32,14 +27,12 @@ GET /_plugins/_ml/context_management
 ```json
 GET /_plugins/_ml/context_management
 ```
-{% include copy-curl.html %}
 
 ## 带分页的示例请求
 
 ```json
 GET /_plugins/_ml/context_management?size=20&from=0
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -82,8 +75,8 @@ GET /_plugins/_ml/context_management?size=20&from=0
 字段 | 数据类型 | 说明
 :--- | :--- | :---
 `total` | Integer | 此响应中返回的上下文管理配置的数量。
-`templates` | Array | 上下文管理配置的列表。有关字段描述，请参阅[获取上下文管理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/get-context-management/#response-body-fields)。
+`templates` | Array | 上下文管理配置的列表。有关字段描述，请参阅[获取上下文管理 API](/ml-commons-plugin/api/context-management-apis/get-context-management#response-body-fields)。
 
 ## 相关文档
 
-有关更多信息，请参阅[上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
+有关更多信息，请参阅[上下文管理](/ml-commons-plugin/context-management)。

@@ -1,24 +1,20 @@
 ---
-layout: default
 title: 快速入门
-nav_order: 3
-permalink: /quickstart/
-redirect_from: 
-  - /opensearch/install/quickstart/
 ---
 
 # 快速入门
 
 通过使用 [Docker](https://www.docker.com/) 部署容器来开始使用 OpenSearch 和 OpenSearch Dashboards。在继续之前，您需要在本地计算机上安装 [Docker](https://docs.docker.com/get-docker/) 和 [Docker Compose](https://github.com/docker/compose)。
 
+::: info NOTE
 本指南中使用的 Docker Compose 命令使用连字符编写（例如，`docker-compose`）。如果您在计算机上安装了 Docker Desktop（它会自动安装捆绑版本的 Docker Compose），那么您应该删除连字符。例如，将 `docker-compose` 更改为 `docker compose`。
-{: .note}
+:::
 
 ## 启动集群
 
 您需要一个特殊的文件，称为 Compose 文件，Docker Compose 使用它来定义和创建集群中的容器。OpenSearch 项目提供了一个示例 Compose 文件，您可以使用它来开始。通过查看官方 [Compose 规范](https://docs.docker.com/compose/compose-file/)了解有关使用 Compose 文件的更多信息。
 
-1. 在您的计算机上运行 OpenSearch 之前，您应该禁用主机上的内存分页和交换性能以提高性能，并增加 OpenSearch 可用的内存映射数量。有关更多信息，请参阅[重要系统设置]({{site.url}}{{site.baseurl}}/opensearch/install/important-settings/)。
+1. 在您的计算机上运行 OpenSearch 之前，您应该禁用主机上的内存分页和交换性能以提高性能，并增加 OpenSearch 可用的内存映射数量。有关更多信息，请参阅[重要系统设置](/install-and-configure/install-opensearch/)。
     ```bash
     # 禁用内存分页和交换。
     sudo swapoff -a
@@ -32,13 +28,13 @@ redirect_from:
     # 重新加载内核参数。
     sudo sysctl -p
     ```  
-1. 将示例 Compose 文件下载到您的主机。您可以使用 `curl` 和 `wget` 等命令行实用程序下载文件，或者您可以使用 Web 浏览器从 OpenSearch 项目 documentation-website 存储库手动复制 [docker-compose.yml](https://github.com/opensearch-project/documentation-website/blob/{{site.opensearch_major_minor_version}}/assets/examples/docker-compose.yml)。
+1. 将示例 Compose 文件下载到您的主机。您可以使用 `curl` 和 `wget` 等命令行实用程序下载文件，或者您可以使用 Web 浏览器从 OpenSearch 项目 documentation-website 存储库手动复制 [docker-compose.yml](https://github.com/opensearch-project/documentation-website/blob/2.12/assets/examples/docker-compose.yml)。
     ```bash
     # 使用 cURL：
-    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/docker-compose.yml
+    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/docker-compose.yml
 
     # 使用 wget：
-    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/docker-compose.yml
+    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/docker-compose.yml
     ```
 1. 在您的终端应用程序中，导航到包含您刚刚下载的 `docker-compose.yml` 文件的目录，并运行以下命令以作为后台进程创建并启动集群。
     ```bash
@@ -80,23 +76,23 @@ redirect_from:
 
 ## 使用示例数据创建索引和字段映射
 
-使用 OpenSearch 项目提供的数据集创建索引并定义字段映射。相同的虚构电子商务数据也用于 OpenSearch Dashboards 中的示例可视化。要了解更多信息，请参阅 [Getting started with OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/dashboards/index/)。
+使用 OpenSearch 项目提供的数据集创建索引并定义字段映射。相同的虚构电子商务数据也用于 OpenSearch Dashboards 中的示例可视化。要了解更多信息，请参阅 [Getting started with OpenSearch Dashboards](/dashboards/)。
 
-1. 下载 [ecommerce-field_mappings.json](https://github.com/opensearch-project/documentation-website/blob/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce-field_mappings.json)。此文件为您将使用的示例数据定义了[映射]({{site.url}}{{site.baseurl}}/opensearch/mappings/)。
+1. 下载 [ecommerce-field_mappings.json](https://github.com/opensearch-project/documentation-website/blob/2.12/assets/examples/ecommerce-field_mappings.json)。此文件为您将使用的示例数据定义了[映射](/field-types/)。
     ```bash
     # 使用 cURL：
-    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce-field_mappings.json
+    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/ecommerce-field_mappings.json
 
     # 使用 wget：
-    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce-field_mappings.json
+    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/ecommerce-field_mappings.json
     ```
-1. 下载 [ecommerce.json](https://github.com/opensearch-project/documentation-website/blob/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce.json)。此文件包含格式化的索引数据，以便批量 API 可以摄取它。要了解更多信息，请参阅[索引数据]({{site.url}}{{site.baseurl}}/opensearch/index-data/)和 [Bulk]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/)。
+1. 下载 [ecommerce.json](https://github.com/opensearch-project/documentation-website/blob/2.12/assets/examples/ecommerce.json)。此文件包含格式化的索引数据，以便批量 API 可以摄取它。要了解更多信息，请参阅[索引数据](/im-plugin/indexing-data)和 [Bulk](/api-reference/document-apis/bulk)。
     ```bash
     # 使用 cURL：
-    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce.json
+    curl -O https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/ecommerce.json
 
     # 使用 wget：
-    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/{{site.opensearch_major_minor_version}}/assets/examples/ecommerce.json
+    wget https://raw.githubusercontent.com/opensearch-project/documentation-website/2.12/assets/examples/ecommerce.json
     ```
 1. 使用映射文件定义字段映射。
     ```bash
@@ -110,7 +106,7 @@ redirect_from:
     ```bash
     curl -H 'Content-Type: application/json' -X GET "https://localhost:9200/ecommerce/_search?pretty=true" -ku admin:<custom-admin-password> -d' {"query":{"match":{"customer_first_name":"Sonya"}}}'
     ```
-    提交到 OpenSearch REST API 的查询通常默认返回扁平的 JSON。要获得可读的响应正文，请使用查询参数 `pretty=true`。有关 `pretty` 和其他有用查询参数的更多信息，请参阅 [Common REST parameters]({{site.url}}{{site.baseurl}}/opensearch/common-parameters/)。
+    提交到 OpenSearch REST API 的查询通常默认返回扁平的 JSON。要获得可读的响应正文，请使用查询参数 `pretty=true`。有关 `pretty` 和其他有用查询参数的更多信息，请参阅 [Common REST parameters](/api-reference/common-parameters)。
 1. 通过在运行 OpenSearch 集群的同一主机上的 Web 浏览器中打开 `http://localhost:5601/` 来访问 OpenSearch Dashboards。默认用户名是 `admin`，密码在您的 `docker-compose.yml` 文件中的 `OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password>` 设置中设置。
 1. 在顶部菜单栏上，转到 **Management > Dev Tools**。
 1. 在控制台的左侧窗格中，输入以下内容：
@@ -124,17 +120,17 @@ redirect_from:
         }
     }
     ```
-1. 选择请求右上角的三角形图标以提交查询。您也可以通过按 `Ctrl+Enter`（或 Mac 用户的 `Cmd+Enter`）来提交请求。要了解有关使用 OpenSearch Dashboards 控制台提交查询的更多信息，请参阅 [Running queries in the console]({{site.url}}{{site.baseurl}}/dashboards/run-queries/)。
+1. 选择请求右上角的三角形图标以提交查询。您也可以通过按 `Ctrl+Enter`（或 Mac 用户的 `Cmd+Enter`）来提交请求。要了解有关使用 OpenSearch Dashboards 控制台提交查询的更多信息，请参阅 [Running queries in the console](/dashboards/dev-tools/)。
 
 ## 后续步骤
 
 您已成功部署了自己的 OpenSearch 集群和 OpenSearch Dashboards，并添加了一些示例数据。现在您已准备好更详细地了解配置和功能。以下是一些建议的起点：
-- [About the Security plugin]({{site.url}}{{site.baseurl}}/security/index/)
-- [OpenSearch configuration]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/)
-- [OpenSearch plugin installation]({{site.url}}{{site.baseurl}}/opensearch/install/plugins/)
-- [Getting started with OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/dashboards/index/)
-- [OpenSearch tools]({{site.url}}{{site.baseurl}}/tools/index/)
-- [Index APIs]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index/)
+- [About the Security plugin](/security/)
+- [OpenSearch configuration](/install-and-configure/configuring-opensearch/)
+- [OpenSearch plugin installation](/install-and-configure/plugins)
+- [Getting started with OpenSearch Dashboards](/dashboards/)
+- [OpenSearch tools](/tools/)
+- [Index APIs](/api-reference/index-apis/)
 
 ## 常见问题
 
@@ -157,7 +153,7 @@ sudo usermod -aG docker $USER
 
 ### 错误消息："max virtual memory areas vm.max_map_count [65530] is too low"
 
-如果您的主机的 `vm.max_map_count` 太低，OpenSearch 将无法启动。如果您在服务日志中看到以下错误，请查看[重要系统设置]({{site.url}}{{site.baseurl}}/opensearch/install/important-settings/)，并适当设置 `vm.max_map_count`。
+如果您的主机的 `vm.max_map_count` 太低，OpenSearch 将无法启动。如果您在服务日志中看到以下错误，请查看[重要系统设置](/install-and-configure/install-opensearch/)，并适当设置 `vm.max_map_count`。
 ```bash
 opensearch-node1         | ERROR: [1] bootstrap checks failed
 opensearch-node1         | [1]: max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]

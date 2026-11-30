@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 模式
-parent: 分词器
-nav_order: 100
 ---
 
 # Pattern tokenizer
@@ -42,7 +39,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -55,7 +51,6 @@ POST /my_index/_analyze
   "text": "OpenSearch-2024_v1.2"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -130,7 +125,6 @@ PUT /my_index_group2
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -141,7 +135,6 @@ POST /my_index_group2/_analyze
   "text": "abc123def456ghi"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

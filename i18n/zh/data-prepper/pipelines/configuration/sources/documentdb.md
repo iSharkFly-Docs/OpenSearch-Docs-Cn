@@ -1,9 +1,5 @@
 ---
-layout: default
 title: DocumentDB
-parent: 源
-grand_parent: 管道
-nav_order: 10
 ---
 
 # DocumentDB source
@@ -25,8 +21,8 @@ documentdb-pipeline:
       host: "docdb-mycluster.cluster-random.us-west-2.docdb.amazonaws.com"
       port: 27017
       authentication:
-        {% raw %}username: ${{aws_secrets:secret:username}}
-        password: ${{aws_secrets:secret:password}}{% endraw %}
+        username: ${{aws_secrets:secret:username}}
+        password: ${{aws_secrets:secret:password}}
       aws:
         sts_role_arn: "arn:aws:iam::123456789012:role/MyRole"
       s3_bucket: my-bucket
@@ -37,7 +33,6 @@ documentdb-pipeline:
           stream: true
       acknowledgments: true
 ```
-{% include copy.html %}
 
 ## Configuration
 
@@ -61,7 +56,7 @@ Option | Required | Type | Description
 `disable_s3_read_for_leader` | No | Boolean  | When `true`, the current leader node does not read from Amazon S3. It only reads the stream. Defaults to `false`.
 `scan_mode` | No | String | Determines whether the pipeline continues to list S3 folder partitions in which no new objects are found. Valid values are `idle_optimized` and `continuous`. In `idle_optimized` mode, a folder partition in which no objects are found for 1 hour is no longer listed until a later bucket scan finds new objects in that folder. This reduces the number of S3 `ListObjectsV2` requests while the collection is idle but delays the detection of the first changes written to that folder after the idle period. In `continuous` mode, the pipeline keeps listing every folder partition, so new changes are detected sooner at the cost of more `ListObjectsV2` requests. Defaults to `idle_optimized`.
 `partition_acknowledgment_timeout` | No | Duration  | Configures the amount of time during which the node holds a partition. Defaults to `PT2H`.
-`acknowledgments` | No | Boolean  | When set to `true`, enables [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) on the source after events are sent to the sinks. Defaults to `false`.
+`acknowledgments` | No | Boolean  | When set to `true`, enables [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) on the source after events are sent to the sinks. Defaults to `false`.
 `insecure` | No | Boolean | Disables TLS. Defaults to `false`. Do not use this value in production.
 `ssl_insecure_disable_verification` | No | Boolean | Disables TLS hostname verification. Defaults to `false`. Do not enable this flag in production. Instead, use the `trust_store_file_path` to verify the hostname.
 

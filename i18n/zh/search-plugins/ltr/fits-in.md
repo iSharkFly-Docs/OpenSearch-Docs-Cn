@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 插件范围
-nav_order: 20
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 插件范围
@@ -27,4 +22,4 @@ OpenSearch 的学习排序插件帮助您为应用程序搜索操作开发和使
 
 ## 后续步骤
 
-了解[使用特征]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features/)。
+了解[使用特征](/search-plugins/ltr/working-with-features)。

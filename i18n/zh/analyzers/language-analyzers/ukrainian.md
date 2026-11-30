@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 乌克兰语
-nav_order: 340
-parent: 语言分析器
-grand_parent: 分析器
 ---
 
 # 乌克兰语分析器
@@ -17,9 +13,8 @@ Before you can use the Ukrainian analyzer, you must install the `analysis-ukrain
 ```bash
 ./bin/opensearch-plugin install analysis-ukrainian
 ```
-{% include copy.html %}
 
-For more information, see [Additional plugins]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/): Complete list of available OpenSearch plugins.
+For more information, see [Additional plugins](/install-and-configure/additional-plugins/): Complete list of available OpenSearch plugins.
 
 ## Using the Ukrainian analyzer
 
@@ -38,7 +33,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Ukrainian language processing
 
@@ -62,7 +56,6 @@ POST _analyze
   "text": "Я програміст і працюю з OpenSearch в Україні"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

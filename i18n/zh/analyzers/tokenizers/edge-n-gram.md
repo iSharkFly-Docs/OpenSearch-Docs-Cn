@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 边缘 n-gram
-parent: 分词器
-nav_order: 40
 ---
 
 # Edge n-gram tokenizer
 
 The `edge_ngram` tokenizer generates partial word tokens, or _n-grams_, starting from the beginning of each word. It splits the text based on specified characters and produces tokens within a defined minimum and maximum length range. This tokenizer is particularly useful for implementing search-as-you-type functionality. 
 
-Edge n-grams are ideal for autocomplete searches where the order of the words may vary, such as when searching for product names or addresses. For more information, see [Autocomplete]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/autocomplete/). However, for text with a fixed order, like movie or song titles, the completion suggester may be more accurate.
+Edge n-grams are ideal for autocomplete searches where the order of the words may vary, such as when searching for product names or addresses. For more information, see [Autocomplete](/search-plugins/searching-data/autocomplete). However, for text with a fixed order, like movie or song titles, the completion suggester may be more accurate.
 
 By default, the `edge n-gram` tokenizer produces tokens with a minimum length of `1` and a maximum length of `2`. For example, when analyzing the text `OpenSearch`, the default configuration will produce the `O` and `Op` n-grams. These short n-grams often match too many irrelevant terms, so configuring the tokenizer is necessary in order to adjust the n-gram lengths.
 
@@ -40,7 +37,6 @@ PUT /edge_n_gram_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -53,7 +49,6 @@ POST /edge_n_gram_index/_analyze
   "text": "Code 42 rocks!"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -130,7 +125,6 @@ To implement search-as-you-type functionality, use the `edge_ngram` tokenizer du
 
 Create an index with an `edge_ngram` tokenizer:
 
-
 ```json
 PUT /my-autocomplete-index
 {
@@ -170,7 +164,6 @@ PUT /my-autocomplete-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Index a document containing a `product` field and refresh the index:
 
@@ -180,7 +173,6 @@ PUT my-autocomplete-index/_doc/1?refresh
   "title": "Laptop Pro"
 }
 ```
-{% include copy-curl.html %}
 
 This configuration ensures that the `edge_ngram` tokenizer breaks terms like "Laptop" into tokens such as `La`, `Lap`, and `Lapt`, allowing partial matches during search. At search time, the `standard` tokenizer simplifies queries while ensuring that matches are case-insensitive because of the lowercase filter.
 
@@ -199,6 +191,5 @@ GET my-autocomplete-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
-For more information, see [Search as you type]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/autocomplete/#search-as-you-type).
+For more information, see [Search as you type](/search-plugins/searching-data/autocomplete#search-as-you-type).

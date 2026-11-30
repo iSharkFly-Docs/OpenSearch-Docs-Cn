@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 保存对象的访问控制列表
-parent: 保存的对象
-grand_parent: Dashboards 管理
-nav_order: 20
 ---
 
 # 保存对象的访问控制列表
-2.18 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 您可以使用访问控制列表 (ACL) 管理保存对象的权限，提供授权 (AuthZ) 功能，而无需后端插件集成。
 
@@ -16,7 +11,7 @@ nav_order: 20
 
 ACL 在两个级别应用:
 
-1. **工作区 ACL:** 工作区对象从其父工作区继承权限。有关更多信息，请参阅[工作区 ACL]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/)。
+1. **工作区 ACL:** 工作区对象从其父工作区继承权限。有关更多信息，请参阅[工作区 ACL](/dashboards/workspace/workspace-acl)。
 2. **对象 ACL:** 每个单独的对象可以有自己的 ACL 策略。对这些对象的所有操作都必须通过 ACL 策略验证。
 
 ## 启用 ACL 功能
@@ -40,7 +35,6 @@ ACL 在两个级别应用:
   } 
 }
 ```
-{% include copy-curl.html %}
 
 ### 向已认证用户授予权限
 
@@ -58,7 +52,6 @@ ACL 在两个级别应用:
   } 
 }
 ```
-{% include copy-curl.html %}
 
 ### 配置混合级别权限
 
@@ -76,4 +69,3 @@ ACL 在两个级别应用:
   }
 }
 ```
-{% include copy-curl.html %}

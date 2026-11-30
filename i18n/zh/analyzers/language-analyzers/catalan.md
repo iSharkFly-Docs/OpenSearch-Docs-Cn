@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 加泰罗尼亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 70
 ---
 
 # 加泰罗尼亚语分析器
@@ -23,7 +19,6 @@ PUT /catalan-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_catalan_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 加泰罗尼亚语分析器 internals
 
@@ -112,7 +106,6 @@ PUT /catalan-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -125,7 +118,6 @@ POST /catalan-index/_analyze
   "text": "Els estudiants estudien a les universitats catalanes. Els seus números són 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

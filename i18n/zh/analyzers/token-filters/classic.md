@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 经典
-parent: 词元过滤器
-nav_order: 50
 ---
 
 # Classic token filter
@@ -10,7 +7,6 @@ nav_order: 50
 The primary function of the classic token filter is to work alongside the classic tokenizer. It processes tokens by applying the following common transformations, which aid in text analysis and search:
  - Removal of possessive endings such as *'s*. For example, *John's* becomes *John*.
  - Removal of periods from acronyms. For example, *D.A.R.P.A.* becomes *DARPA*.
-
 
 ## 示例
 
@@ -32,7 +28,6 @@ PUT /custom_classic_filter
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -45,7 +40,6 @@ POST /custom_classic_filter/_analyze
   "text": "John's co-operate was excellent."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -90,4 +84,3 @@ POST /custom_classic_filter/_analyze
   ]
 }
 ```
-

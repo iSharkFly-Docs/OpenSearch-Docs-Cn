@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 使用 OpenSearch Dashboards 进行报告
-nav_order: 10
-parent: 报告
-redirect_from:
-  - /reporting/report-dashboard-index/
 ---
 
 # 使用 OpenSearch Dashboards 进行报告
 
-使用 OpenSearch Dashboards 从您正在查看的页面生成报告，以及创建、管理和删除报告定义。有关报告定义、每种报告源可用的文件格式以及所需权限的信息，请参阅[报告]({{site.url}}{{site.baseurl}}/dashboards/reporting/)。要以编程方式执行这些操作，请参阅[报告 API]({{site.url}}{{site.baseurl}}/dashboards/reporting/api/)。
+使用 OpenSearch Dashboards 从您正在查看的页面生成报告，以及创建、管理和删除报告定义。有关报告定义、每种报告源可用的文件格式以及所需权限的信息，请参阅[报告](/dashboards/reporting/)。要以编程方式执行这些操作，请参阅[报告 API](/dashboards/reporting/api)。
 
 ## 生成报告
 
@@ -40,7 +35,7 @@ redirect_from:
 1. (可选) 向报告添加页眉或页脚。页眉和页脚仅适用于仪表板、可视化和笔记本报告。
 1. 在**报告触发器**中，选择**按需**或**计划**。
 
-   对于计划报告，选择**重复**或**基于 Cron**。重复报告每天或按指定间隔运行。Cron 表达式为您提供更大的灵活性。有关更多信息，请参阅 [Cron 表达式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)。
+   对于计划报告，选择**重复**或**基于 Cron**。重复报告每天或按指定间隔运行。Cron 表达式为您提供更大的灵活性。有关更多信息，请参阅 [Cron 表达式](/api-reference/cron-expressions)。
 
 1. 选择**创建**。
 
@@ -48,8 +43,9 @@ redirect_from:
 
 您可以从 OpenSearch Dashboards 或使用 API 删除报告定义。删除报告定义不会删除之前生成的报告。
 
+::: info NOTE
 无法单独删除生成的报告。
-{: .note}
+:::
 
 ### 从 OpenSearch Dashboards 删除
 
@@ -67,16 +63,14 @@ redirect_from:
 ```json
 DELETE _plugins/_reports/definition/{report_definition_id}
 ```
-{% include copy-curl.html %}
 
 要查找报告定义 ID，请列出所有定义:
 
 ```json
 GET _plugins/_reports/definitions
 ```
-{% include copy-curl.html %}
 
-有关完整的报告端点集，请参阅[报告 API]({{site.url}}{{site.baseurl}}/dashboards/reporting/api/)。
+有关完整的报告端点集，请参阅[报告 API](/dashboards/reporting/api)。
 
 ## 故障排除
 
@@ -86,7 +80,7 @@ GET _plugins/_reports/definitions
 
 在为仪表板或可视化创建报告时，您可能会看到以下错误:
 
-![OpenSearch Dashboards 报告弹出错误消息]({{site.url}}{{site.baseurl}}/images/reporting-error.png)
+![OpenSearch Dashboards 报告弹出错误消息](/images/reporting-error.png)
 
 此问题可能由于两个原因发生:
 

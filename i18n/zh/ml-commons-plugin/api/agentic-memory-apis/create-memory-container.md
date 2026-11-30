@@ -1,24 +1,20 @@
 ---
-layout: default
 title: 创建记忆容器
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 10
 ---
 
 # 创建记忆容器 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-使用此 API 创建[记忆容器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-containers)以存储代理记忆。该容器可以关联两种模型类型：
+使用此 API 创建[记忆容器](/ml-commons-plugin/agentic-memory#memory-containers)以存储代理记忆。该容器可以关联两种模型类型：
 
 - 文本嵌入模型，用于对消息进行向量化以便搜索。使用文本嵌入模型进行密集向量嵌入，或使用稀疏编码模型进行稀疏向量格式。如果未指定嵌入模型，则消息会被存储但不能用于基于向量的搜索。
 - 大型语言模型 (LLM)，用于对消息进行推理以生成事实或处理后的内容。如果未指定 LLM，则消息会被直接存储，而不应用推理。长期记忆需要同时配置 LLM 模型和嵌入模型。
 
-有关更多信息，请参阅[集成 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/)。
+有关更多信息，请参阅[集成 ML 模型](/ml-commons-plugin/integrating-ml-models)。
 
+::: info NOTE
 LLM 连接器必须支持 `system_prompt` 和 `user_prompt` 参数以进行代理记忆处理。默认的 `llm_result_path` 是 Amazon Bedrock Converse API 响应路径（`"$.output.message.content[0].text"`）。如果使用 OpenAI GPT 模型，请将 `llm_result_path` 设置为 `$.choices[0].message.content`。
-{: .note}
+:::
 
 创建记忆容器后，将其 `memory_container_id` 提供给其他 API。
 
@@ -46,10 +42,9 @@ LLM 连接器必须支持 `system_prompt` 和 `user_prompt` 参数以进行代�
 
 注册本地或外部托管的嵌入模型。OpenSearch 支持文本嵌入和稀疏编码模型。
 
-有关在本地使用模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。有关支持的模型列表，请参阅[OpenSearch 提供的预训练模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#supported-pretrained-models)。
+有关在本地使用模型的更多信息，请参阅[在 OpenSearch 中使用 ML 模型](/ml-commons-plugin/using-ml-models)。有关支持的模型列表，请参阅[OpenSearch 提供的预训练模型](/ml-commons-plugin/pretrained-models#supported-pretrained-models)。
 
-
-有关使用外部托管模型的更多信息，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。例如，要注册外部托管的 Amazon Titan Embeddings 模型，请发送以下请求：
+有关使用外部托管模型的更多信息，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。例如，要注册外部托管的 Amazon Titan Embeddings 模型，请发送以下请求：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -94,10 +89,8 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 ### LLM
-
 
 要注册 Anthropic Claude 模型，请发送以下请求：
 
@@ -138,14 +131,14 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 Claude 模型需要 `system_prompt` 参数。
-{: .note}
+:::
 
-要使 LLM 以固定的 JSON 模式返回提取的事实，请在连接器的 `predict` 操作中将 `supports_structured_output` 设置为 `true`。有关更多信息，请参阅 [actions 对象]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-actions-object)。
+要使 LLM 以固定的 JSON 模式返回提取的事实，请在连接器的 `predict` 操作中将 `supports_structured_output` 设置为 `true`。有关更多信息，请参阅 [actions 对象](/ml-commons-plugin/api/connector-apis/create-connector#the-actions-object)。
 
-有关使用外部托管模型的更多信息，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+有关使用外部托管模型的更多信息，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。
 
 ## 端点
 
@@ -181,16 +174,17 @@ POST /_plugins/_ml/memory_containers/_create
 `disable_session`  | Boolean | 可选 | 是否禁用会话跟踪索引。默认为 `false`（默认启用会话）。设置为 `true` 以禁用会话跟踪。
 `max_infer_size`   | Integer | 可选 | 在记忆整合期间检索的相似现有记忆的最大数量，用于做出 ADD/UPDATE/DELETE 决策。默认为 `5`。最大为 `10`。
 `index_settings`   | Object | 可选 | 为此容器创建的记忆存储索引的自定义 OpenSearch 索引设置。每种记忆类型（`sessions`、`working`、`long_term` 和 `history`）使用自己的索引。请参阅 [`index_settings` 对象](#the-index_settings-object)。
-`strategies` | Array | 可选 | [记忆处理策略]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-processing-strategies)数组。提供策略时，需要 `llm_id` 和嵌入模型字段（`embedding_model_id`、`embedding_model_type`）。请参阅 [`strategies` 数组](#the-strategies-array)。
+`strategies` | Array | 可选 | [记忆处理策略](/ml-commons-plugin/agentic-memory#memory-processing-strategies)数组。提供策略时，需要 `llm_id` 和嵌入模型字段（`embedding_model_id`、`embedding_model_type`）。请参阅 [`strategies` 数组](#the-strategies-array)。
 `parameters` | Object | 可选 | 记忆容器的全局参数。请参阅 [`parameters` 对象](#the-parameters-object)。
-`retention_policy` | Object | 可选 | 每种记忆类型的保留限制。需要 `plugins.ml_commons.memory.retention_enabled` 为 `true`。有关更多信息，请参阅[代理记忆保留]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory-retention/)。
+`retention_policy` | Object | 可选 | 每种记忆类型的保留限制。需要 `plugins.ml_commons.memory.retention_enabled` 为 `true`。有关更多信息，请参阅[代理记忆保留](/ml-commons-plugin/agentic-memory-retention)。
 
 ### index_settings 对象
 
 您可以为将要创建的用于存储记忆数据的存储索引自定义 OpenSearch 索引设置。每种记忆类型使用专用索引，您可以配置分片数和副本数等设置以优化性能。
 
+::: info NOTE
 索引设置仅在创建索引时应用。如果另一个记忆容器已使用相同的 `index_prefix`，则会重用现有索引并忽略指定的设置。
-{: .note}
+:::
 
 以下示例展示了如何在 `configuration` 对象中指定自定义索引设置：
 
@@ -231,7 +225,6 @@ POST /_plugins/_ml/memory_containers/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### strategies 数组
 
@@ -240,7 +233,7 @@ POST /_plugins/_ml/memory_containers/_create
 字段 | 数据类型 | 必需/可选 | 描述
 :--- | :--- | :--- | :---
 `type` | String | 必需 | 策略类型。有效值为 `SEMANTIC`、`USER_PREFERENCE` 和 `SUMMARY`。
-`namespace` | Array | 必需 | 用于组织记忆的[命名空间]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#namespaces)维度数组（例如，`["user_id"]` 或 `["agent_id", "session_id"]`）。
+`namespace` | Array | 必需 | 用于组织记忆的[命名空间](/ml-commons-plugin/agentic-memory#namespaces)维度数组（例如，`["user_id"]` 或 `["agent_id", "session_id"]`）。
 `configuration` | Object | 可选 | 特定于策略的配置。请参阅 [`strategies.configuration` 对象](#the-strategies-configuration-object)。
 `enabled`       | Boolean             | 可选 | 是否在记忆容器中启用该策略。默认为 `true`。
 
@@ -284,7 +277,6 @@ POST /_plugins/_ml/memory_containers/_create
   "name": "simple-message-store"
 }
 ```
-{% include copy-curl.html %}
 
 此请求创建一个具有工作记忆和会话索引的容器。可以按 ID 存储和检索消息，但语义搜索和长期记忆功能不可用。
 
@@ -309,7 +301,6 @@ POST /_plugins/_ml/memory_containers/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 此请求创建一个具有工作记忆、会话、长期记忆和历史记录索引的容器。`SEMANTIC` 策略使用 LLM 从消息中提取事实，并使用嵌入模型对这些事实进行基于向量的语义搜索。
 
@@ -358,7 +349,6 @@ POST /_plugins/_ml/memory_containers/_create
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

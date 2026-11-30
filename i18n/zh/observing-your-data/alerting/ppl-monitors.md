@@ -1,15 +1,10 @@
 ---
-layout: default
 title: PPL 监控器
-nav_order: 22
-parent: 监控器
-grand_parent: 告警
-has_children: false
 ---
 
 # PPL 监控器
 
-PPL 告警监控器使用[管道处理语言（PPL）]({{site.url}}{{site.baseurl}}/sql-and-ppl/ppl/index/)查询来监控您的数据。它们是使用 PPL 而不是查询 DSL 作为查询语言的[按查询监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/per-query-bucket-monitors/)。
+PPL 告警监控器使用[管道处理语言（PPL）](/sql-and-ppl/ppl/index/)查询来监控您的数据。它们是使用 PPL 而不是查询 DSL 作为查询语言的[按查询监控器](/observing-your-data/alerting/per-query-bucket-monitors)。
 
 ## 设置
 
@@ -29,7 +24,6 @@ PUT /application_logs
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引示例文档：
 
@@ -42,7 +36,6 @@ POST /application_logs/_bulk?refresh=true
 { "index": {} }
 { "@timestamp": "2026-01-15T10:02:00Z", "endpoint": "/api/checkout", "service": "checkout", "level": "ERROR", "response_time": 2500 }
 ```
-{% include copy-curl.html %}
 
 ## 在 OpenSearch Dashboards 中创建 PPL 监控器
 
@@ -50,21 +43,20 @@ POST /application_logs/_bulk?refresh=true
 
 1. 选择 **Alerting** > **Monitors** > **Create monitor**。
 2. 选择 **PPL monitor** 选项。
-3. 输入监控器名称并配置计划（按时间间隔或自定义 cron 表达式）。有关 cron 表达式的更多信息，请参阅 [Cron 表达式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)。
+3. 输入监控器名称并配置计划（按时间间隔或自定义 cron 表达式）。有关 cron 表达式的更多信息，请参阅 [Cron 表达式](/api-reference/cron-expressions)。
 4. 在 **Query** 部分，输入您的 PPL 查询，例如：
 
    ```sql
    source = application_logs | stats avg(response_time) as avg_response by endpoint
    ```
-   {% include copy.html %}
 
 5. 添加一个或多个触发器。有关配置触发器条件的更多信息，请参阅 [PPL 触发器](#ppl-triggers)。
-6. 添加操作以指定触发器触发时的通知。有关更多信息，请参阅[操作]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/actions/)。
+6. 添加操作以指定触发器触发时的通知。有关更多信息，请参阅[操作](/observing-your-data/alerting/actions)。
 7. 选择 **Create**。
 
 ## PPL 触发器
 
-PPL 监控器使用 `ppl_trigger` 对象，这与其他监控器类型使用的基于 Painless 脚本的触发器不同。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。每个 PPL 监控器最多支持 10 个触发器。
+PPL 监控器使用 `ppl_trigger` 对象，这与其他监控器类型使用的基于 Painless 脚本的触发器不同。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。每个 PPL 监控器最多支持 10 个触发器。
 
 ### 结果数触发器
 
@@ -120,7 +112,7 @@ source = application_logs | stats max(response_time) as max_response by endpoint
 
 ## 模板变量
 
-PPL 监控器提供以下额外的模板变量，用于[操作]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/actions/)和通知消息。
+PPL 监控器提供以下额外的模板变量，用于[操作](/observing-your-data/alerting/actions)和通知消息。
 
 变量 | 数据类型 | 描述
 :--- | :--- | :---
@@ -130,14 +122,12 @@ PPL 监控器提供以下额外的模板变量，用于[操作]({{site.url}}{{si
 
 以下示例迭代 PPL 查询结果并输出每行中的字段：
 
-{% raw %}
 ```
 PPL Query Results:
 {{#ctx.ppl_query_results}}
   Endpoint: {{endpoint}}, Average Response Time: {{avg_response}}
 {{/ctx.ppl_query_results}}
 ```
-{% endraw %}
 
 ## 查询结果格式
 
@@ -205,7 +195,7 @@ POST _plugins/_alerting/monitors
             "name": "Notify ops channel",
             "destination_id": "your-destination-id",
             "message_template": {
-              "source": {% raw %}"Monitor {{ctx.monitor.name}} detected {{ctx.ppl_query_results.size}} services with errors."{% endraw %}
+              "source": "Monitor {{ctx.monitor.name}} detected {{ctx.ppl_query_results.size}} services with errors."
             },
             "subject_template": {
               "source": "Alert: High Error Rate Detected"
@@ -225,7 +215,7 @@ POST _plugins/_alerting/monitors
             "name": "Page oncall",
             "destination_id": "your-destination-id",
             "message_template": {
-              "source": {% raw %}"Critical error threshold exceeded:\n{{#ctx.ppl_query_results}}\n  Service: {{service}}, Errors: {{error_count}}\n{{/ctx.ppl_query_results}}"{% endraw %}
+              "source": "Critical error threshold exceeded:\n{{#ctx.ppl_query_results}}\n  Service: {{service}}, Errors: {{error_count}}\n{{/ctx.ppl_query_results}}"
             },
             "subject_template": {
               "source": "CRITICAL: Service Error Threshold Exceeded"
@@ -237,7 +227,6 @@ POST _plugins/_alerting/monitors
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应确认监控器已创建并返回其 `_id`。监控器按其配置的计划运行，每次运行都会根据最新的查询结果评估触发器。当触发器的条件满足时，它会触发并运行其操作。
 
@@ -248,7 +237,6 @@ POST _plugins/_alerting/monitors
 ```json
 POST _plugins/_alerting/monitors/<monitor_id>/_execute?dryrun=true
 ```
-{% include copy-curl.html %}
 
 响应报告查询结果，并针对每个触发器报告它是否触发。`triggered` 字段指示每个触发器的条件是否满足。对于自定义条件触发器，`ppl_query_results` 包含匹配条件的行：
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Distance feature
-parent: 专用查询
-nav_order: 5
-has_math: true
 ---
 
 # Distance feature 查询
@@ -16,9 +12,9 @@ has_math: true
 
 在使用 `distance_feature` 查询之前，请确保您的索引包含以下字段类型之一：
 
-- [`date`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/)
-- [`date_nanos`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date-nanos/)
-- [`geo_point`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-point/)
+- [`date`](/mappings/supported-field-types/date/)
+- [`date_nanos`](/mappings/supported-field-types/date-nanos/)
+- [`geo_point`](/mappings/supported-field-types/geo-point/)
 
 在此示例中，您将配置可用于运行 distance feature 查询的 `opening_date` 和 `coordinates` 字段：
 
@@ -37,7 +33,6 @@ PUT /stores
   }
 }
 ```
-{% include copy-curl.html %}
 
 向索引添加示例文档：
 
@@ -49,7 +44,6 @@ PUT /stores/_doc/1
   "coordinates": [74.00, 40.70]
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /stores/_doc/2
@@ -59,7 +53,6 @@ PUT /stores/_doc/2
   "coordinates": [73.98, 40.75]
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /stores/_doc/3
@@ -69,7 +62,6 @@ PUT /stores/_doc/3
   "coordinates": [74.02, 40.68]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：基于新近度提升分数
 
@@ -96,7 +88,6 @@ GET /stores/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档：
 
@@ -160,7 +151,6 @@ GET /stores/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档：
 
@@ -206,8 +196,8 @@ GET /stores/_search
 | 参数 | 必需/可选 | 描述 |
 |-----------|-------------------|-------------|
 | `field`   | 必需          | 用于计算距离的字段名称。必须是具有 `index: true`（默认）和 `doc_values: true`（默认）的 `date`、`date_nanos` 或 `geo_point` 字段。 |
-| `origin`  | 必需          | 用于计算距离的原点。对于 `date` 字段使用[日期]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/)或[日期数学表达式]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/#date-math)（例如，`now-1h`），对于 `geo_point` 字段使用[地理点]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-point/)。 |
-| `pivot`   | 必需          | 分数获得 `boost` 值一半的距原点的距离。对于日期字段使用时间单位（例如，`10d`），对于地理字段使用距离单位（例如，`1km`）。有关更多信息，请参阅 [Units]({{site.url}}{{site.baseurl}}/api-reference/units/)。|
+| `origin`  | 必需          | 用于计算距离的原点。对于 `date` 字段使用[日期](/mappings/supported-field-types/date/)或[日期数学表达式](/mappings/supported-field-types/date/#date-math)（例如，`now-1h`），对于 `geo_point` 字段使用[地理点](/mappings/supported-field-types/geo-point/)。 |
+| `pivot`   | 必需          | 分数获得 `boost` 值一半的距原点的距离。对于日期字段使用时间单位（例如，`10d`），对于地理字段使用距离单位（例如，`1km`）。有关更多信息，请参阅 [Units](/api-reference/units)。|
 | `boost`   | 可选          | 匹配文档相关性分数的乘数。必须是非负浮点数。默认值为 `1.0`。 |
 
 ## 分数计算方式

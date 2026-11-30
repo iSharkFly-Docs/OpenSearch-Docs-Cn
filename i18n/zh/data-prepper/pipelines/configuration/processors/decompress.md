@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Decompress
-parent: 处理器
-grand_parent: 管道
-nav_order: 90
 ---
 
 # Decompress processor
@@ -16,7 +12,7 @@ Option | Required | Type | Description
 :--- | :--- | :--- | :---
 `keys` | Yes | List<String> | The fields in the event that will be decompressed.                                                                                          
 `type` | Yes | Enum | The type of decompression to use for the `keys` in the event. Only `gzip` is supported.                                           
-`decompress_when` | No | String| A [Data Prepper conditional expression]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/) that determines when the `decompress` processor will run on certain events.
+`decompress_when` | No | String| A [Data Prepper conditional expression](/data-prepper/pipelines/expression-syntax) that determines when the `decompress` processor will run on certain events.
 `tags_on_failure` | No | List<String> | A list of strings with which to tag events when the processor fails to decompress the `keys` inside an event. Defaults to `_decompression_failure`.                               
 
 ## Usage
@@ -52,7 +48,6 @@ decompress-logs-pipeline:
         index: decompressed-logs-%{yyyy.MM.dd}
         tags_target_key: "tags"
 ```
-{% include copy.html %}
 
 You can test the pipeline using the two following commands:
 
@@ -86,7 +81,6 @@ curl -sS -X POST "http://localhost:2021/events" \
     }
   ]"
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 
@@ -139,7 +133,6 @@ The documents stored in OpenSearch contain the following information:
   }
 }
 ```
-{% include copy.html %}
 
 ## Metrics 
 
@@ -148,7 +141,6 @@ By default, Data Prepper serves metrics from the `/metrics/prometheus` endpoint 
 ```bash
 curl http://localhost:4900/metrics/prometheus
 ```
-{% include copy.html %}
 
 The following table describes common [abstract processor](https://github.com/opensearch-project/data-prepper/blob/main/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/processor/AbstractProcessor.java) metrics. 
 
@@ -163,4 +155,3 @@ The following table describes common [abstract processor](https://github.com/ope
 The `decompress` processor accounts for the following metrics:
 
 * `processingErrors`: The number of processing errors that have occurred in the `decompress` processor.
-

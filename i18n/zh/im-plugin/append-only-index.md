@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 仅追加索引
-nav_order: 30
 ---
 
 # 仅追加索引
@@ -31,11 +29,10 @@ PUT /my-append-only-index
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: danger WARNING
 索引设置为仅追加后，无法更改为其他索引类型。
-{: .warning}
-
+:::
 
 要将现有索引的数据追加到新的仅追加索引，请使用 Reindex API。由于仅追加索引不支持自定义文档 ID，因此您需要将源索引的 `ctx._id` 设置为 `null`。这允许通过重新索引添加文档。
 
@@ -47,7 +44,6 @@ POST /my-source-index/_doc?refresh=true
   "message": "login attempt"
 }
 ```
-{% include copy-curl.html %}
 
 然后将其文档重新索引到仅追加索引：
 
@@ -67,11 +63,9 @@ POST /_reindex
 }
 
 ```
-{% include copy-curl.html %}
 
 ## 批量索引的自适应分片选择
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 对于仅追加索引，当您不显式指定 `_id` 时，OpenSearch 会自动为写入路由生成一个随机的 `_id`。在批量写入中，单个批量条目可能会被拆分为数十个子批量并分派到不同的分片，这会导致显著的长尾延迟，并显著降低写入性能。
 
@@ -85,7 +79,6 @@ PUT /my-append-only-index/_settings
   "index.bulk.adaptive_shard_selection.enabled": "true"
 }
 ```
-{% include copy-curl.html %}
 
 您还可以在创建索引时设置它：
 
@@ -98,6 +91,5 @@ PUT /my-new-append-only-index
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)。
+有关更多信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。

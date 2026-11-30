@@ -1,14 +1,10 @@
 ---
-layout: default
 title: ASCII 折叠
-parent: 词元过滤器
-nav_order: 20
 ---
 
 # ASCII folding token filter
 
 The `asciifolding` token filter converts non-ASCII characters to their closest ASCII equivalents. For example, *é* becomes *e*, *ü* becomes *u*, and *ñ* becomes *n*. This process is known as *transliteration*.
-
 
 The `asciifolding` token filter offers a number of benefits:
 
@@ -16,8 +12,9 @@ The `asciifolding` token filter offers a number of benefits:
   - **Normalization**: Standardizes the indexing process by ensuring that accented characters are consistently converted to their ASCII equivalents.
   - **Internationalization**: Particularly useful for applications including multiple languages and character sets.
 
+::: danger WARNING
 While the `asciifolding` token filter can simplify searches, it may also lead to the loss of specific information, particularly if the distinction between accented and non-accented characters in the dataset is significant.
-{: .warning}
+:::
 
 ## 参数
 
@@ -52,7 +49,6 @@ PUT /example_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -65,7 +61,6 @@ POST /example_index/_analyze
   "text": "Résumé café naïve coördinate"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -131,5 +126,3 @@ POST /example_index/_analyze
   ]
 }
 ```
-
-

@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 监控设置
-parent: 配置 OpenSearch
-nav_order: 90
 ---
 
 # 监控设置
 
 OpenSearch 提供设置来监控集群健康和性能的各个方面，包括文件系统操作、JVM 垃圾收集、操作系统指标和进程统计信息。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## 文件系统健康监控设置
 

@@ -1,23 +1,18 @@
 ---
-layout: default
 title: 列出索引工具
-has_children: false
-has_toc: false
-nav_order: 35
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 列出索引工具
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
+
 <!-- vale on -->
 
-`ListIndexTool` 检索 OpenSearch 集群的索引信息，类似于 [List Indices API]({{site.url}}{{site.baseurl}}/api-reference/list/list-indices/)。
+`ListIndexTool` 检索 OpenSearch 集群的索引信息，类似于 [List Indices API](/api-reference/list/list-indices)。
 
+::: info NOTE
 从 OpenSearch 3.0 版本开始，`ListIndexTool` 取代了 `CatIndexTool`。
-{: .note}
+:::
 
 ## 步骤 1：注册将运行 ListIndexTool 的流式代理
 
@@ -40,7 +35,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -54,7 +48,7 @@ OpenSearch 返回一个代理 ID：
 
 ## 步骤 2：运行代理
 
-在运行代理之前，请确保您已添加示例 OpenSearch Dashboards 的 `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
+在运行代理之前，请确保您已添加示例 OpenSearch Dashboards 的 `Sample eCommerce orders` 数据集。要了解更多信息，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。
 
 然后，通过发送以下请求运行代理：
 
@@ -66,7 +60,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回索引信息：
 
@@ -115,4 +108,4 @@ OpenSearch 返回索引信息：
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。

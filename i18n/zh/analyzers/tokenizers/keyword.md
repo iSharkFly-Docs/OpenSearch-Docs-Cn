@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 关键词 
-parent: 分词器
-nav_order: 50
 ---
 
 # Keyword tokenizer
@@ -38,7 +35,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -51,7 +47,6 @@ POST /my_index/_analyze
   "text": "OpenSearch Example"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the single token representing the original text:
 
@@ -99,7 +94,6 @@ POST _analyze
   "text": "Product#1234-XYZ"
 }
 ```
-{% include copy-curl.html %}
 
 The `pattern_replace` filter removes non-alphanumeric characters and returns the following token:
 
@@ -116,4 +110,3 @@ The `pattern_replace` filter removes non-alphanumeric characters and returns the
   ]
 }
 ```
-

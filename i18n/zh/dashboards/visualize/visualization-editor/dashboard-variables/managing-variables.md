@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 管理仪表板变量
-parent: 仪表板变量
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 10
 ---
 
 # 管理仪表板变量
@@ -15,17 +10,18 @@ nav_order: 10
 
 在开始之前，请确保您已满足以下先决条件：
 
-- 仪表板变量已在您的 `opensearch_dashboards.yml` 文件中[启用]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/#enabling-dashboard-variables)。
-- 您已设置[可观测性工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/create-workspace/)。
+- 仪表板变量已在您的 `opensearch_dashboards.yml` 文件中[启用](/dashboards/visualize/visualization-editor/dashboard-variables/#enabling-dashboard-variables)。
+- 您已设置[可观测性工作区](/dashboards/workspace/create-workspace)。
 
-有关完整设置，请参阅[创建和使用仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/#creating-and-using-dashboard-variables)。
+有关完整设置，请参阅[创建和使用仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/#creating-and-using-dashboard-variables)。
 
 ## 创建查询变量
 
 当可用值列表从数据源检索时，使用查询变量。例如，您可以从示例 Web 日志数据创建 `extension` 变量，并使用它按文件扩展名过滤多个可视化。
 
+::: info NOTE
 以下示例使用 OpenSearch Dashboards 示例 Web 日志数据。如果您使用不同的数据集，请选择与您的数据匹配的数据集和字段。
-{: .note}
+:::
 
 要创建查询变量，请按照以下步骤操作：
 
@@ -46,7 +42,6 @@ nav_order: 10
    ```sql
    source = opensearch_dashboards_sample_data_logs | stats count() by extension | fields extension
    ```
-   {% include copy.html %}
 
 1. 选择**预览**。预览运行查询并在**值预览**面板中显示前 100 个变量选项。您必须在应用查询变量之前成功预览它。
 1. 在**值字段**下拉列表中，验证已选择 `extension`。预览会自动填写此字段。值字段提供在您使用 `$extension` 或 `${extension}` 时插入查询的值。
@@ -61,7 +56,7 @@ nav_order: 10
 
 变量出现在仪表板顶部。下图显示了使用示例 Web 日志数据配置的 `extension` 查询变量的查询编辑器。
 
-![使用示例 Web 日志数据配置的 extension PPL 查询变量的查询编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/query-variable-config.png){: width="700" }
+*使用示例 Web 日志数据配置的 extension PPL 查询变量的查询编辑器*
 
 ### 映射查询结果字段
 
@@ -72,8 +67,9 @@ nav_order: 10
 
 例如，如果您的查询返回 `service_id` 和 `service_name`，请将**值字段**设置为 `service_id`，将**标签字段**设置为 `service_name`。下拉列表显示服务名称，查询接收服务 ID。
 
+::: tip TIP
 如果您不选择值字段，OpenSearch Dashboards 使用查询返回的第一个字段。为避免意外值，请预览查询并显式选择要用作变量值的字段。
-{: .tip}
+:::
 
 ### 使用 PromQL 查询变量
 
@@ -97,10 +93,11 @@ nav_order: 10
 
 下图显示了配置为**标签值**查询类型的 PromQL 查询变量。
 
-![配置为 PromQL 标签值查询变量的变量编辑器面板]({{site.url}}{{site.baseurl}}/images/dashboard-variables/promql-query-variable-config.png){: width="700" }
+*配置为 PromQL 标签值查询变量的变量编辑器面板*
 
+::: info NOTE
 PromQL 查询变量需要可观测性工作区中由 Prometheus 数据连接支持的数据集。
-{: .note}
+:::
 
 ### 使用正则表达式过滤和提取选项
 
@@ -111,7 +108,6 @@ PromQL 查询变量需要可观测性工作区中由 Prometheus 数据连接支�
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` | fields `machine.os`
 ```
-{% include copy.html %}
 
 预览此查询返回选项 `ios`、`osx`、`win 7`、`win 8` 和 `win xp`。然后您可以对这些结果应用正则表达式：
 
@@ -120,10 +116,11 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 
 要设置单独的显示标签，请添加 `(?<label>...)` 组。例如，如果查询返回复合值如 `env=dev,label=Development`，模式 `^env=(?<value>[^,]+),label=(?<label>.+)$` 将 `dev` 存储为值并在下拉列表中显示 `Development`。
 
-![从示例 Web 日志 machine.os 字段提取操作系统族的正则表达式字段]({{site.url}}{{site.baseurl}}/images/dashboard-variables/regex-capture-groups.png){: width="700" }
+*从示例 Web 日志 machine.os 字段提取操作系统族的正则表达式字段*
 
+::: tip TIP
 当您编辑现有变量时，查询预览会自动运行，以便您可以立即看到提取的选项。
-{: .tip}
+:::
 
 ## 创建自定义变量
 
@@ -147,12 +144,13 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 1. 配置共享选项设置。有关更多信息，请参阅[配置变量选项设置](#configuring-variable-option-settings)。
 1. 选择**添加变量**。
 
+::: info NOTE
 自定义选项值必须唯一且不能为空。OpenSearch Dashboards 在下拉列表中最多显示 100 个选项。
-{: .note}
+:::
 
 下图显示了配置有值和标签对的 `environment` 自定义变量。
 
-![配置有值和标签选项行的 environment 自定义变量的变量编辑器面板]({{site.url}}{{site.baseurl}}/images/dashboard-variables/custom-variable-config.png){: width="500" }
+*配置有值和标签选项行的 environment 自定义变量的变量编辑器面板*
 
 ## 创建文本变量
 
@@ -174,10 +172,11 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 
 文本变量在仪表板顶部显示为输入框。输入值并按 **Enter**，或在框外选择以应用它。值在您完成编辑时应用，而不是在每次按键时应用，因此引用该变量的可视化在您输入时不会重新运行。
 
-![配置有自由格式值的文本变量的变量编辑器面板]({{site.url}}{{site.baseurl}}/images/dashboard-variables/text-variable-config.png){: width="500" }
+*配置有自由格式值的文本变量的变量编辑器面板*
 
+::: info NOTE
 文本变量没有选项列表，因此**排序**、**允许多选**、**包含全部选项**和**允许自定义值**设置不适用，对于此类型会隐藏。
-{: .note}
+:::
 
 ## 配置变量选项设置
 
@@ -197,10 +196,11 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 1. 在顶部，切换**编辑**选择器以进入编辑模式。
 1. 在左上角，选择**管理变量**图标，如下图所示。
 
-![显示变量名称、类型和操作图标的管理变量面板]({{site.url}}{{site.baseurl}}/images/dashboard-variables/manage_panel.png)
+*显示变量名称、类型和操作图标的管理变量面板*
 
+::: info NOTE
 **管理变量**图标仅在仪表板中创建了变量时才会出现。如果不存在变量，请先创建一个再访问管理界面。
-{: .note}
+:::
 
 ## 编辑变量
 
@@ -211,8 +211,9 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 1. 进行更改。
 1. 选择**更新变量**以保存。
 
+::: info NOTE
 更改变量名称会导致引用旧名称的任何查询失败。
-{: .note}
+:::
 
 ## 删除变量
 
@@ -222,8 +223,9 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 1. 选择要删除的变量的**删除**图标。
 1. 在对话框中确认删除。
 
+::: info NOTE
 被其他变量或可视化编辑器引用的变量在管理面板中显示指示器。删除被引用的变量会导致使用它的任何查询失败。
-{: .note}
+:::
 
 ## 组织变量
 
@@ -246,8 +248,9 @@ source = opensearch_dashboards_sample_data_logs | stats count() by `machine.os` 
 1. 选择变量的**隐藏/显示**图标。
 1. 保存仪表板以应用更改。
 
+::: info NOTE
 隐藏的变量在管理面板中标有**隐藏**徽章，不会出现在仪表板中。
-{: .note}
+:::
 
 ## 变量状态指示器
 
@@ -278,7 +281,6 @@ URL 同步启用以下功能：
 ```sql
 source=logs | where region=$region | dedup service | fields service
 ```
-{% include copy.html %}
 
 在此示例中，`service` 变量依赖于 `region` 变量。当 `region` 变量更改时，`service` 变量会自动刷新其选项。
 
@@ -289,4 +291,4 @@ source=logs | where region=$region | dedup service | fields service
 
 ## 下一步
 
-- [使用仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/using-variables/)
+- [使用仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/using-variables)

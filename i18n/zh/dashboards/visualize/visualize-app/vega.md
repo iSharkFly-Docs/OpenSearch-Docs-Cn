@@ -1,12 +1,5 @@
 ---
-layout: default
 title: Vega 可视化
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 180
-redirect_from:
-  - /dashboards/visualize/vega/
 ---
 
 # Vega 可视化
@@ -25,10 +18,11 @@ Vega 可视化默认启用。以 JSON 或 [Hjson](https://hjson.github.io/) 格�
 
 ## 创建 Vega 可视化
 
-本页面上的示例使用**示例电子商务数据**数据集。要了解添加示例数据集，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例电子商务数据**数据集。要了解添加示例数据集，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。
+:::
 
-以下示例创建一个网络图，可视化示例电子商务数据集中产品制造商之间的关系。它使用 [`adjacency_matrix` 聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/adjacency-matrix/)来确定来自不同制造商的产品在同一订单中一起出现的频率。
+以下示例创建一个网络图，可视化示例电子商务数据集中产品制造商之间的关系。它使用 [`adjacency_matrix` 聚合](/aggregations/bucket/adjacency-matrix)来确定来自不同制造商的产品在同一订单中一起出现的频率。
 
 要为此聚合创建 Vega 可视化，请按照以下步骤操作：
 
@@ -169,15 +163,13 @@ Vega 可视化默认启用。以 JSON 或 [Hjson](https://hjson.github.io/) 格�
   ]
 }
 ```
-{% include copy.html %}
 
 下图显示了生成的网络图。节点大小代表每个制造商的文档计数，边缘粗细代表包含两个制造商产品的订单数量。
 
-![OpenSearch Dashboards 中的邻接矩阵网络图可视化]({{site.url}}{{site.baseurl}}/images/dashboards/adjacency-graph.png)
+*OpenSearch Dashboards 中的邻接矩阵网络图可视化*
 
 ## 从多个数据源创建 Vega 可视化
-2.13 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.13 版本引入" />
 
 在继续之前，请确保在 `config/opensearch_dashboards.yaml` 文件中启用了以下配置设置。有关配置详细信息，请参阅 `vis_type_vega` [`README`](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/src/plugins/vis_type_vega/README.md)。
 
@@ -186,9 +178,9 @@ data_source.enabled: true
 vis_type_vega.enabled: true
 ```
 
-在 OpenSearch Dashboards 中配置[多个数据源]({{site.url}}{{site.baseurl}}/dashboards/management/multi-data-sources/)后，您可以使用 Vega 查询这些数据源。以下 GIF 显示了在 OpenSearch Dashboards 中创建 Vega 可视化的过程。
+在 OpenSearch Dashboards 中配置[多个数据源](/dashboards/management/multi-data-sources)后，您可以使用 Vega 查询这些数据源。以下 GIF 显示了在 OpenSearch Dashboards 中创建 Vega 可视化的过程。
 
-![在 OpenSearch Dashboards 中创建 Vega 可视化的过程]({{site.url}}{{site.baseurl}}/images/dashboards/configure-vega.gif)
+*在 OpenSearch Dashboards 中创建 Vega 可视化的过程*
 
 ### 步骤 1：设置和连接数据源
 
@@ -201,7 +193,7 @@ vis_type_vega.enabled: true
 
 以下 GIF 显示了设置和连接数据源所需的步骤。
 
-![在 OpenSearch Dashboards 中设置和连接数据源]({{site.url}}{{site.baseurl}}/images/dashboards/Add_datasource.gif)
+*在 OpenSearch Dashboards 中设置和连接数据源*
 
 ### 步骤 2：创建可视化
 
@@ -294,16 +286,15 @@ vis_type_vega.enabled: true
   }
 }
 ```
-{% include copy.html %}
 
 ## 使用 PromQL 查询 Prometheus 数据
-3.10 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
 您可以使用 Vega 或 Vega-Lite 规范通过 [Prometheus 查询语言（PromQL）](https://prometheus.io/docs/prometheus/latest/querying/basics/)查询 Prometheus 数据连接。OpenSearch Dashboards 在服务器上运行查询并将结果作为内联 `values` 插入规范中，因此浏览器不会进行外部 HTTP 调用。
 
-在继续之前，请确保您已在 OpenSearch Dashboards 中配置了 Prometheus 数据连接。有关更多信息，请参阅[将 Prometheus 连接到 OpenSearch]({{site.url}}{{site.baseurl}}/dashboards/management/connect-prometheus/)。
-{: .note}
+::: info NOTE
+在继续之前，请确保您已在 OpenSearch Dashboards 中配置了 Prometheus 数据连接。有关更多信息，请参阅[将 Prometheus 连接到 OpenSearch](/dashboards/management/connect-prometheus)。
+:::
 
 ### 规范字段
 
@@ -371,14 +362,14 @@ OpenSearch Dashboards 为每个数据点返回一条记录。每条记录包含�
   }
 }
 ```
-{% include copy.html %}
 
+::: info NOTE
 将 `my_prometheus_connection` 替换为您配置的 Prometheus 数据连接的名称。
-{: .note}
+:::
 
 ### 限制
 
-- Vega PromQL 查询仅支持本地集群上的 Prometheus 数据连接。不支持通过[多个数据源]({{site.url}}{{site.baseurl}}/dashboards/management/multi-data-sources/)添加的远程集群上的数据连接。
+- Vega PromQL 查询仅支持本地集群上的 Prometheus 数据连接。不支持通过[多个数据源](/dashboards/management/multi-data-sources)添加的远程集群上的数据连接。
 - 如果查询返回超过 2,000 个系列，OpenSearch Dashboards 会显示警告并截断结果。缩小 PromQL 查询以减少返回的系列数。
 - 如果 PromQL 结果超过 30,000 个数据点，OpenSearch Dashboards 会显示警告并在系列边界处截断结果。使用 `%maxdatapoints%` 或 `%step%` 减少返回的数据点数。
 
@@ -390,5 +381,5 @@ OpenSearch Dashboards 为每个数据点返回一条记录。每条记录包含�
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

@@ -1,20 +1,16 @@
 ---
-layout: default
 title: 折叠搜索结果
-parent: 自定义搜索结果
-nav_order: 40
-redirect_from:
-  - /search-plugins/collapse-search/
 ---
 
 # 折叠搜索结果
 
 `collapse` 参数按特定字段值对搜索结果进行分组。这仅返回每个组内的顶部文档，有助于通过消除重复项来减少冗余。
 
-`collapse` 参数要求被折叠的字段是 `keyword` 或 `numeric` 类型，启用了 [doc values]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/doc-values/)，并且每个文档中只包含单个值。如果任何匹配的文档在该字段中包含多个值，OpenSearch 会拒绝折叠搜索。
+`collapse` 参数要求被折叠的字段是 `keyword` 或 `numeric` 类型，启用了 [doc values](/mappings/mapping-parameters/doc-values/)，并且每个文档中只包含单个值。如果任何匹配的文档在该字段中包含多个值，OpenSearch 会拒绝折叠搜索。
 
-您不能在[滚动]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#scroll-search)搜索中使用 `collapse`，也不能与 [`rescore`]({{site.url}}{{site.baseurl}}/query-dsl/rescore/) 一起使用。OpenSearch 会拒绝这些请求。要对折叠结果进行分页，请使用 [`search_after`](#使用-search_after-折叠)。
-{: .note}
+::: info NOTE
+您不能在[滚动](/search-plugins/searching-data/paginate#scroll-search)搜索中使用 `collapse`，也不能与 [`rescore`](/query-dsl/rescore) 一起使用。OpenSearch 会拒绝这些请求。要对折叠结果进行分页，请使用 [`search_after`](#使用-search_after-折叠)。
+:::
 
 ---
 
@@ -188,11 +184,10 @@ GET /bakery-items/_search
   "search_after": ["Chocolate Cake"]
 }
 ```
-{% include copy-curl.html %}
 
 ## 展开折叠结果
 
-您可以使用 `inner_hits` 属性展开每个折叠的顶部命中。有关可以在 `inner_hits` 中指定的所有选项，请参阅[内部命中]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/inner-hits/)。
+您可以使用 `inner_hits` 属性展开每个折叠的顶部命中。有关可以在 `inner_hits` 中指定的所有选项，请参阅[内部命中](/search-plugins/searching-data/inner-hits)。
 
 以下示例请求应用 `inner_hits` 来检索每种蛋糕类型的最低价格和最新商品：
 
@@ -272,7 +267,6 @@ POST /bakery-items/_bulk?refresh=true
 { "index": {} }
 { "item": "Sugar Cookie", "category": "cookies", "price": 2, "baked_date": "2023-07-05T00:00:00Z" }
 ```
-{% include copy-curl.html %}
 
 以下请求按 `category` 折叠结果，并在每个类别内按 `item` 折叠内部命中。结果是每个类别包含其每个商品的最便宜文档：
 
@@ -295,7 +289,6 @@ GET /bakery-items/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 在响应中，`cookies` 组包含每种饼干的一个文档，`cakes` 组包含每种蛋糕的一个文档。更贵的 `Oatmeal Cookie` 和 `Chocolate Cake` 文档被省略：
 

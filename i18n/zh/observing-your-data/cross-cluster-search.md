@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 在跨集群搜索中使用可观测性应用
-nav_order: 180
-redirect_from:
-  - /observing-your-data/cross-cluster-replication/
 ---
 
 # 在跨集群搜索中使用可观测性应用
 
-使用跨集群搜索，您可以从[事件分析]({{site.url}}{{site.baseurl}}/observing-your-data/event-analytics/)或可观测性工作空间中的日志页面查询远程 OpenSearch 集群中的索引。您在本地集群上运行管道处理语言（PPL）查询，本地集群将其转发到远程集群并返回合并的结果。
+使用跨集群搜索，您可以从[事件分析](/observing-your-data/event-analytics)或可观测性工作空间中的日志页面查询远程 OpenSearch 集群中的索引。您在本地集群上运行管道处理语言（PPL）查询，本地集群将其转发到远程集群并返回合并的结果。
 
 ## 先决条件
 
 在查询远程集群之前，请确保满足以下先决条件：
 
 - 本地集群可以访问远程集群中至少一个节点的传输端口（默认为 `9300`）。
-- 如果启用了 Security 插件，则用户在本地集群上具有 PPL 权限，并在远程集群上对查询的索引具有读取权限。有关更多信息，请参阅[设置权限]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/#setting-permissions)。
+- 如果启用了 Security 插件，则用户在本地集群上具有 PPL 权限，并在远程集群上对查询的索引具有读取权限。有关更多信息，请参阅[设置权限](/search-plugins/cross-cluster-search#setting-permissions)。
 
 ## 连接到远程集群
 
@@ -33,18 +29,16 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 要验证连接，请发送以下请求：
 
 ```json
 GET _remote/info
 ```
-{% include copy-curl.html %}
 
-当连接成功时，响应包含远程集群的 `"connected": true`。有关响应的更多信息，请参阅[远程集群信息]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/remote-info/)。
+当连接成功时，响应包含远程集群的 `"connected": true`。有关响应的更多信息，请参阅[远程集群信息](/api-reference/cluster-api/remote-info)。
 
-有关连接集群的更多信息，包括节点角色要求以及 Docker、Kubernetes 和代理设置示例，请参阅[跨集群搜索]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/)。
+有关连接集群的更多信息，包括节点角色要求以及 Docker、Kubernetes 和代理设置示例，请参阅[跨集群搜索](/search-plugins/cross-cluster-search)。
 
 ## 查询远程集群
 
@@ -66,13 +60,12 @@ GET _remote/info
    ```sql
    source = my-remote-cluster:application-logs | where status >= 500 | fields @timestamp, service, status, message
    ```
-   {% include copy.html %}
 
 1. 选择时间范围，然后选择 **Run**。
 
 ### 使用可观测性工作空间
 
-在可观测性工作空间中，您可以在[日志]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/discover-logs/)页面上查询远程集群。数据集不能包含远程索引，因此您需要在查询中指定远程索引。
+在可观测性工作空间中，您可以在[日志](/observing-your-data/exploring-observability-data/discover-logs)页面上查询远程集群。数据集不能包含远程索引，因此您需要在查询中指定远程索引。
 
 要在可观测性工作空间中查询远程集群，请按照以下步骤操作：
 
@@ -91,5 +84,5 @@ GET _remote/info
 
 ## 相关文档
 
-- 有关设置示例和安全配置，请参阅[跨集群搜索]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/)。
+- 有关设置示例和安全配置，请参阅[跨集群搜索](/search-plugins/cross-cluster-search)。
 - 有关 PPL 限制和跨集群查询的身份验证详细信息，请参阅 [SQL 插件文档中的跨集群搜索](https://github.com/opensearch-project/sql/blob/main/docs/user/ppl/admin/cross_cluster_search.md)。

@@ -1,23 +1,20 @@
 ---
-layout: default
 title: OTLP
-parent: 接收器
-grand_parent: 管道
-nav_order: 52
 ---
 
 # OTLP sink
 
+::: danger WARNING
 This is an experimental feature and is not recommended for use in a production environment. For updates on the progress of the feature or if you want to leave feedback, see the [`otlp` sink plugin](https://github.com/opensearch-project/data-prepper/tree/main/data-prepper-plugins/otlp-sink) in the OpenSearch Data Prepper repository.
-{: .warning}
+:::
 
 The `otlp` sink exports traces, metrics, and logs to an endpoint that accepts [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/) requests over HTTP. It encodes each batch as Protobuf, compresses it with `gzip`, and signs the request with AWS Signature Version 4 (SigV4). To send data to an endpoint that accepts SigV4-signed requests, set `service_name` to that endpoint's signing name. Because the sink signs every request and requires AWS credentials, it is designed for endpoints that use AWS authentication.
 
-The sink determines the signal type of each event from the event's type: span events are exported as OTLP trace data, metric events as metric data, and log events as log data. The sink accepts only span, metric, and log events, such as the events produced by the [`otlp` source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/). Any other event is dropped and counted in the `failedRecordsCount` metric.
+The sink determines the signal type of each event from the event's type: span events are exported as OTLP trace data, metric events as metric data, and log events as log data. The sink accepts only span, metric, and log events, such as the events produced by the [`otlp` source](/data-prepper/pipelines/configuration/sources/otlp-source). Any other event is dropped and counted in the `failedRecordsCount` metric.
 
 The sink maintains a separate buffer for each signal type, so each signal type is batched independently. Each request contains a batch of events of a single signal type, assembled according to the [threshold configuration](#threshold-configuration). A batch can contain spans from many traces, and the spans of a single trace can be sent in different requests.
 
-Each sink sends all signals to the single URL configured in `endpoint`. Because OTLP/HTTP endpoints use a different path for each signal (`/v1/traces`, `/v1/metrics`, and `/v1/logs`), configure one `otlp` sink per signal and use [conditional routing]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#conditional-routing) when a pipeline carries more than one signal type. For an example, see [Routing mixed signal types](#routing-mixed-signal-types).
+Each sink sends all signals to the single URL configured in `endpoint`. Because OTLP/HTTP endpoints use a different path for each signal (`/v1/traces`, `/v1/metrics`, and `/v1/logs`), configure one `otlp` sink per signal and use [conditional routing](/data-prepper/pipelines/pipelines#conditional-routing) when a pipeline carries more than one signal type. For an example, see [Routing mixed signal types](#routing-mixed-signal-types).
 
 ## Prerequisites
 
@@ -29,7 +26,6 @@ experimental:
     sink:
       - otlp
 ```
-{% include copy.html %}
 
 ## Usage
 
@@ -50,7 +46,6 @@ trace-pipeline:
         aws:
           sts_role_arn: "arn:aws:iam::123456789012:role/data-prepper-otlp-role"
 ```
-{% include copy.html %}
 
 ### Configuring custom signing values and headers
 
@@ -76,11 +71,10 @@ log-pipeline:
         additional_headers:
           x-custom-header: "my-value"
 ```
-{% include copy.html %}
 
 ### Routing mixed signal types
 
-The following pipeline receives all three signal types from an [`otlp` source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/) and routes each one to a sink configured with the matching signal path:
+The following pipeline receives all three signal types from an [`otlp` source](/data-prepper/pipelines/configuration/sources/otlp-source) and routes each one to a sink configured with the matching signal path:
 
 ```yaml
 otlp-pipeline:
@@ -113,7 +107,6 @@ otlp-pipeline:
         aws:
           region: "us-east-1"
 ```
-{% include copy.html %}
 
 ## Configuration
 
@@ -128,11 +121,13 @@ Option | Required | Type | Description
 `threshold` | No | [Threshold configuration](#threshold-configuration) | The batching and flushing configuration.
 `additional_headers` | No | Map | The HTTP headers added to every request. Default is an empty map.
 
+::: info NOTE
 The `aws` block is required in this release. Support for OTLP endpoints that do not use Signature Version 4 signing is not yet available.
-{: .note}
+:::
 
+::: info NOTE
 Headers in `additional_headers` are added after the request is signed, so they are not part of the Signature Version 4 signature. To keep signing valid, the sink rejects the `Authorization`, `Host`, `Content-Type`, `Content-Encoding`, and `Content-Length` headers and any header whose name begins with `x-amz-`. A pipeline that configures one of these headers fails to start.
-{: .note}
+:::
 
 ## Threshold configuration
 
@@ -144,8 +139,9 @@ Option | Required | Type | Description
 `max_batch_size` | No | String | The maximum size of the uncompressed batch payload. Default is `1mb`.
 `flush_timeout` | No | Duration | The maximum amount of time to wait before flushing a batch. Must be at least `1ms`. Default is `200ms`.
 
+::: info NOTE
 The sink sets the HTTP response timeout to twice the `flush_timeout` value, within a range of 3 to 10 seconds. For a `flush_timeout` of 1.5 seconds or less, the response timeout is 3 seconds. For a `flush_timeout` between 1.5 and 5 seconds, the response timeout is twice the `flush_timeout`. For a `flush_timeout` of 5 seconds or more, the response timeout is 10 seconds.
-{: .note}
+:::
 
 Each signal type uses its own queue of events waiting to be batched. The queue capacity is 10 times `max_events`, with a minimum of 2,000 events, so the queue grows when you increase `max_events`. When a queue is full, the sink applies backpressure to the pipeline and does not drop events.
 
@@ -169,7 +165,7 @@ The `otlp` sink has the following limitations:
 
 ## Metrics
 
-The `otlp` sink provides the following metrics in addition to the [common sink metrics]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/monitoring/).
+The `otlp` sink provides the following metrics in addition to the [common sink metrics](/data-prepper/managing-data-prepper/monitoring).
 
 ### Counters
 
@@ -213,6 +209,6 @@ Metric | Description
 
 ## Related documentation
 
-- [OTLP source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/)
-- [getEventType()]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/get-eventtype/)
-- [Conditional routing]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#conditional-routing)
+- [OTLP source](/data-prepper/pipelines/configuration/sources/otlp-source)
+- [getEventType()](/data-prepper/pipelines/get-eventtype)
+- [Conditional routing](/data-prepper/pipelines/pipelines#conditional-routing)

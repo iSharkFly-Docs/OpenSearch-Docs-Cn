@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 创建工作区
-parent: 工作区
-nav_order: 1
 ---
 
 # 创建工作区
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
-在开始本教程之前，您必须启用工作区功能标志。有关更多信息，请参阅[启用工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace/#enabling-workspaces)。
+在开始本教程之前，您必须启用工作区功能标志。有关更多信息，请参阅[启用工作区](/dashboards/workspace/workspace#enabling-workspaces)。
 
-当启用保存对象权限时，只有具有管理员状态的用户才能创建工作区。有关更多信息，请参阅[配置仪表板管理员]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#configuring-dashboard-administrators)。
+当启用保存对象权限时，只有具有管理员状态的用户才能创建工作区。有关更多信息，请参阅[配置仪表板管理员](/dashboards/workspace/workspace-acl#configuring-dashboard-administrators)。
 
 要创建工作区，请执行以下步骤:
 
@@ -19,19 +15,20 @@ nav_order: 1
 2. 从主页面，选择适合您用例的卡片，例如**可观测性**、**安全分析**、**搜索**、**基础**或**分析**。或者，您可以选择**创建工作区**按钮，然后从下拉菜单中选择适当的用例。
 3. 在**工作区详情**窗口中输入所需信息。
   - **工作区名称**是必需的。有效字符为 `a-z`、`A-Z`、`0-9`、括号 (`()`)、方括号 (`[]`)、下划线 (`_`)、连字符 (`-`) 和空格。在字符限制 (40 个字符) 内选择唯一的工作区名称。当工作区名称已存在或超出字符限制时，**创建工作区**按钮将被禁用，并显示错误消息。
-  - **用例和功能**是必需的。选择最适合您需求的用例。如果您使用的是 Amazon OpenSearch Serverless 并启用了[多数据源]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/)功能，则会自动分配**基础**。
+  - **用例和功能**是必需的。选择最适合您需求的用例。如果您使用的是 Amazon OpenSearch Serverless 并启用了[多数据源](/dashboards/management/data-sources)功能，则会自动分配**基础**。
 4. (可选) 选择颜色选择器以自定义工作区图标的颜色。
 5. (可选) 添加最多 200 个字符的工作区描述。当描述超出字符限制时，此选项将被禁用。
 6. (可选) 输入自定义**工作区 ID**。如果留空，将自动生成 ID。自定义 ID 必须是 6--36 个字符，仅使用字母、数字、下划线 (`_`) 和连字符 (`-`)。如果提供的 ID 的工作区已存在，将返回错误。
 7. 保存您的工作区。
-  - 一旦您输入所有必需字段的信息，**创建工作区**按钮将变为活动状态。您将自动成为工作区所有者。系统会将您重定向到协作者页面 (如果启用了保存对象权限) 或概述页面 (如果禁用了保存对象权限)。有关权限的更多信息，请参阅[配置仪表板管理员]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#configuring-dashboard-administrators)。
+  - 一旦您输入所有必需字段的信息，**创建工作区**按钮将变为活动状态。您将自动成为工作区所有者。系统会将您重定向到协作者页面 (如果启用了保存对象权限) 或概述页面 (如果禁用了保存对象权限)。有关权限的更多信息，请参阅[配置仪表板管理员](/dashboards/workspace/workspace-acl#configuring-dashboard-administrators)。
 
-要设置权限，请参阅[工作区访问控制列表]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/)了解更多信息。
+要设置权限，请参阅[工作区访问控制列表](/dashboards/workspace/workspace-acl)了解更多信息。
 
 ## 将数据源与工作区关联
 
-**关联数据源**选项仅在启用多数据源功能时可见。在创建工作区之前，您必须将其连接到至少一个数据源。如果您尚未设置数据源，请参阅[数据源]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/)。连接源后，您可以将它们链接到新工作区。
-{: .warning}
+::: danger WARNING
+**关联数据源**选项仅在启用多数据源功能时可见。在创建工作区之前，您必须将其连接到至少一个数据源。如果您尚未设置数据源，请参阅[数据源](/dashboards/management/data-sources)。连接源后，您可以将它们链接到新工作区。
+:::
 
 ### 关联 OpenSearch 数据源
 

@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 删除索引模板
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 20
 ---
 
 # 删除索引模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 删除索引模板 API 删除一个或多个索引模板。
 

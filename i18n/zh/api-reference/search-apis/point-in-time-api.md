@@ -1,34 +1,24 @@
 ---
-layout: default
 title: Point in Time
-nav_order: 25
-has_children: false
-parent: Search APIs
-redirect_from:
-  - /opensearch/point-in-time-api/
-  - /search-plugins/point-in-time-api/
-  - /search-plugins/searching-data/point-in-time-api/
 ---
 
 # Point in Time API
 
-使用 [Point in Time (PIT)]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/point-in-time/) API 来管理 PIT。 
+使用 [Point in Time (PIT)](/search-plugins/searching-data/point-in-time) API 来管理 PIT。 
 
 ---
 
 #### 目录
 - TOC
-{:toc}
 
 ---
 
 ## 创建 PIT
-**引入版本 2.4**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 2.4" />
 
 创建一个 PIT。`keep_alive` 查询参数是必需的；它指定保持 PIT 的时间长度。
 
-每个节点可以保存有限数量的开放 PIT，由 `search.max_open_pit_context` 设置设置（默认为 `300`）。有关更多信息，请参阅 [PIT 设置]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/point-in-time/#pit-settings)。
+每个节点可以保存有限数量的开放 PIT，由 `search.max_open_pit_context` 设置设置（默认为 `300`）。有关更多信息，请参阅 [PIT 设置](/search-plugins/searching-data/point-in-time#pit-settings)。
 
 ### 端点
 
@@ -59,23 +49,14 @@ POST /{target_indexes}/_search/point_in_time
 component: example_code
 rest: POST /my-index-1/_search/point_in_time?keep_alive=100m
 -->
-{% capture step1_rest %}
+
 POST /my-index-1/_search/point_in_time?keep_alive=100m
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.create_pit(
   index = "my-index-1",
   params = { "keep_alive": "100m" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 示例响应
@@ -97,7 +78,7 @@ response = client.create_pit(
 
 字段 | 数据类型 | 描述 
 :--- | :--- | :---  
-`pit_id` | [Base64 编码的二进制]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/) | PIT ID。
+`pit_id` | [Base64 编码的二进制](/field-types/supported-field-types/binary) | PIT ID。
 `_shards` | Object | 有关创建 PIT 的分片的信息。
 `creation_time` | `long` | 创建 PIT 的时间（自 epoch 以来的毫秒数）。 
 
@@ -112,7 +93,7 @@ response = client.create_pit(
 
 ## 扩展 PIT 时间
 
-要使用 PIT 进行搜索，请在搜索请求的 `pit` 对象中提供 PIT ID。不要在请求路径中指定索引，因为 PIT 已经确定了目标索引；同时指定索引和 PIT 的搜索将被拒绝。有关更多信息，请参阅[使用 PIT 和 search_after 进行分页]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/point-in-time/#pagination-with-pit-and-search_after)。
+要使用 PIT 进行搜索，请在搜索请求的 `pit` 对象中提供 PIT ID。不要在请求路径中指定索引，因为 PIT 已经确定了目标索引；同时指定索引和 PIT 的搜索将被拒绝。有关更多信息，请参阅[使用 PIT 和 search_after 进行分页](/search-plugins/searching-data/point-in-time#pagination-with-pit-and-search_after)。
 
 您可以在执行搜索时通过在 `pit` 对象中提供 `keep_alive` 参数来扩展 PIT 时间：
 
@@ -138,12 +119,12 @@ GET /_search
 }
 ```
 
+::: info NOTE
 搜索请求中的 `keep_alive` 参数是可选的。每次使用 PIT 的搜索都会重新启动 keep-alive 倒计时。如果指定 `keep_alive`，PIT 的 keep-alive 变为当前值和新值中的较大值。
-{: .note}
+:::
 
 ## 列出所有 PIT
-**引入版本 2.4**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 2.4" />
 
 返回 OpenSearch 集群中的所有 PIT。
 
@@ -157,18 +138,11 @@ List All PITs API 仅返回本地 PIT 或混合 PIT（在本地和远程集群�
 component: example_code
 rest: GET /_search/point_in_time/_all
 -->
-{% capture step1_rest %}
-GET /_search/point_in_time/_all
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_search/point_in_time/_all
 
 response = client.get_all_pits()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 示例响应
@@ -200,13 +174,12 @@ response = client.get_all_pits()
 
 字段 | 数据类型 | 描述 
 :--- | :--- | :---  
-`pit_id` | [Base64 编码的二进制]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/) | PIT ID。
+`pit_id` | [Base64 编码的二进制](/field-types/supported-field-types/binary) | PIT ID。
 `creation_time` | `long` | 创建 PIT 的时间（自 epoch 以来的毫秒数）。 
 `keep_alive` | `long` |  保持 PIT 的时间量（以毫秒为单位）。
 
 ## 删除 PIT
-**引入版本 2.4**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 2.4" />
 
 删除一个、多个或所有 PIT。当 `keep_alive` 时间段过去时，PIT 会自动删除。但是，要释放资源，您可以使用 Delete PIT API 删除 PIT。Delete PIT API 支持按 ID 删除 PIT 列表或一次删除所有 PIT。
 
@@ -218,25 +191,19 @@ Delete All PITs API 仅删除本地 PIT 或混合 PIT（在本地和远程集群
 
 #### 示例请求：删除所有 PIT
 
+::: danger WARNING
 Delete All PITs API 删除集群中的每个 PIT，包括其他用户和应用程序创建的 PIT。使用已删除 PIT 的搜索将失败。
-{: .warning}
+:::
 
 <!-- spec_insert_start
 component: example_code
 rest: DELETE /_search/point_in_time/_all
 -->
-{% capture step1_rest %}
-DELETE /_search/point_in_time/_all
-{% endcapture %}
 
-{% capture step1_python %}
+DELETE /_search/point_in_time/_all
 
 response = client.delete_all_pits()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 如果您想删除一个或多个 PIT，请在请求正文中指定它们的 PIT ID。
@@ -245,7 +212,7 @@ response = client.delete_all_pits()
 
 字段 | 数据类型 | 描述  
 :--- | :--- | :---
-`pit_id` | [Base64 编码的二进制]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/)或二进制数组 | 要删除的 PIT 的 PIT ID。必需。
+`pit_id` | [Base64 编码的二进制](/field-types/supported-field-types/binary)或二进制数组 | 要删除的 PIT 的 PIT ID。必需。
 
 #### 示例请求：按 ID 删除 PIT
 
@@ -260,7 +227,7 @@ body: |
     ]
 }
 -->
-{% capture step1_rest %}
+
 DELETE /_search/point_in_time
 {
   "pit_id": [
@@ -268,10 +235,6 @@ DELETE /_search/point_in_time
     "o463QQEPbXktaW5kZXgtMDAwMDAxFkhGN09fMVlPUkVPLXh6MUExZ1hpaEEAFjBGbmVEZHdGU1EtaFhhUFc4ZkR5cWcAAAAAAAAAAAIWaXBPNVJtZEhTZDZXTWFFR05waXdWZwEWSEY3T18xWU9SRU8teHoxQTFnWGloQQAA"
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.delete_pit(
   body =   {
@@ -282,11 +245,6 @@ response = client.delete_pit(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 #### 示例响应
@@ -313,7 +271,7 @@ response = client.delete_pit(
 字段 | 数据类型 | 描述  
 :--- | :--- | :---
 `successful` | Boolean | 删除操作是否成功。
-`pit_id` | [Base64 编码的二进制]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/)  | 要删除的 PIT 的 PIT ID。
+`pit_id` | [Base64 编码的二进制](/field-types/supported-field-types/binary)  | 要删除的 PIT 的 PIT ID。
 
 ## 安全模型
 

@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 使用 AWS Lambda 计划报告
-nav_order: 30
-parent: 使用 CLI 进行报告
-grand_parent: 报告
-redirect_from:
-  - /reporting/rep-cli-lambda/
-  - /dashboards/reporting-cli/rep-cli-lambda/
 ---
 
 <!-- vale off -->
@@ -92,7 +85,6 @@ CMD [ "/function/node_modules/@opensearch-project/reporting-cli/src/index.handle
 ```bash
 docker build --platform linux/amd64 -t opensearch-reporting-cli .
 ```
-{% include copy.html %}
 
 ## 步骤 2: 使用 Amazon ECR 创建私有仓库
 
@@ -127,7 +119,7 @@ docker build --platform linux/amd64 -t opensearch-reporting-cli .
 1. 将**临时存储**设置更改为至少 1024 MB。默认设置不足以支持报告生成。
 1. 通过在 JSON 测试事件或 Lambda 环境变量中提供值来测试函数。
 
-要提供每次运行都相同的值(如电子邮件地址)，请在 Lambda 函数配置中设置相应的环境变量，如 `OPENSEARCH_FROM` 和 `OPENSEARCH_TO`。要在测试事件或触发器有效负载中提供值，请使用不带前导破折号的长选项名称作为 JSON 键，例如 `url`、`format`、`transport`、`from` 和 `to`。对于 `credentials` 键，请以 `<username>:<password>` 格式指定值。有关选项和环境变量的列表，请参阅[报告 CLI 选项]({{site.url}}{{site.baseurl}}/dashboards/reporting/rep-cli-options/)。
+要提供每次运行都相同的值(如电子邮件地址)，请在 Lambda 函数配置中设置相应的环境变量，如 `OPENSEARCH_FROM` 和 `OPENSEARCH_TO`。要在测试事件或触发器有效负载中提供值，请使用不带前导破折号的长选项名称作为 JSON 键，例如 `url`、`format`、`transport`、`from` 和 `to`。对于 `credentials` 键，请以 `<username>:<password>` 格式指定值。有关选项和环境变量的列表，请参阅[报告 CLI 选项](/dashboards/reporting/rep-cli-options)。
 
 以下示例事件指定 URL、电子邮件传输、发件人和收件人电子邮件地址以及电子邮件主题:
 

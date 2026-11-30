@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 立陶宛语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 230
 ---
 
 # 立陶宛语分析器
@@ -23,7 +19,6 @@ PUT /lithuanian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_lithuanian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 立陶宛语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /lithuanian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /lithuanian-index/_analyze
   "text": "Studentai mokosi Lietuvos universitetuose. Jų numeriai yra 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

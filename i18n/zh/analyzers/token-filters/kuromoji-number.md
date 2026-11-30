@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 数字
-parent: 词元过滤器
-nav_order: 232
 ---
 
 # Kuromoji number token filter
@@ -19,7 +16,7 @@ This filter is useful for faceted search, range queries, and sorting on fields t
 
 ## 安装
 
-The `kuromoji_number` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_number` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -45,7 +42,6 @@ PUT /kuromoji-number-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with text containing kanji numeral expressions (meaning "the price is 12,345 yen"):
 
@@ -56,7 +52,6 @@ POST /kuromoji-number-index/_analyze
   "text": "価格は一万二千三百四十五円です"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows the kanji numeral converted to an Arabic integer. Note that the `12345` token spans over offsets 3–12 because the source kanji numeral `一万二千三百四十五` is 9 characters long:
 
@@ -104,5 +99,5 @@ The response shows the kanji numeral converted to an Arabic integer. Note that t
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)

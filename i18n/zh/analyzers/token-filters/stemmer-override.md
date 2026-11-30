@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 词干提取器覆盖
-parent: 词元过滤器
-nav_order: 400
 ---
 
 # Stemmer override token filter
@@ -51,7 +48,6 @@ PUT /my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -64,7 +60,6 @@ GET /my-index/_analyze
   "text": "I am a runner and bought the best shoes"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

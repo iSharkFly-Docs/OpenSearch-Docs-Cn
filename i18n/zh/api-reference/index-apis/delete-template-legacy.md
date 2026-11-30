@@ -1,21 +1,15 @@
 ---
-
-layout: default
 title: 删除模板（已弃用）
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 110
 ---
 
 # 删除模板
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-删除模板 API 已被弃用。请使用新的[删除索引模板]({{site.url}}{{site.baseurl}}/api-reference/index-apis/delete-index-template/) API。
-{: .warning}
+::: danger WARNING
+删除模板 API 已被弃用。请使用新的[删除索引模板](/api-reference/index-apis/delete-index-template) API。
+:::
 
 删除模板 API 操作删除使用旧版 `/_template` 端点创建的索引模板。
-
 
 ## 端点
 
@@ -46,22 +40,13 @@ DELETE /_template/{template-name}
 component: example_code
 rest: DELETE /_template/logging_template
 -->
-{% capture step1_rest %}
+
 DELETE /_template/logging_template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.delete_template(
   name = "logging_template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -71,4 +56,3 @@ response = client.indices.delete_template(
   "acknowledged": true
 }
 ```
-

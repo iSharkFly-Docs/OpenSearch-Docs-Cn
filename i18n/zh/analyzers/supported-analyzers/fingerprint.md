@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 指纹 analyzer
-parent: 分析器
-nav_order: 60
 ---
 
 # Fingerprint analyzer
@@ -27,7 +24,6 @@ Parameter | 是否必需 | 数据类型 | Description
 `max_output_size` | 可选 | Integer | Defines the maximum size of the output token. If the concatenated fingerprint exceeds this size, it will be truncated. Default is `255`.
 `stopwords` | 可选 | String or list of strings | A custom or predefined list of stopwords. Default is `_none_`.
 `stopwords_path` | 可选 | String | The path (absolute or relative to the config directory) to the file containing a list of stopwords.
-
 
 ## 示例
 
@@ -58,7 +54,6 @@ PUT /my_custom_fingerprint_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -71,7 +66,6 @@ POST /my_custom_fingerprint_index/_analyze
   "text": "The slow turtle swims over to the dog"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -112,4 +106,3 @@ PUT /custom_fingerprint_analyzer
   }
 }
 ```
-{% include copy-curl.html %}

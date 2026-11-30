@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 状态时间线
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 60
 ---
 
 # 可视化编辑器中的状态时间线
@@ -13,7 +8,7 @@ nav_order: 60
 
 ## 创建状态时间线
 
-以下示例相互构建，从基本时间线开始逐步增加复杂性。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本时间线开始逐步增加复杂性。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 单类别状态时间线
 
@@ -22,7 +17,6 @@ nav_order: 60
 ```sql
 source = opensearch_dashboards_sample_data_logs | fields timestamp, response
 ```
-{% include copy.html %}
 
 运行此查询后，选择**状态时间线**作为图表类型。字段映射如下：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, response
 
 结果是一行彩色段，每个段代表记录特定响应状态码的时间段，如下图所示。
 
-![显示请求随时间变化的基本状态时间线]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/state-timeline-single-cate-field.png){: width="100%" }
+*显示请求随时间变化的基本状态时间线*
 
 ### 应用值映射
 
@@ -45,22 +39,23 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, response
 
 或者，选择**范围**作为映射类型以将连续值分组到区间中。例如，将 [400, 600) 范围内的所有状态码映射为红色显示"错误"。
 
-![值映射选项]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/value-mapping-for-reponse.png){: width="400" }
+*值映射选项*
 
 时间线现在为每个数据值显示用户配置的标签，并使用一致的颜色——绿色表示成功响应，红色表示错误，如下图所示。
 
-![应用值映射的状态时间线]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/state-timeline-value-mapping.png){: width="100%" }
+*应用值映射的状态时间线*
 
 ### 处理数据间隙
 
 在状态时间线中，每个数据点的 `timestamp` 作为状态区域的开始时间，下一个数据点的 `timestamp` 标记其结束。当数据有间隙（时间戳之间缺少数据点）时，使用**断开值**或**连接空值**设置来控制这些间隙的可视化方式。
 
+::: info NOTE
 您一次只能应用**断开值**和**连接空值**中的一个。
-{: .note}
+:::
 
 以下示例显示设置**断开值**阈值的效果：
 
-![带有断开阈值设置的状态时间线]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/disconnect-threshold.gif){: width="100%" }
+*带有断开阈值设置的状态时间线*
 
 ### 多类别状态时间线
 
@@ -69,7 +64,6 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, response
 ```sql
 source = opensearch_dashboards_sample_data_logs | fields timestamp, request, response
 ```
-{% include copy.html %}
 
 运行此查询后，选择**状态时间线**作为图表类型。字段映射如下：
 
@@ -79,7 +73,7 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, request, res
 
 结果显示每个请求路径随时间的响应状态，便于识别哪些端点经常出现不稳定，如下图所示。
 
-![按请求分组的状态时间线]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/state-timeline-grouped.png){: width="100%" }
+*按请求分组的状态时间线*
 
 ## 配置状态时间线
 
@@ -97,7 +91,7 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, request, res
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 值映射
 
@@ -119,11 +113,11 @@ source = opensearch_dashboards_sample_data_logs | fields timestamp, request, res
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 状态时间线
 

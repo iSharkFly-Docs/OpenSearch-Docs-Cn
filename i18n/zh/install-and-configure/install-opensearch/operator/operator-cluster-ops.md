@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 集群操作
-parent: OpenSearch Kubernetes 操作器
-grand_parent: 安装 OpenSearch
-nav_order: 50
 ---
 
 # 集群操作
@@ -36,7 +32,6 @@ spec:
   general:
     version: 3.0.0
 ```
-{% include copy.html %}
 
 然后操作器执行滚动升级，逐个重启节点，并在每个节点后等待集群稳定并达到绿色状态。根据节点数量和存储的数据大小，这可能需要一些时间。
 
@@ -44,7 +39,7 @@ spec:
 
 ## 配置更改
 
-如果在已安装的集群上更改 OpenSearch 配置，操作器会检测到它并对所有集群节点执行滚动重启以应用新配置。有关添加 OpenSearch 配置的更多信息，请参阅[配置 opensearch.yml]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-opensearch-config/#配置-opensearchyml)。这同样适用于节点池特定的配置，如 `resources`、`annotations` 或 `labels`。
+如果在已安装的集群上更改 OpenSearch 配置，操作器会检测到它并对所有集群节点执行滚动重启以应用新配置。有关添加 OpenSearch 配置的更多信息，请参阅[配置 opensearch.yml](/install-and-configure/install-opensearch/operator/operator-opensearch-config#配置-opensearchyml)。这同样适用于节点池特定的配置，如 `resources`、`annotations` 或 `labels`。
 
 ## 卷扩展
 
@@ -61,5 +56,6 @@ spec:
 - 不要在卷扩展的同时对集群应用任何其他更改。
 - 确保大小单位一致。例如，如果 `diskSize` 是 `30G`，则使用 `G` 进行扩展（如 `50G`）。在扩展期间不要在 `G` 和 `Gi` 之间切换。
 
+::: info NOTE
 要将 `diskSize` 单位从 `G` 更改为 `Gi` 或反向，首先备份数据并计算正确的转换，以便底层卷大小保持不变。然后重新应用集群 YAML。这确保使用 `VolumeClaimTemplates` 中的正确值重新创建 `StatefulSet`。此操作没有停机时间。
-{: .note}
+:::

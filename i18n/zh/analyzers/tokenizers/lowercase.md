@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 小写
-parent: 分词器
-nav_order: 70
 ---
 
 # Lowercase tokenizer
@@ -33,7 +30,6 @@ PUT /my-lowercase-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -46,7 +42,6 @@ POST /my-lowercase-index/_analyze
   "text": "This is a Test. OpenSearch 123!"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 向量搜索
-parent: 工作负载类型
-nav_order: 10
 ---
 
 # 向量搜索工作负载
@@ -46,8 +43,6 @@ nav_order: 10
 | `repetitions` | 在数据集耗尽之前完成的重复次数。默认为 `1`。 |
 | `target_throughput` | 每个查询操作的目标吞吐量,以每秒请求数为单位。默认为 `10`。 |
 | `time_period` | 专用于运行基准测试的时间段,以秒为单位。默认为 `900`。 |
-
-
 
 ## 测试程序
 
@@ -96,7 +91,6 @@ opensearch-benchmark run \
     --pipeline benchmark-only \
     --kill-running-processes
 ```
-{% include copy.html %}
 
 ## 示例结果
 
@@ -105,7 +99,6 @@ opensearch-benchmark run \
 ### 训练测试程序
 
 以下示例提供了训练测试程序的结果:
-
 
 ```
 ------------------------------------------------------
@@ -187,7 +180,6 @@ opensearch-benchmark run \
 |                                  100th percentile service time |       prod-queries |      62.415 |     ms |
 |                                                     error rate |       prod-queries |           0 |      % |
 
-
 ------------------------------------
 [INFO] ✅ SUCCESS (took 119 seconds)
 ------------------------------------
@@ -198,7 +190,6 @@ opensearch-benchmark run \
 以下示例输出是使用 Faiss IVF 基准测试程序生成的。为简洁起见,测试使用了 100 个搜索查询,而不是参数文件中指定的 10,000 个。所有其他参数与 `params/train` 文件夹中的参数保持相同。第一次运行演示了没有量化的结果,第二次运行演示了标量量化,第三次运行演示了乘积量化。请注意,量化可能导致搜索召回率下降。
 
 #### Faiss IVF 无量化/平面编码
-
 
 ```
 |                                                         Metric |                     Task |       Value |   Unit |
@@ -316,7 +307,6 @@ opensearch-benchmark run \
 |                                                     error rate |             prod-queries |           0 |      % |
 |                                                  Mean recall@k |             prod-queries |        0.96 |        |
 |                                                  Mean recall@1 |             prod-queries |        0.99 |        |
-
 
 ------------------------------------
 [INFO] ✅ SUCCESS (took 218 seconds)

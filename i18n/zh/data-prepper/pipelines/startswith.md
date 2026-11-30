@@ -1,9 +1,5 @@
 ---
-layout: default
 title: startsWith()
-parent: Functions
-grand_parent: 管道
-nav_order: 40
 ---
 
 <!-- vale off -->
@@ -22,7 +18,6 @@ For example, to check whether the value of a field name `message` starts with a 
 ```
 startsWith('/message', 'abcd')
 ```
-{% include copy.html %}
 
 This call returns `true` if the `message` field starts with the string `abcd` or `false` if it does not.
 
@@ -31,12 +26,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 startsWith('abcdef', 'abcd')
 ```
-{% include copy.html %}
 
 In this case, the function returns `true` because the string `abcdef` starts with `abcd`.
 
+::: info NOTE
 The `startsWith()` function performs a case-sensitive check.
-{: .note }
+:::
 
 ## Example
 
@@ -70,7 +65,6 @@ startswith-demo:
         index_type: custom
         index: startswith-demo-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -84,7 +78,6 @@ curl -X POST "http://localhost:2021/log/ingest" \
         {"message":"ERROR: abcd unit test failed"}
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

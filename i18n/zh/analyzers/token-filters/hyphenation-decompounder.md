@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 连字符复合词分解器
-parent: 词元过滤器
-nav_order: 170
 ---
 
 # Hyphenation decompounder token filter
@@ -56,7 +53,6 @@ PUT /test_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -69,7 +65,6 @@ POST /test_index/_analyze
   "text": "notebook"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

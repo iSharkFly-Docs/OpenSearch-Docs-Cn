@@ -1,20 +1,18 @@
 ---
-layout: default
 title: 复杂条件
-parent: 条件执行
-nav_order: 50
 ---
 
 # 复杂条件
 
-在摄取管道中，处理器中的 `if` 参数可以使用 Painless 脚本评估复杂条件。这些条件有助于微调文档处理，允许高级逻辑，如类型检查、正则表达式和组合多个条件。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。
+在摄取管道中，处理器中的 `if` 参数可以使用 Painless 脚本评估复杂条件。这些条件有助于微调文档处理，允许高级逻辑，如类型检查、正则表达式和组合多个条件。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。
 
+::: tip TIP
 OpenSearch 会为通过处理器的每个文档评估条件，因此昂贵的条件会降低摄取速度。请尽可能保持条件简单。
-{: .tip}
+:::
 
 ## 编写多语句条件
 
-条件可以包含多个 Painless 语句，例如变量声明和循环，只要它返回布尔值即可。由于 JSON 字符串不能包含换行符，因此请将整个脚本写在一行上，并使用分号分隔语句。在 OpenSearch Dashboards Dev Tools 中，您可以改为将多行脚本括在三引号（`"""`）中。有关更多信息，请参阅[在查询中使用三引号]({{site.url}}{{site.baseurl}}/dashboards/dev-tools/console/#using-triple-quotation-marks-in-queries)。
+条件可以包含多个 Painless 语句，例如变量声明和循环，只要它返回布尔值即可。由于 JSON 字符串不能包含换行符，因此请将整个脚本写在一行上，并使用分号分隔语句。在 OpenSearch Dashboards Dev Tools 中，您可以改为将多行脚本括在三引号（`"""`）中。有关更多信息，请参阅[在查询中使用三引号](/dashboards/dev-tools/console#using-triple-quotation-marks-in-queries)。
 
 以下管道从其 `items` 数组中计算订单的总价值，并标记总价值超过 `1000` 的订单以供审核。没有 `items` 字段的订单不会被标记：
 
@@ -32,7 +30,6 @@ PUT _ingest/pipeline/flag_large_orders
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下 `_simulate` 请求测试管道：
 
@@ -60,7 +57,6 @@ POST _ingest/pipeline/flag_large_orders/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 第一个订单总计 `419`，未被标记。第二个订单总计 `1316`，因此添加了 `review_required` 字段：
 
@@ -126,7 +122,6 @@ PUT _ingest/pipeline/spammy_error_handler
   ]
 }
 ```
-{% include copy-curl.html %}
 
 您可以使用以下 `_simulate` 请求测试管道：
 
@@ -140,7 +135,6 @@ POST _ingest/pipeline/spammy_error_handler/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 第一个文档被丢弃，因为它包含 `OutOfMemoryError` 字符串和高于 `1000` 的 `error_code`：
 
@@ -199,7 +193,6 @@ PUT _ingest/pipeline/string_message_check
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下 `_simulate` 请求测试管道：
 
@@ -213,7 +206,6 @@ POST _ingest/pipeline/string_message_check/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 只有第二个文档添加了新字段：
 
@@ -261,10 +253,9 @@ POST _ingest/pipeline/string_message_check/_simulate
 }
 ```
 
-
 ## 使用正则表达式
 
-Painless 脚本支持使用 `=~` 运算符评估正则表达式。有关更多示例和适用于正则表达式的限制，请参阅[正则表达式条件]({{site.url}}{{site.baseurl}}/ingest-pipelines/regex-conditionals/)。以下管道标记以 `192.168.` 开头的可疑 IP 模式：
+Painless 脚本支持使用 `=~` 运算符评估正则表达式。有关更多示例和适用于正则表达式的限制，请参阅[正则表达式条件](/ingest-pipelines/regex-conditionals)。以下管道标记以 `192.168.` 开头的可疑 IP 模式：
 
 ```json
 PUT _ingest/pipeline/flag_suspicious_ips
@@ -280,7 +271,6 @@ PUT _ingest/pipeline/flag_suspicious_ips
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下 `_simulate` 请求测试管道：
 
@@ -293,7 +283,6 @@ POST _ingest/pipeline/flag_suspicious_ips/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 第一个文档添加了 `alert` 字段：
 
@@ -347,7 +336,6 @@ PUT _ingest/pipeline/critical_log_handler
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下 `_simulate` 请求测试管道：
 
@@ -361,7 +349,6 @@ POST _ingest/pipeline/critical_log_handler/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 只有第一个文档添加了 `priority` 字段：
 
@@ -445,7 +432,6 @@ PUT _ingest/pipeline/advanced_log_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 使用以下 `_simulate` 请求测试管道：
 
@@ -474,7 +460,6 @@ POST _ingest/pipeline/advanced_log_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 在响应中，请注意第一个文档添加了 `env: production` 和 `severity: major` 字段。第二个文档被丢弃。第三个文档添加了 `env: production` 字段：
 
@@ -535,7 +520,7 @@ POST _ingest/pipeline/advanced_log_pipeline/_simulate
 
 ## 调试条件
 
-要检查每个条件是如何评估的，请在 [模拟管道 API]({{site.url}}{{site.baseurl}}/ingest-pipelines/simulate-ingest/) 中将 `verbose` 参数设置为 `true`。对于每个处理器，响应都包含一个 `status` 字段。如果处理器的条件评估为 `false`，则 `status` 为 `skipped`，并且 `if` 对象显示条件及其结果。
+要检查每个条件是如何评估的，请在 [模拟管道 API](/ingest-pipelines/simulate-ingest) 中将 `verbose` 参数设置为 `true`。对于每个处理器，响应都包含一个 `status` 字段。如果处理器的条件评估为 `false`，则 `status` 为 `skipped`，并且 `if` 对象显示条件及其结果。
 
 以下请求模拟一个处理器，其条件对提供的文档评估为 `false`：
 
@@ -558,7 +543,6 @@ POST _ingest/pipeline/_simulate?verbose=true
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应显示 `set` 处理器被跳过，因为条件返回了 `false`：
 

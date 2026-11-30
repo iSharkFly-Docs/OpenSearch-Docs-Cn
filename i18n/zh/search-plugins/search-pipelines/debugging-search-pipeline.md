@@ -1,11 +1,6 @@
 ---
-layout: default
 title: 调试搜索管道
-nav_order: 25
-has_children: false
-parent: 搜索管道
 ---
-
 
 # 调试搜索管道
 
@@ -29,14 +24,12 @@ PUT /my_index/_settings
   "index.search.default_pipeline": "my_pipeline"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 GET /my_index/_search?verbose_pipeline=true
 ```
-{% include copy-curl.html %}
 
-有关默认搜索管道的更多信息，请参阅[为索引中的所有请求设置默认管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#default-search-pipeline)。
+有关默认搜索管道的更多信息，请参阅[为索引中的所有请求设置默认管道](/search-plugins/search-pipelines/using-search-pipeline#default-search-pipeline)。
 
 ### 特定搜索管道
 
@@ -45,9 +38,8 @@ GET /my_index/_search?verbose_pipeline=true
 ```json
 GET /my_index/_search?search_pipeline=my_pipeline&verbose_pipeline=true
 ```
-{% include copy-curl.html %}
 
-有关使用特定搜索管道的更多信息，请参阅[为请求指定现有管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#specifying-an-existing-search-pipeline-for-a-request)。
+有关使用特定搜索管道的更多信息，请参阅[为请求指定现有管道](/search-plugins/search-pipelines/using-search-pipeline#specifying-an-existing-search-pipeline-for-a-request)。
 
 ### 临时搜索管道
 
@@ -77,9 +69,8 @@ POST /my_index/_search?verbose_pipeline=true
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关使用临时搜索管道的更多信息，请参阅[为请求使用临时管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#using-a-temporary-search-pipeline-for-a-request)。
+有关使用临时搜索管道的更多信息，请参阅[为请求使用临时管道](/search-plugins/search-pipelines/using-search-pipeline#using-a-temporary-search-pipeline-for-a-request)。
 
 ## 示例响应
 
@@ -89,7 +80,6 @@ POST /my_index/_search?verbose_pipeline=true
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

@@ -1,19 +1,13 @@
 ---
-layout: default
 title: 按字段重排序
-parent: 重排序搜索结果
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 20
 ---
 
 # 按字段重排序搜索结果
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 您可以使用 `by_field` 重排序类型按文档字段重排序搜索结果。如果模型已运行并为您的文档生成了数值分数，或者之前应用了搜索响应处理器并且您想根据聚合字段以不同方式重排序文档，则按字段重排序搜索结果非常有用。
 
-要实现重排序，您需要配置一个在搜索时运行的[搜索管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)。搜索管道拦截搜索结果并对其应用 [`rerank` 处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/)。`rerank` 处理器评估搜索结果并根据从文档字段获取的新分数对其进行排序。
+要实现重排序，您需要配置一个在搜索时运行的[搜索管道](/search-plugins/search-pipelines/)。搜索管道拦截搜索结果并对其应用 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)。`rerank` 处理器评估搜索结果并根据从文档字段获取的新分数对其进行排序。
 
 ## 使用重排序运行搜索
 
@@ -26,7 +20,7 @@ nav_order: 20
 
 ## 步骤 1：配置搜索管道
 
-配置带有 [`rerank` 处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/)的搜索管道，并指定 `by_field` 重排序类型。管道按 `reviews.stars` 字段（通过字段的完整点路径指定）排序，并返回所有文档的原始查询分数及其新分数：
+配置带有 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)的搜索管道，并指定 `by_field` 重排序类型。管道按 `reviews.stars` 字段（通过字段的完整点路径指定）排序，并返回所有文档的原始查询分数及其新分数：
 
 ```json
 PUT /_search/pipeline/rerank_byfield_pipeline
@@ -43,9 +37,8 @@ PUT /_search/pipeline/rerank_byfield_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
-有关请求字段的更多信息，请参阅[请求字段]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/#request-body-fields)。
+有关请求字段的更多信息，请参阅[请求字段](/search-plugins/search-pipelines/rerank-processor#request-body-fields)。
 
 当 `keep_previous_score` 为 `true` 时，重排序前的分数默认存储在 `previous_score` 中。如果您的文档中已存在 `previous_score`，请使用 `previous_score_field` 选择不同的字段名称。
 
@@ -84,7 +77,6 @@ PUT /book-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 3：将文档摄取到索引中
 
@@ -102,7 +94,6 @@ POST /_bulk
 { "title": "The Enchanted Garden", "author": "Alice Green", "genre": "Fantasy", "reviews": { "stars": 4.8 }, "description": "A magical garden holds the key to a young girls destiny and friendship." }
 
 ```
-{% include copy-curl.html %}
 
 ## 步骤 4：使用重排序进行搜索
 
@@ -116,7 +107,6 @@ POST /book-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含根据 `reviews.stars` 字段按降序排序的文档。每个文档在 `previous_score` 字段中包含原始查询分数：
 
@@ -207,6 +197,6 @@ POST /book-index/_search
 
 ## 后续步骤
 
-- 了解更多关于 [`rerank` 处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/)的信息。
-- 查看[使用外部托管交叉编码器模型按字段重排序]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/rerank-by-field-cross-encoder/)的完整示例。
-- 有关使用 Cohere Rerank 按字段重排序结果的教程，请参阅[使用 Cohere Rerank 按字段重排序搜索结果]({{site.url}}{{site.baseurl}}/tutorials/reranking/reranking-by-field/)。
+- 了解更多关于 [`rerank` 处理器](/search-plugins/search-pipelines/rerank-processor)的信息。
+- 查看[使用外部托管交叉编码器模型按字段重排序](/search-plugins/search-relevance/rerank-by-field-cross-encoder)的完整示例。
+- 有关使用 Cohere Rerank 按字段重排序结果的教程，请参阅[使用 Cohere Rerank 按字段重排序搜索结果](/tutorials/reranking/reranking-by-field/)。

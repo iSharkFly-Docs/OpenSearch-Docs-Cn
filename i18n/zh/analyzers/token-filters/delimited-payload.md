@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 分隔有效负载
-parent: 词元过滤器
-nav_order: 90
 ---
 
 # Delimited payload token filter
@@ -11,7 +8,7 @@ The `delimited_payload` token filter is used to parse tokens containing payloads
 
 When analyzing text, the `delimited_payload` token filter parses each token, extracts the payload, and attaches it to the token. This payload can later be used in queries to influence scoring, boosting, or other custom behaviors.
 
-Payloads are stored as Base64-encoded strings. By default, payloads are not returned in the query response along with the tokens. To return the payloads, you must configure additional parameters. For more information, see [Example with a stored payload]({{site.url}}{{site.baseurl}}/analyzers/token-filters/delimited-payload/#example-without-a-stored-payload).
+Payloads are stored as Base64-encoded strings. By default, payloads are not returned in the query response along with the tokens. To return the payloads, you must configure additional parameters. For more information, see [Example with a stored payload](/analyzers/token-filters/delimited-payload#example-without-a-stored-payload).
 
 ## 参数
 
@@ -49,7 +46,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -62,7 +58,6 @@ POST /my_index/_analyze
   "text": "red|1.5 fast|2.0 car|1.0"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -129,7 +124,6 @@ PUT /visible_payloads
   }
 }
 ```
-{% include copy-curl.html %}
 
 You can index a document into this index using the following request:
 
@@ -139,7 +133,6 @@ PUT /visible_payloads/_doc/1
   "text": "red|1.5 fast|2.0 car|1.0"
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -151,7 +144,6 @@ GET /visible_payloads/_termvectors/1
   "fields": ["text"]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens, which include payloads:
 
@@ -208,4 +200,3 @@ GET /visible_payloads/_termvectors/1
   }
 }
 ```
-{% include copy-curl.html %}

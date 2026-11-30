@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Kubernetes 部署自定义
-parent: OpenSearch Kubernetes 操作器
-grand_parent: 安装 OpenSearch
-nav_order: 40
 ---
 
 # Kubernetes 部署自定义
@@ -40,7 +36,6 @@ nodePools:
         labels: # 可以添加标签
           team: "backend-data"
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### emptyDir
@@ -59,7 +54,6 @@ nodePools:
     persistence:
       emptyDir: {} # 这配置 emptyDir
 ```
-{% include copy.html %}
 
 如果使用 `emptyDir`，请将 `spec.general.drainDataNodes` 设置为 `true`。这确保在执行滚动升级或重启操作之前从 Pod 中清空分片。
 
@@ -81,7 +75,6 @@ nodePools:
       hostPath:
         path: "/var/opensearch" # 在此处定义主机上的路径
 ```
-{% include copy.html %}
 
 ## Pod 和容器的安全上下文
 
@@ -109,12 +102,12 @@ spec:
           - ALL
       privileged: false
 ```
-{% include copy.html %}
 
 默认情况下，OpenSearch Pod 启动一个初始化容器来配置卷。此容器需要使用 root 权限运行，并且不使用定义的 `securityContext`。如果 Kubernetes 环境不允许使用 root 用户的容器，请[禁用此初始化帮助器](#禁用初始化帮助器)。在这种情况下，请将 `general.setVMMaxMapCount` 设置为 `false`，因为此功能也会启动具有 root 的初始化容器。
 
+::: info NOTE
 在初始集群设置期间启动的引导 Pod 使用与 OpenSearch Pod 相同的 Pod `securityContext`（初始化容器具有相同的限制）。
-{: .note}
+:::
 
 引导 Pod 使用持久存储（PVC）在初始化期间跨重启维护集群状态。这可以防止在安全配置更新作业完成后引导 Pod 重启时集群形成失败。引导 PVC 会与引导 Pod 一起自动创建和删除。
 
@@ -146,7 +139,6 @@ spec:
         - "data"
         - "master"
 ```
-{% include copy.html %}
 
 定义的任何注释和标签都会直接添加到节点池 Pod 中。
 
@@ -165,7 +157,6 @@ spec:
     annotations: # 在此处添加任何额外的注释作为键值对
       someAnnotationKey: someAnnotationValue
 ```
-{% include copy.html %}
 
 定义的任何注释和标签都会直接添加到 OpenSearch Dashboards Pod 中。
 
@@ -190,7 +181,6 @@ spec:
       roles:
         - "master"
 ```
-{% include copy.html %}
 
 ## Pod 亲和性
 
@@ -238,7 +228,6 @@ spec:
                   app: opensearch-dashboards
               topologyKey: kubernetes.io/zone
 ```
-{% include copy.html %}
 
 如果设置显式 `affinity`，它会完全替换默认的反亲和性行为。要完全禁用反亲和性，请设置 `affinity: {}`。
 
@@ -281,7 +270,6 @@ spec:
             - containerPort: 9100
               name: metrics
 ```
-{% include copy.html %}
 
 Sidecar 容器与 OpenSearch 容器共享相同的网络命名空间和存储卷，因为它们在同一 Pod 中运行。
 
@@ -335,7 +323,6 @@ spec:
         secret:
           secretName: secret-name
 ```
-{% include copy.html %}
 
 ### NFS 卷支持
 
@@ -352,7 +339,6 @@ spec:
           path: /export/backups/opensearch
           readOnly: false # 可选，默认为 false
 ```
-{% include copy.html %}
 
 这可以与快照仓库配置结合使用：
 
@@ -371,7 +357,6 @@ spec:
         settings:
           location: /mnt/backups/opensearch
 ```
-{% include copy.html %}
 
 操作器将定义的卷添加到 OpenSearch 集群的所有 Pod。目前无法按节点池（`nodePools`）定义它们。
 
@@ -404,7 +389,6 @@ spec:
           value: "myvalue"
         # 此处也支持其他选项。
 ```
-{% include copy.html %}
 
 ## 自定义集群域名
 
@@ -415,7 +399,6 @@ manager:
   # ...
   dnsBase: custom.domain
 ```
-{% include copy.html %}
 
 ## 自定义初始化帮助器
 
@@ -434,7 +417,6 @@ spec:
     imagePullSecrets:
       - name: docker-pull-secret
 ```
-{% include copy.html %}
 
 ## 编辑初始化容器资源
 
@@ -451,7 +433,6 @@ spec:
         memory: "512Mi"
         cpu: "500m"
 ```
-{% include copy.html %}
 
 ## 禁用初始化帮助器
 
@@ -464,7 +445,6 @@ manager:
     - name: SKIP_INIT_CONTAINER
       value: "true"
 ```
-{% include copy.html %}
 
 ## PodDisruptionBudget
 
@@ -492,7 +472,6 @@ spec:
         enable: true
         maxUnavailable: 2
 ```
-{% include copy.html %}
 
 ## 公开 OpenSearch Dashboards
 
@@ -522,10 +501,10 @@ spec:
             path: "/(.*)"
             pathType: ImplementationSpecific
 ```
-{% include copy.html %}
 
+::: info NOTE
 如果为 OpenSearch Dashboards 启用了 HTTPS，请指示 ingress 控制器在内部使用 HTTPS 连接。这取决于所使用的控制器（例如，nginx-ingress 或 `traefik`）。
-{: .note}
+:::
 
 ## 配置 OpenSearch Dashboards Kubernetes 服务
 
@@ -549,7 +528,6 @@ spec:
       type: LoadBalancer # 设置支持的类型之一
       loadBalancerSourceRanges: "10.0.0.0/24, 192.168.0.0/24" # 可选，为负载均衡器添加源范围
 ```
-{% include copy.html %}
 
 ## 公开 OpenSearch 集群 REST API
 
@@ -589,7 +567,6 @@ spec:
           successThreshold: 1
           failureThreshold: 5
 ```
-{% include copy.html %}
 
 ## 自定义启动和就绪探针命令
 
@@ -615,7 +592,6 @@ spec:
             - echo
             - "Hello, World!"
 ```
-{% include copy.html %}
 
 ## 配置资源限制和请求
 
@@ -637,7 +613,6 @@ spec:
         memory: "200Mi"
         cpu: "200m"
 ```
-{% include copy.html %}
 
 还可以配置安全更新作业的资源，如以下示例所示。
 
@@ -657,7 +632,7 @@ spec:
             cpu: "100m"
             memory: "100Mi"
 ```
-{% include copy.html %}
 
+::: info NOTE
 此处提供的示例不反映实际的资源需求。可能需要进行进一步测试，以根据特定需求正确调整资源。
-{: .note}
+:::

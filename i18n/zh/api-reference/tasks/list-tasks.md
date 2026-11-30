@@ -1,13 +1,9 @@
 ---
-layout: default
 title: List tasks
-parent: Tasks APIs
-nav_order: 10
 ---
 
 # 列出任务 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 列出任务 API 返回集群中正在运行的任务列表。
 
@@ -49,22 +45,13 @@ component: query_parameters
 component: example_code
 rest: GET /_tasks?nodes=opensearch-node1
 -->
-{% capture step1_rest %}
+
 GET /_tasks?nodes=opensearch-node1
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.tasks.list(
   params = { "nodes": "opensearch-node1" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

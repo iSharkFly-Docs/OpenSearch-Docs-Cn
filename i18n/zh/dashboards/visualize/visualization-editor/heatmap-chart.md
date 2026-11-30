@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 热力图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 30
 ---
 
 # 可视化编辑器中的热力图
@@ -13,7 +8,7 @@ nav_order: 30
 
 ## 创建热力图
 
-以下示例相互构建，从基本热力图开始逐步增加复杂性。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本热力图开始逐步增加复杂性。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本热力图
 
@@ -22,7 +17,6 @@ nav_order: 30
 ```sql
 source = opensearch_dashboards_sample_data_flights | where FlightDelay = true | stats avg(FlightDelayMin) as avg_delay by OriginWeather, DestWeather
 ```
-{% include copy.html %}
 
 运行此查询后，选择**热力图**作为图表类型。字段映射如下：
 
@@ -32,7 +26,7 @@ source = opensearch_dashboards_sample_data_flights | where FlightDelay = true | 
 
 结果是一个彩色单元格网格，每个单元格代表特定出发地-目的地天气组合的平均航班延误分钟数。颜色较深的单元格表示值较高，如下图所示。
 
-![显示按天气条件划分的平均航班延误分钟数的基本热力图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/heatmap/heatmap-initial.png){: width="100%" }
+*显示按天气条件划分的平均航班延误分钟数的基本热力图*
 
 ### 自定义颜色方案和刻度
 
@@ -42,13 +36,13 @@ source = opensearch_dashboards_sample_data_flights | where FlightDelay = true | 
 2. 启用**缩放到数据边界**以将颜色范围映射到数据的实际最小和最大值，而不是计算的边界。
 3. 更改**最大颜色数**以增加或减少颜色分箱的粒度，如下图所示。
 
-![自定义颜色方案和刻度的热力图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/heatmap/heatmap-custom-colors.png){: width="100%" }
+*自定义颜色方案和刻度的热力图*
 
 ### 启用标签
 
 要在每个单元格内显示数值，请启用**显示标签**。如果单元格较窄，请启用**旋转**以倾斜标签以提高可读性，如下图所示。
 
-![在单元格中显示值标签的热力图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/heatmap/heatmap-with-labels.png){: width="100%" }
+*在单元格中显示值标签的热力图*
 
 ## 配置热力图
 
@@ -66,7 +60,7 @@ source = opensearch_dashboards_sample_data_flights | where FlightDelay = true | 
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 热力图
 
@@ -93,15 +87,15 @@ source = opensearch_dashboards_sample_data_flights | where FlightDelay = true | 
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 图例
 

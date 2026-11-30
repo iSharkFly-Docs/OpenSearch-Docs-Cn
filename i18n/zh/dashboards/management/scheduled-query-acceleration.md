@@ -1,18 +1,13 @@
 ---
-layout: default
 title: 计划查询加速
-parent: 连接数据源
-nav_order: 50
-has_children: false
 ---
 
 # 计划查询加速
-2.17 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.17 版本引入" />
 
 计划查询加速 (SQA) 旨在优化从 OpenSearch 直接发送到外部数据源(如 Amazon Simple Storage Service (Amazon S3))的查询。它使用自动化来解决管理和刷新索引、视图和数据时常见的问题。
 
-查询加速通过二级索引(如[跳跃索引]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/#skipping-indexes)、[覆盖索引]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/#covering-indexes)或[物化视图]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/#materialized-views))来实现。当查询运行时，它们使用这些索引而不是直接查询 Amazon S3。
+查询加速通过二级索引(如[跳跃索引](/dashboards/management/accelerate-external-data#skipping-indexes)、[覆盖索引](/dashboards/management/accelerate-external-data#covering-indexes)或[物化视图](/dashboards/management/accelerate-external-data#materialized-views))来实现。当查询运行时，它们使用这些索引而不是直接查询 Amazon S3。
 
 二级索引需要定期刷新以保持与 Amazon S3 数据同步。可以使用内部调度程序(在 Spark 内)或外部调度程序来安排此刷新操作。
 
@@ -30,7 +25,7 @@ SQA 提供以下优势:
 
 在配置 SQA 之前，请熟悉以下主题:
 
-- [使用 OpenSearch 索引优化查询性能]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/)
+- [使用 OpenSearch 索引优化查询性能](/dashboards/management/accelerate-external-data)
 - [Flint 索引刷新](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#flint-index-refresh)
 - [索引状态管理](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#index-state-transition-1)
 
@@ -39,8 +34,8 @@ SQA 提供以下优势:
 在配置 SQA 之前，请验证是否满足以下要求:
 
 - 确保您正在运行 OpenSearch 2.17 或更高版本。
-- 确保已安装 SQL 插件。大多数 OpenSearch 发行版都包含 SQL 插件。有关更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
-- 确保已配置数据源(在此示例中为 Amazon S3): 配置跳跃索引、覆盖索引或物化视图。这些二级数据源是额外的数据结构，通过优化发送到外部数据源(如 Amazon S3)的查询来提高查询性能。有关更多信息，请参阅[使用 OpenSearch 索引优化查询性能]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/)。
+- 确保已安装 SQL 插件。大多数 OpenSearch 发行版都包含 SQL 插件。有关更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins)。
+- 确保已配置数据源(在此示例中为 Amazon S3): 配置跳跃索引、覆盖索引或物化视图。这些二级数据源是额外的数据结构，通过优化发送到外部数据源(如 Amazon S3)的查询来提高查询性能。有关更多信息，请参阅[使用 OpenSearch 索引优化查询性能](/dashboards/management/accelerate-external-data)。
 - 配置 Amazon EMR Serverless(访问 Apache Spark 需要)。
 
 ## 配置 SQA 设置
@@ -56,7 +51,6 @@ SQA 提供以下优势:
       }
     }
     ```
-    {% include copy-curl.html %}
 
     有关更多信息，请参阅[设置](https://github.com/opensearch-project/sql/blob/main/docs/user/admin/settings.rst#pluginsqueryexecutionengineasync_queryenabled)。
 
@@ -69,13 +63,12 @@ SQA 提供以下优势:
       }
     }
     ```
-    {% include copy-curl.html %}
 
     有关更多信息，请参阅[设置](https://github.com/opensearch-project/sql/blob/main/docs/user/admin/settings.rst#pluginsqueryexecutionengineasync_queryexternal_schedulerinterval)。
 
 ## 运行加速查询
 
-您可以在[查询工作台]({{site.url}}{{site.baseurl}}/dashboards/query-workbench/)中运行加速查询。要运行加速查询，请使用以下语法:
+您可以在[查询工作台](/dashboards/query-workbench)中运行加速查询。要运行加速查询，请使用以下语法:
 
 ```sql
 CREATE SKIPPING INDEX example_index
@@ -84,7 +77,6 @@ WITH (
     refresh_interval = '15 minutes'
 );
 ```
-{% include copy.html %}
 
 默认情况下，查询使用外部调度程序。要使用内部调度程序，请将 `scheduler_mode` 设置为 `internal`:
 
@@ -96,7 +88,6 @@ WITH (
     scheduler_mode = 'internal'
 );
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -127,7 +118,6 @@ WITH (
 ```sql
 SHOW FLINT INDEXES IN spark_catalog.default;
 ```
-{% include copy.html %}
 
 ## 管理计划作业
 
@@ -140,7 +130,6 @@ SHOW FLINT INDEXES IN spark_catalog.default;
 ```sql
 ALTER MATERIALIZED VIEW myglue_test.default.count_by_status_v9 WITH (auto_refresh = false);
 ```
-{% include copy.html %}
 
 ### 更新计划
 
@@ -150,7 +139,6 @@ ALTER MATERIALIZED VIEW myglue_test.default.count_by_status_v9 WITH (auto_refres
 ALTER INDEX example_index
 WITH (refresh_interval = '30 minutes');
 ```
-{% include copy.html %}
 
 ### 切换调度程序模式
 
@@ -159,7 +147,6 @@ WITH (refresh_interval = '30 minutes');
 ```sql
 ALTER MATERIALIZED VIEW myglue_test.default.count_by_status_v9 WITH (scheduler_mode = 'internal');
 ```
-{% include copy.html %}
 
 ### 检查调度程序元数据
 
@@ -168,7 +155,6 @@ ALTER MATERIALIZED VIEW myglue_test.default.count_by_status_v9 WITH (scheduler_m
 ```json
 GET /.async-query-scheduler/_search
 ```
-{% include copy-curl.html %}
 
 ## 最佳实践
 
@@ -199,7 +185,6 @@ GET /.async-query-scheduler/_search
 ```sql
 SHOW FLINT INDEXES EXTENDED
 ```
-{% include copy.html %}
 
 有关更多信息，请参阅 [OpenSearch Spark 文档](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#all-indexes)。
 

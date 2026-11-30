@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 探索仪表板应用程序
-parent: 入门指南
-nav_order: 40
 ---
 
 # 探索仪表板应用程序
@@ -20,7 +17,7 @@ nav_order: 40
 
 本页面的示例使用 [**示例航班数据**](https://playground.opensearch.org/app/home#/tutorial_directory) 数据集，该数据集已安装在 [OpenSearch Playground](https://playground.opensearch.org/app/home#/) 中。
 
-如果您正在使用本地安装的 OpenSearch Dashboards 且尚未添加示例数据，请参阅[准备数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
+如果您正在使用本地安装的 OpenSearch Dashboards 且尚未添加示例数据，请参阅[准备数据](/dashboards/getting-started/data-setup#add-sample-data)。
 
 ## 试一试: 探索预构建的仪表板
 
@@ -36,19 +33,19 @@ nav_order: 40
 
 1. 从缩小的列表中，选择 **[Flights] Delay Buckets**。
 
-1. 选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/>{:/} (叉号) 退出确认对话框。
+1. 选择 <img src="/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/> (叉号) 退出确认对话框。
 
-1. 选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/>{:/} (叉号) 退出**添加面板**窗口。
+1. 选择 <img src="/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/> (叉号) 退出**添加面板**窗口。
 
 1. 向下滚动以确认新添加的面板现在显示为仪表板上的最后一个面板。
 
     结果视图如下图所示。
 
-    ![添加面板视图]({{site.url}}{{site.baseurl}}/images/dashboards/add-dash-panel.png)
+    *添加面板视图*
 
 ### 添加您自己的可视化
 
-如果您正在使用本地安装并在[探索可视化应用程序]({{site.url}}{{site.baseurl}}/dashboards/getting-started/explore-visualize/)中保存了 `Flight count over time` 可视化，您可以将其添加到此仪表板。由于 OpenSearch Playground 是只读的，因此无法在其中保存可视化。
+如果您正在使用本地安装并在[探索可视化应用程序](/dashboards/getting-started/explore-visualize)中保存了 `Flight count over time` 可视化，您可以将其添加到此仪表板。由于 OpenSearch Playground 是只读的，因此无法在其中保存可视化。
 
 要添加可视化，请执行以下步骤:
 
@@ -58,7 +55,7 @@ nav_order: 40
 
     可视化作为仪表板上的最后一个面板添加，如下图所示。
 
-    ![Flight count over time 面板添加到仪表板末尾]({{site.url}}{{site.baseurl}}/images/dashboards/add-flight-count-panel.png)
+    *Flight count over time 面板添加到仪表板末尾*
 
 ## 在仪表板应用程序中过滤数据
 
@@ -66,17 +63,17 @@ nav_order: 40
 
 使用 **[Flights] Global Flight Dashboard** 仪表板，按照以下步骤过滤示例航班数据:
 
-1. 在 **[Flights] Airline Carrier** 面板上，选择左下角的**切换图例**图标。然后选择 **OpenSearch-Air**，然后选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/plus-icon.png" class="inline-icon" alt="加号图标"/>{:/} (加号) 图标。
+1. 在 **[Flights] Airline Carrier** 面板上，选择左下角的**切换图例**图标。然后选择 **OpenSearch-Air**，然后选择 <img src="/images/icons/plus-icon.png" class="inline-icon" alt="加号图标"/> (加号) 图标。
 
     仪表板自动更新，将过滤器 `Carrier: OpenSearch-Air` 添加到左上角的过滤器栏，如下图所示。
 
-    ![按 OpenSearch-Air 航空公司过滤的仪表板]({{site.url}}{{site.baseurl}}/images/dashboards/airline-carrier-filter.png)
+    *按 OpenSearch-Air 航空公司过滤的仪表板*
 
 1. 选择**保存**以保存仪表板。
 
 或者，您可以使用仪表板工具栏应用过滤器:
 
-1. 如果您使用前面的说明添加了过滤器，请首先选择过滤器栏中 `Carrier: OpenSearch-Air` 过滤器中的 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/>{:/} (叉号) 以移除过滤器。
+1. 如果您使用前面的说明添加了过滤器，请首先选择过滤器栏中 `Carrier: OpenSearch-Air` 过滤器中的 <img src="/images/icons/cross-icon.png" class="inline-icon" alt="叉号图标"/> (叉号) 以移除过滤器。
 
 1. 在仪表板工具栏中，选择 **+ 添加过滤器**。
 
@@ -86,8 +83,8 @@ nav_order: 40
 
 ## 进一步阅读
 
-- 有关完整的仪表板参考，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 有关完整的仪表板参考，请参阅[创建仪表板](/dashboards/dashboard/)。
 
 ## 后续步骤
 
-- 在[在开发工具控制台中运行查询]({{site.url}}{{site.baseurl}}/dashboards/getting-started/explore-dev-tools/)中了解如何运行 API 查询。
+- 在[在开发工具控制台中运行查询](/dashboards/getting-started/explore-dev-tools)中了解如何运行 API 查询。

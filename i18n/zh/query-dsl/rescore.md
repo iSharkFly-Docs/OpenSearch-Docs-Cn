@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Rescore
-nav_order: 90
 ---
 
 # Rescore 参数
@@ -22,7 +20,7 @@ nav_order: 90
 
 - 在实现分页时，请在所有页面中保持相同的 `window_size`。在页面之间更改窗口大小可能会导致用户浏览搜索结果时出现结果不一致。
 
-- 当将重评分与通过搜索管道运行的[混合查询]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/#rescoring-hybrid-queries)一起使用时，重评分查询在归一化和组合之前在分片级别独立应用于每个子查询的结果。当混合查询在[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#rescoring)下运行时，重评分查询在归一化和组合之后应用于组合排名。
+- 当将重评分与通过搜索管道运行的[混合查询](/query-dsl/compound/hybrid#rescoring-hybrid-queries)一起使用时，重评分查询在归一化和组合之前在分片级别独立应用于每个子查询的结果。当混合查询在[融合模式](/vector-search/ai-search/hybrid-search/fusion-mode/#rescoring)下运行时，重评分查询在归一化和组合之后应用于组合排名。
 
 ## 查询重评分
 
@@ -58,7 +56,6 @@ POST /_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 重评分参数
 
@@ -132,7 +129,6 @@ POST /_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 在此多阶段示例中：
 1. **第一重评分阶段**检查每个分片 200 个文档，应用短语匹配以提高相关性。

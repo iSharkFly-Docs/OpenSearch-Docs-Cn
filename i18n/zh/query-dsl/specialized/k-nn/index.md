@@ -1,11 +1,5 @@
 ---
-layout: default
 title: k-NN
-parent: AI 和向量搜索查询
-has_children: true
-nav_order: 15
-redirect_from:
-  - /query-dsl/specialized/k-nn/
 ---
 
 # k-NN 查询
@@ -17,7 +11,7 @@ redirect_from:
 k-NN 查询可以使用两种传输协议执行：
 
 - **HTTP/REST API**：本节中记录的标准方法。
-- **gRPC API**（3.2 版本正式发布）：使用 [k-NN (gRPC) API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/knn/) 的高性能二进制协议。
+- **gRPC API**（3.2 版本正式发布）：使用 [k-NN (gRPC) API](/api-reference/grpc-apis/knn) 的高性能二进制协议。
 
 对于高吞吐量向量搜索应用，考虑使用 gRPC k-NN API，它与基于 HTTP 的查询相比提供更低的延迟和更高的吞吐量。
 
@@ -39,14 +33,14 @@ k-NN 查询可以使用两种传输协议执行：
 
 字段 | 数据类型 | 必需/可选 | 描述
 :--- | :--- | :--- | :---
-`vector` | Array of floats or bytes | 必需 | 用于向量搜索的查询向量。向量元素的数据类型必须与搜索的 [`knn_vector` 字段]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)中索引的向量数据类型匹配。
+`vector` | Array of floats or bytes | 必需 | 用于向量搜索的查询向量。向量元素的数据类型必须与搜索的 [`knn_vector` 字段](/mappings/supported-field-types/knn-vector/)中索引的向量数据类型匹配。
 `k` | Integer | 可选 | 要返回的最近邻数量。有效值在 [1, 10,000] 范围内。如果未指定 `max_distance` 或 `min_score`，则为必需。
-`max_distance` | Float | 可选 | 搜索结果的最大距离阈值。只能指定 `k`、`max_distance` 或 `min_score` 中的一个。有关更多信息，请参阅 [Radial search]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
-`min_score` | Float | 可选 | 搜索结果的最小分数阈值。只能指定 `k`、`max_distance` 或 `min_score` 中的一个。有关更多信息，请参阅 [Radial search]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
-`filter` | Object | 可选 | 应用于 k-NN 搜索的过滤器。有关更多信息，请参阅 [Vector search with filters]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/)。**重要**：过滤器只能与 `faiss` 或 `lucene` 引擎一起使用。
+`max_distance` | Float | 可选 | 搜索结果的最大距离阈值。只能指定 `k`、`max_distance` 或 `min_score` 中的一个。有关更多信息，请参阅 [Radial search](/vector-search/specialized-operations/radial-search-knn/)。
+`min_score` | Float | 可选 | 搜索结果的最小分数阈值。只能指定 `k`、`max_distance` 或 `min_score` 中的一个。有关更多信息，请参阅 [Radial search](/vector-search/specialized-operations/radial-search-knn/)。
+`filter` | Object | 可选 | 应用于 k-NN 搜索的过滤器。有关更多信息，请参阅 [Vector search with filters](/vector-search/filter-search-knn/)。**重要**：过滤器只能与 `faiss` 或 `lucene` 引擎一起使用。
 `method_parameters` | Object | 可选 | 用于微调搜索的附加参数：<br>- `ef_search`（Integer）：要检查的向量数量（用于 `hnsw` 方法）<br>- `nprobes`（Integer）：要检查的桶数量（用于 `ivf` 方法）。有关更多信息，请参阅[在查询中指定方法参数](#在查询中指定方法参数)。
-`rescore` | Object or Boolean | 可选 | 用于配置重新评分功能的参数：<br>- `oversample_factor`（Float）：控制在重新评分之前检索多少候选向量。有效值在 `[1.0, 100.0]` 范围内。对于 `in_memory` 模式的字段，默认值为 `false`（不重新评分），对于 `on_disk` 模式的字段启用（使用动态值）。在 `on_disk` 模式下，默认的 `oversample_factor` 由 `compression_level` 确定。有关更多信息，请参阅[压缩级别表]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)。要显式启用默认 `oversample_factor` 为 `1.0` 的重新评分，请将 `rescore` 设置为 `true`。有关更多信息，请参阅[重新评分结果](#重新评分结果)。
-`expand_nested_docs` | Boolean | 可选 | 当为 `true` 时，检索每个父文档中所有嵌套字段文档的分数。与嵌套查询一起使用。有关更多信息，请参阅 [Vector search with nested fields]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/nested-search-knn/)。
+`rescore` | Object or Boolean | 可选 | 用于配置重新评分功能的参数：<br>- `oversample_factor`（Float）：控制在重新评分之前检索多少候选向量。有效值在 `[1.0, 100.0]` 范围内。对于 `in_memory` 模式的字段，默认值为 `false`（不重新评分），对于 `on_disk` 模式的字段启用（使用动态值）。在 `on_disk` 模式下，默认的 `oversample_factor` 由 `compression_level` 确定。有关更多信息，请参阅[压缩级别表](/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)。要显式启用默认 `oversample_factor` 为 `1.0` 的重新评分，请将 `rescore` 设置为 `true`。有关更多信息，请参阅[重新评分结果](#重新评分结果)。
+`expand_nested_docs` | Boolean | 可选 | 当为 `true` 时，检索每个父文档中所有嵌套字段文档的分数。与嵌套查询一起使用。有关更多信息，请参阅 [Vector search with nested fields](/vector-search/specialized-operations/nested-search-knn/)。
 
 ## 示例请求
 
@@ -63,7 +57,6 @@ GET /my-vector-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：嵌套字段
 
@@ -92,7 +85,6 @@ GET /my-vector-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：使用 max_distance 的径向搜索
 
@@ -114,8 +106,6 @@ GET /my-vector-index/_search
     }
 }
 ```
-{% include copy-curl.html %}
-
 
 ## 示例请求：使用 min_score 的径向搜索
 
@@ -134,7 +124,6 @@ GET /my-vector-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 在查询中指定方法参数
 
@@ -157,7 +146,6 @@ GET /my-vector-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 这些参数取决于用于创建索引的引擎和方法组合。以下部分提供有关支持的 `method_parameters` 的信息。
 
@@ -213,9 +201,8 @@ GET /my-vector-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 后续步骤
 
-- [k-NN vector]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)
-- [Rescoring quantized results to full precision]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)
+- [k-NN vector](/mappings/supported-field-types/knn-vector/)
+- [Rescoring quantized results to full precision](/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)

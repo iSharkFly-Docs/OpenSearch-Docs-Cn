@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 配置遥测数据采集
-nav_order: 10
-parent: 应用性能监控
-grand_parent: 可观测性工作区应用
 ---
 
 # 配置遥测数据采集
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
-要使用 APM，您需要使用 OpenTelemetry Collector 和 Data Prepper 管道将应用追踪和日志采集到 OpenSearch 中。有关完整 APM 架构的概述，请参阅 [APM 架构]({{site.url}}{{site.baseurl}}/observing-your-data/apm/#apm-architecture)。
+要使用 APM，您需要使用 OpenTelemetry Collector 和 Data Prepper 管道将应用追踪和日志采集到 OpenSearch 中。有关完整 APM 架构的概述，请参阅 [APM 架构](/observing-your-data/apm/#apm-architecture)。
 
 本页介绍如何配置 OpenTelemetry Collector 和 Data Prepper 以处理遥测数据并将其路由到 OpenSearch 和 Prometheus。
 
@@ -50,10 +45,10 @@ service:
       processors: [resourcedetection, memory_limiter, transform, batch]
       exporters: [otlp/opensearch]
 ```
-{% include copy.html %}
 
+::: info NOTE
 `otlp/opensearch` 导出器将追踪和日志发送到 Data Prepper。`otlphttp/prometheus` 导出器直接将指标发送到 Prometheus。有关包含接收器、处理器和遥测设置的完整 OTel Collector 配置示例，请参阅 [observability-stack 存储库](https://github.com/opensearch-project/observability-stack/blob/main/docker-compose/otel-collector/config.yaml)。
-{: .note}
+:::
 
 ## 配置 Data Prepper 管道
 
@@ -146,7 +141,6 @@ service-map-pipeline:
         url: "http://prometheus:9090/api/v1/write"
         routes: [service_processed_metrics]
 ```
-{% include copy.html %}
 
 ### 管道架构
 
@@ -158,8 +152,9 @@ Data Prepper 管道使用以下步骤处理遥测数据：
 4. 原始追踪管道（`traces-raw-pipeline`）使用 `otel_traces` 处理器处理单个追踪 span，并使用 `trace-analytics-plain-raw` 索引类型将它们存储在 OpenSearch 中。
 5. 服务映射管道（`service-map-pipeline`）使用 `otel_apm_service_map` 处理器生成服务依赖关系映射和 RED 指标。服务映射拓扑数据写入 OpenSearch，RED 指标通过远程写入导出到 Prometheus。
 
-`otel_apm_service_map` 处理器的两个关键配置选项是 `group_by_attributes`（确定如何在拓扑图中对服务进行分组）和 `window_duration`（设置聚合追踪数据的时间窗口）。有关完整的配置详细信息，请参阅 [APM 服务映射处理器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/otel-apm-service-map/)。
-{: .note}
+::: info NOTE
+`otel_apm_service_map` 处理器的两个关键配置选项是 `group_by_attributes`（确定如何在拓扑图中对服务进行分组）和 `window_duration`（设置聚合追踪数据的时间窗口）。有关完整的配置详细信息，请参阅 [APM 服务映射处理器](/data-prepper/pipelines/configuration/processors/otel-apm-service-map)。
+:::
 
 ## 验证采集
 
@@ -172,11 +167,12 @@ Data Prepper 管道使用以下步骤处理遥测数据：
 
 2. 验证 Data Prepper 远程写入目标在您的 Prometheus 实例中处于活动状态。
 
-3. 在您的可观测性工作区中，选择左侧导航栏中的 **应用性能** > **服务**，以确认您的服务出现在[服务]({{site.url}}{{site.baseurl}}/observing-your-data/apm/services/)目录和[拓扑图]({{site.url}}{{site.baseurl}}/observing-your-data/apm/application-map/)中。
+3. 在您的可观测性工作区中，选择左侧导航栏中的 **应用性能** > **服务**，以确认您的服务出现在[服务](/observing-your-data/apm/services)目录和[拓扑图](/observing-your-data/apm/application-map)中。
 
+::: danger WARNING
 确保 OTel Collector、Data Prepper、OpenSearch 和 Prometheus 之间的所有端口映射都正确。端口不匹配是采集失败的常见原因。
-{: .warning}
+:::
 
 ## 下一步
 
-- [在 OpenSearch Dashboards 中配置 APM]({{site.url}}{{site.baseurl}}/observing-your-data/apm/configuring-apm/)：创建数据集、索引模式并配置 APM 设置以开始使用 APM 功能。
+- [在 OpenSearch Dashboards 中配置 APM](/observing-your-data/apm/configuring-apm)：创建数据集、索引模式并配置 APM 设置以开始使用 APM 功能。

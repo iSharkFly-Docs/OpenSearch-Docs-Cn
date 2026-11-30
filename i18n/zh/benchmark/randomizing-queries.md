@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 随机化查询
-nav_order: 65
-has_math: true
-redirect_from:
-  - /benchmark/user-guide/optimizing-benchmarks/randomizing-queries/
 ---
 
 # 随机化查询
@@ -111,7 +106,6 @@ registry.register_query_randomization_info("bbox", "geo_bounding_box", [["top_le
 
 如果没有注册，则使用默认注册：`registry.register_query_randomization_info(<operation_name>, "range", [["gte", "gt"], ["lte", "lt"]], ["format"])`。
 
-
 标准值源返回的 `dict` 应该与您要随机化的参数名称匹配。例如，以下是前述示例的标准值源：
 
 ```py
@@ -127,8 +121,6 @@ def bounding_box_source():
         "bottom_right":[bottom_longitude, bottom_latitude]
     }
 ```
-
-
 
 ### CLI 标志
 

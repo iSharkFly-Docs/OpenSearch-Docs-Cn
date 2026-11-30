@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 检测您的应用
-parent: 代理监控
-grand_parent: 可观测性工作区应用
-nav_order: 10
 ---
 
 # 检测您的应用
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 `opensearch-genai-observability-sdk-py` 包使用 [OpenTelemetry](https://opentelemetry.io/) 检测 Python AI 代理。SDK 提供两种检测方法：
 
@@ -22,7 +17,7 @@ nav_order: 10
 在开始之前，请确保您具有以下内容：
 
 - Python 3.10 或更高版本。
-- 配置了用于追踪摄取的 [Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/index/) 的 OpenSearch 集群。
+- 配置了用于追踪摄取的 [Data Prepper](/data-prepper/) 的 OpenSearch 集群。
 - 用于使用生成式 AI 语义约定规范化 span 的 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)。
 
 ## 安装
@@ -32,14 +27,12 @@ nav_order: 10
 ```bash
 pip install opensearch-genai-observability-sdk-py
 ```
-{% include copy.html %}
 
 要为特定提供商启用自动检测，请安装相应的可选依赖项。例如，要检测 OpenAI 和 LangChain：
 
 ```bash
 pip install opensearch-genai-observability-sdk-py[openai,langchain]
 ```
-{% include copy.html %}
 
 以下提供商支持自动检测：
 
@@ -72,7 +65,6 @@ register(
     auto_instrument=True
 )
 ```
-{% include copy.html %}
 
 下表描述了 `register()` 参数。
 
@@ -102,7 +94,6 @@ def search_database(query: str):
     # 工具逻辑
     return results
 ```
-{% include copy.html %}
 
 装饰器支持同步函数、异步函数、生成器和异步生成器。Span 名称从函数名称自动生成，或者您可以使用 `name_from` 参数提供自定义名称。
 
@@ -123,7 +114,6 @@ enrich(
     finish_reason="stop"
 )
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### score()
@@ -141,7 +131,6 @@ score(
     explanation="Response directly addresses the query"
 )
 ```
-{% include copy.html %}
 
 ## 操作类型
 
@@ -189,4 +178,4 @@ Strands 支持两种方法：
 
 ## 下一步
 
-检测应用后，配置 OpenSearch Dashboards 以查看您的追踪。有关配置和可视化选项，请参阅[查看代理追踪]({{site.url}}{{site.baseurl}}/observing-your-data/agent-traces/agent-tracing/)。
+检测应用后，配置 OpenSearch Dashboards 以查看您的追踪。有关配置和可视化选项，请参阅[查看代理追踪](/observing-your-data/agent-traces/agent-tracing)。

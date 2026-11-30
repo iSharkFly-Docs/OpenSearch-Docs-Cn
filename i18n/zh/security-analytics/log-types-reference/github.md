@@ -1,8 +1,5 @@
 ---
-layout: default
 title: GitHub
-parent: 支持的日志类型
-nav_order: 40
 ---
 
 # GitHub 日志类型

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 库尔德语索拉尼方言
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 290
 ---
 
 # 库尔德语索拉尼方言分析器
@@ -23,7 +19,6 @@ PUT /sorani-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_sorani_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 库尔德语索拉尼方言分析器 internals
 
@@ -109,7 +103,6 @@ PUT /sorani-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -122,7 +115,6 @@ POST /sorani-index/_analyze
   "text": "خوێندنی فەرمی لە هەولێرەوە. ژمارەکان ١٢٣٤٥٦."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

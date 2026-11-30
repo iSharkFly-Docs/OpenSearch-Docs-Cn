@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 查询重写
-parent: 优化搜索质量
-has_children: true
-nav_order: 30
-has_toc: false
 ---
 
 # 查询重写
@@ -13,6 +8,6 @@ has_toc: false
 
 您可以使用以下功能在 OpenSearch 中执行查询重写：
 
-- [模板查询]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/template-query/)：创建带有动态占位符的查询，这些占位符在查询执行期间解析，对于机器学习推理和运行时参数生成很有用。
+- [模板查询](/search-plugins/search-relevance/template-query)：创建带有动态占位符的查询，这些占位符在查询执行期间解析，对于机器学习推理和运行时参数生成很有用。
 
-- [Querqy]({{site.url}}{{site.baseurl}}/search-plugins/querqy/)：一个用于高级查询重写的社区插件，具有用于提升、降权、过滤和重定向搜索结果的规则。
+- [Querqy](/search-plugins/querqy/)：一个用于高级查询重写的社区插件，具有用于提升、降权、过滤和重定向搜索结果的规则。

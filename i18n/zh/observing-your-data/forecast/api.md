@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 预测 API
-parent: 预测
-nav_order: 100
 ---
 
 # 预测 API
@@ -13,19 +10,16 @@ nav_order: 100
 
 ## 目录
 - TOC
-{:toc}
 
 ---
 
 ## 创建预测器
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 创建一个用于生成时间序列预测的预测器。预测器可以是单流（不带类别字段）或高基数（带一个或多个类别字段）。
 
 创建预测器时，您需要定义源索引、预测间隔和范围、要预测的特征以及可选参数（如类别字段和自定义结果索引）。
-
 
 ### 端点
 
@@ -58,11 +52,9 @@ POST _plugins/_forecast/forecasters
 | `flatten_custom_result_index` | Boolean             | 可选 | 如果为 `true`，则展平自定义结果索引中的嵌套字段以便于聚合。                                                         |
 | `shingle_size`                | Integer             | 可选 | 用于影响预测的过去间隔数。默认为 `8`。建议范围：4-128。                                      |
 
-
 ### 示例请求：单流预测器
 
 以下示例为 `network-requests` 索引创建单流预测器。预测器每 3 分钟预测 `deny` 字段的最大值，使用前 300 个间隔进行训练。`window_delay` 设置通过将预测窗口延迟 3 分钟来考虑摄取延迟：
-
 
 ```json
 POST _plugins/_forecast/forecasters
@@ -105,7 +97,6 @@ POST _plugins/_forecast/forecasters
     "history": 300
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应 
 
@@ -165,7 +156,6 @@ POST _plugins/_forecast/forecasters
     "category_field": ["host_nest.host2"],
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应 
 
@@ -179,20 +169,16 @@ POST _plugins/_forecast/forecasters
 }
 ```
 
-
 ---
-
 
 ## 验证预测器
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 使用此 API 验证预测器配置是否有效。您可以执行两种类型的验证：
 
 - **仅配置验证**：检查配置在语法上是否正确并引用现有字段。
 - **训练可行性验证**：执行全面验证以确保可以使用指定配置训练预测器。
-
 
 ### 端点
 
@@ -215,7 +201,6 @@ POST _plugins/_forecast/forecasters/_validate/model
 请求正文与用于创建预测器的请求正文相同。它必须至少包含以下必需字段：`name`、`time_field`、`indices`、`feature_attributes` 和 `forecast_interval`。
 
 如果配置有效，响应返回一个空对象（`{}`）。如果配置无效，响应包含详细的错误消息。
-
 
 ### 示例请求：缺少 `forecast_interval`
 
@@ -243,7 +228,6 @@ POST _plugins/_forecast/forecasters/_validate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -257,16 +241,13 @@ POST _plugins/_forecast/forecasters/_validate
 }
 ```
 
-
 ---
 
 ## 建议配置
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 根据数据的节奏和密度，返回一个或多个预测器参数（`forecast_interval`、`horizon`、`history`、`window_delay`）的适当值。
-
 
 ### 端点
 
@@ -275,7 +256,6 @@ POST _plugins/_forecast/forecasters/_suggest/<comma‑separated-types>
 ```
 
 `types` 必须是 `forecast_interval`、`horizon`、`history` 或 `window_delay` 中的一个或多个。
-
 
 ### 示例请求：建议间隔
 
@@ -290,7 +270,6 @@ POST _plugins/_forecast/forecasters/_suggest/forecast_interval
   ...
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -306,8 +285,7 @@ POST _plugins/_forecast/forecasters/_suggest/forecast_interval
 
 ## 获取预测器
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 检索预测器及其最近任务（可选）。
 
@@ -324,7 +302,6 @@ GET _plugins/_forecast/forecasters/{forecaster_id}[?task=(true|false)]
 ```json
 GET _plugins/_forecast/forecasters/d7-r1YkB_Z-sgDOKo3Z5?task=true
 ```
-{% include copy-curl.html %}
 
 响应包括 `forecaster`、`realtime_task` 和 `run_once_task` 部分。
 
@@ -332,8 +309,7 @@ GET _plugins/_forecast/forecasters/d7-r1YkB_Z-sgDOKo3Z5?task=true
 
 ## 更新预测器
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 更新现有预测器的配置。在进行更新之前，您必须停止任何活动的预测作业。
 
@@ -344,7 +320,6 @@ GET _plugins/_forecast/forecasters/d7-r1YkB_Z-sgDOKo3Z5?task=true
 ```
 PUT _plugins/_forecast/forecasters/{forecaster_id}
 ```
-
 
 ### 示例请求：更新名称、结果索引和类别字段
 
@@ -455,15 +430,12 @@ PUT localhost:9200/_plugins/_forecast/forecasters/forecast-i1nwqooBLXq6T-gGbXI-
     "category_field": ["service", "host"]
 }
 ```
-{% include copy-curl.html %}
 
 ---
 
-
 ## 删除预测器
 
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 删除预测器配置。在删除之前，您必须停止任何关联的实时或一次性预测作业。如果作业仍在运行，API 返回 `400` 错误。
 
@@ -480,14 +452,12 @@ DELETE _plugins/_forecast/forecasters/{forecaster_id}
 ```http
 DELETE _plugins/_forecast/forecasters/forecast-i1nwqooBLXq6T-gGbXI-
 ```
-{% include copy-curl.html %}
 
 ---
 
 ## 启动预测器作业
 
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 开始对预测器进行实时预测。
 
@@ -504,7 +474,6 @@ POST _plugins/_forecast/forecasters/{forecaster_id}/_start
 ```bash
 POST _plugins/_forecast/forecasters/4WnXAYoBU2pVBal92lXD/_start
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -516,8 +485,7 @@ POST _plugins/_forecast/forecasters/4WnXAYoBU2pVBal92lXD/_start
 
 ## 停止预测器作业
 
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 停止对预测器进行实时预测。
 
@@ -533,15 +501,12 @@ POST _plugins/_forecast/forecasters/{forecaster_id}/_stop
 ```bash
 POST _plugins/_forecast/forecasters/4WnXAYoBU2pVBal92lXD/_stop
 ```
-{% include copy-curl.html %}
-
 
 ---
 
 ## 运行一次分析
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 运行回测（历史）预测。在实时作业处于活动状态时无法运行。
 
@@ -557,7 +522,6 @@ POST _plugins/_forecast/forecasters/{forecaster_id}/_run_once
 ```bash
 POST _plugins/_forecast/forecasters/{forecaster_id}/_run_once
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -596,17 +560,14 @@ GET opensearch-forecast-results*/_search?pretty
   "track_total_hits": true
 }
 ```
-{% include copy-curl.html %}
 
 此查询返回与指定任务 ID 匹配的 10 个最新预测结果。
-
 
 ---
 
 ## 搜索预测器
 
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 在存储预测器配置的 `.opensearch-forecasters` 系统索引上提供标准 `_search` 功能。您必须使用此 API 直接查询 `.opensearch-forecasters`，因为该索引是系统索引，无法通过常规 OpenSearch 查询访问。
 
@@ -632,7 +593,6 @@ GET _plugins/_forecast/forecasters/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `network*` 匹配 `network`、`network-metrics`、`network_2025-06` 和类似的索引名称。
 
@@ -711,8 +671,7 @@ GET _plugins/_forecast/forecasters/_search
 
 ## 搜索任务
 
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 查询 `.opensearch-forecast-state` 索引中的任务。
 
@@ -753,7 +712,6 @@ GET _plugins/_forecast/forecasters/tasks/_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -833,8 +791,7 @@ GET _plugins/_forecast/forecasters/tasks/_search
 ---
 
 ## 顶级预测器
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 根据内置或自定义指标，返回给定时间戳范围内的 *top-k* 实体。
 
@@ -872,7 +829,6 @@ POST _plugins/_forecast/forecasters/AG_3t4kBkYqqimCe86bP/results/_topForecasts
   "forecast_from": 1691008679297
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -903,7 +859,6 @@ POST _plugins/_forecast/forecasters/AG_3t4kBkYqqimCe86bP/results/_topForecasts
   "forecast_from": 1691008679297
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1034,7 +989,6 @@ POST _plugins/_forecast/AG_3t4kBkYqqimCe86bP/results/_topForecasts
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1055,8 +1009,7 @@ POST _plugins/_forecast/AG_3t4kBkYqqimCe86bP/results/_topForecasts
 
 ## 预测器配置文件
 
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 返回执行时状态，例如初始化进度、按实体的模型元数据和错误。此 API 对于在运行时检查预测器间隔非常有用。
 
@@ -1101,7 +1054,6 @@ GET _plugins/_forecast/forecasters/tLch1okBCBjX5EchixQ8/_profile
   ]
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1118,7 +1070,6 @@ GET _plugins/_forecast/forecasters/tLch1okBCBjX5EchixQ8/_profile
 ```http
 GET _plugins/_forecast/forecasters/mZ6P0okBTUNS6IWgvpwo/_profile/init_progress,error,total_entities,state
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：所有配置文件类型
 
@@ -1127,14 +1078,11 @@ GET _plugins/_forecast/forecasters/mZ6P0okBTUNS6IWgvpwo/_profile/init_progress,e
 ```http
 GET _plugins/_forecast/forecasters/d7-r1YkB_Z-sgDOKo3Z5/_profile?_all=true&pretty
 ```
-{% include copy-curl.html %}
-
 
 ---
 
 ## 预测器统计信息
-**3.1 版本引入**  
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 返回集群级别或节点级别的统计信息，包括预测器数量、模型计数、请求计数器以及内部预测索引的健康状况。
 
@@ -1153,7 +1101,6 @@ GET _plugins/_forecast/stats/{stat_name}
 ```http
 GET _plugins/_forecast/stats
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -1198,7 +1145,6 @@ GET _plugins/_forecast/stats
 ```http
 GET _plugins/_forecast/8B2S4ClnRFK3GTjO45bwrw/stats
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：检索高基数请求的总数
 
@@ -1207,7 +1153,6 @@ GET _plugins/_forecast/8B2S4ClnRFK3GTjO45bwrw/stats
 ```http
 GET _plugins/_forecast/stats/forecast_hc_execute_request_count
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：检索特定节点的高基数请求计数
 
@@ -1216,17 +1161,13 @@ GET _plugins/_forecast/stats/forecast_hc_execute_request_count
 ```http
 GET _plugins/_forecast/0ZpL8WEYShy-qx7hLJQREQ/stats/forecast_hc_execute_request_count/
 ```
-{% include copy-curl.html %}
-
 
 ---
 
 ## 预测器信息
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 返回表示集群中预测器配置总数的单个整数，或检查是否存在满足给定搜索条件的预测器。
-
 
 ### 端点
 ```http
@@ -1241,7 +1182,6 @@ GET _plugins/_forecast/forecasters/match?name={forecaster_name}
 ```http
 GET _plugins/_forecast/forecasters/count
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -1259,7 +1199,6 @@ GET _plugins/_forecast/forecasters/count
 ```http
 GET _plugins/_forecast/forecasters/match?name=Second-Test-Forecaster-3
 ```
-{% include copy-curl.html %}
 
 ### 示例响应：找到匹配
 

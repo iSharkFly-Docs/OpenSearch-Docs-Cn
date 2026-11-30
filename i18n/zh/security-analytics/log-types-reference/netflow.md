@@ -1,8 +1,5 @@
 ---
-layout: default
 title: NetFlow
-parent: 支持的日志类型
-nav_order: 60
 ---
 
 # NetFlow 日志类型

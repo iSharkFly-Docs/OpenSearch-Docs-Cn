@@ -1,18 +1,15 @@
 ---
-layout: default
 title: Delete task
-parent: Tasks APIs
-nav_order: 30
 ---
 
 # 删除任务 API
-**引入版本 3.9**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 3.9" />
 
-使用删除任务 API 删除已完成任务的存储结果。例如，当您运行受支持的操作并设置 `wait_for_completion=false` 时，OpenSearch 会存储任务结果，以便您稍后可以使用[获取任务 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/get-tasks/) 检索它。当您不再需要该结果时，请将其删除以释放相关存储空间。
+使用删除任务 API 删除已完成任务的存储结果。例如，当您运行受支持的操作并设置 `wait_for_completion=false` 时，OpenSearch 会存储任务结果，以便您稍后可以使用[获取任务 API](/api-reference/tasks/get-tasks) 检索它。当您不再需要该结果时，请将其删除以释放相关存储空间。
 
-删除任务 API 不会取消或删除正在运行的任务。要停止正在运行的任务，请使用[取消任务 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/cancel-tasks/)。
-{: .important }
+::: warning IMPORTANT
+删除任务 API 不会取消或删除正在运行的任务。要停止正在运行的任务，请使用[取消任务 API](/api-reference/tasks/cancel-tasks)。
+:::
 
 <!-- spec_insert_start
 api: tasks.delete
@@ -46,22 +43,13 @@ component: path_parameters
 component: example_code
 rest: DELETE /_tasks/JzrCxdtFTCO_RaINw8ckNA:54321
 -->
-{% capture step1_rest %}
+
 DELETE /_tasks/JzrCxdtFTCO_RaINw8ckNA:54321
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.tasks.delete(
   task_id = "JzrCxdtFTCO_RaINw8ckNA:54321"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

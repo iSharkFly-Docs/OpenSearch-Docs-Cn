@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 语义搜索代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 60
 ---
 
 # 语义搜索代理记忆 API
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 使用此 API 通过自然语言查询搜索长期记忆。OpenSearch 自动从您的查询文本生成嵌入向量，并对存储的记忆嵌入执行向量相似性搜索。这消除了手动构造带有预生成嵌入的 k-NN 查询的需要。
 
-记忆容器必须配置嵌入模型和至少一个[记忆策略]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-processing-strategies)。
-{: .note}
+::: info NOTE
+记忆容器必须配置嵌入模型和至少一个[记忆策略](/ml-commons-plugin/agentic-memory#memory-processing-strategies)。
+:::
 
 ## 端点
 
@@ -41,7 +37,7 @@ GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/long-term/_se
 | `namespace` | Object | 可选 | 不适用 | 按命名空间字段过滤结果。例如，`{"user_id": "alice"}`。 |
 | `tags` | Object | 可选 | 不适用 | 按标签字段过滤结果。例如，`{"topic": "food"}`。 |
 | `min_score` | Float | 可选 | 不适用 | 最小相关性分数阈值。低于此分数的结果将被排除。 |
-| `filter` | Object | 可选 | 不适用 | 与语义查询一起应用的附加[查询 DSL]({{site.url}}{{site.baseurl}}/query-dsl/) 过滤器。 |
+| `filter` | Object | 可选 | 不适用 | 与语义查询一起应用的附加[查询 DSL](/query-dsl/) 过滤器。 |
 
 ## 示例请求：基本语义搜索
 
@@ -55,7 +51,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_se
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：最小分数和标签过滤器
 
@@ -73,7 +68,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_se
   "min_score": 0.6
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：查询 DSL 过滤器
 
@@ -94,7 +88,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_se
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -174,4 +167,4 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_se
 
 ## 相关文档
 
-- [语义搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)
+- [语义搜索](/vector-search/ai-search/semantic-search/)

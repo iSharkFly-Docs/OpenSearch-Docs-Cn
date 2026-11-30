@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 分层缓存
-parent: 缓存
-grand_parent: 改进搜索性能
-nav_order: 10
 ---
 
 # 分层缓存
@@ -22,10 +18,11 @@ OpenSearch 提供了一种分层溢出缓存的实现。它被称为 `tiered_spi
 
 ## 安装所需插件
 
-要使用分层缓存，请安装 `cache-ehcache` 插件。此插件提供磁盘缓存实现 `ehcache_disk`，可用作分层缓存中的磁盘层。有关安装非捆绑插件的更多信息，请参阅[附加插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/#additional-plugins)。
+要使用分层缓存，请安装 `cache-ehcache` 插件。此插件提供磁盘缓存实现 `ehcache_disk`，可用作分层缓存中的磁盘层。有关安装非捆绑插件的更多信息，请参阅[附加插件](/install-and-configure/plugins#additional-plugins)。
 
+::: danger WARNING
 如果未安装 `cache-ehcache` 插件或未设置磁盘缓存属性，分层缓存将无法初始化。
-{: .warning}
+:::
 
 ## 分层缓存设置
 
@@ -38,7 +35,6 @@ OpenSearch 提供了一种分层溢出缓存的实现。它被称为 `tiered_spi
 ```yaml
 indices.requests.cache.store.name: tiered_spillover
 ```
-{% include copy.html %}
 
 ### 设置堆内和磁盘存储层
 
@@ -51,8 +47,6 @@ indices.requests.cache.tiered_spillover.disk.store.name: ehcache_disk
 `opensearch_onheap` 设置使用 OpenSearch 中可用的内置堆内缓存。
 
 `ehcache_disk` 设置是基于 [Ehcache](https://www.ehcache.org/) 的磁盘缓存实现，需要安装 `cache-ehcache` 插件。
-
-{% include copy.html %}
 
 ### 配置堆内和磁盘存储
 
@@ -100,7 +94,7 @@ indices.requests.cache.tiered_spillover.disk.store.name: ehcache_disk
 
 ## 获取 `tiered_spillover` 存储的统计信息
 
-要评估使用分层溢出缓存的影响，请使用[节点统计 API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/#caches)，如以下示例所示：
+要评估使用分层溢出缓存的影响，请使用[节点统计 API](/api-reference/nodes-apis/nodes-stats#caches)，如以下示例所示：
 
 ```json
 GET /_nodes/stats/caches/request_cache?level=tier

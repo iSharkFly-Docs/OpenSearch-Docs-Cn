@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 阈值
-parent: 配置可视化
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 10
 ---
 
 # 可视化编辑器中的阈值
@@ -17,17 +12,17 @@ nav_order: 10
 
 阈值在以下图表类型中可用：
 
-- [面积图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/area-chart/)
-- [条形图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/bar-chart/)
-- [条形仪表图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/bar-gauge-chart/)
-- [仪表图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/gauge-chart/)
-- [热力图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/heatmap-chart/)
-- [直方图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/histogram-chart/)
-- [折线图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/line-chart/)
-- [指标图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/metric-chart/)
-- [散点图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/scatter-chart/)
-- [状态时间线]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/state-timeline-chart/)
-- [表格]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/table-chart/)
+- [面积图](/dashboards/visualize/visualization-editor/area-chart)
+- [条形图](/dashboards/visualize/visualization-editor/bar-chart)
+- [条形仪表图](/dashboards/visualize/visualization-editor/bar-gauge-chart)
+- [仪表图](/dashboards/visualize/visualization-editor/gauge-chart)
+- [热力图](/dashboards/visualize/visualization-editor/heatmap-chart)
+- [直方图](/dashboards/visualize/visualization-editor/histogram-chart)
+- [折线图](/dashboards/visualize/visualization-editor/line-chart)
+- [指标图](/dashboards/visualize/visualization-editor/metric-chart)
+- [散点图](/dashboards/visualize/visualization-editor/scatter-chart)
+- [状态时间线](/dashboards/visualize/visualization-editor/state-timeline-chart)
+- [表格](/dashboards/visualize/visualization-editor/table-chart)
 
 ## 配置阈值
 
@@ -56,8 +51,9 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 | 状态时间线 | 按值范围为状态区域着色，覆盖值映射颜色。 | 启用**使用阈值颜色**。 |
 | 表格 | 按值范围为数字表格单元格着色。 | 在**单元格样式**中，选择数值字段然后选择**彩色文本**或**彩色背景**。 |
 
+::: info NOTE
 状态时间线图还包括通过时间阈值断开值和连接空值的设置。这些设置控制时间线中的间隙，不影响本页描述的颜色阈值。
-{: .note}
+:::
 
 ## 阈值示例
 
@@ -73,7 +69,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by span(`@timestamp`, 5m)
    ```
-   {% include copy.html %}
 
 1. 选择**仪表**作为可视化类型。
 1. 在**仪表**部分，启用**使用阈值颜色**。
@@ -82,7 +77,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 弧使用每个范围的阈值颜色，显示的值使用匹配的阈值颜色，如下图所示。
 
-![带有阈值着色弧和以匹配阈值颜色显示的值的仪表图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/gauge-chart-threshold-result.png){: width="100%" }
+*带有阈值着色弧和以匹配阈值颜色显示的值的仪表图*
 
 ### 条形仪表图
 
@@ -100,7 +95,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by span(`@timestamp`, 5m), extension
    ```
-   {% include copy.html %}
 
 1. 选择**条形仪表**作为可视化类型。
 1. 在**字段**部分，将 **X 轴**设置为 `extension`，将 **Y 轴**设置为 `AVG(bytes)`。
@@ -109,7 +103,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个条形按包含其值的阈值范围着色，如下图所示。
 
-![每个条形按其阈值范围着色的条形仪表图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-gauge/bar-gauge-threshold-result.png){: width="100%" }
+*每个条形按其阈值范围着色的条形仪表图*
 
 ### 指标图
 
@@ -121,7 +115,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by span(`@timestamp`, 5m), extension
    ```
-   {% include copy.html %}
 
 1. 选择**指标**作为可视化类型。
 1. 在**指标**部分，将**颜色模式**设置为**背景渐变**并启用**使用阈值颜色**。
@@ -129,7 +122,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个指标的背景使用包含指标值的阈值范围的颜色，如下图所示。
 
-![阈值颜色应用于每个指标背景的指标图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/metric-chart-threshold-result.png){: width="100%" }
+*阈值颜色应用于每个指标背景的指标图*
 
 ### 折线图和面积图
 
@@ -141,7 +134,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by span(`@timestamp`, 5m)
    ```
-   {% include copy.html %}
 
 1. 选择**折线**作为可视化类型。
 1. 打开**阈值**部分并选择 **+ 添加阈值**。
@@ -150,7 +142,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个阈值值处出现一条虚线水平线，如下图所示。
 
-![每个阈值值处有虚线水平参考线的折线图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/line-area-threshold-lines.png){: width="100%" }
+*每个阈值值处有虚线水平参考线的折线图*
 
 使用**阈值线模式**设置控制线条外观：
 
@@ -169,7 +161,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by extension
    ```
-   {% include copy.html %}
 
 1. 选择**条形**作为可视化类型。
 1. 在**字段**部分，将 **X 轴**设置为 `extension`，将 **Y 轴**设置为 `AVG(bytes)`。
@@ -179,7 +170,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个条形按包含其值的阈值范围着色，如下图所示。
 
-![每个条形按其阈值范围着色的条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-histogram-threshold-result.png){: width="100%" }
+*每个条形按其阈值范围着色的条形图*
 
 ### 热力图
 
@@ -191,7 +182,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | stats avg(bytes) by extension, `machine.os`
    ```
-   {% include copy.html %}
 
 1. 选择**热力图**作为可视化类型。
 1. 在**字段**部分，将 **X 轴**设置为 `extension`，将 **Y 轴**设置为 `machine.os`，将**值**设置为 `AVG(bytes)`。
@@ -200,7 +190,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个单元格按包含其值的阈值范围着色，如下图所示。
 
-![每个单元格按其阈值范围着色的热力图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/heatmap/heatmap-threshold-colors.png){: width="100%" }
+*每个单元格按其阈值范围着色的热力图*
 
 ### 散点图
 
@@ -214,7 +204,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个点按包含其票价的阈值范围着色，如下图所示。
 
-![每个点按其票价阈值范围着色的散点图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/scatter-threshold-result.png){: width="100%" }
+*每个点按其票价阈值范围着色的散点图*
 
 ### 状态时间线
 
@@ -226,7 +216,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | FIELDS @timestamp, response
    ```
-   {% include copy.html %}
 
 1. 选择**状态时间线**作为可视化类型。
 1. 在**字段**部分，将 **X 轴**设置为 `@timestamp`，将**颜色**设置为 `response`。因为 `response` 字段是数值的，OpenSearch Dashboards 可以将其划分为阈值范围。
@@ -235,7 +224,7 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 时间线区域按响应码范围着色：从 `0` 到低于 `400` 的值，从 `400` 到低于 `500` 的值，以及 `500` 或更高的值，如下图所示。
 
-![按响应码范围着色区域的状态时间线]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/state-timeline/state-timeline-threshold-colors.png){: width="100%" }
+*按响应码范围着色区域的状态时间线*
 
 ### 表格
 
@@ -247,7 +236,6 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
    ```sql
    | FIELDS AvgTicketPrice, Carrier, Dest, Origin
    ```
-   {% include copy.html %}
 
 1. 选择**表格**作为可视化类型。
 1. 在**表格**部分，将**单元格样式**设置为 `AvgTicketPrice` 并选择**彩色背景**。
@@ -255,4 +243,4 @@ OpenSearch Dashboards 自动按值对阈值进行排序。基础阈值始终存�
 
 每个 `AvgTicketPrice` 单元格背景按包含其值的阈值范围着色，如下图所示。
 
-![数字单元格背景按阈值范围着色的表格]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/table-threshold-cells.png){: width="100%" }
+*数字单元格背景按阈值范围着色的表格*

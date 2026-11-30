@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 百分位数桶
-parent: 管道聚合
-nav_order: 160
 ---
 
 # 百分位数桶聚合
@@ -11,7 +8,7 @@ nav_order: 160
 
 `percentiles_bucket` 聚合精确计算百分位数，不进行近似或插值。每个百分位数作为小于或等于目标百分位数的最接近值返回。
 
-`percentiles_bucket` 聚合要求将整个值列表临时保存在内存中，即使对于大型数据集也是如此。相比之下，[`percentiles` 指标聚合]({{site.url}}{{site.baseurl}}/aggregations/metric/percentile/)使用更少的内存，但会近似百分比。
+`percentiles_bucket` 聚合要求将整个值列表临时保存在内存中，即使对于大型数据集也是如此。相比之下，[`percentiles` 指标聚合](/aggregations/metric/percentile)使用更少的内存，但会近似百分比。
 
 指定的指标必须是数值类型，并且同级聚合必须是多桶聚合。
 
@@ -21,12 +18,11 @@ nav_order: 160
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#data-gaps)。 |
+| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。 |
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
 | `percents`            | 可选          | List            | 包含要包含在输出中的任意数量的数值百分比值的列表。有效值在 0.0 到 100.0 之间（包括两端）。默认值为 `[1.0, 5.0, 25.0, 50.0, 75.0, 95.0, 99.0]`。 |
 | `keyed`               | 可选          | Boolean         | 是否将输出格式化为字典而不是键值对对象数组。默认值为 `true`（将输出格式化为键值对）。 |
-
 
 ## 示例
 
@@ -58,7 +54,6 @@ POST /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -187,12 +182,10 @@ POST /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：选项
 
 这些选项修改了聚合的输出：
-
 
 <details open markdown="block">
   <summary>
@@ -285,4 +278,3 @@ POST /opensearch_dashboards_sample_data_ecommerce/_search
 }
 ```
 </details>
-

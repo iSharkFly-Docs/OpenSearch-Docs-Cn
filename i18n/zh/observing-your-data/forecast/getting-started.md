@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 预测入门
-nav_order: 5
-parent: 预测
-has_children: false
 ---
 
 # 预测入门
@@ -19,9 +15,9 @@ has_children: false
 2. 通过输入以下信息定义数据源：
    * **名称** – 提供唯一的描述性名称，例如 `requests-10min`。  
    * **描述** – 总结预测器的用途，例如 `每 10 分钟预测总请求计数`。  
-   * **索引** – 选择一个或多个索引、索引模式或别名。通过跨集群搜索（`cluster-name:index-pattern`）支持远程索引。有关更多信息，请参阅[跨集群搜索]({{site.url}}{{site.baseurl}}/search-plugins/cross-cluster-search/)。如果启用了安全插件，请参阅[使用细粒度访问控制选择远程索引]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/security/#selecting-remote-indexes-with-fine-grained-access-control)。
+   * **索引** – 选择一个或多个索引、索引模式或别名。通过跨集群搜索（`cluster-name:index-pattern`）支持远程索引。有关更多信息，请参阅[跨集群搜索](/search-plugins/cross-cluster-search)。如果启用了安全插件，请参阅[使用细粒度访问控制选择远程索引](/observing-your-data/forecast/security#selecting-remote-indexes-with-fine-grained-access-control)。
 
-3. （可选）选择**添加数据过滤器**以设置**字段**、**运算符**和**值**，或选择**使用查询 DSL** 来定义[布尔查询]({{site.url}}{{site.baseurl}}/query-dsl/compound/bool/)。以下示例使用查询域特定语言（DSL）过滤器来匹配三个 URL 路径：
+3. （可选）选择**添加数据过滤器**以设置**字段**、**运算符**和**值**，或选择**使用查询 DSL** 来定义[布尔查询](/query-dsl/compound/bool)。以下示例使用查询域特定语言（DSL）过滤器来匹配三个 URL 路径：
 
      ```json
      {
@@ -35,13 +31,12 @@ has_children: false
      }
     ```
 
-
 4. 在**时间戳字段**下，选择存储时间戳的字段。
 
 5. 在**指标（度量）**部分中，为预测器添加度量。为了获得最佳准确性，每个预测器支持一个度量。选择以下选项之一：
 
    - 选择预定义聚合：`average()`、`count()`、`sum()`、`min()` 或 `max()`。  
-   - 要使用自定义聚合，请在**预测基于**下选择**自定义表达式**并定义您自己的[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/index/) 表达式。例如，以下查询预测具有特定帐户类型的唯一帐户数：
+   - 要使用自定义聚合，请在**预测基于**下选择**自定义表达式**并定义您自己的[查询 DSL](/query-dsl/) 表达式。例如，以下查询预测具有特定帐户类型的唯一帐户数：
 
    ```json
    {
@@ -89,8 +84,7 @@ has_children: false
    (8096 MB × 0.10 ÷ 1 MB) × 3 节点 ≈ 2429 个实体
    ```
 
-   要确定实体模型大小，请使用[预测器配置文件 API]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/api/#profile-forecaster)。您可以使用 `plugins.forecast.model_max_size_percent` 设置提高或降低内存上限。
-
+   要确定实体模型大小，请使用[预测器配置文件 API](/observing-your-data/forecast/api#profile-forecaster)。您可以使用 `plugins.forecast.model_max_size_percent` 设置提高或降低内存上限。
 
 预测器缓存最频繁和最近观察到的实体的模型，取决于可用内存。在每个间隔期间，不太常见的实体的模型会根据尽力而为的原则从索引加载，没有保证的服务级别协议（SLA）。始终针对代表性工作负载验证内存使用情况。
 
@@ -128,7 +122,7 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 默认情况下，预测结果存储在 `opensearch-forecast-results` 索引别名中。您可以：
 
 * 构建仪表板和可视化。
-* 在[告警监视器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)中使用结果。
+* 在[告警监视器](/observing-your-data/alerting/monitors)中使用结果。
 * 像查询任何其他 OpenSearch 索引一样查询结果。
 
 为了管理存储，OpenSearch 应用滚动策略：
@@ -148,17 +142,17 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 您可以通过选择**自定义索引**并提供别名名称（例如 `abc`）将预测结果存储在自定义索引中。OpenSearch 创建一个别名，如 `opensearch-forecast-result-abc`，该别名指向后备索引（例如，`opensearch-forecast-result-abc-history-2024.06.12-000002`）。
 
 要管理权限，请使用带连字符的命名空间。例如，将 `opensearch-forecast-result-financial-us-*` 分配给 `financial` 部门的 `us` 组的角色。
-{: .note } 如果启用了安全插件，请确保配置了适当的[权限]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/security/#custom-result-index-permissions)。
+ 如果启用了安全插件，请确保配置了适当的[权限](/observing-your-data/forecast/security#custom-result-index-permissions)。
 
 ### 展平嵌套字段
 
 如果您的自定义结果索引的文档包含嵌套字段，请启用**展平的自定义结果索引**以简化聚合和可视化。
 
-这将创建一个以自定义索引和预测器名称为前缀的单独索引（例如，`opensearch-forecast-result-abc-flattened-test`），并使用 [Painless 脚本](https://github.com/opensearch-project/anomaly-detection/blob/main/src/main/resources/scripts/flatten-custom-result-index-painless.txt)附加摄取管道以展平嵌套数据。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。
+这将创建一个以自定义索引和预测器名称为前缀的单独索引（例如，`opensearch-forecast-result-abc-flattened-test`），并使用 [Painless 脚本](https://github.com/opensearch-project/anomaly-detection/blob/main/src/main/resources/scripts/flatten-custom-result-index-painless.txt)附加摄取管道以展平嵌套数据。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。
 
 如果您稍后禁用此选项，则会删除关联的摄取管道。
 
-使用[索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/)来管理展平结果索引的滚动和删除。
+使用[索引状态管理](/im-plugin/ism/)来管理展平结果索引的滚动和删除。
 
 ### 自定义结果索引生命周期管理
 
@@ -169,7 +163,6 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 | `result_index_min_size` | 触发滚动所需的最小总主分片大小。 | Integer | MB | `51200`（50 GB） | 否 |
 | `result_index_min_age` | 触发滚动所需的最小索引年龄。 | Integer | 天 | `7` | 否 |
 | `result_index_ttl` | 滚动后的索引在删除前的最短保留时间 | Integer | 天 | `60` | 否 |
-
 
 ## 步骤 3：测试您的预测器
 
@@ -184,7 +177,6 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
    * 在每个步骤发出预测
 
    由于这是回顾性模拟，因此预测值在其原始时间戳处绘制，使您可以看到模型在实时中的表现如何。
-
 
 ### 开始回测
 
@@ -204,11 +196,9 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 | **类别字段** | 模型为每个实体单独训练。                             |
 | **范围**           | 更长的预测范围会增加生成的预测数量。 |
 
-
 如果图表为空，如下图所示，请检查您的索引在所选间隔内是否至少包含一个具有超过 40 个数据点的时间序列。
 
-![test failed]({{site.url}}{{site.baseurl}}/images/forecast/no_result.png){: width="800" height="800" }
-
+*test failed*
 
 ### 阅读图表
 
@@ -220,7 +210,7 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
 下图显示了图表视图。
 
-![Forecast chart with confidence bounds]({{site.url}}{{site.baseurl}}/images/forecast/bound.png){: width="800" height="800" }
+*Forecast chart with confidence bounds*
 
 ### 从特定日期查看预测
 
@@ -234,15 +224,15 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
 使用这些设置，预测范围将跨越 `2025 年 3 月 5 日 19:23 – 19:47`，如下图所示。
 
-![Forecast chart with trend]({{site.url}}{{site.baseurl}}/images/forecast/trend.png){: width="800" height="800" }
+*Forecast chart with trend*
 
 您还可以使用**预测自**下拉列表查看早期测试运行的预测，如下图所示。
 
-![Forecast from dropdown]({{site.url}}{{site.baseurl}}/images/forecast/forecast_from_1.png){: width="800" height="800" }
+*Forecast from dropdown*
 
 当您选择较早的**预测自**时间时，预测线直接绘制在该时刻可用的历史数据之上。这导致两个系列重叠，如下图所示。
 
-![Overlapping forecast and actual data]({{site.url}}{{site.baseurl}}/images/forecast/forecast_from_2.png){: width="800" height="800" }
+*Overlapping forecast and actual data*
 
 要返回到最近的预测窗口，请选择**显示最新**。
 
@@ -260,7 +250,7 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
 下图显示了启用叠加模式且范围索引为 3。可视化将预测曲线（紫色）直接绘制在实际数据点（带白色填充标记显示）之上。这使您可以评估模型在整个时间线上的三步提前预测的准确性。预测范围显示为预测值周围的阴影带，有助于突出不确定性。
 
-![overlay config]({{site.url}}{{site.baseurl}}/images/forecast/overlay_3.png){: width="800" height="800" }
+*overlay config*
 
 ### 查看多个预测系列
 
@@ -273,12 +263,11 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
 下图显示了实际线和预测线重叠的图表。
 
-![Chart with actual and forecast lines overlaid]({{site.url}}{{site.baseurl}}/images/forecast/toggle_overlay_before.png){: width="800" height="800" }
+*Chart with actual and forecast lines overlaid*
 
 下图显示了相同的图表，在预测时隐藏了实际线以简化视图。
 
-![Chart with forecast lines only]({{site.url}}{{site.baseurl}}/images/forecast/toggle_overlay_after.png){: width="800" height="800" }
-
+*Chart with forecast lines only*
 
 ### 探索时间线
 
@@ -335,7 +324,7 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
    下图显示了正在进行的验证过程。
 
-   ![Validation panel loading]({{site.url}}{{site.baseurl}}/images/forecast/validation_loading.png){: width="800" height="800" }
+   *Validation panel loading*
 
 4. 解决任何验证错误。当面板变为绿色时，选择右上角的**开始测试**以使用更新的参数运行另一次回测。
 
@@ -349,4 +338,4 @@ OpenSearch Dashboards 中的**建议参数**按钮启动对最近历史记录的
 
 ## 后续步骤
 
-一旦您测试和优化了预测器，您就可以开始使用它来生成实时预测或随时间管理它。要了解如何启动、停止、删除或更新现有预测器，请参阅[管理预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/managing-forecasters/)。
+一旦您测试和优化了预测器，您就可以开始使用它来生成实时预测或随时间管理它。要了解如何启动、停止、删除或更新现有预测器，请参阅[管理预测器](/observing-your-data/forecast/managing-forecasters)。

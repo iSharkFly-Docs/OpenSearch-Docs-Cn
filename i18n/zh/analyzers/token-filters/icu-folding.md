@@ -1,8 +1,5 @@
 ---
-layout: default
 title: ICU 折叠
-parent: 词元过滤器
-nav_order: 172
 ---
 
 # ICU folding token filter
@@ -18,7 +15,7 @@ The filter implements case folding as defined in [Unicode Technical Report #30](
 
 ## 安装
 
-The `icu_folding` token filter requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/).
+The `icu_folding` token filter requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer](/analyzers/language-analyzers/icu).
 
 ## 参数
 
@@ -47,7 +44,6 @@ PUT /icu-folding-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with text containing diacritics, ligatures, and mixed case:
 
@@ -58,7 +54,6 @@ POST /icu-folding-index/_analyze
   "text": "Café RÉSUMÉ Æsop"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows normalization and folding:
 
@@ -92,8 +87,9 @@ The response shows normalization and folding:
 
 ## Normalization included
 
+::: info NOTE
 The `icu_folding` filter already performs Unicode normalization, so you don't need to add a separate normalization character filter or token filter when using `icu_folding`.
-{: .note}
+:::
 
 ## 示例: Preserving specific characters
 
@@ -120,7 +116,6 @@ PUT /icu-folding-german
   }
 }
 ```
-{% include copy-curl.html %}
 
 The `unicode_set_filter` value `[^äöüÄÖÜß]` means "fold all characters except these German characters." The `lowercase` filter is added afterward to handle the preserved uppercase characters.
 
@@ -133,7 +128,6 @@ POST /icu-folding-german/_analyze
   "text": "MÜNCHEN Café Größe"
 }
 ```
-{% include copy-curl.html %}
 
 The response preserves German characters while folding others:
 
@@ -176,7 +170,7 @@ While the `asciifolding` token filter converts non-ASCII characters to ASCII equ
 
 ## 相关文档
 
-- [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)
-- [ICU tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/icu-tokenizer/)
-- [ICU normalization character filter]({{site.url}}{{site.baseurl}}/analyzers/character-filters/icu-normalization/)
-- [ASCII folding token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/asciifolding/)
+- [ICU analyzer](/analyzers/language-analyzers/icu)
+- [ICU tokenizer](/analyzers/tokenizers/icu-tokenizer)
+- [ICU normalization character filter](/analyzers/character-filters/icu-normalization)
+- [ASCII folding token filter](/analyzers/token-filters/asciifolding)

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: contains()
-parent: Functions
-grand_parent: 管道
-nav_order: 10
 ---
 
 <!-- vale off -->
@@ -22,7 +18,6 @@ For example, if you want to check if the string `"abcd"` is contained within the
 ```
 'contains(/message, "abcd")'
 ```
-{% include copy.html %}
 
 This call returns `true` if the field `message` contains the substring `abcd` or `false` if it does not.
 
@@ -31,12 +26,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 'contains("This is a test message", "test")'
 ```
-{% include copy.html %}
 
 In this case, the function returns `true` because the substring `test` is present within the string `This is a test message`.
 
+::: info NOTE
 The `contains()` function performs a case-sensitive search.
-{: .note}
+:::
 
 ## Example
 
@@ -65,7 +60,6 @@ contains-demo-pipeline:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -79,7 +73,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
         {"message":"ERROR: unit test failed"} 
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

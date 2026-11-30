@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 批处理预测
-parent: 模型 API
-grand_parent: ML API
-nav_order: 70
 ---
 
 # 批处理预测 API
 
 在离线和异步模式下使用部署在外部模型服务器上的模型对大型数据集运行推理。要使用批处理预测 API，请提供外部托管模型的 `model_id`。Amazon SageMaker、Cohere 和 OpenAI 是唯一经过验证支持此 API 的外部服务器。
 
-有关此 API 的用户访问权限的信息，请参阅[模型访问控制注意事项]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+有关此 API 的用户访问权限的信息，请参阅[模型访问控制注意事项](/ml-commons-plugin/api/model-apis/#model-access-control-considerations)。
 
-有关外部托管模型的信息，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+有关外部托管模型的信息，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。
 
 有关如何设置批处理推理和连接器蓝图的说明，请参阅以下内容：
 
@@ -91,7 +87,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含您将在下一步中使用的连接器 ID：
 
@@ -112,7 +107,6 @@ POST /_plugins/_ml/models/_register?deploy=true
     "connector_id": "XU5UiokBpXT9icfOM0vt"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含注册操作的任务 ID：
 
@@ -124,7 +118,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 }
 ```
 
-要检查操作的状态，请向[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 提供任务 ID。注册完成后，任务 `state` 将更改为 `COMPLETED`。
+要检查操作的状态，请向[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 提供任务 ID。注册完成后，任务 `state` 将更改为 `COMPLETED`。
 
 ## 示例请求
 
@@ -138,7 +132,6 @@ POST /_plugins/_ml/models/lyjxwZABNrAVdFa9zrcZ/_batch_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -151,14 +144,13 @@ POST /_plugins/_ml/models/lyjxwZABNrAVdFa9zrcZ/_batch_predict
 }
 ```
 
-要检查批处理预测作业的状态，请向[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 提供任务 ID。您可以在任务的 `remote_job` 字段中找到作业详细信息。预测完成后，任务 `state` 将更改为 `COMPLETED`。
+要检查批处理预测作业的状态，请向[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 提供任务 ID。您可以在任务的 `remote_job` 字段中找到作业详细信息。预测完成后，任务 `state` 将更改为 `COMPLETED`。
 
 ## 示例请求
 
 ```json
 GET /_plugins/_ml/tasks/KYZSv5EBqL2d0mFvs80C
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -217,7 +209,6 @@ GET /_plugins/_ml/tasks/KYZSv5EBqL2d0mFvs80C
 ```json
 POST /_plugins/_ml/tasks/KYZSv5EBqL2d0mFvs80C/_cancel
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

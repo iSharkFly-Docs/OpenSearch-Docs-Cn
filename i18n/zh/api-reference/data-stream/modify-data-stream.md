@@ -1,20 +1,15 @@
 ---
-layout: default
 title: 修改数据流
-parent: 数据流 API
-nav_order: 40
-redirect_from:
-  - /api-reference/index-apis/modify-data-stream/
 ---
 
 # 修改数据流 API
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
+::: danger WARNING
 这是一项实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/OpenSearch/issues/8271)。
-{: .warning}
+:::
 
-修改数据流 API 添加或删除[数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)的后备索引。使用此 API 将预先存在的常规索引迁移到数据流中，或在不删除其数据的情况下分离后备索引。
+修改数据流 API 添加或删除[数据流](/im-plugin/data-streams)的后备索引。使用此 API 将预先存在的常规索引迁移到数据流中，或在不删除其数据的情况下分离后备索引。
 
 添加或删除后备索引时，以下行为和限制适用：
 
@@ -83,7 +78,6 @@ POST /_data_stream/_modify
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -99,5 +93,5 @@ POST /_data_stream/_modify
 
 ## 相关文档
 
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [数据流统计信息 API]({{site.url}}{{site.baseurl}}/api-reference/data-stream/data-stream-stats/)
+- [数据流](/im-plugin/data-streams)
+- [数据流统计信息 API](/api-reference/data-stream/data-stream-stats)

@@ -1,16 +1,12 @@
 ---
-layout: default
 title: getEventType()
-parent: Functions
-grand_parent: 管道
-nav_order: 12
 ---
 
 <!-- vale off -->
 # getEventType() function
 <!-- vale on -->
 
-The `getEventType()` function returns the internal event type of the current event. This function is particularly useful when working with unified sources that can receive multiple types of telemetry data, such as the [OTLP source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/).
+The `getEventType()` function returns the internal event type of the current event. This function is particularly useful when working with unified sources that can receive multiple types of telemetry data, such as the [OTLP source](/data-prepper/pipelines/configuration/sources/otlp-source).
 
 ## Syntax
 
@@ -33,7 +29,6 @@ Check whether an event is a trace event:
 ```json
 getEventType() == "TRACE"
 ```
-{% include copy.html %}
 
 ### Routing example with OTLP source
 
@@ -62,7 +57,6 @@ otel-telemetry-pipeline:
         routes:
           - "metrics"
 ```
-{% include copy.html %}
 
 ### Conditional processing example
 
@@ -81,8 +75,7 @@ processor:
           value: "otel"
           add_when: 'getEventType() == "METRIC"'
 ```
-{% include copy.html %}
 
 ## Related documentation
 
-- [OTLP source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/)
+- [OTLP source](/data-prepper/pipelines/configuration/sources/otlp-source)

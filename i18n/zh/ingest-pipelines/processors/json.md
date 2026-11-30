@@ -1,8 +1,5 @@
 ---
-layout: default
 title: JSON 处理器
-parent: 摄取处理器
-nav_order: 170
 ---
 
 # JSON 处理器
@@ -20,7 +17,6 @@ nav_order: 170
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -33,9 +29,9 @@ nav_order: 170
 `add_to_root` | 可选 | 一个布尔标志,用于确定反序列化的 JSON 数据应添加到文档的根 (`true`) 还是存储在 target_field (`false`) 中。如果 `add_to_root` 为 `true`,则 `target_field` 无效。解析的字段会覆盖具有相同名称的根字段。如果 `add_to_root` 为 `true` 且解析的值不是 JSON 对象,则处理器失败。默认值为 `false`。 
 `description` | 可选 | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
+`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
 `on_failure`| 可选 | 指定如果处理器在执行期间失败要运行的处理器列表。这些处理器按指定的顺序执行。 
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -72,18 +68,18 @@ PUT _ingest/pipeline/my-json-pipeline
     {
       "set": {
         "field": "processed_timestamp",
-        "value": "{% raw %}{{_ingest.timestamp}}{% endraw %}"
+        "value": "{{_ingest.timestamp}}"
       }
     }
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -104,7 +100,6 @@ POST _ingest/pipeline/my-json-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -161,7 +156,6 @@ PUT my-index/_doc/1?pipeline=my-json-pipeline
   "raw_data": "{\"name\":\"John\",\"age\":30,\"city\":\"New York\"}"
 }
 ```
-{% include copy-curl.html %}
 
 响应确认已成功索引包含来自 `raw_data` 字段的 JSON 数据的文档:
 
@@ -188,6 +182,5 @@ PUT my-index/_doc/1?pipeline=my-json-pipeline
 ```json
 GET my-index/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。

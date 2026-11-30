@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 标准选项
-parent: 配置可视化
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 30
 ---
 
 # 标准选项
@@ -17,18 +12,18 @@ nav_order: 30
 
 | 可视化类型 | 最小和最大 | 单位 | 单位后缀 | 小数位数 |
 | --- | --- | --- | --- | --- |
-| [面积图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/area-chart/) | 是 | 是 | 是 | 是 |
-| [条形图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/bar-chart/) | 是 | 是 | 是 | 是 |
-| [条形仪表图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/bar-gauge-chart/) | 是 | 是 | 是 | 是 |
-| [仪表图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/gauge-chart/) | 是 | 是 | 是 | 是 |
-| [热力图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/heatmap-chart/) | 否 | 是 | 是 | 是 |
-| [直方图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/histogram-chart/) | 是 | 是 | 是 | 是 |
-| [折线图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/line-chart/) | 是 | 是 | 是 | 是 |
-| [指标图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/metric-chart/) | 否 | 是 | 是 | 是 |
-| [饼图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/pie-chart/) | 否 | 是 | 是 | 是 |
-| [散点图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/scatter-chart/) | 是 | 是 | 是 | 是 |
-| [状态时间线]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/state-timeline-chart/) | 否 | 否 | 否 | 否 |
-| [表格]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/table-chart/) | 否 | 否 | 否 | 否 |
+| [面积图](/dashboards/visualize/visualization-editor/area-chart) | 是 | 是 | 是 | 是 |
+| [条形图](/dashboards/visualize/visualization-editor/bar-chart) | 是 | 是 | 是 | 是 |
+| [条形仪表图](/dashboards/visualize/visualization-editor/bar-gauge-chart) | 是 | 是 | 是 | 是 |
+| [仪表图](/dashboards/visualize/visualization-editor/gauge-chart) | 是 | 是 | 是 | 是 |
+| [热力图](/dashboards/visualize/visualization-editor/heatmap-chart) | 否 | 是 | 是 | 是 |
+| [直方图](/dashboards/visualize/visualization-editor/histogram-chart) | 是 | 是 | 是 | 是 |
+| [折线图](/dashboards/visualize/visualization-editor/line-chart) | 是 | 是 | 是 | 是 |
+| [指标图](/dashboards/visualize/visualization-editor/metric-chart) | 否 | 是 | 是 | 是 |
+| [饼图](/dashboards/visualize/visualization-editor/pie-chart) | 否 | 是 | 是 | 是 |
+| [散点图](/dashboards/visualize/visualization-editor/scatter-chart) | 是 | 是 | 是 | 是 |
+| [状态时间线](/dashboards/visualize/visualization-editor/state-timeline-chart) | 否 | 否 | 否 | 否 |
+| [表格](/dashboards/visualize/visualization-editor/table-chart) | 否 | 否 | 否 | 否 |
 
 ## 选项
 
@@ -52,7 +47,7 @@ nav_order: 30
 
 以下指标图显示的基础值为 `7911`，**单位**设置为 `bytes(B)`。
 
-![指标图显示 7.91 KB，基础值为 7911，单位设置为字节]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/metric-chart-unit-byte.png)
+*指标图显示 7.91 KB，基础值为 7911，单位设置为字节*
 
 ## 单位后缀
 
@@ -60,7 +55,7 @@ nav_order: 30
 
 例如，要在指标图中显示字节速率，请将**单位**设置为 `bytes(B)` 并将**单位后缀**设置为 `/sec`。使用自动精度的**小数位数**，基础值 `14074` 总字节数显示为 `14.07 KB/sec`。
 
-![指标图显示 14.07 KB/sec，基础值为 14074，单位设置为字节，单位后缀为 /sec]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/metric-chart-unit-byte-suffix.png)
+*指标图显示 14.07 KB/sec，基础值为 14074，单位设置为字节，单位后缀为 /sec*
 
 ## 小数位数
 
@@ -68,7 +63,7 @@ nav_order: 30
 
 以下条形图的**单位**设置为 `bits(b)`，**小数位数**设置为 `1`。对于笛卡尔图表，单位格式化也适用于轴标签。
 
-![单位设置为比特、小数位数设置为 1 的条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-unit-bit-decimal-1.png)
+*单位设置为比特、小数位数设置为 1 的条形图*
 
 ## 最小和最大
 
@@ -78,14 +73,14 @@ nav_order: 30
 
 以下条形图的**最小**设置为 `100`，**最大**设置为 `300`。条形基线从 `100` 开始，因此低于此范围的值被裁剪，值轴延伸到 `300`。
 
-![最小设置为 100、最大设置为 300 的条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-min-100-max-300.png)
+*最小设置为 100、最大设置为 300 的条形图*
 
 对于仪表图和条形仪表图，**最小**和**最大**定义刻度边界。阈值和填充范围在此范围内计算。留空时，可视化会自动计算范围。
 
 下图显示了带有基础颜色和在 `1000`、`1100`、`1700`、`1800`、`1900` 和 `2100` 处的步进的阈值配置。
 
-![带有基础颜色和在 1000、1100、1700、1800、1900 和 2100 处步进的阈值配置]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/standard-options-threshold-config.png){: width="40%" }
+*带有基础颜色和在 1000、1100、1700、1800、1900 和 2100 处步进的阈值配置*
 
 以下仪表图使用该阈值配置，值为 `2000`，**最小**设置为 `1200`，**最大**设置为 `2200`。仪表刻度使用此范围定位阈值段。
 
-![显示值 2000、最小设置为 1200、最大设置为 2200 的仪表图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/gauge-min-1200-max-2200.png)
+*显示值 2000、最小设置为 1200、最大设置为 2200 的仪表图*

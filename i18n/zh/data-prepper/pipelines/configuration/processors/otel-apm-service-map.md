@@ -1,19 +1,14 @@
 ---
-layout: default
 title: OTel APM Service map
-parent: 处理器
-grand_parent: 管道
-nav_order: 245
 ---
 
 # OTel APM service map processor
 
 The `otel_apm_service_map` processor analyzes OpenTelemetry (OTel) trace spans to automatically generate Application Performance Monitoring (APM) service map relationships and metrics. It creates structured events that can be visualized as service topology graphs, showing how services communicate with each other and detailing their performance characteristics.
 
-The `otel_apm_service_map` processor provides all the functionality of the existing [`service_map` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/service-map/) while offering enhanced observability capabilities. In addition to generating service maps, it creates time-based service maps that capture how relationships between services evolve over time rather than producing a static representation.
+The `otel_apm_service_map` processor provides all the functionality of the existing [`service_map` processor](/data-prepper/pipelines/configuration/processors/service-map) while offering enhanced observability capabilities. In addition to generating service maps, it creates time-based service maps that capture how relationships between services evolve over time rather than producing a static representation.
 
 The processor also automatically generates Rate, Errors, and Duration (RED) metrics for each service, delivering immediate insight into service health and performance without requiring additional configuration.
-
 
 ## Configuration
 
@@ -45,11 +40,13 @@ A dependency node represents a downstream component that a service calls but tha
 
 The processor does not create an `external` node for a peer if the peer host is unresolved, is an IP address or a loopback address, or matches a pattern in `hostname_denylist_patterns`. For a `database` node, such a host is left out of the node name, which then uses `<db.system>:<db.namespace>` or `<db.system>`.
 
-The processor creates dependency nodes only from spans in the OpenTelemetry format. If you use the [`otel_trace_source`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/) source, set its `output_format` to `otel`. With the default `opensearch` format, the processor generates service metrics but no dependency nodes.
-{: .important}
+::: warning IMPORTANT
+The processor creates dependency nodes only from spans in the OpenTelemetry format. If you use the [`otel_trace_source`](/data-prepper/pipelines/configuration/sources/otel-trace-source) source, set its `output_format` to `otel`. With the default `opensearch` format, the processor generates service metrics but no dependency nodes.
+:::
 
+::: info NOTE
 If your version of OpenSearch Dashboards does not support dependency nodes, it lists them as services. In this case, set `enabled` to `false`.
-{: .note}
+:::
 
 You can configure the following options in the `dependency_nodes` object.
 
@@ -73,7 +70,6 @@ processor:
           - '^ip-\d{1,3}-\d{1,3}-\d{1,3}-\d{1,3}(\..*)?$'
           - '^egress-proxy$'
 ```
-{% include copy.html %}
 
 ## Usage
 
@@ -110,7 +106,6 @@ service-map-pipeline:
          hosts: [<host>]
          index_type: trace-analytics-service-map
 ```
-{% include copy.html %}
 
 ## Metrics
 

@@ -1,21 +1,19 @@
 ---
-layout: default
 title: 深度学习模型分析器
-parent: 分析器
-nav_order: 130
 ---
 
 # DL model analyzers
 
-Deep learning (DL) model analyzers are designed to work with [neural sparse search]({{site.url}}{{site.baseurl}}/vector-search/ai-search/neural-sparse-search/). They implement the same tokenization rules used by machine learning (ML) models, ensuring compatibility with neural sparse search. While traditional OpenSearch analyzers use standard rule-based tokenization (like white space or word boundaries), DL model analyzers use tokenization rules that match specific ML models (like the BERT WordPiece tokenization scheme). This consistent tokenization between indexed documents and search queries is essential for neural sparse search to work correctly.
+Deep learning (DL) model analyzers are designed to work with [neural sparse search](/vector-search/ai-search/neural-sparse-search/). They implement the same tokenization rules used by machine learning (ML) models, ensuring compatibility with neural sparse search. While traditional OpenSearch analyzers use standard rule-based tokenization (like white space or word boundaries), DL model analyzers use tokenization rules that match specific ML models (like the BERT WordPiece tokenization scheme). This consistent tokenization between indexed documents and search queries is essential for neural sparse search to work correctly.
 
 OpenSearch supports the following DL model analyzers:
 
 * [`bert-uncased`](#the-bert-uncased-analyzer): An analyzer based on the [google-bert/bert-base-uncased](https://huggingface.co/google-bert/bert-base-uncased) model tokenizer.
 * [`mbert-uncased`](#the-mbert-uncased-analyzer): A multilingual analyzer based on the [google-bert/bert-base-multilingual-uncased](https://huggingface.co/google-bert/bert-base-multilingual-uncased) model tokenizer.
 
+::: tip TIP
 For Japanese text, use the [`mbert-uncased` analyzer](#the-mbert-uncased-analyzer) instead: the `bert-uncased` vocabulary is missing many kana characters, so many Japanese words, such as `パソコン`, are tokenized as `[UNK]` and match no documents.
-{: .tip }
+:::
 
 ## Usage considerations
 
@@ -37,7 +35,6 @@ POST /_analyze
   "text": "It's fun to contribute to OpenSearch!"
 }
 ```
-{% include copy-curl.html %}
 
 ## The mbert-uncased analyzer
 
@@ -52,7 +49,6 @@ POST /_analyze
   "text": "It's fun to contribute to OpenSearch!"
 }
 ```
-{% include copy-curl.html %}
 
 ### Half-width and full-width characters
 
@@ -80,9 +76,8 @@ PUT /_ingest/pipeline/nlp-ingest-pipeline-sparse
   ]
 }
 ```
-{% include copy-curl.html %}
 
-To normalize queries, create a custom analyzer that applies the [ICU normalization character filter]({{site.url}}{{site.baseurl}}/analyzers/character-filters/icu-normalization/) before the `mbert-uncased` tokenizer. The character filter requires the [`analysis-icu` plugin]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/#installing-the-icu-plugin):
+To normalize queries, create a custom analyzer that applies the [ICU normalization character filter](/analyzers/character-filters/icu-normalization) before the `mbert-uncased` tokenizer. The character filter requires the [`analysis-icu` plugin](/analyzers/language-analyzers/icu#installing-the-icu-plugin):
 
 ```json
 PUT /my-nlp-index
@@ -118,7 +113,6 @@ PUT /my-nlp-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Then specify the custom analyzer in the `neural_sparse` query:
 
@@ -135,8 +129,7 @@ GET /my-nlp-index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例
 
-For a complete example of using DL model analyzers in neural sparse search queries, see [Generating sparse vector embeddings automatically]({{site.url}}{{site.baseurl}}/vector-search/ai-search/neural-sparse-with-pipelines/).
+For a complete example of using DL model analyzers in neural sparse search queries, see [Generating sparse vector embeddings automatically](/vector-search/ai-search/neural-sparse-with-pipelines/).

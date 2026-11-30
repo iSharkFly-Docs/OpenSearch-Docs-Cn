@@ -1,18 +1,12 @@
 ---
-layout: default
 title: 实验
-nav_order: 9
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
-has_toc: false
 ---
 
 # 实验
 
 _实验_是一种受控测试，旨在评估搜索引擎或其算法的有效性、相关性或性能。这些实验通常用于评估搜索系统为特定查询提供有用结果的能力。
 
-搜索相关性工作台提供多种类型的实验。有关更多信息，请参阅[可用的搜索结果质量实验]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/using-search-relevance-workbench/#available-search-result-quality-experiments)。
+搜索相关性工作台提供多种类型的实验。有关更多信息，请参阅[可用的搜索结果质量实验](/search-plugins/search-relevance/using-search-relevance-workbench#available-search-result-quality-experiments)。
 
 ## 创建实验
 
@@ -53,7 +47,6 @@ POST _plugins/_search_relevance/experiment
   "size": 10
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -91,7 +84,6 @@ GET _plugins/_search_relevance/experiments/{experiment_id}
 ```json
 GET _plugins/_search_relevance/experiments/b54f791a-3b02-49cb-a06c-46ab650b2ade
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -267,7 +259,6 @@ DELETE _plugins/_search_relevance/experiments/{experiment_id}
 ```json
 DELETE _plugins/_search_relevance/experiments/47cc3861-c37b-43cc-99c4
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -311,7 +302,6 @@ GET _plugins/_search_relevance/experiments/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

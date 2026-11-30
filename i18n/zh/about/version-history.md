@@ -1,9 +1,6 @@
 ---
-layout: default
 title: 版本历史
-nav_order: 4
 description: "OpenSearch 版本发布历史，包含每个版本的发布亮点、发布日期以及完整发行说明的链接。"
-permalink: /version-history/
 ---
 
 # 版本历史

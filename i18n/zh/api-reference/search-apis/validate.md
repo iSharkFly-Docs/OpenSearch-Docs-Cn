@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 验证查询
-nav_order: 87
-parent: 搜索 API
-redirect_from: 
- - /api-reference/validate/
 ---
 
 # 验证查询 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 您可以使用验证查询 API 来验证查询而不运行它。查询可以作为路径参数发送或包含在请求体中。
 
@@ -28,7 +22,7 @@ GET {index}/_validate/query
 参数 | 数据类型 | 描述
 :--- | :--- | :---
 `index` | 字符串 | 要验证查询的索引。如果您没有在 URL 中指定索引或多个索引（或想要覆盖单个搜索的 URL 值），您可以在此处包含它。示例包括 `"logs-*"` 和 `["my-store", "sample_data_ecommerce"]`。
-`query` | 查询对象 | 使用[查询 DSL]({{site.url}}{{site.baseurl}}/query-dsl/) 的查询。
+`query` | 查询对象 | 使用[查询 DSL](/query-dsl/) 的查询。
 
 ## 查询参数
 
@@ -63,16 +57,12 @@ body: |
 {"index":{"_id":2}}
 {"user" : { "id": "hamlet" }, "@timestamp" : "2099-11-15T14:12:13", "message" : "My dad says that I'm such a ham."}
 -->
-{% capture step1_rest %}
+
 PUT /hamlet/_bulk?refresh
 {"index":{"_id":1}}
 {"user" : { "id": "hamlet" }, "@timestamp" : "2099-11-15T14:12:12", "message" : "To Search or Not To Search"}
 {"index":{"_id":2}}
 {"user" : { "id": "hamlet" }, "@timestamp" : "2099-11-15T14:12:13", "message" : "My dad says that I'm such a ham."}
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.bulk(
   index = "hamlet",
@@ -85,11 +75,6 @@ response = client.bulk(
 '''
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 然后，您可以使用验证查询 API 来验证索引查询，如以下示例所示：
@@ -98,23 +83,14 @@ response = client.bulk(
 component: example_code
 rest: GET /hamlet/_validate/query?q=user.id:hamlet
 -->
-{% capture step1_rest %}
+
 GET /hamlet/_validate/query?q=user.id:hamlet
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.validate_query(
   index = "hamlet",
   params = { "q": "user.id:hamlet" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 查询也可以作为请求体发送，如以下示例所示：
@@ -138,7 +114,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /hamlet/_validate/query
 {
   "query": {
@@ -156,10 +132,6 @@ GET /hamlet/_validate/query
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.validate_query(
   index = "hamlet",
@@ -181,13 +153,7 @@ response = client.indices.validate_query(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应
 
@@ -219,7 +185,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /hamlet/_validate/query
 {
   "query": {
@@ -229,10 +195,6 @@ GET /hamlet/_validate/query
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.validate_query(
   index = "hamlet",
@@ -246,11 +208,6 @@ response = client.indices.validate_query(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 OpenSearch 响应如下，其中 `valid` 参数为 `false`：
@@ -288,7 +245,6 @@ OpenSearch 响应如下，其中 `valid` 参数为 `false`：
 }
 ```
 
-
 ### Rewrite
 
 当请求中的 `rewrite` 选项设置为 `true` 时，`explanations` 选项将执行的 Lucene 查询显示为字符串，如以下响应所示：
@@ -310,7 +266,6 @@ OpenSearch 响应如下，其中 `valid` 参数为 `false`：
    ]
 }
 ```
-
 
 ### Rewrite 和 all_shards
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Min hash
-parent: 词元过滤器
-nav_order: 270
 ---
 
 # Min hash token filter
@@ -34,7 +31,7 @@ Parameter | 是否必需 | 数据类型 | Description
 
 Consider the following guidelines when configuring the `min_hash` filter:
 
-- Use word shingles, produced by the [`shingle`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/shingle/) filter, as input to the `min_hash` filter. Comparing sequences of words detects shared passages, while comparing single words only detects shared vocabulary. Choose a shingle size large enough that most shingles are rare across your documents but small enough that the possible shingles can be hashed into 128 bits with few collisions.
+- Use word shingles, produced by the [`shingle`](/analyzers/token-filters/shingle) filter, as input to the `min_hash` filter. Comparing sequences of words detects shared passages, while comparing single words only detects shared vocabulary. Choose a shingle size large enough that most shingles are rare across your documents but small enough that the possible shingles can be hashed into 128 bits with few collisions.
 - Experiment with the parameter values using your own data. Increasing `bucket_count` or `hash_set_size` keeps more hashes for each document, which makes it less likely that dissimilar documents share tokens and improves precision. Increasing `hash_count` hashes each token in several ways, which produces more candidate matches and improves recall.
 - Account for the increase in index size. Each token encodes a 128-bit hash. When `with_rotation` is `true` and `hash_set_size` is `1`, the filter emits `bucket_count` × `hash_count` tokens for every document, regardless of the document's length, so the default settings produce 512 tokens for each document.
 - The `min_hash` filter measures whether a token is present, not how often it occurs. A document containing a word once and a document containing the same word many times produce the same hashes.
@@ -70,7 +67,6 @@ PUT /minhash_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -83,7 +79,6 @@ POST /minhash_index/_analyze
   "text": "OpenSearch is very powerful."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens (the tokens are not human readable because they represent hashes):
 

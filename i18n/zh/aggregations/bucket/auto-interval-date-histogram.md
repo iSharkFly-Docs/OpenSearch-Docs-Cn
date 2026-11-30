@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 自动间隔日期直方图
-parent: 桶聚合
-nav_order: 12
 ---
 
 # 自动间隔日期直方图聚合
 
-与[日期直方图聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/date-histogram/)类似（在日期直方图聚合中必须指定间隔），`auto_date_histogram` 是一种多桶聚合，它根据您提供的桶数量和数据的时间范围自动创建日期直方图桶。返回的实际桶数量始终小于或等于您指定的桶数量。这种聚合在处理时间序列数据时特别有用，可以在不同时间间隔上可视化或分析数据，而无需手动指定间隔大小。
+与[日期直方图聚合](/aggregations/bucket/date-histogram)类似（在日期直方图聚合中必须指定间隔），`auto_date_histogram` 是一种多桶聚合，它根据您提供的桶数量和数据的时间范围自动创建日期直方图桶。返回的实际桶数量始终小于或等于您指定的桶数量。这种聚合在处理时间序列数据时特别有用，可以在不同时间间隔上可视化或分析数据，而无需手动指定间隔大小。
 
 ## 间隔
 
@@ -59,7 +56,6 @@ PUT blogs
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，将以下文档索引到 `blogs` 索引中：
 
@@ -70,7 +66,6 @@ PUT blogs/_doc/1
   "date_posted": "2022-04-17"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT blogs/_doc/2
@@ -79,7 +74,6 @@ PUT blogs/_doc/2
   "date_posted": "2022-05-02"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT blogs/_doc/3
@@ -88,7 +82,6 @@ PUT blogs/_doc/3
   "date_posted": "2022-04-25"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT blogs/_doc/4
@@ -98,7 +91,6 @@ PUT blogs/_doc/4
 }
 
 ```
-{% include copy-curl.html %}
 
 要使用 `auto_date_histogram` 聚合，请指定包含日期或时间戳值的字段。例如，要将博客文章按 `date_posted` 聚合到两个桶中，请发送以下请求：
 
@@ -116,7 +108,6 @@ GET /blogs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -192,7 +183,6 @@ GET /blogs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `key_as_string` 字段现在以指定的格式返回：
 
@@ -204,7 +194,7 @@ GET /blogs/_search
 }
 ```
 
-或者，您可以指定内置日期[格式]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/#formats)之一：
+或者，您可以指定内置日期[格式](/mappings/supported-field-types/date/#formats)之一：
 
 ```json
 GET /blogs/_search
@@ -220,7 +210,6 @@ GET /blogs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `key_as_string` 字段现在以指定的格式返回：
 
@@ -245,7 +234,6 @@ PUT blogs1/_doc/1
   "date_posted": "2022-04-17T01:00:00.000Z"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT blogs1/_doc/2
@@ -254,7 +242,6 @@ PUT blogs1/_doc/2
   "date_posted": "2022-04-17T04:00:00.000Z"
 }
 ```
-{% include copy-curl.html %}
 
 首先，在不指定时区的情况下运行聚合：
 
@@ -273,7 +260,6 @@ GET /blogs1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含两个 3 小时的桶，从 2022 年 4 月 17 日午夜 UTC 开始：
 
@@ -374,5 +360,6 @@ GET /blogs1/_search
 }
 ```
 
+::: info NOTE
 在使用带有夏令时 (DST) 更改的时区时，接近过渡的桶的大小可能与相邻桶的大小略有不同。
-{: .note}
+:::

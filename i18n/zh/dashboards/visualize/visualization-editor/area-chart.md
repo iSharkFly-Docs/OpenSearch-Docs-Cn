@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 面积图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 10
 ---
 
 # 可视化编辑器中的面积图
@@ -13,7 +8,7 @@ nav_order: 10
 
 ## 创建面积图
 
-以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本面积图
 
@@ -22,7 +17,6 @@ nav_order: 10
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timestamp, 1d)
 ```
-{% include copy.html %}
 
 运行此查询后，可视化编辑器会自动映射字段：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 
 结果是一个显示每天事件数量的单个填充区域，如下图所示。
 
-![显示随时间变化计数的基本面积图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/area-chart-basic-result.png){: width="100%" }
+*显示随时间变化计数的基本面积图*
 
 ### 堆叠面积图
 
@@ -40,13 +34,12 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timestamp, 1d), response
 ```
-{% include copy.html %}
 
 此查询按时间和 `response` 字段（HTTP 状态码）分组计数。选择 `response` 作为**颜色**字段，为每个状态码值（例如 200、404、503）渲染单独的堆叠区域。
 
 结果是一个堆叠面积图，每个 HTTP 响应码以不同颜色显示。图表将区域堆叠在一起，同时显示各个类别的数量和所有类别的总数，如下图所示。
 
-![按 HTTP 响应码显示计数的堆叠面积图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/area-chart-stacked-result.png){: width="100%" }
+*按 HTTP 响应码显示计数的堆叠面积图*
 
 ## 配置面积图
 
@@ -64,7 +57,7 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 区域
 
@@ -84,19 +77,19 @@ source = opensearch_dashboards_sample_data_logs | stats count() by SPAN(@timesta
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 图例
 
-有关配置图例的信息，请参阅[图例]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
+有关配置图例的信息，请参阅[图例](/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
 
 ### 工具提示
 

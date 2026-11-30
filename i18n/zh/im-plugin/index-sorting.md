@@ -1,19 +1,16 @@
 ---
-layout: default
 title: 索引排序
-parent: 调优索引
-nav_order: 20
 ---
-
 
 # 索引排序
 
 OpenSearch 允许您在索引创建时配置文档在每个段内的组织方式。默认情况下，Lucene 不对文档应用排序。`index.sort.*` 设置指定文档在每个段内的组织方式。
 
-排序行为由 `index.sort.field`、`index.sort.order`、`index.sort.mode` 和 `index.sort.missing` 设置控制。有关更多信息，请参阅[静态索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#index-sort-settings)。
+排序行为由 `index.sort.field`、`index.sort.order`、`index.sort.mode` 和 `index.sort.missing` 设置控制。有关更多信息，请参阅[静态索引设置](/install-and-configure/configuring-opensearch/index-settings#index-sort-settings)。
 
+::: info NOTE
 索引排序只能在索引创建期间配置，之后无法修改。此功能会影响索引性能，因为在刷新和合并操作期间必须对文档进行排序。我们建议在生产中实施之前测试排序的性能影响。
-{: .note}
+:::
 
 ## 按单个字段排序
 
@@ -37,7 +34,6 @@ PUT /sample-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 按多个字段排序
 
@@ -71,11 +67,9 @@ PUT /multi-sort-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 按嵌套字段排序
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 您可以在映射包含嵌套字段的索引上配置索引排序。按索引的顶级字段排序；嵌套字段可以出现在映射中，但不能出现在 `sort.field` 中。以下示例对具有 `comments` 嵌套字段的索引按顶级 `user_id` 和 `created_at` 字段进行排序：
 
@@ -113,10 +107,10 @@ PUT /nested-index
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 索引排序不能应用于嵌套对象内的字段，这使嵌套文档在结构上保持完整。命名一个字段（例如 `comments.timestamp`）将被拒绝，返回 `400`。
-{: .note}
+:::
 
 ## 通过提前终止优化搜索
 
@@ -142,7 +136,6 @@ PUT /events
   }
 }
 ```
-{% include copy-curl.html %}
 
 向其添加一些事件：
 
@@ -155,7 +148,6 @@ POST /events/_bulk?refresh=true
 { "index": {} }
 { "timestamp": "2025-01-03T00:00:00" }
 ```
-{% include copy-curl.html %}
 
 要检索最近的 10 个事件，请使用以下请求：
 
@@ -170,7 +162,6 @@ GET /events/_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 识别到段文档已经排序，并且只检查每个段的前 10 个文档，同时仍然收集剩余文档以计算总数和聚合。
 
@@ -186,12 +177,12 @@ GET /events/_search
     "track_total_hits": false
 }
 ```
-{% include copy-curl.html %}
 
 这允许 OpenSearch 在找到每个段所需的文档数量后终止收集。
 
+::: info NOTE
 无论 `track_total_hits` 设置如何，聚合都会处理所有匹配的文档。
-{: .note}
+:::
 
 ## 优化合取查询
 

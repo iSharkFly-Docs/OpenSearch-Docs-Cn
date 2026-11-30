@@ -1,23 +1,19 @@
 ---
-layout: default
 title: OpenSearch JVector 插件
-parent: 附加插件
-grand_parent: 管理 OpenSearch 插件
-nav_order: 30
 ---
 
 # OpenSearch JVector 插件
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
-`opensearch-jvector` 插件为[向量搜索]({{site.url}}{{site.baseurl}}/vector-search/)提供 `jvector` 引擎。该引擎使用 [JVector](https://github.com/datastax/jvector) 库在纯 Java 中实现 DiskANN 风格的近似最近邻搜索，因此不需要本机库和 Java 本机接口（JNI）层。它支持最多 16,000 维的向量和包含数十亿文档的索引，您可以使用聚合和过滤子句优化搜索，就像使用内置引擎一样。
+`opensearch-jvector` 插件为[向量搜索](/vector-search/)提供 `jvector` 引擎。该引擎使用 [JVector](https://github.com/datastax/jvector) 库在纯 Java 中实现 DiskANN 风格的近似最近邻搜索，因此不需要本机库和 Java 本机接口（JNI）层。它支持最多 16,000 维的向量和包含数十亿文档的索引，您可以使用聚合和过滤子句优化搜索，就像使用内置引擎一样。
 
 由于 `jvector` 引擎从磁盘读取的量化向量构建索引，因此随着数据集增长超过可用内存，内存使用量保持有界。该引擎还接受并发插入并增量合并段，因此避免了连续索引使用内置引擎导致的图重建。这些特性使其适用于推荐系统、图像和视频相似性搜索、语义文档搜索以及索引数百万到数十亿向量的欺诈检测管道。
 
 该插件取代了 k-NN 插件，因此它还提供了 `lucene` 引擎，其工作方式与 k-NN 插件中的相同。`faiss` 和 `nmslib` 引擎不可用。
 
+::: info NOTE
 `opensearch-jvector` 插件不包含在任何 OpenSearch 发行版中，并且不能与 k-NN 插件一起运行。安装它需要删除 `opensearch-knn`。
-{: .note}
+:::
 
 ## 功能
 
@@ -45,12 +41,13 @@ nav_order: 30
 | 索引更新成本 | 段合并时重建图 | 合并是增量的，没有完整的图重建 |
 | 内存使用 | 向量保存在内存中，除非您配置磁盘模式 | 向量被量化并从磁盘读取 |
 
-有关 `jvector` 引擎支持的方法、参数和空间类型，请参阅 [JVector 引擎]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#jvector-engine)。
+有关 `jvector` 引擎支持的方法、参数和空间类型，请参阅 [JVector 引擎](/mappings/supported-field-types/knn-methods-engines/#jvector-engine)。
 
 ## 安装
 
+::: danger WARNING
 删除 k-NN 插件会使使用 `faiss` 或 `nmslib` 引擎的索引不可读。在开始之前，确认集群中没有索引使用这两个引擎，或者在 k-NN 插件仍然安装时使用 `lucene` 引擎重新索引该数据。使用 `lucene` 引擎的索引在安装 `opensearch-jvector` 插件后仍然可搜索。
-{: .warning}
+:::
 
 在集群中的每个节点上重复以下步骤：
 
@@ -61,32 +58,28 @@ nav_order: 30
     bin/opensearch-plugin remove opensearch-neural-search
     bin/opensearch-plugin remove opensearch-knn
     ```
-    {% include copy.html %}
 
 1. 使用插件的 Maven 坐标从 Maven Central 安装 `opensearch-jvector` 插件：
 
     ```bash
-    bin/opensearch-plugin install org.opensearch.plugin:opensearch-jvector-plugin:{{site.opensearch_version}}.0
+    bin/opensearch-plugin install org.opensearch.plugin:opensearch-jvector-plugin:2.12.0.0
     ```
-    {% include copy.html %}
 
     通过 Maven 坐标安装需要直接连接到 Maven Central。如果节点通过代理或本地存储库连接，请改为从其 URL 安装插件：
 
     ```bash
-    bin/opensearch-plugin install https://repo1.maven.org/maven2/org/opensearch/plugin/opensearch-jvector-plugin/{{site.opensearch_version}}.0/opensearch-jvector-plugin-{{site.opensearch_version}}.0.zip
+    bin/opensearch-plugin install https://repo1.maven.org/maven2/org/opensearch/plugin/opensearch-jvector-plugin/2.12.0.0/opensearch-jvector-plugin-2.12.0.0.zip
     ```
-    {% include copy.html %}
 
 1. 在节点上启动 OpenSearch。
 
-有关可用插件版本的完整列表，请参阅 Maven Central 中的 [`opensearch-jvector-plugin` 目录](https://repo1.maven.org/maven2/org/opensearch/plugin/opensearch-jvector-plugin/)。要跳过请求确认插件附加权限的提示，请将 `--batch` 选项添加到 `install` 命令。有关更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/#installing-a-plugin-using-maven-coordinates)。
+有关可用插件版本的完整列表，请参阅 Maven Central 中的 [`opensearch-jvector-plugin` 目录](https://repo1.maven.org/maven2/org/opensearch/plugin/opensearch-jvector-plugin/)。要跳过请求确认插件附加权限的提示，请将 `--batch` 选项添加到 `install` 命令。有关更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins#installing-a-plugin-using-maven-coordinates)。
 
-要确认插件已安装，请使用 [CAT Plugins API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-plugins/)：
+要确认插件已安装，请使用 [CAT Plugins API](/api-reference/cat/cat-plugins)：
 
 ```json
 GET _cat/plugins?v
 ```
-{% include copy-curl.html %}
 
 响应包含每个节点上的 `opensearch-jvector` 行。
 
@@ -96,9 +89,9 @@ GET _cat/plugins?v
 
 | 功能 | 在插件版本中可用 |
 | :--- | :--- |
-| [乘积量化（PQ）]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/knn-vector-quantization/) | 3.5.0 |
-| [最大边际相关性（MMR）重新排序]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/vector-search-mmr/) | 3.6.0 |
-| [派生源]({{site.url}}{{site.baseurl}}/mappings/metadata-fields/source/#derived-source) | 3.6.0 |
+| [乘积量化（PQ）](/vector-search/optimizing-storage/knn-vector-quantization/) | 3.5.0 |
+| [最大边际相关性（MMR）重新排序](/vector-search/specialized-operations/vector-search-mmr/) | 3.6.0 |
+| [派生源](/mappings/metadata-fields/source/#derived-source) | 3.6.0 |
 
 ## 限制
 
@@ -110,7 +103,7 @@ GET _cat/plugins?v
 
 ## 相关文档
 
-- [JVector 引擎]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#jvector-engine)
-- [管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)
-- [向量搜索]({{site.url}}{{site.baseurl}}/vector-search/)
-- [使用 JVector 高效过滤器]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/efficient-knn-filtering/#using-a-jvector-efficient-filter)
+- [JVector 引擎](/mappings/supported-field-types/knn-methods-engines/#jvector-engine)
+- [管理 OpenSearch 插件](/install-and-configure/plugins)
+- [向量搜索](/vector-search/)
+- [使用 JVector 高效过滤器](/vector-search/filter-search-knn/efficient-knn-filtering/#using-a-jvector-efficient-filter)

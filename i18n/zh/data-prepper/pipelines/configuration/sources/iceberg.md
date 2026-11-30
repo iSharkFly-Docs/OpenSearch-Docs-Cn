@@ -1,15 +1,12 @@
 ---
-layout: default
 title: Iceberg
-parent: 源
-grand_parent: 管道
-nav_order: 35
 ---
 
 # Iceberg source
 
+::: danger WARNING
 This is an experimental feature and is not recommended for use in a production environment. For updates on the progress of the feature or if you want to leave feedback, see the associated [GitHub issue](https://github.com/opensearch-project/data-prepper/issues/6552).
-{: .warning}
+:::
 
 The `iceberg` source provides change data capture (CDC) on [Apache Iceberg](https://iceberg.apache.org/) tables. It polls for new Iceberg snapshots and detects `INSERT`, `UPDATE`, and `DELETE` operations by computing changes between snapshots using the [`IncrementalChangelogScan`](https://iceberg.apache.org/javadoc/latest/org/apache/iceberg/IncrementalChangelogScan.html) API.
 
@@ -34,7 +31,6 @@ experimental:
     source:
       - iceberg
 ```
-{% include copy.html %}
 
 ## Usage
 
@@ -64,7 +60,6 @@ iceberg-cdc-pipeline:
         action: "${getMetadata(\"bulk_action\")}"
         document_id: "${getMetadata(\"document_id\")}"
 ```
-{% include copy.html %}
 
 To use a different catalog for a specific table, specify `catalog` at the table level to override the top-level definition:
 
@@ -84,7 +79,6 @@ iceberg:
         warehouse: "s3://other-bucket/warehouse"
         io-impl: "org.apache.iceberg.aws.s3.S3FileIO"
 ```
-{% include copy.html %}
 
 ## Configuration options
 
@@ -95,7 +89,7 @@ Option | Required | Type | Description
 `catalog` | No | Map | Default catalog properties applied to all tables. When a table specifies its own `catalog`, the table-level definition fully replaces the top-level one. For common properties, see [catalog](#catalog).
 `tables` | Yes | List | A list of Iceberg table configurations. For supported options, see [tables](#tables).
 `polling_interval` | No | Duration | How often the leader node polls for new snapshots. Supports [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration notation such as `PT30S` or `PT5M`. Default is `PT30S`.
-`acknowledgments` | No | Boolean | When `true`, enables [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments). Default is `true`.
+`acknowledgments` | No | Boolean | When `true`, enables [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments). Default is `true`.
 `shuffle` | No | Object | Configuration for the distributed shuffle used when processing snapshots with `DELETE` operations. For supported options, see [shuffle](#shuffle).
 
 <!-- vale off -->
@@ -151,12 +145,13 @@ Option | Required | Type | Description
 `ssl_client_auth` | No | Boolean | When `true`, enables mutual TLS (mTLS) for node-to-node authentication. All nodes must present a valid client certificate during shuffle communication. Default is `false`.
 `ssl_insecure_disable_verification` | No | Boolean | When `true`, disables TLS certificate verification for node-to-node shuffle communication. Default is `false`.
 
+::: info NOTE
 When running multiple Data Prepper nodes, each node must be able to reach the other nodes on the configured `port`.
-{: .note}
+:::
 
 ## Exposed metadata attributes
 
-The following metadata attributes are added to each event processed by the `iceberg` source. These attributes can be accessed using the [expression syntax `getMetadata` function]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/get-metadata/):
+The following metadata attributes are added to each event processed by the `iceberg` source. These attributes can be accessed using the [expression syntax `getMetadata` function](/data-prepper/pipelines/get-metadata):
 
 - `bulk_action`: The recommended bulk action for the OpenSearch sink. Set to `index` for `INSERT` and `UPDATE` operations, or `delete` for `DELETE` operations.
 - `document_id`: The document identifier, composed by joining the `identifier_columns` values with a `|` separator. Only set when `identifier_columns` is configured.
@@ -203,4 +198,3 @@ The required permissions depend on the catalog type and storage backend. The fol
   ]
 }
 ```
-{% include copy.html %}

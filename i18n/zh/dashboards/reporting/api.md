@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 报告 API
-nav_order: 30
-parent: 报告
-redirect_from:
-  - /reporting/api/
 ---
 
 # 报告 API
@@ -13,7 +8,7 @@ redirect_from:
 
 报告定义和报告实例通过 OpenSearch 管理，但文件本身由 OpenSearch Dashboards 渲染。创建定义和列出实例使用端口 9200 上的 OpenSearch 端点，下载报告内容使用端口 5601 上的 OpenSearch Dashboards 端点。有关更多信息，请参阅[下载报告内容](#下载报告内容)。
 
-有关这些操作的 OpenSearch Dashboards 界面等效项，请参阅[使用 OpenSearch Dashboards 进行报告]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-dashboard-index/)。
+有关这些操作的 OpenSearch Dashboards 界面等效项，请参阅[使用 OpenSearch Dashboards 进行报告](/dashboards/reporting/report-dashboard-index)。
 
 ## 报告源类型和文件格式
 
@@ -28,8 +23,9 @@ redirect_from:
 | `Dashboard` | `Pdf`, `Png` |
 | `Notebook` | `Pdf`, `Png` |
 
+::: danger WARNING
 OpenSearch 接受将源类型与不支持的文件格式配对的报告定义，例如 `Visualization` 与 `Csv`，但无法渲染报告。具有不支持配对的定义还会导致 OpenSearch Dashboards 中的**报告**页面无法加载其报告定义列表，直到您删除该定义。
-{: .warning}
+:::
 
 ## 创建报告定义 API
 
@@ -100,7 +96,6 @@ POST _plugins/_reports/definition
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -145,9 +140,8 @@ POST _plugins/_reports/definition
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关 cron 表达式的更多信息，请参阅 [Cron 表达式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)。
+有关 cron 表达式的更多信息，请参阅 [Cron 表达式](/api-reference/cron-expressions)。
 
 ## 列出报告定义 API
 
@@ -173,7 +167,6 @@ GET _plugins/_reports/definitions
 ```json
 GET _plugins/_reports/definitions
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -235,7 +228,6 @@ GET _plugins/_reports/definition/{report_definition_id}
 ```json
 GET _plugins/_reports/definition/7f6fY6ABLgrkzSeVjlGr
 ```
-{% include copy-curl.html %}
 
 ## 更新报告定义 API
 
@@ -274,7 +266,6 @@ PUT _plugins/_reports/definition/7f6fY6ABLgrkzSeVjlGr
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -299,7 +290,6 @@ DELETE _plugins/_reports/definition/{report_definition_id}
 ```json
 DELETE _plugins/_reports/definition/7f6fY6ABLgrkzSeVjlGr
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -325,7 +315,6 @@ POST _plugins/_reports/on_demand/{report_definition_id}
 POST _plugins/_reports/on_demand/7f6fY6ABLgrkzSeVjlGr
 {}
 ```
-{% include copy-curl.html %}
 
 ### 响应体字段
 
@@ -363,7 +352,6 @@ GET _plugins/_reports/instances
 ```json
 GET _plugins/_reports/instances?fromIndex=0&maxItems=2
 ```
-{% include copy-curl.html %}
 
 ## 获取报告实例 API
 
@@ -380,7 +368,6 @@ GET _plugins/_reports/instance/{report_instance_id}
 ```json
 GET _plugins/_reports/instance/7v6fY6ABLgrkzSeVpVGM
 ```
-{% include copy-curl.html %}
 
 ## 下载报告内容
 
@@ -410,7 +397,6 @@ curl -X POST \
   'http://localhost:5601/api/reporting/generateReport/7f6fY6ABLgrkzSeVjlGr?timezone=UTC&dateFormat=MMM%20D,%20YYYY%20@%20HH:mm:ss.SSS&csvSeparator=,&allowLeadingWildcards=true' \
   -d '{}'
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -425,15 +411,17 @@ curl -X POST \
 
 对于 `Xlsx` 报告，`data` 字段包含 Base64 编码的数据 URL 而不是文本。
 
+::: tip TIP
 如果 `data` 是空字符串，报告定义的 `duration` 没有与任何文档重叠。增加 `duration` 以便以当前时间结束的时间范围包含您的数据。
-{: .tip}
+:::
 
+::: info NOTE
 在 OpenSearch 2.16 及更早版本中，CSV 报告具有不可配置的 10,000 行限制。从 2.17 版本开始，使用报告定义中的 `limit` 字段设置限制。
-{: .note}
+:::
 
 ## 相关文档
 
-- [使用 OpenSearch Dashboards 进行报告]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-dashboard-index/)
-- [保存对象 API]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects-api/)
-- [报告定义访问控制]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-definition-access-control/)
-- [报告实例访问控制]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-instance-access-control/)
+- [使用 OpenSearch Dashboards 进行报告](/dashboards/reporting/report-dashboard-index)
+- [保存对象 API](/dashboards/management/saved-objects-api)
+- [报告定义访问控制](/dashboards/reporting/report-definition-access-control)
+- [报告实例访问控制](/dashboards/reporting/report-instance-access-control)

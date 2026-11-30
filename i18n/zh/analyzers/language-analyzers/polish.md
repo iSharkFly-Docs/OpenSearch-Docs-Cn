@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 波兰语
-nav_order: 255
-parent: 语言分析器
-grand_parent: 分析器
 ---
 
 # 波兰语分析器
@@ -17,9 +13,8 @@ Before you can use the Polish analyzer, you must install the `analysis-stempel` 
 ```bash
 ./bin/opensearch-plugin install analysis-stempel
 ```
-{% include copy.html %}
 
-For more information, see [Additional plugins]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/): Complete list of available OpenSearch plugins.
+For more information, see [Additional plugins](/install-and-configure/additional-plugins/): Complete list of available OpenSearch plugins.
 
 ## Using the Polish analyzer
 
@@ -38,7 +33,6 @@ PUT my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Configuring a custom Polish analyzer
 
@@ -84,7 +78,6 @@ PUT my-polish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Polish token filters
 
@@ -113,7 +106,6 @@ POST _analyze
   "text": "Jestem programistą w Polsce i pracuję z OpenSearch"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

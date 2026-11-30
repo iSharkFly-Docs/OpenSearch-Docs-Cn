@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 恢复摄取
-parent: 基于拉取的摄取管理
-grand_parent: 索引 API
-nav_order: 20
 ---
 
 # 恢复摄取 API
-**引入版本 3.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 3.0" />
 
-恢复使用[暂停摄取 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/pause-ingestion/) 暂停的一个或多个索引的摄取。恢复后，OpenSearch 继续从流源消费指定索引中所有分片的数据。
+恢复使用[暂停摄取 API](/api-reference/index-apis/pause-ingestion) 暂停的一个或多个索引的摄取。恢复后，OpenSearch 继续从流源消费指定索引中所有分片的数据。
 
 作为恢复操作的一部分，您可以选择重置流消费者以从特定偏移量或时间戳开始读取。如果指定了重置设置，所选分片的所有消费者在恢复操作应用于索引之前都会被重置。重置消费者还会触发内部刷新以保留更改。
 
@@ -63,22 +58,13 @@ POST /{index}/ingestion/_resume
 component: example_code
 rest: POST /my-index/ingestion/_resume
 -->
-{% capture step1_rest %}
+
 POST /my-index/ingestion/_resume
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.resume(
   index = "my-index"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -108,7 +94,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /my-index/ingestion/_resume
 {
   "reset_settings": [
@@ -119,10 +105,6 @@ POST /my-index/ingestion/_resume
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.resume(
   index = "my-index",
@@ -137,11 +119,6 @@ response = client.ingestion.resume(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 响应正文字段

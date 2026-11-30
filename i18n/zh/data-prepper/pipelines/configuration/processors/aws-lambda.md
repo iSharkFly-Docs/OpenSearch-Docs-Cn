@@ -1,9 +1,5 @@
 ---
-layout: default
 title: AWS Lambda
-parent: 处理器
-grand_parent: 管道
-nav_order: 40
 ---
 
 # AWS Lambda processor
@@ -87,7 +83,6 @@ processor:
       circuit_breaker_wait_interval: 1000
       tags_on_failure: ["lambda_failed"]
 ```
-{% include copy.html %}
 
 ## Timeout configuration
 
@@ -130,7 +125,6 @@ processor:
         region: us-east-1
         sts_role_arn: arn:aws:iam::123456789012:role/my-lambda-role
 ```
-{% include copy.html %}
 
 ### Batch processing
 
@@ -191,7 +185,6 @@ Your Lambda function receives the following input structure:
   ]
 }
 ```
-{% include copy.html %}
 
 The key name (`"events"` in this example) is configurable through the `batch.key_name` parameter.
 
@@ -211,7 +204,6 @@ def lambda_handler(event, context):
         {"result": "processed_data_2"}
     ]
 ```
-{% include copy.html %}
 
 #### When `response_events_match: true`
 
@@ -235,7 +227,6 @@ def lambda_handler(event, context):
     # Must return same count as input
     return output
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### Example Lambda function
@@ -262,7 +253,6 @@ def lambda_handler(event, context):
 
     return output_events
 ```
-{% include copy.html %}
 
 ## Limitations
 
@@ -278,4 +268,3 @@ Integration tests for this plugin are executed separately from the main Data Pre
 ```bash
 ./gradlew :data-prepper-plugins:aws-lambda:integrationTest -Dtests.processor.lambda.region="us-east-1" -Dtests.processor.lambda.functionName="lambda_test_function"  -Dtests.processor.lambda.sts_role_arn="arn:aws:iam::123456789012:role/dataprepper-role
 ```
-{% include copy.html %}

@@ -1,22 +1,14 @@
 ---
-layout: default
 title: 管道聚合
-nav_order: 5
-has_children: true
-has_toc: false
-redirect_from:
-  - /opensearch/pipeline-agg/
-  - /query-dsl/aggregations/pipeline-agg/
-  - /aggregations/pipeline/
-  - /aggregations/pipeline-agg/
 ---
 
 # 管道聚合
 
 管道聚合通过使用一个聚合的输出作为另一个聚合的输入，将多个聚合链接在一起。它们计算复杂的统计和数学度量，如导数、移动平均和累积求和。一些管道聚合复制了指标和桶聚合的功能，但在许多情况下，使用起来更直观。
 
+::: info NOTE
 管道聚合在所有其他同级聚合之后执行。这会对性能产生影响。例如，使用 `bucket_selector` 管道聚合缩小桶列表不会减少对省略桶执行的计算数量。
-{: .note}
+:::
 
 管道聚合不能是子聚合，但可以链接到其他管道聚合。例如，您可以通过链接两个连续的 `derivative` 聚合来计算二阶导数。请记住，管道聚合会附加到现有输出。例如，通过链接 `derivative` 聚合计算二阶导数会同时输出一阶导数和二阶导数。
 
@@ -36,8 +28,9 @@ _父级_聚合获取外部聚合的输出，并在与现有桶相同的级别上
 
 父级聚合的指定指标必须是数值。
 
+::: warning IMPORTANT
 我们强烈建议为父级聚合将 `min_doc_count` 设置为 `0`（`histogram` 聚合的默认值）。如果 `min_doc_count` 大于 `0`，则聚合会省略桶，这可能导致结果不正确。
-{: .important}
+:::
 
 ## 支持的管道聚合
 
@@ -45,22 +38,21 @@ OpenSearch 支持以下管道聚合。
 
 | 名称 | 类型 | 描述 |
 |------|------|-------------|
-| [`avg_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/avg-bucket/) | 同级 | 计算前一个聚合的每个桶中指标的平均值。 |
-| [`bucket_script`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-script/) | 父级 | 执行脚本以跨一组桶执行每桶数值计算。 |
-| [`bucket_selector`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-selector/) | 父级 | 评估脚本以确定 `histogram`（或 `date_histogram`）聚合返回的桶是否应包含在最终结果中。 |
-| [`bucket_sort`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-selector/) | 父级 | 对其父多桶聚合生成的桶进行排序或截断。 |
-| [`cumulative_sum`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/cumulative-sum/) | 父级 | 计算前一个聚合的桶的累积求和。 |
-| [`derivative`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/derivative/) | 父级 | 计算聚合的每个桶的一阶导数和二阶导数。 |
-| [`extended_stats`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/extended-stats/) | 同级 | `stats_bucket` 聚合的更全面版本，提供额外的指标。 |
-| [`max_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/max-bucket/) | 同级 | 计算前一个聚合的每个桶中指标的最大值。 |
-| [`min_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/min-bucket/) | 同级 | 计算前一个聚合的每个桶中指标的最小值。 |
-| [`moving_avg`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/moving-avg/) *（已弃用）* | 父级 | 计算有序数据集的窗口（相邻子集）中包含的指标的平均值序列。 |
-| [`moving_fn`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/moving-function/) | 父级 | 在滑动窗口上执行脚本。 |
-| [`percentiles_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/percentiles-bucket/) | 同级 | 计算分桶指标的百分位数放置。 |
-| [`serial_diff`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/serial-diff/) | 父级 | 计算当前桶和前一个桶中指标值之间的差异。它将结果存储在当前桶中。 |
-| [`stats_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/stats-bucket/) | 同级 | 返回前一个聚合的桶的各种统计信息（`count`、`min`、`max`、`avg` 和 `sum`）。 |
-| [`sum_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/sum-bucket/) | 同级 | 计算前一个聚合的每个桶中指标的总和。 |
-
+| [`avg_bucket`](/aggregations/pipeline/avg-bucket) | 同级 | 计算前一个聚合的每个桶中指标的平均值。 |
+| [`bucket_script`](/aggregations/pipeline/bucket-script) | 父级 | 执行脚本以跨一组桶执行每桶数值计算。 |
+| [`bucket_selector`](/aggregations/pipeline/bucket-selector) | 父级 | 评估脚本以确定 `histogram`（或 `date_histogram`）聚合返回的桶是否应包含在最终结果中。 |
+| [`bucket_sort`](/aggregations/pipeline/bucket-selector) | 父级 | 对其父多桶聚合生成的桶进行排序或截断。 |
+| [`cumulative_sum`](/aggregations/pipeline/cumulative-sum) | 父级 | 计算前一个聚合的桶的累积求和。 |
+| [`derivative`](/aggregations/pipeline/derivative) | 父级 | 计算聚合的每个桶的一阶导数和二阶导数。 |
+| [`extended_stats`](/aggregations/pipeline/extended-stats) | 同级 | `stats_bucket` 聚合的更全面版本，提供额外的指标。 |
+| [`max_bucket`](/aggregations/pipeline/max-bucket) | 同级 | 计算前一个聚合的每个桶中指标的最大值。 |
+| [`min_bucket`](/aggregations/pipeline/min-bucket) | 同级 | 计算前一个聚合的每个桶中指标的最小值。 |
+| [`moving_avg`](/aggregations/pipeline/moving-avg) *（已弃用）* | 父级 | 计算有序数据集的窗口（相邻子集）中包含的指标的平均值序列。 |
+| [`moving_fn`](/aggregations/pipeline/moving-function) | 父级 | 在滑动窗口上执行脚本。 |
+| [`percentiles_bucket`](/aggregations/pipeline/percentiles-bucket) | 同级 | 计算分桶指标的百分位数放置。 |
+| [`serial_diff`](/aggregations/pipeline/serial-diff) | 父级 | 计算当前桶和前一个桶中指标值之间的差异。它将结果存储在当前桶中。 |
+| [`stats_bucket`](/aggregations/pipeline/stats-bucket) | 同级 | 返回前一个聚合的桶的各种统计信息（`count`、`min`、`max`、`avg` 和 `sum`）。 |
+| [`sum_bucket`](/aggregations/pipeline/sum-bucket) | 同级 | 计算前一个聚合的每个桶中指标的总和。 |
 
 ## 桶路径
 
@@ -106,9 +98,9 @@ buckets_path = <agg_name>[ > <agg_name> ... ][ .<metric_name> ]
 
 - `popular_tags>my_sum.sum`：引用嵌套在 `popular_tags` 聚合下的 `my_sum` 聚合的 `sum` 指标。
 
+::: tip TIP
 对于多值指标聚合（如 `stats` 或 `percentiles`），您必须在路径中包含指标名称（例如，`.min`）。对于单值指标（如 `sum` 或 `avg`），如果不会产生歧义，则指标名称是可选的。
-{: .tip}
-
+:::
 
 ### 桶路径示例
 
@@ -140,7 +132,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 请注意，`buckets_path` 包含组件聚合的名称。路径是有向的，意味着它们以一种方式级联，从父级向下到子级。
 
@@ -200,7 +191,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 结果显示有关桶*文档计数*的统计信息：
 

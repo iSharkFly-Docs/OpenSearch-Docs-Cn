@@ -1,18 +1,10 @@
 ---
-layout: default
 title: 多搜索模板
-parent: 搜索模板
-grand_parent: 搜索 API
-nav_order: 20
-redirect_from:
-  - /api-reference/msearch-template/
-  - /api-reference/search-apis/msearch-template/
 ---
 
 # 多搜索模板 API
 
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 多搜索模板 API 在单个 API 请求中运行多个搜索模板请求。
 
@@ -27,7 +19,6 @@ GET /{index}/_msearch/template
 POST /{index}/_msearch/template
 ```
 
-
 ## 查询参数和元数据选项
 
 所有参数都是可选的。某些参数也可以作为每个元数据行的一部分应用于每个搜索。
@@ -35,7 +26,7 @@ POST /{index}/_msearch/template
 参数 | 类型 | 描述 | 在元数据中支持
 :--- | :--- | :---  | :---
 `allow_no_indices` | 布尔值 | 指定是否忽略不匹配任何索引的通配符。默认为 `true`。| 是
-`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间间隔。在父级和子级请求级别都支持。优先级顺序为子级参数、父级参数和[集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-settings/)。默认为 `-1`。| 是
+`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间间隔。在父级和子级请求级别都支持。优先级顺序为子级参数、父级参数和[集群设置](/api-reference/cluster-api/cluster-settings)。默认为 `-1`。| 是
 `css_minimize_roundtrips` | 布尔值 | 指定 OpenSearch 是否应尝试最小化协调节点和远程集群之间的网络往返次数（仅适用于跨集群搜索请求）。默认为 `true`。| 否
 `expand_wildcards` | 枚举 | 将通配符表达式扩展为具体索引。用逗号组合多个值。支持的值为 `all`、`open`、`closed`、`hidden` 和 `none`。默认为 `open`。| 是
 `ignore_unavailable` | 布尔值 | 如果索引列表中的索引或分片不存在，则此设置指定是否忽略缺失的索引或分片，而不是使查询失败。默认为 `false`。| 是
@@ -59,7 +50,7 @@ POST /{index}/_msearch/template
 
 ## 请求体
 
-多搜索模板请求体遵循此模式，类似于[多搜索 API]({{site.url}}{{site.baseurl}}/api-reference/multi-search/) 模式：
+多搜索模板请求体遵循此模式，类似于[多搜索 API](/api-reference/multi-search) 模式：
 
 ```
 Metadata\n
@@ -70,9 +61,9 @@ Query\n
 ```
 
 - 元数据行包含选项，例如要搜索的索引和搜索类型。
-- 查询行使用[查询 DSL]({{site.url}}{{site.baseurl}}/opensearch/query-dsl/)。
+- 查询行使用[查询 DSL](/query-dsl/)。
 
-与 [bulk]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 操作一样，JSON 不需要最小化---空格是可以的---但它确实需要在单行上。OpenSearch 使用换行符来解析多搜索请求，并要求请求体以换行符结束。
+与 [bulk](/api-reference/document-apis/bulk) 操作一样，JSON 不需要最小化---空格是可以的---但它确实需要在单行上。OpenSearch 使用换行符来解析多搜索请求，并要求请求体以换行符结束。
 
 ## 示例请求
 
@@ -87,16 +78,12 @@ body: |
 {"index":"shakespeare"}
 {"id":"play_search_template","params":{"play_name":"Henry IV"}}
 -->
-{% capture step1_rest %}
+
 GET /_msearch/template
 {"index":"shakespeare"}
 {"id":"line_search_template","params":{"text_entry":"All the world's a stage","limit":false,"size":2}}
 {"index":"shakespeare"}
 {"id":"play_search_template","params":{"play_name":"Henry IV"}}
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.msearch_template(
   body = '''
@@ -107,11 +94,6 @@ response = client.msearch_template(
 '''
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 搜索配置
-nav_order: 5
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 搜索配置
@@ -29,7 +24,7 @@ PUT _plugins/_search_relevance/search_configurations
 :---  | :--- | :---
 `name` | 字符串 | 搜索配置的名称。
 `description` | 字符串 | 搜索配置的描述。
-`query` | 对象 | 以 OpenSearch 查询 DSL 定义查询，以 JSON 字符串形式提供，内部引号需要转义（例如，`"query": "{\"query\":{\"multi_match\":{...}}}"`）。使用 `%queryText%` 占位符或 [Mustache](https://mustache.github.io/) 模板变量（如 {% raw %}`{{queryText}}`{% endraw %}）在运行时替换查询集值。有关更多信息，请参阅[使用 Mustache 模板](#使用-mustache-模板)。
+`query` | 对象 | 以 OpenSearch 查询 DSL 定义查询，以 JSON 字符串形式提供，内部引号需要转义（例如，`"query": "{\"query\":{\"multi_match\":{...}}}"`）。使用 `%queryText%` 占位符或 [Mustache](https://mustache.github.io/) 模板变量（如 `{{queryText}}`）在运行时替换查询集值。有关更多信息，请参阅[使用 Mustache 模板](#使用-mustache-模板)。
 `index` | 字符串 | 此搜索配置查询的目标索引。
 `searchPipeline` | 字符串 | 指定现有的搜索管道。可选。
 
@@ -47,17 +42,18 @@ PUT _plugins/_search_relevance/search_configurations
 
 ### 使用 Mustache 模板
 
-除了 `%queryText%` 占位符，您可以在查询中使用 [Mustache](https://mustache.github.io/) 模板变量。如果 `query` 参数包含双大括号（{% raw %}`{{}}`{% endraw %}），OpenSearch 将 `query` 渲染为 Mustache 模板；否则，OpenSearch 替换 `%queryText%` 占位符。现有的 `%queryText%` 配置继续正常工作。
+除了 `%queryText%` 占位符，您可以在查询中使用 [Mustache](https://mustache.github.io/) 模板变量。如果 `query` 参数包含双大括号（`{{}}`），OpenSearch 将 `query` 渲染为 Mustache 模板；否则，OpenSearch 替换 `%queryText%` 占位符。现有的 `%queryText%` 配置继续正常工作。
 
 当 OpenSearch 渲染模板时，以下变量可用：
 
-- {% raw %}`{{queryText}}`{% endraw %}：当前查询集条目中的 `queryText` 值。
-- {% raw %}`{{<field_name>}}`{% endraw %}：查询集条目中的任何自定义字段，通过其字段名引用（例如，{% raw %}`{{category}}`{% endraw %}）。有关更多信息，请参阅[查询集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/query-sets/)。
+- `{{queryText}}`：当前查询集条目中的 `queryText` 值。
+- `{{<field_name>}}`：查询集条目中的任何自定义字段，通过其字段名引用（例如，`{{category}}`）。有关更多信息，请参阅[查询集](/search-plugins/search-relevance/query-sets)。
 
 OpenSearch 自动转义替换的值，因此包含引号或其他特殊字符的查询文本在 JSON 中保持有效。
 
-不支持 Mustache 部分（{% raw %}`{{>...}}`{% endraw %}），使用它们会导致查询被拒绝。
-{: .note}
+::: info NOTE
+不支持 Mustache 部分（`{{>...}}`），使用它们会导致查询被拒绝。
+:::
 
 例如，以下请求创建一个搜索配置，将用户查询与 `title` 字段匹配，并按每个查询集条目中的 `category` 自定义字段过滤结果：
 
@@ -65,12 +61,11 @@ OpenSearch 自动转义替换的值，因此包含引号或其他特殊字符的
 PUT _plugins/_search_relevance/search_configurations
 {
   "name": "mustache_filter",
-  "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"title\":\"{% raw %}{{queryText}}{% endraw %}\"}}],\"filter\":[{\"term\":{\"category\":\"{% raw %}{{category}}{% endraw %}\"}}]}}}",
+  "query": "{\"query\":{\"bool\":{\"must\":[{\"match\":{\"title\":\"{{queryText}}\"}}],\"filter\":[{\"term\":{\"category\":\"{{category}}\"}}]}}}",
   "description": "Title match filtered by a category custom field",
   "index": "ecommerce"
 }
 ```
-{% include copy-curl.html %}
 
 ## 管理搜索配置
 
@@ -151,7 +146,6 @@ DELETE _plugins/_search_relevance/search_configurations/{search_configuration_id
 ```json
 DELETE _plugins/_search_relevance/search_configurations/bb45c4c4-48ce-461b-acbc-f154c0a17ec9
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -194,7 +188,6 @@ GET _plugins/_search_relevance/search_configurations/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例请求：按名称搜索搜索配置
 
@@ -208,10 +201,10 @@ GET _plugins/_search_relevance/search_configurations/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 请注意，存储搜索配置的索引包含多个 `keyword` 类型的字段，需要精确匹配。
-{: .note}
+:::
 
 #### 示例请求：使用多个条件搜索搜索配置
 
@@ -239,7 +232,6 @@ GET _plugins/_search_relevance/search_configurations/_search
   "size": 10
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

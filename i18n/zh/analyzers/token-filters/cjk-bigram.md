@@ -1,14 +1,10 @@
 ---
-layout: default
 title: CJK 二元
-parent: 词元过滤器
-nav_order: 30
 ---
 
 # CJK bigram token filter
 
 The `cjk_bigram` token filter is designed specifically for processing East Asian languages, such as Chinese, Japanese, and Korean (CJK), which typically don't use spaces to separate words. A bigram is a sequence of two adjacent elements in a string of tokens, which can be characters or words. For CJK languages, bigrams help approximate word boundaries and capture significant character pairs that can convey meaning.
-
 
 ## 参数
 
@@ -27,7 +23,6 @@ The `cjk-bigram` token filter ignores all non-CJK scripts (writing systems like 
 
 - `katakana`: The `katakana` script processes katakana, the other Japanese syllabary.
     Katakana is mainly used for foreign loanwords, onomatopoeia, scientific names, and certain Japanese words.
-
 
 ### output_unigrams
 
@@ -61,7 +56,6 @@ PUT /cjk_bigram_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -74,7 +68,6 @@ POST /cjk_bigram_example/_analyze
   "text": "東京タワーに行く"
 }
 ```
-{% include copy-curl.html %}
 
 Sample text: "東京タワーに行く"
 
@@ -156,5 +149,3 @@ Sample text: "東京タワーに行く"
   ]
 }
 ```
-
-

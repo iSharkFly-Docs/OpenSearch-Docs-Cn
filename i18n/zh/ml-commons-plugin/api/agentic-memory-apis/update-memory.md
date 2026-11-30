@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 更新代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 52
 ---
 
 # 更新代理记忆 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-使用此 API 按类型和 ID 更新特定记忆。此统一 API 支持更新 `sessions`、`working` 和 `long-term` [记忆类型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-types)。`history` 记忆不支持更新。
+使用此 API 按类型和 ID 更新特定记忆。此统一 API 支持更新 `sessions`、`working` 和 `long-term` [记忆类型](/ml-commons-plugin/agentic-memory#memory-types)。`history` 记忆不支持更新。
 
 ## 端点
 
@@ -42,7 +37,7 @@ PUT /_plugins/_ml/memory_containers/{memory_container_id}/memories/{type}/{id}
 | `metadata` | Object   | 记忆的附加元数据（例如，`status`、`branch` 或自定义字段）。 |
 | `agents`   | Object   | 有关代理的附加信息。 |
 | `additional_info` | Object | 要与会话关联的附加元数据。 |
-| `pinned` | Boolean | 是否固定会话，使其免受容器保留策略的影响。需要将 `plugins.ml_commons.memory.retention_enabled` 设置为 `true`。有关更多信息，请参阅[代理记忆保留]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory-retention/)。 |
+| `pinned` | Boolean | 是否固定会话，使其免受容器保留策略的影响。需要将 `plugins.ml_commons.memory.retention_enabled` 设置为 `true`。有关更多信息，请参阅[代理记忆保留](/ml-commons-plugin/agentic-memory-retention)。 |
 
 ### 工作记忆请求字段
 
@@ -80,7 +75,6 @@ PUT /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/sessions/N2CDi
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：更新工作记忆
 
@@ -93,7 +87,6 @@ PUT /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/XyEuiJ
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：更新长期记忆
 
@@ -107,7 +100,6 @@ PUT /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/Dcxj
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

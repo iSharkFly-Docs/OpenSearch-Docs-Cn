@@ -1,29 +1,22 @@
 ---
-layout: default
 title: 配置异常告警
-nav_order: 20
-parent: 异常检测
-has_children: false
 ---
 
 # 配置异常告警
 
-创建[异常检测器]({{site.url}}{{site.baseurl}}/observing-your-data/ad/)后，您可以配置告警以便在异常发生时收到通知。要配置告警，请创建一个[告警监控器]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/)，如下图所示。有关如何创建告警监控器的说明，请参阅[创建告警监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/index/#creating-an-alert-monitor)。
+创建[异常检测器](/observing-your-data/ad/)后，您可以配置告警以便在异常发生时收到通知。要配置告警，请创建一个[告警监控器](/observing-your-data/alerting/)，如下图所示。有关如何创建告警监控器的说明，请参阅[创建告警监控器](/observing-your-data/alerting/#creating-an-alert-monitor)。
 
-![告警编辑器]({{site.url}}{{site.baseurl}}/images/anomaly-detection/alerting_editor.png){: width="800" height="800" }
+*告警编辑器*
 
 在**监控器定义方法**中，选择以下方法之一来定义您的监控器：
 
 - **异常检测器**：用于监控单个检测器的结果，对异常等级和置信度设置阈值。
 - **提取查询编辑器**：用于监控多个检测器、编写复杂查询或创建高级触发器条件。
 
-
-
 ## 告警监控器示例
 
 以下监控器专为高基数检测器设计。您可以修改调度、查询和聚合以匹配您的特定用例：
 
-{% raw %}
 ```json
 {
    "name": "ad-monitor",
@@ -158,8 +151,6 @@ has_children: false
    }
 }
 ```
-{% endraw %}
-{% include copy.html %}
 
 注意示例告警监控器中的以下关键配置：
 
@@ -171,14 +162,13 @@ has_children: false
 
 - **`"detector_id": {"value": "oJzeoZkB8KmRTvydzJDF"}`**（可选）：使用此过滤器定位特定检测器，避免匹配来自其他检测器的不相关异常。
 
-- **`"max_anomaly_grade"` 聚合**：检测时间窗口中最严重的异常。您可以使用异常结果索引中的任何字段进行聚合。有关其他字段，请参阅[异常结果映射]({{site.url}}{{site.baseurl}}/monitoring-plugins/ad/result-mapping/)。
+- **`"max_anomaly_grade"` 聚合**：检测时间窗口中最严重的异常。您可以使用异常结果索引中的任何字段进行聚合。有关其他字段，请参阅[异常结果映射](/observing-your-data/ad/result-mapping)。
 
 - **每 2 分钟的监控器调度**：每 2 分钟评估一次结果以快速检测异常。结合 2 分钟的告警节流，这可以避免同一事件的重复通知。
 
 - **触发器条件 `max_anomaly_grade.value > 0.7 && confidence > 0.7`**：设置适当的阈值，可靠地指示异常。根据您对误报和漏报的容忍度调整这些值。
 
 - **带有实体块的 Mustache 模板**：在通知中显示单维度（`host=server_3`）和多维度（`host=server_3`、`service=auth`）实体值。您还可以包含指向预过滤仪表板的链接，以加快故障分类。
-
 
 ## 告警通知示例
 

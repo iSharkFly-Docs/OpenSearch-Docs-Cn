@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 威胁情报源 API
-parent: 威胁情报 API
-grand_parent: 威胁情报
-nav_order: 50
 ---
 
 # 威胁情报源 API
@@ -153,7 +149,6 @@ POST _plugins/_security_analytics/threat_intel/sources/
   }
 }
 ```
-{% include copy-curl.html %}
 
 <!-- vale off -->
 #### S3_CUSTOM 类型源
@@ -188,12 +183,10 @@ POST _plugins/_security_analytics/threat_intel/sources/
  ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
 以下示例响应显示成功请求后 OpenSearch 返回的内容。
-
 
 #### IOC_UPLOAD 类型
 
@@ -310,7 +303,6 @@ POST _plugins/_security_analytics/threat_intel/sources/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应中的 `source.url_download` 对象描述了该源：
 
@@ -341,8 +333,9 @@ POST _plugins/_security_analytics/threat_intel/sources/_search
 }
 ```
 
+::: info NOTE
 `URL_DOWNLOAD` 源仅支持 `csv` 源格式。配置为任何其他格式的源将无法刷新，并显示 `unsupported feed format for url download` 错误。
-{: .note}
+:::
 
 ### 激活或停用 URL_DOWNLOAD 源
 
@@ -378,12 +371,12 @@ PUT _plugins/_security_analytics/threat_intel/sources/alienvault_reputation_ip_d
   "enabled_for_scan": false
 }
 ```
-{% include copy-curl.html %}
 
 要再次激活该源，请发送将 `enabled_for_scan` 设置为 `true` 的相同请求。
 
+::: info NOTE
 您无法删除 `URL_DOWNLOAD` 源。删除请求会返回 `Cannot delete built-in tif source config` 错误。
-{: .note}
+:::
 
 ---
 
@@ -392,7 +385,6 @@ PUT _plugins/_security_analytics/threat_intel/sources/alienvault_reputation_ip_d
 检索威胁情报源配置详细信息。
 
 ### 端点
-
 
 ```json
 GET /_plugins/_security_analytics/threat_intel/sources/{source-id}
@@ -403,7 +395,6 @@ GET /_plugins/_security_analytics/threat_intel/sources/{source-id}
 ```json
 GET /_plugins/_security_analytics/threat_intel/sources/{source-id}
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
@@ -451,8 +442,7 @@ GET /_plugins/_security_analytics/threat_intel/sources/{source-id}
 
 ## 搜索威胁情报源 
 
-根据搜索查询搜索威胁情报源匹配项。请求体需要一个搜索查询。有关查询选项，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
-
+根据搜索查询搜索威胁情报源匹配项。请求体需要一个搜索查询。有关查询选项，请参阅 [Query DSL](/query-dsl/)。
 
 ### 端点
 
@@ -472,7 +462,6 @@ POST /_plugins/_security_analytics/threat_intel/sources/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
@@ -559,7 +548,6 @@ DELETE /_plugins/_security_analytics/threat_intel/sources/{source-id}
 ```json
 DELETE /_plugins/_security_analytics/threat_intel/sources/2c0u7JAB9IJUg27gcjUp
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
@@ -585,7 +573,6 @@ POST /_plugins/_security_analytics/threat_intel/sources/{source-id}/_refresh
 ```json
 POST /_plugins/_security_analytics/threat_intel/sources/IJAXz4QBrmVplM4JYxx_/_refresh
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 

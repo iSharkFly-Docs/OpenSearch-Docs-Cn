@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 直方图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 35
 ---
 
 # 可视化编辑器中的直方图
@@ -13,7 +8,7 @@ nav_order: 35
 
 ## 创建直方图
 
-以下示例演示基本的直方图可视化。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例演示基本的直方图可视化。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本直方图
 
@@ -22,7 +17,6 @@ nav_order: 35
 ```sql
 source = opensearch_dashboards_sample_data_flights | stats count() by AvgTicketPrice
 ```
-{% include copy.html %}
 
 运行此查询后，选择**直方图**作为图表类型。编辑器映射字段如下：
 
@@ -30,7 +24,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by AvgTicketP
 
 结果是一个显示票价分布的直方图，如下图所示。
 
-![显示平均票价分布的直方图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/histogram-chart-basic-result.png){: width="100%" }
+*显示平均票价分布的直方图*
 
 ## 配置直方图
 
@@ -47,7 +41,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by AvgTicketP
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 分桶
 
@@ -60,15 +54,15 @@ source = opensearch_dashboards_sample_data_flights | stats count() by AvgTicketP
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 直方图
 

@@ -1,16 +1,11 @@
 ---
-layout: default
 title: Cancel tasks
-parent: Tasks APIs
-nav_order: 40
 ---
 
 # 取消任务 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 取消任务 API 用于取消任务，停止其在集群中运行。并非所有任务都可以取消。要确定任务是否可取消，请检查取消任务 API 响应中的 `cancellable` 字段。
-
 
 <!-- spec_insert_start
 api: tasks.cancel
@@ -62,22 +57,13 @@ component: query_parameters
 component: example_code
 rest: POST /_tasks/_cancel?nodes=opensearch-node1,opensearch-node2
 -->
-{% capture step1_rest %}
+
 POST /_tasks/_cancel?nodes=opensearch-node1,opensearch-node2
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.tasks.cancel(
   params = { "nodes": "opensearch-node1,opensearch-node2" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

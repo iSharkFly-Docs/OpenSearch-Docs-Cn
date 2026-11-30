@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 执行工具
-parent: ML API
-nav_order: 100
 ---
 
 # 执行工具 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 执行工具 API 允许您直接运行单个工具，无需先创建代理。此 API 对于需要快速、单工具操作的应用程序特别有益，这些操作不需要创建和管理代理的开销。
 
@@ -24,7 +20,7 @@ nav_order: 100
 
 此 API 支持所有可用的 OpenSearch 工具。每个工具都可以使用其特定参数独立执行。
 
-有关可用工具列表的更多信息，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+有关可用工具列表的更多信息，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 
 ## 端点
 
@@ -32,8 +28,9 @@ nav_order: 100
 POST /_plugins/_ml/tools/_execute/{tool_name}
 ```
 
+::: info NOTE
 `<tool_name>` 参数指的是预定义的工具类型名称，如 `PPLTool`、`SearchIndexTool` 或 `VectorDBTool`，而不是您定义的自定义工具名称。
-{: .note}
+:::
 
 执行工具 API 默认启用。要禁用它，请将 `plugins.ml_commons.execute_tools_enabled` 设置为 `false`。
 
@@ -49,7 +46,7 @@ POST /_plugins/_ml/tools/_execute/{tool_name}
 
 `parameters` 对象结合了工具注册期间使用的参数和工具执行期间使用的参数。具体字段取决于正在执行的工具。
 
-要确定特定工具所需的参数，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)部分中的各个工具文档。
+要确定特定工具所需的参数，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)部分中的各个工具文档。
 
 | 组件                | 说明                                    |
 |:-------------------------|:-----------------------------------------------|
@@ -70,7 +67,6 @@ POST /_plugins/_ml/tools/_execute/ListIndexTool
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -106,7 +102,6 @@ POST /_plugins/_ml/tools/_execute/PPLTool
 }
 
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 

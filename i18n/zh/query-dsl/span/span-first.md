@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span first
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 30
 ---
 
 # Span first 查询
@@ -18,8 +14,9 @@ nav_order: 30
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询搜索词干词"dress"出现在描述的前 4 个位置内：
 
@@ -38,7 +35,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1 和 2：
 - 文档 1 和 2 包含单词 `dress` 在第三个位置（"Long-sleeved dress..." 和 "Beautiful long dress"）。单词的索引从 0 开始，因此单词"dress"在位置 2。
@@ -48,7 +44,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

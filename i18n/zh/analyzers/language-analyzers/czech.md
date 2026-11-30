@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 捷克语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 90
 ---
 
 # 捷克语分析器
@@ -23,7 +19,6 @@ PUT /czech-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_czech_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 捷克语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /czech-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /czech-index/_analyze
   "text": "Studenti studují na českých univerzitách. Jejich čísla jsou 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

@@ -247,10 +247,10 @@ title: 工作负载解析
         "scaling_factor": 100,
         "type": "scaled_float"
       },
-      "trip_distance": {%- if trip_distance_mapping is defined %} {{ trip_distance_mapping | tojson }} {%- else %} {
+      "trip_distance":  {{ trip_distance_mapping | tojson }}  {
         "scaling_factor": 100,
         "type": "scaled_float"
-      }{%- endif %},
+      },
       "pickup_location": {
         "type": "geo_point"
       }
@@ -371,11 +371,11 @@ title: 工作负载解析
         {
           "operation": {
             "operation-type": "create-index",
-            "settings": {%- if index_settings is defined %} {{ index_settings | tojson }} {%- else %}{
+            "settings":  {{ index_settings | tojson }} {
               "index.codec": "best_compression",
               "index.refresh_interval": "30s",
               "index.translog.flush_threshold_size": "4g"
-            }{%- endif %}
+            }
           }
         },
         ...

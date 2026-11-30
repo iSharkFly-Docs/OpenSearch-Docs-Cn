@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 获取代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 51
 ---
 
 # 获取代理记忆 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-使用此 API 通过类型和 ID 检索特定记忆。此统一 API 支持四种[记忆类型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-types)：`sessions`、`working`、`long-term` 和 `history`。
+使用此 API 通过类型和 ID 检索特定记忆。此统一 API 支持四种[记忆类型](/ml-commons-plugin/agentic-memory#memory-types)：`sessions`、`working`、`long-term` 和 `history`。
 
 ## 端点
 
@@ -33,7 +28,6 @@ GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/{type}/{id}
 ```json
 GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/XyEuiJkBeh2gPPwzjYWM
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：工作记忆
 
@@ -84,7 +78,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/XyEuiJ
 ```json
 GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/DcxjTpkBvwXRq366C1Zz
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：长期记忆 
 
@@ -113,7 +106,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/Dcxj
 ```json
 GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/sessions/CcxjTpkBvwXRq366A1aE
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：会话
 
@@ -134,7 +126,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/sessions/CcxjT
 ```json
 GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/history/eMxnTpkBvwXRq366hmAU
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：历史 
 

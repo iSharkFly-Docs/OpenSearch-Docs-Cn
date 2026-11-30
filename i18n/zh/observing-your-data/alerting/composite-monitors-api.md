@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 复合监控器 API
-parent: 告警
-nav_order: 65
 ---
 
 # 复合监控器 API
 
-使用复合监控器 API 创建和管理[复合监控器]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/composite-monitors/)及其链式告警。在 API 中，复合监控器称为 _workflow_（工作流），其 ID 为 workflow ID。
+使用复合监控器 API 创建和管理[复合监控器](/observing-your-data/alerting/composite-monitors)及其链式告警。在 API 中，复合监控器称为 _workflow_（工作流），其 ID 为 workflow ID。
 
 ## 创建复合监控器
 
@@ -60,7 +57,7 @@ POST _plugins/_alerting/workflows
 `name` | String | 触发器名称。
 `severity` | String | 告警严重性，从 `1`（最高）到 `5`（最低）。
 `condition` | Object | 触发器条件。包含一个 `script` 对象，其中 `source` 是生成链式告警的 Painless 条件，`lang` 是 `painless`。请参阅[定义链式告警触发器条件](#defining-chained-alert-trigger-conditions)。
-`actions` | Array | 满足触发器条件时执行的操作。有关操作字段，请参阅[操作]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/actions/)。
+`actions` | Array | 满足触发器条件时执行的操作。有关操作字段，请参阅[操作](/observing-your-data/alerting/actions)。
 
 ### 定义链式告警触发器条件
 
@@ -77,8 +74,9 @@ POST _plugins/_alerting/workflows
 - `monitor[id=1] || !monitor[id=2]` 当监控器 1 生成告警或监控器 2 不生成告警时生成链式告警。
 - `monitor[id=1] && (monitor[id=2] || monitor[id=3])` 当监控器 1 生成告警且监控器 2 或监控器 3 生成告警时生成链式告警。
 
+::: info NOTE
 条件中监控器 ID 的顺序不会影响委托监控器的运行顺序。运行顺序由 `delegates` 数组中的 `order` 字段设置。
-{: .note }
+:::
 
 ### 示例请求
 
@@ -146,7 +144,6 @@ POST _plugins/_alerting/workflows
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 获取复合监控器
 
@@ -171,7 +168,6 @@ GET _plugins/_alerting/workflows/{workflow_id}
 ```json
 GET _plugins/_alerting/workflows/SX9egKEBrJhc2kcbnbU_
 ```
-{% include copy-curl.html %}
 
 ## 更新复合监控器
 
@@ -235,7 +231,6 @@ PUT _plugins/_alerting/workflows/SX9egKEBrJhc2kcbnbU_
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 删除复合监控器
 
@@ -252,7 +247,6 @@ DELETE _plugins/_alerting/workflows/{workflow_id}
 ```json
 DELETE _plugins/_alerting/workflows/SX9egKEBrJhc2kcbnbU_
 ```
-{% include copy-curl.html %}
 
 ## 执行复合监控器
 
@@ -269,7 +263,6 @@ POST _plugins/_alerting/workflows/{workflow_id}/_execute
 ```json
 POST _plugins/_alerting/workflows/SX9egKEBrJhc2kcbnbU_/_execute
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -391,7 +384,6 @@ GET _plugins/_alerting/workflows/alerts
 ```json
 GET _plugins/_alerting/workflows/alerts?workflowIds=SX9egKEBrJhc2kcbnbU_&getAssociatedAlerts=true
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -555,7 +547,6 @@ POST _plugins/_alerting/workflows/SX9egKEBrJhc2kcbnbU_/_acknowledge/alerts
   "alerts": ["VH9egKEBrJhc2kcbnrU5"]
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji reading form
-parent: 词元过滤器
-nav_order: 234
 ---
 
 # Kuromoji reading form token filter
@@ -11,7 +8,7 @@ The `kuromoji_readingform` token filter replaces each token with its reading for
 
 ## 安装
 
-The `kuromoji_readingform` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_readingform` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -47,7 +44,6 @@ PUT /kuromoji-reading-katakana-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with a sentence meaning "Tokyo is the capital of Japan":
 
@@ -58,7 +54,6 @@ POST /kuromoji-reading-katakana-index/_analyze
   "text": "東京は日本の首都です"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows kanji tokens replaced with their katakana readings:
 
@@ -137,7 +132,6 @@ PUT /kuromoji-reading-romaji-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test with the same sentence:
 
@@ -148,7 +142,6 @@ POST /kuromoji-reading-romaji-index/_analyze
   "text": "東京は日本の首都です"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows Latin-script transliterations:
 
@@ -201,11 +194,12 @@ The response shows Latin-script transliterations:
 }
 ```
 
+::: tip TIP
 The reading form filter replaces the entire token content. If you need both the original form and the reading, use the `kuromoji_completion` token filter instead, which adds reading variants as additional tokens at the same position.
-{: .tip}
+:::
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji completion token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-completion/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji completion token filter](/analyzers/token-filters/kuromoji-completion)

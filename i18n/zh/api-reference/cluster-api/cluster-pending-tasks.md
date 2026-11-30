@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 集群待处理任务
-nav_order: 46
-parent: 集群 API
-has_children: false
 ---
 
 # Cluster Pending Tasks API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 `/_cluster/pending_tasks` API 返回尚未执行的集群级更改列表。这些待处理任务通常是排队的操作，例如创建索引、更新模板、分片分配更改和其他集群状态更新。
 
@@ -37,18 +32,11 @@ GET /_cluster/pending_tasks
 component: example_code
 rest: GET /_cluster/pending_tasks
 -->
-{% capture step1_rest %}
-GET /_cluster/pending_tasks
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_cluster/pending_tasks
 
 response = client.cluster.pending_tasks()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例响应
@@ -76,8 +64,9 @@ response = client.cluster.pending_tasks()
 }
 ```
 
+::: info NOTE
 `_cluster/pending_tasks` API 通常返回一个空数组，因为任务通常处理得太快而无法包含在响应中。
-{: .note}  
+:::
 
 ## 响应字段
 

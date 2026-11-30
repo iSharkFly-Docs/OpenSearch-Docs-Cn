@@ -1,19 +1,11 @@
 ---
-layout: default
 title: 渲染模板
-parent: 搜索模板
-grand_parent: 搜索 API
-nav_order: 10
-redirect_from:
-  - /api-reference/render-template/
-  - /api-reference/search-apis/render-template/
 ---
 
 # 渲染模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-渲染模板 API 通过替换参数来预览从[搜索模板]({{site.url}}{{site.baseurl}}/search-plugins/search-template/)生成的最终查询，而不执行搜索。
+渲染模板 API 通过替换参数来预览从[搜索模板](/api-reference/search-apis/search-template/)生成的最终查询，而不执行搜索。
 
 ## 端点
 
@@ -40,7 +32,7 @@ POST /_render/template/{id}
 | :--- | :--- | :--- | :--- |
 | `id` | 条件性 | 字符串 | 要渲染的搜索模板的 ID。如果 ID 在路径中提供或通过 `source` 指定内联模板，则不需要。|
 | `params` | 否 | 对象 | 替换模板中找到的 Mustache 变量的值列表（键值对）。键值对必须存在于要搜索的文档中。|
-| `source` | 条件性 | 对象 | 如果未指定搜索模板，则要渲染的内联搜索模板。支持与[搜索]({{site.url}}{{site.baseurl}}/api-reference/search/) API 请求和 [Mustache](https://mustache.github.io/mustache.5.html) 变量相同的参数。|
+| `source` | 条件性 | 对象 | 如果未指定搜索模板，则要渲染的内联搜索模板。支持与[搜索](/api-reference/search) API 请求和 [Mustache](https://mustache.github.io/mustache.5.html) 变量相同的参数。|
 
 ## 示例请求
 
@@ -51,7 +43,7 @@ POST /_render/template/{id}
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -60,7 +52,6 @@ POST /_render/template/{id}
   }
 }
 ```
-{% include copy.html %}
 
 ### 使用模板 ID 渲染模板
 
@@ -77,7 +68,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /_render/template
 {
   "id": "play_search_template",
@@ -85,10 +76,6 @@ POST /_render/template
     "play_name": "Henry IV"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.render_search_template(
   body =   {
@@ -99,11 +86,6 @@ response = client.render_search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 使用 `_source` 渲染模板
@@ -113,11 +95,11 @@ response = client.render_search_template(
 ```json
 {
   "source": {
-     "from": "{% raw %}{{from}}{{^from}}0{{/from}}{% endraw %}",
-     "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+     "from": "{{from}}{{^from}}0{{/from}}",
+     "size": "{{size}}{{^size}}10{{/size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -126,7 +108,6 @@ response = client.render_search_template(
   }
 }
 ```
-{% include copy.html %}
 
 ## 示例响应
 

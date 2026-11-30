@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 其他日志类型映射
-parent: 支持的日志类型
-nav_order: 110
 ---
 
 # 其他日志类型映射

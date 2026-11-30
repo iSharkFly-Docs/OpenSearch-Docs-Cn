@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 模糊性
-nav_order: 82
 ---
 
 # 模糊性
@@ -19,11 +17,11 @@ nav_order: 82
 
 以下查询和功能支持 `fuzziness`：
 
-- [`fuzzy`]({{site.url}}{{site.baseurl}}/query-dsl/term/fuzzy/) 查询，默认启用模糊性 (`AUTO`)
-- [`match`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match/)、[`multi_match`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/multi-match/) 和 [`match_bool_prefix`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match-bool-prefix/) 查询，除非您指定，否则模糊性被禁用
-- [`intervals`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/intervals/) 查询的 `fuzzy` 规则
-- [`query_string`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/) 和 [`simple_query_string`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/simple-query-string/) 查询，它们使用 `~` 运算符，例如 `tnt~` 或 `tnt~1`
-- [completion]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/completion/) 建议器
+- [`fuzzy`](/query-dsl/term/fuzzy) 查询，默认启用模糊性 (`AUTO`)
+- [`match`](/query-dsl/full-text/match)、[`multi_match`](/query-dsl/full-text/multi-match) 和 [`match_bool_prefix`](/query-dsl/full-text/match-bool-prefix) 查询，除非您指定，否则模糊性被禁用
+- [`intervals`](/query-dsl/full-text/intervals) 查询的 `fuzzy` 规则
+- [`query_string`](/query-dsl/full-text/query-string) 和 [`simple_query_string`](/query-dsl/full-text/simple-query-string) 查询，它们使用 `~` 运算符，例如 `tnt~` 或 `tnt~1`
+- [completion](/mappings/supported-field-types/completion/) 建议器
 
 ## 模糊性值
 
@@ -46,7 +44,7 @@ nav_order: 82
 `fuzzy_transpositions`、`transpositions` | 两个相邻字符的交换是否算作一次编辑。如果为 `false`，转置算作两次编辑，距离为 [Levenshtein 距离](https://en.wikipedia.org/wiki/Levenshtein_distance)，不包括转置。默认值为 `true`。
 `fuzzy_prefix_length`、`prefix_length` | 必须精确匹配的前导字符数。仅在此前缀之后允许编辑。例如，将 `prefix_length` 设置为 `1` 时，`xent` 不匹配 `tent`。增加 `prefix_length` 会减少候选词项的数量并加快查询速度。默认值为 `0`。
 `fuzzy_max_expansions`、`max_expansions` | 查询扩展到的最大候选词项数。默认值为 `50`。较低的值使查询更快，但可能会跳过匹配的词项。
-`fuzzy_rewrite`、`rewrite` | 确定 OpenSearch 如何将候选词项转换为查询，这会影响匹配文档的评分方式。接受与其他多词项查询的 `rewrite` 参数相同的值，例如 `constant_score` 或 `top_terms_N`。有关每个值的描述，请参阅 [Rewrite]({{site.url}}{{site.baseurl}}/query-dsl/rewrite-parameter/)。默认情况下，模糊匹配基于匹配词项的频率进行评分（`top_terms_blended_freqs_N`，其中 `N` 是 `max_expansions` 值）。将 `fuzzy_rewrite` 设置为 `constant_score` 会为所有匹配的文档赋予 `1.0` 的分数。
+`fuzzy_rewrite`、`rewrite` | 确定 OpenSearch 如何将候选词项转换为查询，这会影响匹配文档的评分方式。接受与其他多词项查询的 `rewrite` 参数相同的值，例如 `constant_score` 或 `top_terms_N`。有关每个值的描述，请参阅 [Rewrite](/query-dsl/rewrite-parameter)。默认情况下，模糊匹配基于匹配词项的频率进行评分（`top_terms_blended_freqs_N`，其中 `N` 是 `max_expansions` 值）。将 `fuzzy_rewrite` 设置为 `constant_score` 会为所有匹配的文档赋予 `1.0` 的分数。
 
 ## 示例：匹配拼写错误的词项
 
@@ -58,7 +56,6 @@ PUT /fuzzy-test/_doc/1?refresh=true
   "product": "lantern"
 }
 ```
-{% include copy-curl.html %}
 
 使用 `AUTO` 模糊性搜索拼写错误的词项 `lamtrn`。该词项距离 `lantern` 有 2 次编辑：`m` 替换 `n`，并且缺少 `e`。因为该词项包含 6 个字符，`AUTO` 允许 2 次编辑：
 
@@ -75,7 +72,6 @@ GET /fuzzy-test/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档：
 
@@ -128,7 +124,6 @@ GET /fuzzy-test/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档，因为转置算作 1 次编辑：
 
@@ -181,7 +176,6 @@ GET /fuzzy-test/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含匹配的文档：
 

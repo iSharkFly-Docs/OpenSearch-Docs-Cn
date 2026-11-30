@@ -1,19 +1,15 @@
 ---
-layout: default
 title: k-NN 查询解释
-parent: k-NN
-grand_parent: AI 和向量搜索查询
-nav_order: 10
 ---
 
 # k-NN 查询解释
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-您可以提供 `explain` 参数来了解 `knn` 查询中分数的计算、归一化和组合方式。启用后，它会为每个搜索结果提供有关评分过程的详细信息。这包括揭示使用的分数归一化技术、不同分数的组合方式以及各个子查询分数的计算。这种全面的洞察使理解和优化 `knn` 查询结果变得更加容易。有关 `explain` 的更多信息，请参阅 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 参数来了解 `knn` 查询中分数的计算、归一化和组合方式。启用后，它会为每个搜索结果提供有关评分过程的详细信息。这包括揭示使用的分数归一化技术、不同分数的组合方式以及各个子查询分数的计算。这种全面的洞察使理解和优化 `knn` 查询结果变得更加容易。有关 `explain` 的更多信息，请参阅 [Explain API](/api-reference/explain)。
 
+::: danger WARNING
 `explain` 在资源和时间方面都是昂贵的操作。对于生产集群，我们建议仅在故障排除时谨慎使用它。
-{: .warning }
+:::
 
 在使用 Faiss 引擎运行完整的 `knn` 查询时，可以使用以下语法在 URL 中提供 `explain` 参数：
 
@@ -22,20 +18,22 @@ GET {index}/_search?explain=true
 POST {index}/_search?explain=true
 ```
 
+::: info NOTE
 使用 Lucene 引擎的所有类型查询的 k-NN 搜索的 `explain` 不会像 Faiss 引擎那样返回详细解释。
-{: .note }
+:::
 
 `explain` 参数适用于以下使用 Faiss 引擎的 k-NN 搜索类型：
 
-- [近似 k-NN 搜索]({{site.url}}{{site.baseurl}}/vector-search/vector-search-techniques/approximate-knn/)
-- 带有[精确搜索]({{site.url}}{{site.baseurl}}/vector-search/vector-search-techniques/knn-score-script/)的近似 k-NN 搜索
-- [基于磁盘的搜索]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)
-- [带有高效过滤的 k-NN 搜索]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/efficient-knn-filtering/)
-- [径向搜索]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)
+- [近似 k-NN 搜索](/vector-search/vector-search-techniques/approximate-knn/)
+- 带有[精确搜索](/vector-search/vector-search-techniques/knn-score-script/)的近似 k-NN 搜索
+- [基于磁盘的搜索](/vector-search/optimizing-storage/disk-based-vector-search/)
+- [带有高效过滤的 k-NN 搜索](/vector-search/filter-search-knn/efficient-knn-filtering/)
+- [径向搜索](/vector-search/specialized-operations/radial-search-knn/)
 - 带有 `term` 查询的 k-NN 搜索
 
+::: info NOTE
 带有嵌套字段的 k-NN 搜索的 `explain` 不会像其他搜索那样返回详细解释。
-{: .note }
+:::
 
 您可以将 `explain` 参数作为查询参数提供：
 
@@ -52,7 +50,6 @@ GET my-knn-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 或者，您可以在请求正文中提供 `explain` 参数：
 
@@ -70,7 +67,6 @@ GET my-knn-index/_search
   "explain": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：近似 k-NN 搜索
 
@@ -78,7 +74,6 @@ GET my-knn-index/_search
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -175,7 +170,6 @@ GET my-knn-index/_search
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -259,7 +253,6 @@ GET my-knn-index/_search
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -321,7 +314,6 @@ GET my-knn-index/_search
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -415,13 +407,11 @@ GET my-knn-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 <details markdown="block">
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -535,13 +525,11 @@ GET my-knn-index/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 <details markdown="block">
   <summary>
     示例响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

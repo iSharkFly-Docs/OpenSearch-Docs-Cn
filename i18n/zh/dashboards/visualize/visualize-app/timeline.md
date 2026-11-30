@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 时间线可视化
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 160
-redirect_from:
-  - /dashboards/visualize/timeline/
 ---
 
 # 时间线可视化
@@ -17,18 +10,20 @@ redirect_from:
 
 使用**时间线**进行专门的基于时间的数据分析，特别是使用其表达式语法揭示时间模式和事件序列。
 
-**时间线**是一个遗留可视化工具。对于新的基于时间的可视化，请考虑使用 [TSVB]({{site.url}}{{site.baseurl}}/dashboards/visualize/tsvb/) 或 [Vega]({{site.url}}{{site.baseurl}}/dashboards/visualize/vega/)。
-{: .note}
+::: info NOTE
+**时间线**是一个遗留可视化工具。对于新的基于时间的可视化，请考虑使用 [TSVB](/dashboards/visualize/visualize-app/tsvb) 或 [Vega](/dashboards/visualize/visualize-app/vega)。
+:::
 
+::: tip TIP
 **时间线**最适合需要对可视化进行基于表达式控制的场景，例如使用偏移量比较跨时间段的数据、对系列应用数学转换或在单个图表上组合多个数据源。
-{: .tip}
+:::
 
 ## 先决条件
 
 在创建时间线可视化之前，请确保您具备以下条件：
 
 - 正在运行且可访问的 OpenSearch Dashboards 实例。
-- 已加载示例数据或可用的时间序列索引。本文档中的示例使用电子商务示例数据集。要了解添加示例数据集，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
+- 已加载示例数据或可用的时间序列索引。本文档中的示例使用电子商务示例数据集。要了解添加示例数据集，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。
 
 ## 创建时间线可视化
 
@@ -47,7 +42,7 @@ redirect_from:
 
 下图显示了包含查询电子商务数据的基本表达式的时间线编辑器。
 
-![时间线编辑器显示具有随时间变化订单数量的基本 OpenSearch 表达式]({{site.url}}{{site.baseurl}}/images/dashboards/timeline-basic-expression.png){: width="700" }
+*时间线编辑器显示具有随时间变化订单数量的基本 OpenSearch 表达式*
 
 ## 时间线表达式语法
 
@@ -58,14 +53,12 @@ redirect_from:
 ```js
 .function1(arg1=value1, arg2=value2).function2(arg1=value1)
 ```
-{% include copy.html %}
 
 要在同一图表上显示多个系列，请用逗号分隔表达式：
 
 ```js
 .opensearch(index=my-index).label("系列 1"), .opensearch(index=my-index, metric=avg:price).label("系列 2")
 ```
-{% include copy.html %}
 
 ## 数据源函数
 
@@ -79,7 +72,7 @@ redirect_from:
 
 | 参数 | 类型 | 描述 |
 | :--- | :--- | :--- |
-| `q` | 字符串 | Apache Lucene [查询字符串]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)语法中的查询。默认为 `*`（匹配所有）。 |
+| `q` | 字符串 | Apache Lucene [查询字符串](/query-dsl/full-text/query-string)语法中的查询。默认为 `*`（匹配所有）。 |
 | `metric` | 字符串 | OpenSearch 指标聚合：`avg`、`sum`、`min`、`max`、`percentiles` 或 `cardinality`，后跟字段名称。例如，`sum:bytes` 或 `percentiles:bytes:95,99,99.9`。默认为 `count`。 |
 | `split` | 字符串 | 用于拆分系列的字段和限制。例如，`hostname:10` 检索前 10 个主机名。 |
 | `index` | 字符串 | 要查询的索引。接受通配符。为脚本字段和字段名称建议提供索引模式名称。 |
@@ -96,7 +89,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date)
 ```
-{% include copy.html %}
 
 ### 指标聚合示例
 
@@ -105,7 +97,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=avg:taxful_total_price)
 ```
-{% include copy.html %}
 
 ### 查询过滤器示例
 
@@ -115,7 +106,6 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, q="customer_gender:MALE").label("男性订单"),
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, q="customer_gender:FEMALE").label("女性订单")
 ```
-{% include copy.html %}
 
 ### 拆分示例
 
@@ -124,7 +114,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, split=customer_gender:2)
 ```
-{% include copy.html %}
 
 ### 偏移示例
 
@@ -134,11 +123,10 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).label("本周"),
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, offset=-1w).label("上周")
 ```
-{% include copy.html %}
 
 下图显示了使用偏移将当前周与上周进行比较。
 
-![使用偏移将当前时期与上周进行比较的时间线可视化]({{site.url}}{{site.baseurl}}/images/dashboards/timeline-offset.png){: width="700" }
+*使用偏移将当前时期与上周进行比较的时间线可视化*
 
 ## 显示函数
 
@@ -165,7 +153,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).lines(width=2, fill=1)
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### .bars()
@@ -185,7 +172,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=sum:taxful_total_price).bars(width=2)
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### .points()
@@ -209,7 +195,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=max:taxful_total_price).points(symbol=cross, radius=3)
 ```
-{% include copy.html %}
 
 ## 样式函数
 
@@ -233,7 +218,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).label("每日订单数")
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### .color()
@@ -248,7 +232,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).color(#1E88E5)
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### .legend()
@@ -312,11 +295,10 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=sum:taxful_total_price).label("总收入").bars(width=2),
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).label("订单数").lines(fill=1, width=1).yaxis(2)
 ```
-{% include copy.html %}
 
 下图显示了双 y 轴可视化，收入为条形，订单数为折线。
 
-![具有双 y 轴的时间线可视化，显示总收入为条形和订单数为折线]({{site.url}}{{site.baseurl}}/images/dashboards/timeline-multi-series.png){: width="700" }
+*具有双 y 轴的时间线可视化，显示总收入为条形和订单数为折线*
 
 ## 数据转换函数
 
@@ -341,11 +323,10 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=sum:taxful_total_price).label("每日收入"),
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=sum:taxful_total_price).movingaverage(window=7).label("7 天移动平均").color(#F04E37).lines(width=3)
 ```
-{% include copy.html %}
 
 下图显示了带有 7 天移动平均叠加的每日收入。
 
-![显示每日收入与 7 天移动平均叠加的时间线可视化]({{site.url}}{{site.baseurl}}/images/dashboards/timeline-moving-average.png){: width="700" }
+*显示每日收入与 7 天移动平均叠加的时间线可视化*
 
 <!-- vale off -->
 ### .derivative()
@@ -360,7 +341,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).derivative().label("订单数变化")
 ```
-{% include copy.html %}
 
 <!-- vale off -->
 ### .trend()
@@ -382,7 +362,6 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).label("订单数"),
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).trend(mode=linear).label("趋势").color(#E53935)
 ```
-{% include copy.html %}
 
 ## 数学函数
 
@@ -409,7 +388,6 @@ redirect_from:
 ```js
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date, metric=sum:taxful_total_price).divide(value=.opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date)).label("每订单收入")
 ```
-{% include copy.html %}
 
 ## 静态值
 
@@ -436,13 +414,12 @@ redirect_from:
 .opensearch(index=opensearch_dashboards_sample_data_ecommerce, timefield=order_date).label("订单数").lines(fill=2, width=1),
 .static(value=150, label="目标").color(#E53935).lines(width=2)
 ```
-{% include copy.html %}
 
 下图显示了带有 150 个订单静态目标线的订单数。
 
-![带有 150 个订单静态目标线的时间线可视化]({{site.url}}{{site.baseurl}}/images/dashboards/timeline-static-line.png){: width="700" }
+*带有 150 个订单静态目标线的时间线可视化*
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

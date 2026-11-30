@@ -1,8 +1,5 @@
 ---
-layout: default
-parent: 自定义搜索结果
 title: 检索特定字段
-nav_order: 50
 ---
 
 # 检索特定字段
@@ -23,7 +20,6 @@ GET /index1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 由于在前面的搜索中没有选择任何字段，检索的命中将仅包含命中的 `_index`、`_id` 和 `_score`：
 
@@ -62,7 +58,7 @@ GET /index1/_search
 ```
 
 <!-- vale off -->
-如果在索引映射中禁用了 `_source`，[使用 doc value 字段搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-doc-value-fields)和[使用存储字段搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-stored-fields)变得非常有用。
+如果在索引映射中禁用了 `_source`，[使用 doc value 字段搜索](/search-plugins/searching-data/retrieve-specific-fields#searching-with-doc-value-fields)和[使用存储字段搜索](/search-plugins/searching-data/retrieve-specific-fields#searching-with-stored-fields)变得非常有用。
 <!-- vale on -->
 
 ## 指定要检索的字段
@@ -79,7 +75,6 @@ GET /index1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 `name` 和 `age` 字段：
 
@@ -158,19 +153,18 @@ GET /my_index/_search
   "_source": false
 }
 ```
-{% include copy-curl.html %}
 
-此外，您可以在 `fields` 参数中使用[多字段]({{site.url}}{{site.baseurl}}/query-dsl/full-text/multi-match/#most-fields)和[字段别名]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/alias/)，因为它同时查询文档 `_source` 和索引的 `_mappings`。
+此外，您可以在 `fields` 参数中使用[多字段](/query-dsl/full-text/multi-match#most-fields)和[字段别名](/mappings/supported-field-types/alias/)，因为它同时查询文档 `_source` 和索引的 `_mappings`。
 
 ## 使用 doc value 字段搜索
 
 要从索引中检索特定字段，您还可以使用 `docvalue_fields` 参数。与 `fields` 参数相比，此参数的工作方式略有不同。它从 doc values 而不是 `_source` 字段检索信息，这对于未分析的字段（如 keyword、date 和 numeric 字段）更高效。Doc values 具有针对高效排序和聚合优化的列式存储格式。它以易于读取的方式将值存储在磁盘上。当您使用 `docvalue_fields` 时，OpenSearch 直接从这种优化的存储格式读取值。它对于检索主要用于排序、聚合和脚本中使用的字段值很有用。
 
-因为 `text` 字段没有 doc values，OpenSearch 会拒绝对 `text` 字段的 `docvalue_fields` 请求，除非为该字段启用了[字段数据]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/field-data/)。如果启用了字段数据，OpenSearch 会将字段的词项加载到堆内存中的字段数据缓存中以返回它们，这会增加内存使用。返回的值是分析后的词项，例如 `["great", "tent"]`，而不是原始文本。要返回 `text` 字段的原始文本，请使用 `fields` 参数或 `_source`。
-{: .warning}
+::: danger WARNING
+因为 `text` 字段没有 doc values，OpenSearch 会拒绝对 `text` 字段的 `docvalue_fields` 请求，除非为该字段启用了[字段数据](/mappings/mapping-parameters/field-data/)。如果启用了字段数据，OpenSearch 会将字段的词项加载到堆内存中的字段数据缓存中以返回它们，这会增加内存使用。返回的值是分析后的词项，例如 `["great", "tent"]`，而不是原始文本。要返回 `text` 字段的原始文本，请使用 `fields` 参数或 `_source`。
+:::
 
 以下示例演示如何使用 `docvalue_fields` 参数。
-
 
 1. 创建具有以下映射的索引：
 
@@ -187,7 +181,6 @@ GET /my_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 将以下文档索引到新创建的索引中：
 
@@ -200,7 +193,6 @@ GET /my_index/_search
       "price": 29.99
     }
     ```
-    {% include copy-curl.html %}
     
     ```json
     POST /my_index/_doc/2
@@ -211,7 +203,6 @@ GET /my_index/_search
       "price": 39.99
     }
     ```
-    {% include copy-curl.html %}
 
 3. 仅使用 `docvalue_fields` 检索 `author` 和 `publication_date` 字段：
 
@@ -225,7 +216,6 @@ GET /my_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 响应包含 `author` 和 `publication_date` 字段：
 
@@ -262,7 +252,7 @@ GET /my_index/_search
 ```
 ### 使用通配符和自定义格式与 doc value 字段
 
-`docvalue_fields` 参数接受通配符模式，如 `*_date`，可匹配多个字段。要格式化返回的值，请指定包含 `field` 和 `format` 的对象。对于 `date` 字段，格式是[日期格式]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/#formats)。对于数字字段，格式是 [Java `DecimalFormat`](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) 模式，如 `#.00`。
+`docvalue_fields` 参数接受通配符模式，如 `*_date`，可匹配多个字段。要格式化返回的值，请指定包含 `field` 和 `format` 的对象。对于 `date` 字段，格式是[日期格式](/mappings/supported-field-types/date/#formats)。对于数字字段，格式是 [Java `DecimalFormat`](https://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) 模式，如 `#.00`。
 
 例如，创建一个包含订单的索引，其中包含两个日期字段和一个数字总计：
 
@@ -278,7 +268,6 @@ PUT /orders-dv
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /orders-dv/_doc/1?refresh=true
@@ -288,7 +277,6 @@ PUT /orders-dv/_doc/1?refresh=true
   "total": 42.5
 }
 ```
-{% include copy-curl.html %}
 
 以下请求返回两个日期字段，格式化为 `yyyy-MM-dd`，以及带两位小数的总计：
 
@@ -308,7 +296,6 @@ GET /orders-dv/_search
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含格式化的值：
 
@@ -342,14 +329,13 @@ GET /orders-dv/_search
 <!-- vale off -->
 ### 使用 docvalue_fields 检索向量字段
 <!-- vale on -->
-**3.7 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.7 版本引入" />
 
 您可以使用 `docvalue_fields` 而不是 `_source` 来检索 `knn_vector` 字段。这更快，因为 OpenSearch 直接从 `doc_values` 读取向量，而不是解析完整的 `_source` 文档。
 
 从 `doc_values` 检索 `knn_vector` 字段支持所有向量数据类型（`float`、`byte` 和 `binary`）、所有压缩级别和所有 k-NN 引擎（Lucene、Faiss 和 NMSLIB）。您可以在现有索引上使用它，无需重新索引。
 
-有关性能调优指南，请参阅[使用 doc values 检索向量]({{site.url}}{{site.baseurl}}/vector-search/performance-tuning-search/#retrieve-vectors-using-doc-values)。
+有关性能调优指南，请参阅[使用 doc values 检索向量](/vector-search/performance-tuning-search/#retrieve-vectors-using-doc-values)。
 
 支持以下输出格式。
 
@@ -381,7 +367,6 @@ GET /orders-dv/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引文档：
 
@@ -392,7 +377,6 @@ GET /orders-dv/_search
       "title": "Sample document"
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `docvalue_fields` 检索向量，使用默认的 `binary` 格式：
 
@@ -411,7 +395,6 @@ GET /orders-dv/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
     响应将向量作为 Base64 编码字符串返回：
 
@@ -448,7 +431,6 @@ GET /orders-dv/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
     响应将向量作为数字数组返回：
 
@@ -487,7 +469,6 @@ POST /my_vector_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 <!-- vale off -->
 ### 使用 docvalue_fields 与嵌套对象
@@ -516,7 +497,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引您的数据：
 
@@ -539,7 +519,6 @@ POST /my_vector_index/_search
       ]
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 和 `docvalue_fields` 执行搜索：
 
@@ -559,7 +538,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -666,7 +644,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引您的数据：
 
@@ -679,7 +656,6 @@ POST /my_vector_index/_search
       "price": 29.99
     }
     ```
-    {% include copy-curl.html %}
     
     ```json
     POST my_index/_doc/2
@@ -690,7 +666,6 @@ POST /my_vector_index/_search
       "price": 39.99
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `stored_fields` 执行搜索：
 
@@ -704,7 +679,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -748,8 +722,10 @@ POST /my_vector_index/_search
 - 存储字段值作为数组返回。元数据字段（如 `_routing`）作为单个值返回。
 - 您只能请求叶字段，如 `address.city`。OpenSearch 会拒绝指定对象字段（如 `address`）的请求。
 
+::: info NOTE
 要完全禁用存储字段，请将 `stored_fields` 设置为 `_none_`。这样每个命中将不包含存储字段、`_source` 和 `_id`。OpenSearch 会拒绝将 `stored_fields` 设置为 `_none_` 且同时请求 `_source` 的请求。
-{: .note}
+:::
+
 ### 使用嵌套对象搜索存储字段
 
 在 OpenSearch 中，如果您想检索嵌套对象的 `stored_fields`，不能直接使用 `stored_fields` 参数，因为不会返回数据。相反，您应该使用带有自己的 `stored_fields` 属性的 `inner_hits` 参数，如以下示例所示。
@@ -775,7 +751,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引您的数据：
 
@@ -798,7 +773,6 @@ POST /my_vector_index/_search
       ]
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 和 `stored_fields` 执行搜索：
 
@@ -819,7 +793,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -898,7 +871,6 @@ POST /my_vector_index/_search
       "price": 29.99
     }
     ```
-    {% include copy-curl.html %}
 
 2. 使用源过滤执行搜索：
 
@@ -911,7 +883,6 @@ POST /my_vector_index/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -953,7 +924,6 @@ POST /my_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -1040,7 +1010,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下是预期响应：
 
@@ -1081,16 +1050,15 @@ GET /products/_search
 
 ### 源过滤限制
 
-源过滤匹配原始 JSON 文档中的字段名称，因此它无法返回 OpenSearch 在索引期间派生的值。多字段、[字段别名]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/alias/)和由 `copy_to` 填充的字段不是源的一部分，对这些字段的请求将返回空的 `_source` 对象。
+源过滤匹配原始 JSON 文档中的字段名称，因此它无法返回 OpenSearch 在索引期间派生的值。多字段、[字段别名](/mappings/supported-field-types/alias/)和由 `copy_to` 填充的字段不是源的一部分，对这些字段的请求将返回空的 `_source` 对象。
 
 即使请求只要求几个字段，OpenSearch 也会加载和解析整个源文档，因此源过滤减少了网络传输但不减少磁盘读取。要直接从索引读取单个字段，请使用 [`docvalue_fields`](#使用-doc-value-字段搜索) 或 [`stored_fields`](#使用存储字段搜索)。
 
 ## 使用脚本字段
 
-`script_fields` 参数允许您在搜索结果中包含使用脚本计算值的自定义字段。这对于根据文档数据动态计算值很有用。您还可以使用类似的方法检索 `derived fields`。有关更多信息，请参阅[检索字段]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/derived/#retrieving-fields)。
+`script_fields` 参数允许您在搜索结果中包含使用脚本计算值的自定义字段。这对于根据文档数据动态计算值很有用。您还可以使用类似的方法检索 `derived fields`。有关更多信息，请参阅[检索字段](/mappings/supported-field-types/derived/#retrieving-fields)。
 
 如果您有一个产品索引，其中每个产品文档都包含 `price` 和 `discount_percentage` 字段。您可以使用 `script_fields` 参数在搜索结果中包含一个自定义字段，显示每个产品的折扣价格。以下示例演示如何使用 `script_fields` 参数：
-
 
 1. 索引数据：
 
@@ -1105,7 +1073,6 @@ GET /products/_search
       "description": "A powerful smartphone with a sleek design."
     }
     ```
-    {% include copy-curl.html %}
 
 2. 使用 `script_fields` 参数在搜索结果中包含一个名为 `discounted_price` 的自定义字段。此字段将使用脚本根据 `price` 和 `discount_percentage` 字段计算：
 
@@ -1128,7 +1095,6 @@ GET /products/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 您应该收到以下响应：
 
@@ -1180,7 +1146,6 @@ GET /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 `Smartphone` 的长度：
 

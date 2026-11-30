@@ -1,16 +1,14 @@
 ---
-layout: default
 title: Geoshape
-parent: 地理和 xy 查询
-nav_order: 40
 ---
 
 # Geoshape 查询
 
-使用 geoshape 查询来搜索包含 [geopoint]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point/) 或 [geoshape]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-shape/) 字段的文档。您可以使用[在查询中定义的地理形状](#使用新的形状定义)过滤文档，或使用[预索引的地理形状](#使用预索引的形状定义)。
+使用 geoshape 查询来搜索包含 [geopoint](/field-types/supported-field-types/geo-point) 或 [geoshape](/field-types/supported-field-types/geo-shape) 字段的文档。您可以使用[在查询中定义的地理形状](#使用新的形状定义)过滤文档，或使用[预索引的地理形状](#使用预索引的形状定义)。
 
+::: info NOTE
 搜索的文档字段必须映射为 `geo_point` 或 `geo_shape`。
-{: .note}
+:::
 
 ## 空间关系
 
@@ -49,7 +47,6 @@ PUT /testindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：索引文档
 
@@ -64,7 +61,6 @@ PUT testindex/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT testindex/_doc/2
@@ -94,15 +90,14 @@ PUT testindex/_doc/2
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 3：运行 geoshape 查询
 
-最后，定义一个地理形状来过滤文档。以下部分说明了如何在查询中提供各种地理形状。有关各种地理形状格式的更多信息，请参阅 [Geoshape 字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-shape/)。
+最后，定义一个地理形状来过滤文档。以下部分说明了如何在查询中提供各种地理形状。有关各种地理形状格式的更多信息，请参阅 [Geoshape 字段类型](/mappings/supported-field-types/geo-shape/)。
 
 #### Envelope
 
-[`envelope`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-shape#envelope) 是 `[[minLon, maxLat], [maxLon, minLat]]` 格式的边界矩形。搜索包含与提供的 envelope 相交的地理形状字段的文档：
+[`envelope`](/mappings/supported-field-types/geo-shape#envelope) 是 `[[minLon, maxLat], [maxLon, minLat]]` 格式的边界矩形。搜索包含与提供的 envelope 相交的地理形状字段的文档：
 
 ```json
 GET /testindex/_search
@@ -129,7 +124,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含两个文档：
 
@@ -222,7 +216,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### Linestring
 
@@ -244,10 +237,10 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 Linestring geoshape 查询不支持 `WITHIN` 关系。
-{: .note}
+:::
 
 #### Polygon
 
@@ -278,7 +271,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### Multipoint
 
@@ -303,7 +295,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### Multilinestring
 
@@ -328,10 +319,10 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 Multilinestring geoshape 查询不支持 `WITHIN` 关系。
-{: .note}
+:::
 
 #### Multipolygon
 
@@ -376,7 +367,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### Geometry collection
 
@@ -417,16 +407,16 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 包含 linestring 或 multilinestring 的 geometry collection 的 geoshape 查询不支持 `WITHIN` 关系。
-{: .note}
+:::
 
 ## 使用预索引的形状定义
 
 在构建 geoshape 查询时，您还可以引用预索引在另一个索引中的形状名称。使用此方法，您可以在索引时定义地理形状，并在搜索时通过名称引用它。
 
-您可以使用 [GeoJSON](https://geojson.org/) 或 [Well-Known Text (WKT)](https://docs.opengeospatial.org/is/12-063r5/12-063r5.html) 格式定义预索引的地理形状。有关各种地理形状格式的更多信息，请参阅 [Geoshape 字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-shape/)。
+您可以使用 [GeoJSON](https://geojson.org/) 或 [Well-Known Text (WKT)](https://docs.opengeospatial.org/is/12-063r5/12-063r5.html) 格式定义预索引的地理形状。有关各种地理形状格式的更多信息，请参阅 [Geoshape 字段类型](/mappings/supported-field-types/geo-shape/)。
 
 `indexed_shape` 对象支持以下参数。
 
@@ -454,9 +444,8 @@ PUT /pre-indexed-shapes
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关为多边形指定不同顶点方向的更多信息，请参阅 [Polygon]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-shape/#polygon)。
+有关为多边形指定不同顶点方向的更多信息，请参阅 [Polygon](/mappings/supported-field-types/geo-shape/#polygon)。
 
 将指定搜索边界的多边形索引到 `pre-indexed-shapes` 索引中。多边形的 ID 为 `search_triangle`。在此示例中，您将以 WKT 格式索引多边形：
 
@@ -467,7 +456,6 @@ PUT /pre-indexed-shapes/_doc/search_triangle
     "POLYGON ((74.0060 40.7128, 71.0589 42.3601, 73.7562 42.6526, 74.0060 40.7128))"
 }
 ```
-{% include copy-curl.html %}
 
 如果您尚未这样做，请将一个包含点的文档和另一个包含多边形的文档索引到 `testindex` 索引中：
 
@@ -480,7 +468,6 @@ PUT /testindex/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /testindex/_doc/2
@@ -510,7 +497,6 @@ PUT /testindex/_doc/2
   }
 }
 ```
-{% include copy-curl.html %}
 
 搜索地理形状在 `search_triangle` 内的文档：
 
@@ -538,7 +524,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含两个文档：
 
@@ -612,10 +597,12 @@ GET /testindex/_search
 
 您还可以使用 geoshape 查询来搜索包含地理点的文档。
 
+::: warning IMPORTANT
+::: info NOTE
 地理点字段上的 geoshape 查询仅支持默认的 `INTERSECTS` 空间关系，因此您不需要提供 `relation` 参数。
-{: .note}
+:::
+:::
 
-{: .important }
 > 地理点字段上的 geoshape 查询不支持以下地理形状：
 > 
 > - 点
@@ -638,7 +625,6 @@ PUT /testindex1
   }
 }
 ```
-{% include copy-curl.html %}
 
 将两个点索引到索引中。在此示例中，您将以字符串形式提供地理点坐标：
 
@@ -648,7 +634,6 @@ PUT /testindex1/_doc/1
   "location": "41.5623, 72.6506"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /testindex1/_doc/2
@@ -656,9 +641,8 @@ PUT /testindex1/_doc/2
   "location": "76.0254, 39.2467" 
 }
 ```
-{% include copy-curl.html %}
 
-有关以各种格式提供地理点坐标的信息，请参阅 [格式]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/geo-point/#formats)。
+有关以各种格式提供地理点坐标的信息，请参阅 [格式](/mappings/supported-field-types/geo-point/#formats)。
 
 搜索与提供的多边形相交的地理点：
 
@@ -685,7 +669,6 @@ GET /testindex1/_search
 }
 
 ```
-{% include copy-curl.html %}
 
 响应返回文档 1：
 
@@ -731,6 +714,6 @@ Geoshape 查询接受以下参数。
 
 ## 昂贵的查询
 
-Geoshape 字段默认在 BKD 树中存储形状，对这些字段的查询无论 [`search.allow_expensive_queries`]({{site.url}}{{site.baseurl}}/query-dsl/index/#expensive-queries) 设置如何都会运行。
+Geoshape 字段默认在 BKD 树中存储形状，对这些字段的查询无论 [`search.allow_expensive_queries`](/query-dsl/#expensive-queries) 设置如何都会运行。
 
 使用 `tree` 或 `strategy` 参数映射的 geoshape 字段将形状存储在前缀树中。对前缀树字段的查询仅在 `search.allow_expensive_queries` 为 `true` 时运行。

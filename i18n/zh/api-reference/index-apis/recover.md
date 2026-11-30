@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 索引恢复
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 50
 ---
 
 # 索引恢复 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 恢复 API 提供关于一个或多个索引的任何已完成或正在进行的分片恢复的信息。如果列出了数据流，API 将返回关于该数据流的后备索引的信息。
 
@@ -24,7 +19,6 @@ nav_order: 50
 
 恢复 API 仅报告当前存储在集群中的分片副本的已完成恢复。它仅报告每个分片副本的最近恢复，不包括关于以前恢复的历史信息或关于不再存在的分片副本的恢复信息。因此，如果分片副本完成恢复后随后被重新定位到不同的节点，则原始恢复的信息不会显示在恢复 API 中。
 
-
 ## 端点
 
 ```json
@@ -38,7 +32,6 @@ GET /{index}/_recovery/
 :--- | :--- 
 `index` |  String | 应用操作的索引、数据流或索引别名的逗号分隔列表。支持通配符表达式（`*`）。使用 `_all` 或 `*` 指定集群中的所有索引和数据流。 |
 
-
 ## 查询参数
 
 以下所有查询参数都是可选的。
@@ -49,36 +42,26 @@ GET /{index}/_recovery/
 `detailed` | Boolean | 当为 `true` 时，提供关于分片恢复的详细信息。默认为 `false`。
 `index`  | String | 用于限制请求的索引名称的逗号分隔列表或通配符表达式。
 
-
 ## 示例请求
 
 以下示例演示如何使用恢复 API 恢复信息。
 
 ### 从多个或所有索引恢复信息
 
-以下示例请求以[人类可读格式]({{site.url}}{{site.baseurl}}/api-reference/common-parameters/#human-readable-output)返回多个索引的恢复信息：
+以下示例请求以[人类可读格式](/api-reference/common-parameters#human-readable-output)返回多个索引的恢复信息：
 
 <!-- spec_insert_start
 component: example_code
 rest: GET /index1,index2/_recovery?human
 -->
-{% capture step1_rest %}
+
 GET /index1,index2/_recovery?human
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.recovery(
   index = "index1,index2",
   params = { "human": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 以下示例请求以人类可读格式返回所有索引的恢复信息：
@@ -87,22 +70,13 @@ response = client.indices.recovery(
 component: example_code
 rest: GET /_recovery?human
 -->
-{% capture step1_rest %}
+
 GET /_recovery?human
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.recovery(
   params = { "human": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 恢复详细信息
@@ -113,22 +87,13 @@ response = client.indices.recovery(
 component: example_code
 rest: GET /_recovery?human&detailed=true
 -->
-{% capture step1_rest %}
+
 GET /_recovery?human&detailed=true
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.recovery(
   params = { "human": "true", "detailed": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

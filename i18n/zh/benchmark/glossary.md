@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 术语表
-nav_order: 100
 ---
 
 # OpenSearch Benchmark 术语表
@@ -10,7 +8,7 @@ nav_order: 100
 
 - **语料库 (Corpora)**：文档集合。
 - **延迟 (Latency)**：如果禁用 `target-throughput`（没有值或值为 `0`），则延迟等于服务时间。如果启用 `target-throughput`（值为 1 或更大），则延迟等于服务时间加上请求在发送前在队列中等待的时间。
-- **指标键 (Metric keys)**：OpenSearch Benchmark 存储的指标，基于[指标记录]({{site.url}}{{site.baseurl}}/benchmark/metrics/metric-records/)中的配置。
+- **指标键 (Metric keys)**：OpenSearch Benchmark 存储的指标，基于[指标记录](/benchmark/reference/metrics/metric-records)中的配置。
 - **操作 (Operations)**：在工作负载中，由工作负载执行的 API 操作列表。
 - **管道 (Pipeline)**：在运行工作负载之前和之后发生的一系列步骤，这些步骤决定基准测试结果。
 - **调度 (Schedule)**：在运行工作负载时按照出现顺序执行的两个或多个操作的列表。

@@ -1,16 +1,14 @@
 ---
-layout: default
 title: Script 查询
-parent: 专用查询
-nav_order: 58
 ---
 
 # Script 查询
 
-使用 `script` 查询根据使用 Painless 脚本语言编写的自定义条件过滤文档。此查询返回脚本计算结果为 `true` 的文档，从而实现无法使用标准查询表达的高级过滤逻辑。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。
+使用 `script` 查询根据使用 Painless 脚本语言编写的自定义条件过滤文档。此查询返回脚本计算结果为 `true` 的文档，从而实现无法使用标准查询表达的高级过滤逻辑。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。
 
-`script` 查询计算成本高，应谨慎使用。仅在必要时使用，并确保启用了 `search.allow_expensive_queries`（默认为 `true`）。有关更多信息，请参阅[昂贵的查询]({{site.url}}{{site.baseurl}}/query-dsl/#expensive-queries)。
-{: .important }
+::: warning IMPORTANT
+`script` 查询计算成本高，应谨慎使用。仅在必要时使用，并确保启用了 `search.allow_expensive_queries`（默认为 `true`）。有关更多信息，请参阅[昂贵的查询](/query-dsl/#expensive-queries)。
+:::
 
 ## 示例
 
@@ -28,7 +26,6 @@ PUT /products
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求索引示例文档：
 
@@ -41,7 +38,6 @@ POST /products/_bulk
 { "index": { "_id": 3 } }
 { "title": "Noise Cancelling Headphones", "price": 199.99, "rating": 4.7 }
 ```
-{% include copy-curl.html %}
 
 ## 基本脚本查询
 
@@ -59,7 +55,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 返回的命中仅包含 `rating` 高于 `4.6` 的文档：
 
@@ -126,7 +121,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 返回的命中仅包含 `price` 小于 `100` 的文档：
 
@@ -181,7 +175,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 仅返回符合要求的文档：
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: ICU 规范化
-parent: 字符过滤器
-nav_order: 110
 ---
 
 # ICU 规范化字符过滤器
@@ -11,7 +8,7 @@ nav_order: 110
 
 ## 安装
 
-`icu_normalizer` 字符过滤器需要 `analysis-icu` 插件。有关安装说明，请参阅 [ICU 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)。
+`icu_normalizer` 字符过滤器需要 `analysis-icu` 插件。有关安装说明，请参阅 [ICU 分析器](/analyzers/language-analyzers/icu)。
 
 ## 规范化模式
 
@@ -51,7 +48,6 @@ PUT /icu-norm-default
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用包含连字和大小写变体的文本测试规范化器：
 
@@ -62,7 +58,6 @@ POST /icu-norm-default/_analyze
   "text": "ﬁnancial AFFAIRS"
 }
 ```
-{% include copy-curl.html %}
 
 响应显示规范化和大小写折叠：
 
@@ -106,7 +101,6 @@ PUT /icu-norm-nfd
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用重音字符测试：
 
@@ -117,7 +111,6 @@ POST /icu-norm-nfd/_analyze
   "text": "café"
 }
 ```
-{% include copy-curl.html %}
 
 NFD 规范化分解重音字符：
 
@@ -135,8 +128,9 @@ NFD 规范化分解重音字符：
 }
 ```
 
+::: info NOTE
 注意：虽然视觉表示看起来相同，但底层字符编码已从单个预组合字符更改为单独的基本字符和组合字符。
-{: .note}
+:::
 
 ## 示例：使用 unicode_set_filter 的选择性规范化
 
@@ -164,12 +158,11 @@ PUT /icu-norm-selective
   }
 }
 ```
-{% include copy-curl.html %}
 
 此配置仅规范化拉丁字符（Unicode 范围 U+0000 至 U+024F），使其他脚本保持不变。
 
 ## 相关文档
 
-- [ICU 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)
-- [ICU 分词器]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/icu-tokenizer/)
-- [ICU 折叠词元过滤器]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-folding/)
+- [ICU 分析器](/analyzers/language-analyzers/icu)
+- [ICU 分词器](/analyzers/tokenizers/icu-tokenizer)
+- [ICU 折叠词元过滤器](/analyzers/token-filters/icu-folding)

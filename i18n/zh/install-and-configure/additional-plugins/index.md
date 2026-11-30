@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 附加插件
-parent: 管理 OpenSearch 插件
-nav_order: 10
-has_children: true
-has_toc: false
-redirect_from:
-  - /install-and-configure/additional-plugins/
 ---
 
 # 附加插件
@@ -20,21 +13,21 @@ redirect_from:
 | `analysis-icu`                                                                                                           | 1.0.0                      |
 | `analysis-kuromoji`                                                                                                      | 1.0.0                      |
 | `analysis-nori`                                                                                                          | 1.0.0                      |
-| [`analysis-phonenumber`]({{site.url}}{{site.baseurl}}/analyzers/supported-analyzers/phone-analyzers/)                  | 2.18.0                     |
+| [`analysis-phonenumber`](/analyzers/supported-analyzers/phone-analyzers)                  | 2.18.0                     |
 | `analysis-phonetic`                                                                                                      | 1.0.0                      |
 | `analysis-smartcn`                                                                                                       | 1.0.0                      |
-| [`analysis-stempel`]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/polish/)                                                                                                       | 1.0.0                      |
-| [`analysis-ukrainian`]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/ukrainian/)                                                                                                     | 1.0.0                      |
+| [`analysis-stempel`](/analyzers/language-analyzers/polish)                                                                                                       | 1.0.0                      |
+| [`analysis-ukrainian`](/analyzers/language-analyzers/ukrainian)                                                                                                     | 1.0.0                      |
 | `discovery-azure-classic`                                                                                                | 1.0.0                      |
 | `discovery-ec2`                                                                                                          | 1.0.0                      |
 | `discovery-gce`                                                                                                          | 1.0.0                      |
-| [`ingest-attachment`]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/ingest-attachment-plugin/) | 1.0.0                      |
+| [`ingest-attachment`](/install-and-configure/additional-plugins/ingest-attachment-plugin) | 1.0.0                      |
 | `ingestion-kafka`                                                                                                         | 3.0.0                      |
 | `ingestion-kinesis`                                                                                                       | 3.0.0                      |
 | `mapper-annotated-text`                                                                                                  | 1.0.0                      |
 | `mapper-murmur3`                                                                                                         | 1.0.0                      |
-| [`mapper-size`]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/mapper-size-plugin/)             | 1.0.0                      |
-| [`opensearch-jvector`]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/)       | 3.5.0                      |
+| [`mapper-size`](/install-and-configure/additional-plugins/mapper-size-plugin)             | 1.0.0                      |
+| [`opensearch-jvector`](/install-and-configure/additional-plugins/opensearch-jvector)       | 3.5.0                      |
 | `repository-azure`                                                                                                       | 1.0.0                      |
 | `repository-gcs`                                                                                                         | 1.0.0                      |
 | `repository-hdfs`                                                                                                        | 1.0.0                      |
@@ -45,7 +38,7 @@ redirect_from:
 
 ## 相关文档
 
-- [管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)
-- [`ingest-attachment` 插件]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/ingest-attachment-plugin/)
-- [`mapper-size` 插件]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/mapper-size-plugin/)
-- [`opensearch-jvector` 插件]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/)
+- [管理 OpenSearch 插件](/install-and-configure/plugins)
+- [`ingest-attachment` 插件](/install-and-configure/additional-plugins/ingest-attachment-plugin)
+- [`mapper-size` 插件](/install-and-configure/additional-plugins/mapper-size-plugin)
+- [`opensearch-jvector` 插件](/install-and-configure/additional-plugins/opensearch-jvector)

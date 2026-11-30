@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 补全
-parent: 词元过滤器
-nav_order: 231
 ---
 
 # Kuromoji completion token filter
@@ -13,7 +10,7 @@ The filter is designed for use with the `kuromoji_completion` analyzer or in cus
 
 ## 安装
 
-The `kuromoji_completion` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_completion` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -23,8 +20,9 @@ Parameter | 数据类型 | Description
 :--- | :--- | :---
 `mode` | String | Controls how tokens are generated. Valid values are `index` (default) and `query`. Both modes expand katakana tokens into their original form plus all romaji variants. The `query` mode applies two additional rules for handling partial input from an input method editor (IME): it concatenates consecutive kana tokens into a single token before romanizing, and it merges a kana token with a trailing lowercase alphabet token that represents a partially typed IME keystroke (for example, `サッ` followed by `k` becomes `サッk`).
 
+::: tip TIP
 Use `query` mode in the search analyzer so that partial IME input typed by a user is correctly assembled before romanization.
-{: .tip}
+:::
 
 ## 示例
 
@@ -70,7 +68,6 @@ PUT /kuromoji_completion_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 With this configuration, a query containing either `konpyu` or `コンピュ` matches documents indexed with `コンピューター`.
 
@@ -85,7 +82,6 @@ POST /kuromoji_completion_example/_analyze
   "text": "コンピューターを使う"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens. Each source token produces the original form plus one or more romaji variants at the same position. For `コンピューター` (computer), the filter emits the original katakana token and two romaji variants (`konpyuーtaー` and `konnpyuーtaー`). For the particle `を`, it emits the original and two romaji forms (`wo` and `o`). For the verb `使う` (use), it emits the original and two romaji forms (`tukau` and `tsukau`):
 
@@ -172,7 +168,6 @@ POST /kuromoji_completion_example/_analyze
   "text": "コンピュt"
 }
 ```
-{% include copy-curl.html %}
 
 The `query` mode recognizes `t` as a partial IME keystroke and merges it with the preceding katakana token before romanizing, producing three tokens for the combined form `コンピュt`: the merged katakana-plus-keystroke token and its two romaji variants (`konpyut` and `konnpyut`):
 
@@ -218,7 +213,6 @@ POST /kuromoji_completion_example/_doc/1
   "content": "コンピューターを使う"
 }
 ```
-{% include copy-curl.html %}
 
 The following `prefix` query matches the document because `konnp` is a prefix of the indexed romaji token `konnpyuーtaー`:
 
@@ -234,7 +228,6 @@ GET /kuromoji_completion_example/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 The following `prefix` query matches the document using the katakana prefix `コンピュ`, which is a prefix of the indexed katakana token `コンピューター`:
 
@@ -250,14 +243,14 @@ GET /kuromoji_completion_example/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
-For a higher-level approach that configures the `mode` at the analyzer level rather than the filter level, use the built-in [`kuromoji_completion` analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/#kuromoji-completion-analyzer).
-{: .tip}
+::: tip TIP
+For a higher-level approach that configures the `mode` at the analyzer level rather than the filter level, use the built-in [`kuromoji_completion` analyzer](/analyzers/language-analyzers/kuromoji#kuromoji-completion-analyzer).
+:::
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji reading form token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-readingform/)
-- [Japanese stop token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ja-stop/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji reading form token filter](/analyzers/token-filters/kuromoji-readingform)
+- [Japanese stop token filter](/analyzers/token-filters/ja-stop)

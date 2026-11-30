@@ -1,22 +1,16 @@
 ---
-layout: default
 title: 数据分布工具
-has_children: false
-has_toc: false
-nav_order: 25
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 数据分布工具
-**3.3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3.0 版本引入" />
+
 <!-- vale on -->
 
 `DataDistributionTool` 分析数据集中的数据分布模式，并比较不同时间段之间的分布。它支持单个数据集分析和比较分析，以识别字段值分布中的重大变化，帮助检测异常、趋势和数据质量问题。
 
-该工具支持[查询领域特定语言（DSL）]({{site.url}}{{site.baseurl}}/query-dsl/)和[管道处理语言（PPL）]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/)查询，以灵活地检索和过滤数据。
+该工具支持[查询领域特定语言（DSL）](/query-dsl/)和[管道处理语言（PPL）](/search-plugins/sql/ppl/)查询，以灵活地检索和过滤数据。
 
 ## 分析模式
 
@@ -43,7 +37,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 注册工具不需要任何参数。工具在执行时使用动态参数验证。
 
@@ -79,7 +72,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回按字段比较，显示时间段之间的分布变化：
 
@@ -115,7 +107,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回分析数据集的分布模式：
 
@@ -152,7 +143,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 使用自定义 DSL 查询
 
@@ -172,7 +162,6 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 执行参数
 
@@ -194,7 +183,7 @@ POST /_plugins/_ml/agents/OQutgJYBAc35E4_KvI1q/_execute
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
 
 ## 限制
 

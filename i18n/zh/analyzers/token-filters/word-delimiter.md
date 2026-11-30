@@ -1,19 +1,18 @@
 ---
-layout: default
 title: 单词分隔符 
-parent: 词元过滤器
-nav_order: 470
 ---
 
 # Word delimiter token filter
 
 The `word_delimiter` token filter is used to splits token on predefined characters and also offers optional token normalization based on customizable rules. 
 
-We recommend using the `word_delimiter_graph` filter instead of the `word_delimiter` filter whenever possible because the `word_delimiter` filter sometimes produces invalid token graphs. For more information about the differences between the two filters, see [Differences between the `word_delimiter_graph` and `word_delimiter` filters]({{site.url}}{{site.baseurl}}/analyzers/token-filters/word-delimiter-graph/#differences-between-the-word_delimiter_graph-and-word_delimiter-filters).
-{: .important}
+::: warning IMPORTANT
+We recommend using the `word_delimiter_graph` filter instead of the `word_delimiter` filter whenever possible because the `word_delimiter` filter sometimes produces invalid token graphs. For more information about the differences between the two filters, see [Differences between the `word_delimiter_graph` and `word_delimiter` filters](/analyzers/token-filters/word-delimiter-graph#differences-between-the-word_delimiter_graph-and-word_delimiter-filters).
+:::
 
+::: info NOTE
 The `word_delimiter` filter is used to remove punctuation from complex identifiers like part numbers or product IDs. In such cases, it is best used with the `keyword` tokenizer. For hyphenated words, use the `synonym_graph` token filter instead of the `word_delimiter` filter because users frequently search for these terms both with and without hyphens.
-{: .note}
+:::
 
 By default, the filter applies the following rules.
 
@@ -25,8 +24,9 @@ By default, the filter applies the following rules.
 | Splits tokens when there is a transition between letters and numbers.  | `T1000`         | `T`, `1000`   |
 | Removes the possessive ('s) from the end of tokens.  | `John's`        | `John`  |
 
+::: warning IMPORTANT
 It's important **not** to use tokenizers that strip punctuation, like the `standard` tokenizer, with this filter. Doing so may prevent proper token splitting and interfere with options like `catenate_all` or `preserve_original`. We recommend using this filter with a `keyword` or `whitespace` tokenizer.
-{: .important}
+:::
 
 ## 参数
 
@@ -75,7 +75,6 @@ PUT /my-custom-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -88,7 +87,6 @@ GET /my-custom-index/_analyze
   "text": "FastCar's Model2023"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

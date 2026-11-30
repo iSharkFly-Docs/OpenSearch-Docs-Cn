@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Pipeline 处理器
-parent: 摄取处理器
-nav_order: 220
 ---
 
 # Pipeline 处理器
@@ -18,7 +15,6 @@ nav_order: 220
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -29,9 +25,9 @@ nav_order: 220
 `name` | 必需	| 要执行的管道名称。支持[模板片段](#selecting-a-pipeline-dynamically)。
 `description` | 可选 | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`on_failure` | 可选 | 指定处理处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`tag` | 可选 | 处理器的标识符。对于调试和指标很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`on_failure` | 可选 | 指定处理处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`tag` | 可选 | 处理器的标识符。对于调试和指标很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -59,7 +55,6 @@ PUT _ingest/pipeline/general-pipeline
   ]  
 }
 ```
-{% include copy-curl.html %}
 
 以下查询创建名为 `outer-pipeline` 的管道,该管道使用 `pipeline` 处理器运行 `general-pipeline`:
 
@@ -76,12 +71,12 @@ PUT _ingest/pipeline/outer-pipeline
   ]  
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -98,7 +93,6 @@ POST _ingest/pipeline/outer-pipeline/_simulate
   ]  
 }  
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -132,7 +126,6 @@ POST testindex1/_doc/1?pipeline=outer-pipeline
   "name": "test"  
 }  
 ```
-{% include copy-curl.html %}
 
 请求将文档索引到 `testindex1` 索引中,并将 `protocol` 字段转换为大写并删除 `name` 字段,如以下响应所示:
 
@@ -159,7 +152,6 @@ POST testindex1/_doc/1?pipeline=outer-pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。
 
@@ -174,13 +166,12 @@ PUT _ingest/pipeline/logs-nginx
     {
       "set": {
         "field": "parsed_by",
-        "value": "{% raw %}{{_ingest.pipeline}}{% endraw %}"
+        "value": "{{_ingest.pipeline}}"
       }
     }
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下请求创建一个管道,该管道运行名为 `logs-` 后跟文档的 `service` 字段值的管道:
 
@@ -191,18 +182,17 @@ PUT _ingest/pipeline/logs-router
     {
       "set": {
         "field": "routed_by",
-        "value": "{% raw %}{{_ingest.pipeline}}{% endraw %}"
+        "value": "{{_ingest.pipeline}}"
       }
     },
     {
       "pipeline": {
-        "name": "logs-{% raw %}{{service}}{% endraw %}"
+        "name": "logs-{{service}}"
       }
     }
   ]
 }
 ```
-{% include copy-curl.html %}
 
 索引一个 `service` 字段为 `nginx` 的文档:
 
@@ -213,14 +203,12 @@ PUT logs/_doc/1?pipeline=logs-router
   "message": "GET /index.html 200"
 }
 ```
-{% include copy-curl.html %}
 
 检索文档:
 
 ```json
 GET logs/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应显示 `logs-router` 管道运行了 `logs-nginx` 管道:
 

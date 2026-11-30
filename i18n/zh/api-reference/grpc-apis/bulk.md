@@ -1,19 +1,15 @@
 ---
-layout: default
 title: Bulk (gRPC)
-parent: gRPC APIs
-nav_order: 20
 ---
 
 # Bulk API (gRPC)
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-gRPC Bulk API 为 [HTTP Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 提供了一种高效的二进制编码替代方案，用于在单次调用中执行多个文档操作（如索引、更新和删除）。此服务使用 protocol buffers，并在参数和结构方面与 REST API 保持一致。
+gRPC Bulk API 为 [HTTP Bulk API](/api-reference/document-apis/bulk) 提供了一种高效的二进制编码替代方案，用于在单次调用中执行多个文档操作（如索引、更新和删除）。此服务使用 protocol buffers，并在参数和结构方面与 REST API 保持一致。
 
 ## 前提条件
 
-要提交 gRPC 请求，您必须在客户端拥有一套 protobufs。有关获取 protobufs 的方法，请参阅[使用 gRPC APIs]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#how-to-use-grpc-apis)。
+要提交 gRPC 请求，您必须在客户端拥有一套 protobufs。有关获取 protobufs 的方法，请参阅[使用 gRPC APIs](/api-reference/grpc-apis/#how-to-use-grpc-apis)。
 
 ## gRPC 服务和方法
 
@@ -23,8 +19,9 @@ gRPC Document APIs 位于 [DocumentService](https://github.com/opensearch-projec
 
 ## 文档格式
 
+::: info NOTE
 在 gRPC 中，文档必须以字节形式提供和返回。请使用 Base64 编码在 gRPC 请求中提供文档。
-{: .note }
+:::
 
 例如，考虑常规 Bulk API 请求中的以下文档：
 
@@ -57,7 +54,6 @@ The [`BulkRequest`](https://github.com/opensearch-project/opensearch-protobufs/b
 | `type` (Deprecated) | `string` | 该document type (always `_doc`)。可选。|
 | `wait_for_active_shards` | [`WaitForActiveShards`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1162) | 该minimum number of active shards to wait for。可选。|
 | `global_params` | [`GlobalParams`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1150) | Global parameters for the request。可选。|
-
 
 ## BulkRequestBody 字段
 
@@ -93,7 +89,6 @@ The [`UpdateAction`](https://github.com/opensearch-project/opensearch-protobufs/
 | `scripted_upsert` | `bool` | If `true`, executes the script whether or not the document exists。可选。|
 | `upsert` | `bytes` | 该full document to use if the target does not exist。Used with `script`。可选。|
 | `x_source` | [`SourceConfig`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1267) | Controls how the document source is fetched or filtered。可选。|
-
 
 ### Create
 
@@ -165,7 +160,6 @@ The following example shows a bulk request with a `delete` operation。It delete
   ]
 }
 ```
-{% include copy。html %}
 
 ### Index
 
@@ -188,7 +182,6 @@ The `IndexOperation` 创建或覆盖文档。如果未提供 ID，将生成一�
 | `pipeline` | `string` | 该preprocessing ingest pipeline ID。可选。|
 | `require_alias` | `bool` | If `true`, requires that all actions target an index alias rather than an index。Default is `false`。可选。|
 
-
 #### 示例请求
 
 The following example shows a bulk request with an `index` operation。It indexes a Base64-encoded document with the ID `tt0468569` into the `movies` index：
@@ -209,7 +202,6 @@ The following example shows a bulk request with an `index` operation。It indexe
   ]
 }
 ```
-{% include copy。html %}
 
 ### Update
 
@@ -228,7 +220,6 @@ The `UpdateOperation` 执行部分文档更新。
 | `if_seq_no` | `int64` | Used for concurrency control。The operation only runs if the document's sequence number matches this value。可选。|
 | `require_alias` | `bool` | If `true`, requires that all actions target an index alias rather than an index。Default is `false`。可选。|
 | `retry_on_conflict` | `int32` | 该number of times to retry the operation if a version conflict occurs。可选。|
-
 
 #### 示例请求
 
@@ -253,7 +244,6 @@ The following example shows a bulk request with an `update` operation。It will 
   ]
 }
 ```
-{% include copy。html %}
 
 ### Upsert
 
@@ -284,7 +274,6 @@ The following example shows a bulk request with an `upsert` operation。It updat
   ]
 }
 ```
-{% include copy。html %}
 
 ### Script
 
@@ -321,8 +310,6 @@ The following example shows a bulk request with a `script` operation。It increm
   ]
 }
 ```
-{% include copy。html %}
-
 
 ## 响应字段
 
@@ -339,7 +326,6 @@ The [`BulkResponse`](https://github.com/opensearch-project/opensearch-protobufs/
 | `took` | `int64` | 该amount of time taken to process the bulk request, in milliseconds。|
 | `ingest_took` | `int64` | 该amount of time taken to process documents through an ingest pipeline, in milliseconds。|
 
-
 ### Item 字段
 
 响应中的每个 `Item` 指定为 response corresponds to a single operation 指定为 request。For each operation, only one of the following fields is provided。
@@ -350,7 +336,6 @@ The [`BulkResponse`](https://github.com/opensearch-project/opensearch-protobufs/
 | `delete` | [`ResponseItem`](#responseitem-fields) | 该result of the `DeleteOperation`。  |
 | `index` | [`ResponseItem`](#responseitem-fields) | 该result of the `IndexOperation`。 |
 | `update` | [`ResponseItem`](#responseitem-fields) | 该result of the `UpdateOperation`。 |
-
 
 ### ResponseItem 字段
 
@@ -466,8 +451,6 @@ The [`InlineGetDictUserDefined`](https://github.com/opensearch-project/opensearc
   "ingest_took": 0
 }
 ```
-{% include copy。html %}
-
 
 ## Java gRPC 客户端示例
 
@@ -547,7 +530,6 @@ public class BulkClient {
     }
 }
 ```
-{% include copy。html %}
 
 ## Python gRPC 客户端示例
 
@@ -558,7 +540,6 @@ The following example shows how to send the same request using a Python client a
 ```bash
 pip install opensearch-protobufs==1。2。0
 ```
-{% include copy。html %}
 
 Use the following code to send the request：
 
@@ -601,4 +582,3 @@ except grpc。RpcError 中将 e：
 finally：
     channel。close()
 ```
-{% include copy。html %}

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 使用甘特图
-parent: 构建数据可视化
-nav_order: 30
-redirect_from:
-  - /dashboards/gantt/
 ---
 
 # 甘特图
@@ -23,6 +18,6 @@ OpenSearch Dashboards 包含甘特图可视化。甘特图显示序列中唯一�
 1. 选择**面板设置**以调整轴标签、时间格式和颜色。
 1. 选择**更新**。
 
-![甘特图]({{site.url}}{{site.baseurl}}/images/dashboards/gantt-chart.png)
+![甘特图](/images/dashboards/gantt-chart.png)
 
 此甘特图在 Y 轴上显示每条日志的 ID。每个条形是一个跨越一定时间的唯一事件。将鼠标悬停在条形上可查看该事件的持续时间。

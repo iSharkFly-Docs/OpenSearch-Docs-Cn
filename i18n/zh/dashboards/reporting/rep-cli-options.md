@@ -1,17 +1,10 @@
 ---
-layout: default
 title: 报告 CLI 选项
-nav_order: 30
-parent: 使用 CLI 进行报告
-grand_parent: 报告
-redirect_from:
-  - /reporting/rep-cli-options/
-  - /dashboards/reporting-cli/rep-cli-options/
 ---
 
 # 报告 CLI 选项
 
-`opensearch-reporting-cli` 工具支持以下选项。选项值区分大小写，必须为小写。命令行上提供的选项优先于环境变量。有关更多信息，请参阅[在报告 CLI 中使用环境变量]({{site.url}}{{site.baseurl}}/dashboards/reporting/rep-cli-env-var/)。
+`opensearch-reporting-cli` 工具支持以下选项。选项值区分大小写，必须为小写。命令行上提供的选项优先于环境变量。有关更多信息，请参阅[在报告 CLI 中使用环境变量](/dashboards/reporting/rep-cli-env-var)。
 
 | 选项 | 描述 | 环境变量 |
 | :--- | :--- | :--- |
@@ -45,4 +38,3 @@ redirect_from:
 ```bash
 opensearch-reporting-cli -h
 ```
-{% include copy.html %}

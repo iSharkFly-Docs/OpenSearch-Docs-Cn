@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 搜索分片
-parent: 搜索 API
-nav_order: 85
 ---
 
 # 搜索分片 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 `_search_shards` API 提供有关如果执行搜索请求时 OpenSearch 会将其路由到哪些分片的信息。这有助于您了解 OpenSearch 如何计划在分片之间分配查询，而无需实际运行搜索。此 API 不执行搜索，但允许您检查路由决策、分片分布以及将处理请求的节点。
 
@@ -37,9 +33,8 @@ POST /{index}/_search_shards
 | `expand_wildcards` | 字符串 | 控制如何扩展通配符表达式。选项包括：`open`（默认）、`closed`、`hidden`、`none` 或 `all`。|
 | `ignore_unavailable` | 布尔值 | 如果为 `true`，则忽略缺失或关闭的索引。默认为 `false`。|
 | `local` | 布尔值 | 如果为 `true`，则操作仅在本地节点上执行，而不从集群管理节点检索状态。默认为 `false`。|
-| `preference` | 字符串 | 在选择要定位的分片或节点时指定首选项。有关更多信息，请参阅 [`preference` 查询参数]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#the-preference-query-parameter)。|
+| `preference` | 字符串 | 在选择要定位的分片或节点时指定首选项。有关更多信息，请参阅 [`preference` 查询参数](/api-reference/search-apis/search#the-preference-query-parameter)。|
 | `routing` | 字符串 | 用于分片选择的特定路由值的逗号分隔列表。|
-
 
 ## 请求体字段
 
@@ -75,7 +70,6 @@ PUT /logs-demo
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用 `routing=user1` 索引第一个文档：
 
@@ -89,17 +83,13 @@ body: |
   "message": "User login successful"
 }
 -->
-{% capture step1_rest %}
+
 POST /logs-demo/_doc?routing=user1
 {
   "@timestamp": "2025-05-23T10:00:00Z",
   "user": "user1",
   "message": "User login successful"
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.index(
   index = "logs-demo",
@@ -111,11 +101,6 @@ response = client.index(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 使用 `routing=user2` 索引第二个文档：
@@ -130,17 +115,13 @@ body: |
   "message": "User login failed"
 }
 -->
-{% capture step1_rest %}
+
 POST /logs-demo/_doc?routing=user2
 {
   "@timestamp": "2025-05-23T10:01:00Z",
   "user": "user2",
   "message": "User login failed"
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.index(
   index = "logs-demo",
@@ -152,11 +133,6 @@ response = client.index(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求
@@ -175,7 +151,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /logs-demo/_search_shards?routing=user1
 {
   "query": {
@@ -184,10 +160,6 @@ POST /logs-demo/_search_shards?routing=user1
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_shards(
   index = "logs-demo",
@@ -201,13 +173,7 @@ response = client.search_shards(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ### 示例响应
 

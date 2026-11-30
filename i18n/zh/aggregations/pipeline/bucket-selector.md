@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 桶选择器
-parent: 管道聚合
-nav_order: 30
 ---
 
 # 桶选择器聚合
@@ -17,10 +14,9 @@ nav_order: 30
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | Object          | 变量名称到分桶指标的映射，用于标识要在脚本中使用的指标。指标必须是数值。请参阅[脚本变量]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-script#脚本变量)。 |
+| `buckets_path`        | 必需          | Object          | 变量名称到分桶指标的映射，用于标识要在脚本中使用的指标。指标必须是数值。请参阅[脚本变量](/aggregations/pipeline/bucket-script#脚本变量)。 |
 | `script`              | 必需          | String 或 Object | 要执行的脚本。可以是内联脚本、存储脚本或脚本文件。脚本可以访问在 `buckets_path` 参数中定义的变量名称。必须返回布尔值。返回 `false` 的桶将从最终输出中删除。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#数据间隙)。  |
-
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#数据间隙)。  |
 
 ## 示例
 
@@ -56,7 +52,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -116,5 +111,6 @@ GET opensearch_dashboards_sample_data_ecommerce/_search
 }
 ```
 
-因为它返回布尔值而不是数值，`buckets_selector` 聚合不接受 `format` 参数。在此示例中，格式化的指标在 `sum` 子聚合的 `value_as_string` 结果中返回。将此与 [`bucket_script` 聚合中的示例]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-script/#示例)进行对比。
-{: .note}
+::: info NOTE
+因为它返回布尔值而不是数值，`buckets_selector` 聚合不接受 `format` 参数。在此示例中，格式化的指标在 `sum` 子聚合的 `value_as_string` 结果中返回。将此与 [`bucket_script` 聚合中的示例](/aggregations/pipeline/bucket-script#示例)进行对比。
+:::

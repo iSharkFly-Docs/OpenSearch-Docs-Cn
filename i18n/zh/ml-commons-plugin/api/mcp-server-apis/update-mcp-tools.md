@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 更新 MCP 工具
-parent: MCP 服务器 API
-grand_parent: ML API
-nav_order: 20
 ---
 
 # 更新 MCP 工具 API
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-使用此 API 更新一个或多个基于模型上下文协议 (MCP) 的工具。有关支持的工具的更多信息，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+使用此 API 更新一个或多个基于模型上下文协议 (MCP) 的工具。有关支持的工具的更多信息，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 
 ## 端点
 
@@ -26,7 +21,6 @@ POST /_plugins/_ml/mcp/tools/_update
 :---  | :--- | :--- | :--- 
 `tools` | 数组 | 必需 | 工具列表。
 
-
 `tools` 数组包含工具列表。每个工具包含以下字段。
 
 字段 | 数据类型 | 必需/可选 | 描述
@@ -34,13 +28,12 @@ POST /_plugins/_ml/mcp/tools/_update
 `name`| 字符串 | 必需 | 要更新的工具名称。 |
 `type` | 字符串 | 可选 | 工具类型。此字段被忽略，因为无法更改已注册工具的类型。
 `description` | 字符串 | 可选 | 工具的描述。
-`parameters` | 对象 | 可选 | 工具的参数。参数取决于工具类型。有关特定工具类型的信息，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+`parameters` | 对象 | 可选 | 工具的参数。参数取决于工具类型。有关特定工具类型的信息，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 `attributes` | 对象 | 可选 | 工具的配置属性。此字段中最重要的属性是工具的 `input_schema`，它定义了工具的预期参数格式。此架构将发送到大型语言模型 (LLM)，以便它在执行工具时可以正确格式化参数。
-
 
 ## 示例请求
 
-以下部分提供了更新工具的示例请求。有关特定于工具的参数的信息，请参阅相应的[工具文档]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+以下部分提供了更新工具的示例请求。有关特定于工具的参数的信息，请参阅相应的[工具文档](/ml-commons-plugin/agents-tools/tools/)。
 
 ### WebSearchTool
 
@@ -80,7 +73,6 @@ POST /_plugins/_ml/mcp/tools/_update
   ]
 }
 ```
-{% include copy-curl.html %}
 
 <!-- vale off -->
 ### PPLTool
@@ -117,7 +109,6 @@ POST /_plugins/_ml/mcp/tools/_update
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

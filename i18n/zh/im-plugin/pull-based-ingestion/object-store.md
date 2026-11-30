@@ -1,23 +1,17 @@
 ---
-layout: default
 title: 对象存储源
-parent: 拉取式摄取
-has_children: false
-nav_order: 30
-redirect_from:
-  - /api-reference/document-apis/pull-based-ingestion-object-store/
 ---
 
 # 用于拉取式摄取的对象存储源
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 `object_store` 源允许索引直接从对象存储（如 Amazon Simple Storage Service (Amazon S3)、Google Cloud Storage、Azure Blob Storage 或共享文件系统）拉取换行符分隔的 JSON (NDJSON) 文件。每个分片读取其自己的文件部分，因此您不需要单独的流式系统或加载工具进行一次性加载。
 
-源通过注册的[快照存储库]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/)读取对象，因此存储桶、端点和凭据存储在存储库配置中，不会出现在索引设置中。
+源通过注册的[快照存储库](/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore)读取对象，因此存储桶、端点和凭据存储在存储库配置中，不会出现在索引设置中。
 
 ## 先决条件
 
@@ -40,7 +34,6 @@ PUT /_snapshot/ingest-repo
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 创建索引
 
@@ -69,12 +62,11 @@ PUT /events
   }
 }
 ```
-{% include copy-curl.html %}
 
 对象存储源要求以下 `ingestion_source` 设置具有非默认值：
 
-* `pointer.init.reset` 设置必须为 `earliest` 或 `none`。默认值 `latest` 在数据末尾开始读取，因此源会拒绝它。源还拒绝 `reset_by_timestamp`，并且仅对单分片索引接受 `reset_by_offset`。有关更多信息，请参阅[流位置]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/#stream-position)。
-* `mapper_type` 设置必须为 `raw_payload`。文件的每一行都作为一个文档索引，使用该行作为文档主体。有关更多信息，请参阅[消息格式]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/#message-format)。
+* `pointer.init.reset` 设置必须为 `earliest` 或 `none`。默认值 `latest` 在数据末尾开始读取，因此源会拒绝它。源还拒绝 `reset_by_timestamp`，并且仅对单分片索引接受 `reset_by_offset`。有关更多信息，请参阅[流位置](/im-plugin/pull-based-ingestion/#stream-position)。
+* `mapper_type` 设置必须为 `raw_payload`。文件的每一行都作为一个文档索引，使用该行作为文档主体。有关更多信息，请参阅[消息格式](/im-plugin/pull-based-ingestion/#message-format)。
 
 ## 源参数
 
@@ -97,8 +89,9 @@ PUT /events
 
 所有键都相对于存储库基路径。键不能以 `/` 开头；包含 `//`、`*` 或 `?`；或包含 `.` 或 `..` 路径段。
 
+::: info NOTE
 对象存储提供商可以按请求和传输的字节收费。如果 `max_list_requests`、`max_get_requests` 或 `max_bytes` 是无限制的，OpenSearch 会记录警告。限制按分片计算，并在分片重启或重新定位时重置。
-{: .note}
+:::
 
 ## 查找对象
 
@@ -138,7 +131,7 @@ PUT /events
 
 ## 监控摄取进度
 
-`consumer_stats.pointer_based_lag` 指标报告分片尚未读取的字节数。当此指标在每个分片上为 `0` 时，摄取完成。有关更多信息，请参阅[拉取式摄取指标]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/#pull-based-ingestion-metrics)。
+`consumer_stats.pointer_based_lag` 指标报告分片尚未读取的字节数。当此指标在每个分片上为 `0` 时，摄取完成。有关更多信息，请参阅[拉取式摄取指标](/im-plugin/pull-based-ingestion/#pull-based-ingestion-metrics)。
 
 ## 错误
 
@@ -148,7 +141,7 @@ PUT /events
 * 读取错误，例如缺少对象或达到成本限制。
 * 对象大小不匹配。源验证每个对象具有其声明的大小。如果对象比声明的短或长，或者声明为空但包含数据，则分片暂停，以免索引部分数据。
 
-无法解析的行根据 `error_strategy` 设置处理。有关更多信息，请参阅[更新错误策略]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/#updating-the-error-policy)。
+无法解析的行根据 `error_strategy` 设置处理。有关更多信息，请参阅[更新错误策略](/im-plugin/pull-based-ingestion/#updating-the-error-policy)。
 
 ## 限制
 
@@ -159,5 +152,5 @@ PUT /events
 
 ## 相关文档
 
-* [拉取式摄取]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/)
-* [拉取式摄取管理 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/pull-based-ingestion-management/)
+* [拉取式摄取](/im-plugin/pull-based-ingestion/)
+* [拉取式摄取管理 API](/api-reference/index-apis/pull-based-ingestion-management)

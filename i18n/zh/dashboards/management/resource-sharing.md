@@ -1,18 +1,15 @@
 ---
-layout: default
 title: 资源访问管理
-parent: Dashboards 管理
-nav_order: 30
 ---
 
 # 资源访问管理
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细粒度的文档级访问控制。此功能扩展了 OpenSearch 基于角色的访问控制，允许资源所有者指定谁可以访问资源以及他们拥有什么级别的访问权限，包括只读或读写权限。使用 OpenSearch Dashboards 进行日常访问管理，使用**开发工具**控制台进行自动化和批量操作。
 
+::: info NOTE
 如果资源共享功能在 OpenSearch Dashboards 中不可见，请联系您的 OpenSearch 管理员启用该功能并分配适当的权限。
-{: .note}
+:::
 
 **资源**是插件创建并存储在受保护系统索引中的文档，例如机器学习 (ML) 模型组、异常检测器、报告定义或 Flow Framework 工作流。
 
@@ -38,9 +35,8 @@ OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细�
     plugins.security.resource_sharing.protected_types: ["<resource-type>"]
     plugins.security.system_indices.enabled: true
     ```
-    {% include copy.html %}
 
-    有关这些设置的更多信息，请参阅[配置资源共享]({{site.url}}{{site.baseurl}}/security/access-control/resources/#configuring-resource-sharing)。
+    有关这些设置的更多信息，请参阅[配置资源共享](/security/access-control/resources/#configuring-resource-sharing)。
 
 ## 管理所有资源类型的访问
 
@@ -52,7 +48,7 @@ OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细�
 
    下图显示了异常检测器资源类型的**资源**面板。
 
-   ![资源面板列出异常检测器及其资源 ID、所有者以及每个检测器共享的用户和角色]({{site.url}}{{site.baseurl}}/images/resource-sharing/4-after-selecting-resource.png)
+   *资源面板列出异常检测器及其资源 ID、所有者以及每个检测器共享的用户和角色*
 
 1. 在**操作**列中，为私有资源选择**共享**，或为已共享的资源选择**更新访问**。这些选项仅对您拥有的资源或所有者授予您共享权限的资源显示。超级管理员可以共享任何资源。
 
@@ -65,8 +61,7 @@ OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细�
 1. 选择**共享**或**更新访问**以应用更改。移除访问权限会立即对受影响的用户隐藏资源。
 
 ## 从插件页面管理访问
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
 当为资源类型启用资源共享时，您可以直接从插件的资源列表管理对资源的访问。
 
@@ -74,16 +69,17 @@ OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细�
 
 | 插件 | 资源 |
 |---|---|
-| 告警 | [监控器和工作流]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/alerting-access-control/) |
-| 异常检测 | [检测器]({{site.url}}{{site.baseurl}}/observing-your-data/ad/detector-access-control/)和[预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/forecaster-access-control/) |
-| Flow Framework | [工作流]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-access-control/) |
-| ML Commons | [模型组]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-sharing-access-control/) |
-| 通知 | [通道]({{site.url}}{{site.baseurl}}/observing-your-data/notifications/notification-access-control/) |
-| 报告 | [报告定义]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-definition-access-control/)和[报告]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-instance-access-control/) |
-| 安全分析 | [检测器和关联规则]({{site.url}}{{site.baseurl}}/security-analytics/resource-access-control/) |
+| 告警 | [监控器和工作流](/observing-your-data/alerting/alerting-access-control) |
+| 异常检测 | [检测器](/observing-your-data/ad/detector-access-control)和[预测器](/observing-your-data/forecast/forecaster-access-control) |
+| Flow Framework | [工作流](/vector-search/ai-search/workflows/workflow-access-control/) |
+| ML Commons | [模型组](/ml-commons-plugin/model-sharing-access-control) |
+| 通知 | [通道](/observing-your-data/notifications/notification-access-control) |
+| 报告 | [报告定义](/dashboards/reporting/report-definition-access-control)和[报告](/dashboards/reporting/report-instance-access-control) |
+| 安全分析 | [检测器和关联规则](/security-analytics/resource-access-control) |
 
+::: info NOTE
 只有当您是资源的所有者、超级管理员或所有者授予您共享权限的用户时，您才能共享资源。
-{: .note}
+:::
 
 ### 共享资源
 
@@ -93,7 +89,7 @@ OpenSearch Dashboards 中的资源共享为插件定义的各个资源提供细�
 
 1. 在**访问**列中，查看每个资源的共享状态。每个资源显示**私有**或**共享**状态。您有权共享的资源还会显示共享图标，如下图所示。
 
-   ![检测器列表显示访问列，包含私有和共享状态以及共享图标]({{site.url}}{{site.baseurl}}/images/resource-sharing/share-button-access-column.png)
+   *检测器列表显示访问列，包含私有和共享状态以及共享图标*
 
 1. 选择要管理的资源的共享图标。
 
@@ -134,7 +130,7 @@ OpenSearch Dashboards 仅显示您可以访问的资源，因此不需要额外�
 
 您可以使用 REST API 以编程方式管理资源共享。这些操作只能在您是所有者、超级管理员或拥有资源共享访问权限时执行。您可以使用命令行或**开发工具**控制台发送 API 请求。
 
-有关完整的 API 文档，包括端点、参数和示例，请参阅[资源共享 API]({{site.url}}{{site.baseurl}}/security/access-control/resource-sharing-api/)。
+有关完整的 API 文档，包括端点、参数和示例，请参阅[资源共享 API](/security/access-control/resource-sharing-api/)。
 
 ## 故障排除
 
@@ -151,5 +147,5 @@ OpenSearch Dashboards 仅显示您可以访问的资源，因此不需要额外�
 
 ## 相关文档
 
-- [资源共享和访问控制]({{site.url}}{{site.baseurl}}/security/access-control/resources/) -- 后端概念、配置和设置
-- [资源共享 API]({{site.url}}{{site.baseurl}}/security/access-control/resource-sharing-api/) -- 用于编程管理的 REST API 参考
+- [资源共享和访问控制](/security/access-control/resources/) -- 后端概念、配置和设置
+- [资源共享 API](/security/access-control/resource-sharing-api/) -- 用于编程管理的 REST API 参考

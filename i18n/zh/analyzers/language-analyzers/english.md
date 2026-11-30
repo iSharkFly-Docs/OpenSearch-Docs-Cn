@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 英语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 120
 ---
 
 # 英语分析器
@@ -23,7 +19,6 @@ PUT /english-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_english_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 英语分析器内部组件
 
@@ -111,7 +105,6 @@ PUT /english-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -124,7 +117,6 @@ POST /english-index/_analyze
   "text": "The students study in the USA and work at NASA. Their numbers are 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

@@ -1,29 +1,23 @@
 ---
-layout: default
 title: Explain
-parent: Search APIs
-nav_order: 40
-redirect_from:
- - /opensearch/rest-api/explain/
- - /api-reference/explain/
 ---
 
 # Explain API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 Explain API 返回有关特定文档为何匹配或不匹配查询的详细信息。此 API 帮助您了解 OpenSearch 如何计算每个搜索结果的相关性分数 (`_score`)，使其成为调试搜索相关性问题和优化查询的重要工具。
 
-OpenSearch 使用名为 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 的概率排名框架来计算相关性分数。Okapi BM25 基于 Apache Lucene 使用的原始[词频/逆文档频率 (TF/IDF)](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/package-summary.html#scoring) 框架。
+OpenSearch 使用名为 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 的概率排名框架来计算相关性分数。Okapi BM25 基于 Apache Lucene 使用的原始[词频/逆文档频率 (TF/IDF)](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/package-summary.html#scoring) 框架。
 
+::: danger WARNING
 在资源和时间方面，使用 Explain API 的成本都很高。对于生产集群，我们建议仅将其用于故障排除目的。
-{: .warning }
+:::
 
 ## 限制
 
 Explain API 不支持 `search_pipeline` 参数。发送带有内联或命名搜索管道的请求会导致 `parsing_exception` 错误。这适用于所有查询类型。
 
-要在 `explain` 中使用搜索管道处理器，请向 [Search API]({{site.url}}{{site.baseurl}}/api-reference/search/) 提供 `explain=true` 查询参数。有关在混合查询中使用 `explain` 的更多信息，请参阅[混合搜索解释]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
+要在 `explain` 中使用搜索管道处理器，请向 [Search API](/api-reference/search) 提供 `explain=true` 查询参数。有关在混合查询中使用 `explain` 的更多信息，请参阅[混合搜索解释](/vector-search/ai-search/hybrid-search/explain/)。
 
 <!-- spec_insert_start
 api: explain
@@ -57,7 +51,7 @@ POST /{index}/_explain/{id}
 `df` | String | 如果 `q` 字符串中未指定字段，则搜索的默认字段。仅在使用 `q` 时有效。 | 否
 `lenient` | Boolean | 指定 OpenSearch 是否应忽略基于格式的查询失败（例如，查询文本字段以查找整数）。默认值为 `false`。 | 否
 `preference` | String | 指定从哪个分片检索结果的偏好。可用选项为 `_local`（告诉操作从本地分配的分片副本检索结果）和分配给特定分片副本的自定义字符串值。默认情况下，OpenSearch 在随机分片上执行解释操作。 | 否
-`q` | String | [Lucene 语法]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/#query-string-syntax)中的查询字符串。使用时，您可以使用 `analyzer`、`analyze_wildcard`、`default_operator`、`df` 和 `stored_fields` 参数配置查询行为。 | 否
+`q` | String | [Lucene 语法](/query-dsl/full-text/query-string#query-string-syntax)中的查询字符串。使用时，您可以使用 `analyzer`、`analyze_wildcard`、`default_operator`、`df` 和 `stored_fields` 参数配置查询行为。 | 否
 `stored_fields` | String | 要返回的存储字段的逗号分隔列表。如果省略，仅返回 `_source`。 | 否
 `routing` | String | 用于将操作路由到特定分片的值。 | 否
 `_source` | String | 是否在响应正文中包含 `_source` 字段。有效值为 `true`（包含完整的 `_source`）、`false`（排除 `_source`）或要在查询响应中包含的源字段的逗号分隔列表。默认情况下，当未指定时，Explain API 响应中不返回 `_source` 字段。 | 否
@@ -70,7 +64,7 @@ POST /{index}/_explain/{id}
 
 字段 | 数据类型 | 描述
 :--- | :--- | :---
-`query` | Object | 要针对文档执行的查询。使用与 [Search API]({{site.url}}{{site.baseurl}}/api-reference/search/) 相同的查询语法。有关查询类型的更多信息，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+`query` | Object | 要针对文档执行的查询。使用与 [Search API](/api-reference/search) 相同的查询语法。有关查询类型的更多信息，请参阅 [Query DSL](/query-dsl/)。
 
 ## 示例：解释匹配查询
 
@@ -88,7 +82,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /products/_explain/1
 {
   "query": {
@@ -97,10 +91,6 @@ POST /products/_explain/1
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.explain(
   id = "1",
@@ -114,11 +104,6 @@ response = client.explain(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -129,7 +114,6 @@ Explain API 返回一个响应，其中包括文档是否匹配查询以及分�
   <summary>
     解释匹配查询的响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -208,12 +192,8 @@ Explain API 返回一个响应，其中包括文档是否匹配查询以及分�
 component: example_code
 rest: GET /products/_explain/1?q=name:laptop
 -->
-{% capture step1_rest %}
+
 GET /products/_explain/1?q=name:laptop
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.explain(
   id = "1",
@@ -221,13 +201,7 @@ response = client.explain(
   params = { "q": "name:laptop" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 响应正文字段
 

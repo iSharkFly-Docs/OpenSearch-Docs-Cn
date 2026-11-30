@@ -1,20 +1,14 @@
 ---
-layout: default
 title: 查询规划工具
-has_children: false
-has_toc: false
-nav_order: 50
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 查询规划工具
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
+
 <!-- vale on -->
 
-`QueryPlanningTool` 从自然语言问题生成 OpenSearch 查询领域特定语言（DSL）查询。它是[代理搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)的核心组件，通过代理驱动的工作流程实现自然语言查询处理。
+`QueryPlanningTool` 从自然语言问题生成 OpenSearch 查询领域特定语言（DSL）查询。它是[代理搜索](/vector-search/ai-search/agentic-search/index/)的核心组件，通过代理驱动的工作流程实现自然语言查询处理。
 
 `QueryPlanningTool` 支持两种从自然语言问题生成 DSL 查询的方法：
 
@@ -58,7 +52,6 @@ PUT /iris-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，将示例文档摄取到索引中：
 
@@ -71,11 +64,10 @@ POST _bulk
 { "index": { "_index": "iris-index", "_id": "3" } }
 { "petal_length_in_cm": 6.0, "petal_width_in_cm": 2.5, "sepal_length_in_cm": 5.9, "sepal_width_in_cm": 3.0, "species": "virginica" }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 2：注册并部署模型
 
-以下请求从 Amazon Bedrock 注册一个远程模型并将其部署到您的集群。API 调用一步创建连接器和模型。将 `region`、`access_key`、`secret_key` 和 `session_token` 替换为您自己的值。您可以使用支持 `converse` API 的任何模型，例如 [Anthropic Claude 4](https://www.anthropic.com/news/claude-4) 或 [GPT 5](https://openai.com/index/introducing-gpt-5)。您可以通过创建到此模型的连接器来使用其他模型提供商（请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)）。
+以下请求从 Amazon Bedrock 注册一个远程模型并将其部署到您的集群。API 调用一步创建连接器和模型。将 `region`、`access_key`、`secret_key` 和 `session_token` 替换为您自己的值。您可以使用支持 `converse` API 的任何模型，例如 [Anthropic Claude 4](https://www.anthropic.com/news/claude-4) 或 [GPT 5](https://openai.com/index/introducing-gpt-5)。您可以通过创建到此模型的连接器来使用其他模型提供商（请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)）。
 
 **重要**：为 `QueryPlanningTool` 创建连接器时，请求体必须包含 `system_prompt` 和 `user_prompt` 参数。这些参数是工具将系统和用户提示正确注入模型请求所必需的。
 
@@ -116,7 +108,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下示例注册并部署 OpenAI GPT 5 模型：
 
@@ -151,7 +142,6 @@ POST /_plugins/_ml/models/_register?deploy=true
     }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回模型 ID：
 
@@ -165,7 +155,7 @@ OpenSearch 返回模型 ID：
 
 ## 步骤 3：注册代理
 
-您可以使用任何 [OpenSearch 代理类型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)来运行 `QueryPlanningTool`。以下示例使用 `flow` 代理，它按顺序运行一系列工具并返回最后一个工具的输出。
+您可以使用任何 [OpenSearch 代理类型](/ml-commons-plugin/agents-tools/agents/)来运行 `QueryPlanningTool`。以下示例使用 `flow` 代理，它按顺序运行一系列工具并返回最后一个工具的输出。
 
 ### 仅使用 LLM 知识
 
@@ -188,7 +178,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 `response_filter` 参数从模型响应中提取生成的查询。没有它，工具会返回完整的模型响应，搜索管道无法将其用作查询。此示例使用通过 Amazon Bedrock Converse API 调用的 Anthropic Claude 模型的过滤器。对于 OpenAI 模型，请使用 `$.choices[0].message.content`。有关更多信息，请参阅[响应过滤器配置](#response-filter-configuration)。
 
@@ -196,10 +185,11 @@ POST /_plugins/_ml/agents/_register
 
 ### 使用搜索模板
 
-您可以添加[搜索模板]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/index/)作为附加上下文，以协助 LLM 生成 OpenSearch DSL。
+您可以添加[搜索模板](/api-reference/search-apis/search-template/)作为附加上下文，以协助 LLM 生成 OpenSearch DSL。
 
-使用这种方法，LLM 仍然编写完整的查询。要让 LLM 仅填充模板参数，而 OpenSearch 渲染查询，请参阅[填充搜索模板]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
-{: .tip}
+::: tip TIP
+使用这种方法，LLM 仍然编写完整的查询。要让 LLM 仅填充模板参数，而 OpenSearch 渲染查询，请参阅[填充搜索模板](/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
+:::
 
 首先，创建搜索模板：
 
@@ -209,18 +199,17 @@ POST /_scripts/flower_species_search_template
   "script": {
     "lang": "mustache",
     "source": {
-      "from": "{% raw %} {{from}}{{^from}}0{{/from}} {% endraw %} ",
-      "size": "{% raw %} {{size}}{{^size}}10{{/size}} {% endraw %} ",
+      "from": " {{from}}{{^from}}0{{/from}}  ",
+      "size": " {{size}}{{^size}}10{{/size}}  ",
       "query": {
         "match": {
-          "species": "{% raw %} {{species}} {% endraw %} "
+          "species": " {{species}}  "
         }
       }
     }
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 POST /_scripts/flower_petal_length_range_template
@@ -228,13 +217,13 @@ POST /_scripts/flower_petal_length_range_template
   "script": {
     "lang": "mustache",
     "source": {
-      "from": "{% raw %} {{from}}{{^from}}0{{/from}} {% endraw %} ",
-      "size": "{% raw %} {{size}}{{^size}}10{{/size}} {% endraw %} ",
+      "from": " {{from}}{{^from}}0{{/from}}  ",
+      "size": " {{size}}{{^size}}10{{/size}}  ",
       "query": {
         "range": {
           "petal_length_in_cm": {
-            "gte": "{% raw %} {{min_length}} {% endraw %} ",
-            "lte": "{% raw %} {{max_length}} {% endraw %} "
+            "gte": " {{min_length}}  ",
+            "lte": " {{max_length}}  "
           }
         }
       }
@@ -242,7 +231,6 @@ POST /_scripts/flower_petal_length_range_template
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，注册一个代理，将 `generation_type` 设置为 `user_templates`，并在 `search_templates` 参数中为每个模板提供 `template_id` 和 `template_description`：
 
@@ -275,7 +263,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 LLM 使用 `template_description` 作为唯一的上下文，帮助它根据用户提供的 `question` 选择最佳模板来生成 OpenSearch DSL 查询。确保提供模板的良好描述，以帮助 LLM 做出适当的选择。请注意，LLM 不会直接填充模板变量或渲染模板；相反，它分析模板的查询结构并将其用作指南来生成新的、适合上下文的 OpenSearch DSL 查询。
 
@@ -302,7 +289,6 @@ POST /_plugins/_ml/agents/RNjQi5gBOh0h20Y9-RX1/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回推理结果，其中包括生成的查询 DSL：
 
@@ -337,8 +323,9 @@ OpenSearch 返回推理结果，其中包括生成的查询 DSL：
 `template_selection_user_prompt` | 字符串 | 可选 | 仅当 `generation_type` 为 `user_templates` 时适用。向 LLM 呈现问题和可用搜索模板以进行模板选择的用户提示。如果未指定，工具将使用默认的模板选择提示。
 `fallback_query` | 字符串 | 可选 | 如果 LLM 无法为给定的查询文本生成有效的 DSL 查询，则使用的 OpenSearch 查询 DSL 查询。请参阅[回退行为](#fallback-behavior)。
 
+::: info NOTE
 在连接器或代理注册中配置的所有参数都可以在代理执行期间被覆盖。
-{: .note}
+:::
 
 ## 响应过滤器配置
 
@@ -349,14 +336,12 @@ OpenSearch 返回推理结果，其中包括生成的查询 DSL：
 ```json
 "response_filter": "$.choices[0].message.content"
 ```
-{% include copy.html %}
 
 **Anthropic Claude 模型（Amazon Bedrock Converse API）**：
 
 ```json
 "response_filter": "$.output.message.content[0].text"
 ```
-{% include copy.html %}
 
 ## 执行参数
 
@@ -373,8 +358,9 @@ OpenSearch 返回推理结果，其中包括生成的查询 DSL：
 
 您可以提供自己的 `query_planner_system_prompt` 和 `query_planner_user_prompt` 来自定义 LLM 如何生成 OpenSearch DSL 查询。
 
+::: warning IMPORTANT
 创建自定义提示时，请确保它们包含清晰的输出格式规则，以便它们能够正确地与代理搜索配合使用。系统提示应指定 LLM 必须仅返回有效的 JSON 对象，而不包含任何额外的文本、代码栅栏或解释。
-{: .important}
+:::
 
 **自定义提示配置**：
 在代理中注册工具期间提供您的自定义提示，如下所示：
@@ -397,10 +383,10 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 根据您的模型类型使用适当的 `response_filter`。有关更多信息和示例，请参阅[响应过滤器配置](#response-filter-configuration)。
-{: .note}
+:::
 
 以下是默认的系统提示：
 
@@ -408,7 +394,6 @@ POST /_plugins/_ml/agents/_register
   <summary>
     提示
   </summary>
-  {: .text-delta}
 
 ```json
 ==== PURPOSE ====
@@ -565,7 +550,7 @@ Output:
 
 以下示例演示回退查询的工作方式。
 
-要遵循此示例，首先从[代理搜索教程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)完成步骤 1--3：创建索引、摄取数据和注册模型。
+要遵循此示例，首先从[代理搜索教程](/vector-search/ai-search/agentic-search/index/)完成步骤 1--3：创建索引、摄取数据和注册模型。
 
 接下来，使用步骤 3 中的模型 ID 注册一个代理。包括一个自定义 `fallback_query` 参数以演示回退行为，并为您的模型类型设置 `response_filter`（请参阅[响应过滤器配置](#response-filter-configuration)）：
 
@@ -586,7 +571,6 @@ POST _plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 接下来，使用上一步的代理 ID 创建搜索管道：
 
@@ -609,7 +593,6 @@ PUT _search/pipeline/agentic_search_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要测试回退行为，请发送一个与 `iris-index` 无关的问题的搜索请求：
 
@@ -623,7 +606,6 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline&pretty
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应在 `ext` 部分的 `dsl_query` 字段中包含回退查询：
 
@@ -688,7 +670,6 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含适当的 LLM 生成的查询，而不是使用回退查询：
 
@@ -731,8 +712,8 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
 
 ## 相关文档
 
-- [代理搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index)
+- [代理搜索](/vector-search/ai-search/agentic-search/index)

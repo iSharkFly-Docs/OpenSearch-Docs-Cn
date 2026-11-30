@@ -1,9 +1,5 @@
 ---
-layout: default
 title: OpenSearch 集群配置
-parent: OpenSearch Kubernetes 操作器
-grand_parent: 安装 OpenSearch
-nav_order: 20
 ---
 
 # OpenSearch 集群配置
@@ -12,7 +8,7 @@ nav_order: 20
 
 ## 节点池和扩展
 
-OpenSearch 集群由一个或多个节点池组成。每个节点池是具有相同[角色]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/#nodes)的节点的逻辑组，并且可以拥有自己的资源。对于每个配置的节点池，操作器会创建一个 Kubernetes `StatefulSet` 和 `Service`，允许与特定节点池通信：
+OpenSearch 集群由一个或多个节点池组成。每个节点池是具有相同[角色](/tuning-your-cluster/creating-a-cluster/#nodes)的节点的逻辑组，并且可以拥有自己的资源。对于每个配置的节点池，操作器会创建一个 Kubernetes `StatefulSet` 和 `Service`，允许与特定节点池通信：
 
 ```yaml
 spec:
@@ -44,9 +40,8 @@ spec:
       roles:
         - "data"
 ```
-{% include copy.html %}
 
-有关其他节点池配置选项（如存储、安全上下文、标签和亲和性规则），请参阅 [Kubernetes 部署自定义]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-kubernetes-custom/)。
+有关其他节点池配置选项（如存储、安全上下文、标签和亲和性规则），请参阅 [Kubernetes 部署自定义](/install-and-configure/install-opensearch/operator/operator-kubernetes-custom)。
 
 ## 配置 opensearch.yml
 
@@ -65,7 +60,6 @@ nodePools:
     additionalConfig:
       some.other.config: foobar
 ```
-{% include copy.html %}
 
 使用 `spec.general.additionalConfig` 添加应用于所有集群节点的设置。操作器将这些设置存储在共享 `ConfigMap` 中并将其挂载到所有节点池。
 
@@ -75,8 +69,9 @@ nodePools:
 
 操作器将其生成的设置与您提供的自定义设置合并。您无法使用 `additionalConfig` 覆盖基本设置，如 `node.name`、`node.roles`、`cluster.name` 以及网络和发现设置。
 
-更改任何 `additionalConfig` 都会触发集群的滚动重启。要避免重启，请使用[集群设置 API]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/) 在运行时更改设置。
-{: .note}
+::: info NOTE
+更改任何 `additionalConfig` 都会触发集群的滚动重启。要避免重启，请使用[集群设置 API](/install-and-configure/configuring-opensearch/) 在运行时更改设置。
+:::
 
 ## TLS
 
@@ -87,14 +82,15 @@ nodePools:
 - **操作器生成的证书（推荐）**：操作器生成自己的证书颁发机构（CA）并使用该 CA 为所有节点签署证书。除非希望直接在 Kubernetes 集群外部公开 OpenSearch 集群，或者组织对内部通信使用自签名证书有规定，否则请使用此选项。
 - **您自己的证书**：提供您自己的证书。
 
+::: info NOTE
 当操作器生成证书时，可以使用 `duration` 字段控制证书有效期（例如，`"720h"`、`"17520h"`）。如果省略，默认为一年（`"8760h"`）。
-{: .note}
+:::
 
 TLS 证书用于以下端点（每个端点可以独立配置）：
 
 - [节点传输](#节点传输)
 - [节点 HTTP REST API](#节点-http-rest-api)
-- [OpenSearch Dashboards HTTP]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-dashboards-config/#opensearch-dashboards-http)
+- [OpenSearch Dashboards HTTP](/install-and-configure/install-opensearch/operator/operator-dashboards-config#opensearch-dashboards-http)
 
 ### 节点传输
 
@@ -120,7 +116,6 @@ spec:
         nodesDn: [] # 允许连接的证书 DN 列表
 # ...
 ```
-{% include copy.html %}
 
 要让操作器生成证书，请将 `generate` 和 `perNode` 设置为 `true`（可以省略其他字段）。操作器会生成 CA 证书，为每个节点颁发一个证书，并对其进行签名。证书默认有效期为一年，可以使用 `duration` 配置。如果设置了 `rotateDaysBeforeExpiry`，操作器支持在接近过期时重新颁发证书来实现轮换。
 
@@ -153,12 +148,12 @@ spec:
           name: # 包含操作器应使用的 CA 的 Secret 名称
 # ...
 ```
-{% include copy.html %}
 
 可以让操作器生成并签署证书，或提供自己的证书。节点传输证书和节点 HTTP REST API 证书之间唯一的区别是 HTTP REST API 不支持每个节点的证书。否则，两者的工作方式相同。
 
+::: info NOTE
 `enabled` 字段控制是否为 HTTP 端点启用 TLS。如果 `enabled` 设置为 `false`，集群使用 HTTP 而不是 HTTPS。如果 `enabled` 为 `nil`（未设置），当 HTTP 配置存在时，默认启用 TLS。要显式禁用 TLS，请设置 `enabled: false`。
-{: .note}
+:::
 
 使用生成的证书时，可以选择指定 `customFQDN` 字段，以在证书的主题备用名称（SAN）中包含自定义域以及默认集群 DNS 名称。
 
@@ -175,13 +170,12 @@ spec:
       adminSecret:
         name: my-first-cluster-admin-cert # Secret 必须有键 tls.crt 和 tls.key
 ```
-{% include copy.html %}
 
 确保证书的 DN 在 `adminDn` 字段中设置。
 
 ## 添加插件
 
-可以使用[插件]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/plugins/#available-plugins)扩展 OpenSearch 功能。常用的插件包括用于外部备份的快照仓库插件（例如，到 Amazon S3 或 Microsoft Azure Blob Storage）。操作器支持在设置期间自动安装插件。
+可以使用[插件](/install-and-configure/plugins#available-plugins)扩展 OpenSearch 功能。常用的插件包括用于外部备份的快照仓库插件（例如，到 Amazon S3 或 Microsoft Azure Blob Storage）。操作器支持在设置期间自动安装插件。
 
 要为 OpenSearch 安装插件，请将其添加到 `general.pluginsList`：
 
@@ -197,7 +191,6 @@ general:
       "https://github.com/opensearch-project/opensearch-prometheus-exporter/releases/download/3.0.0.0/prometheus-exporter-3.0.0.0.zip",
     ]
 ```
-{% include copy.html %}
 
 要为 OpenSearch Dashboards 安装插件，请将其添加到 `dashboards.pluginsList`：
 
@@ -208,7 +201,6 @@ dashboards:
   pluginsList:
     - sample-plugin-name
 ```
-{% include copy.html %}
 
 要为引导 Pod 安装插件，请将其添加到 `bootstrap.pluginsList`：
 
@@ -216,11 +208,10 @@ dashboards:
 bootstrap:
   pluginsList: ["repository-s3"]
 ```
-{% include copy.html %}
 
 请注意以下注意事项：
 
-- [捆绑插件]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/plugins/#bundled-plugins)会自动安装，无需添加到列表中。
+- [捆绑插件](/install-and-configure/plugins#bundled-plugins)会自动安装，无需添加到列表中。
 - 可以提供插件名称或插件 ZIP 文件的完整 URL。您提供的项目会传递给 `bin/opensearch-plugin install <plugin-name>` 命令。
 - 更新已安装集群的插件列表会触发所有 OpenSearch 节点的滚动重启。
 - 如果插件需要额外的配置，请在 `additionalConfig`（参见[配置 opensearch.yml](#配置-opensearchyml)）中提供，或作为 OpenSearch 密钥库中的 Secret（参见[向密钥库添加 Secret](#向密钥库添加-secret)）。
@@ -240,7 +231,6 @@ general:
     - secret:
         name: some-other-secret
 ```
-{% include copy.html %}
 
 使用此配置，Secret 的所有键都成为密钥库中的键。
 
@@ -262,10 +252,10 @@ general:
         accessKey: s3.client.default.access_key
         password: s3.client.default.secret_key
 ```
-{% include copy.html %}
 
+::: info NOTE
 仅从 Secret 加载提供的键。未指定的任何键都会被忽略。
-{: .note}
+:::
 
 要填充引导 Pod 的密钥库，请在 `bootstrap.keystore` 部分下添加 Secret：
 
@@ -278,7 +268,6 @@ bootstrap:
     - secret:
         name: some-other-secret
 ```
-{% include copy.html %}
 
 ## SmartScaler
 
@@ -290,8 +279,9 @@ SmartScaler 是操作器中内置的机制，可以安全地从集群中移除�
 
 要配置分配给 OpenSearch 节点的内存量，请使用 `jvm` 字段设置堆大小。此操作没有停机时间，集群保持运行。
 
+::: info NOTE
 将堆大小设置为内存请求的一半。
-{: .note}
+:::
 
 ```yaml
 spec:
@@ -310,7 +300,6 @@ spec:
       roles:
         - "data"
 ```
-{% include copy.html %}
 
 如果未提供 `jvm`，Java 堆大小设置为 `resources.requests.memory` 的一半，这是数据节点的推荐值。
 
@@ -318,16 +307,15 @@ spec:
 
 ## 配置 `vm.max_map_count`
 
-OpenSearch 要求 Linux 内核 `vm.max_map_count` 选项[至少设置为 262144]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#important-settings)。操作器默认使用每个 OpenSearch Pod 的初始化容器将此选项设置为 `262144`。如果已使用 `sysctl` 在 Kubernetes 主机上设置了此选项，并且不希望操作器更改它，请通过在集群 `spec` 中添加以下选项来禁用它：
+OpenSearch 要求 Linux 内核 `vm.max_map_count` 选项[至少设置为 262144](/install-and-configure/install-opensearch/#important-settings)。操作器默认使用每个 OpenSearch Pod 的初始化容器将此选项设置为 `262144`。如果已使用 `sysctl` 在 Kubernetes 主机上设置了此选项，并且不希望操作器更改它，请通过在集群 `spec` 中添加以下选项来禁用它：
 
 ```yaml
 spec:
   general:
     setVMMaxMapCount: false
 ```
-{% include copy.html %}
 
-默认情况下，初始化容器使用 `busybox` 镜像。要更改此设置（例如，使用私有注册表中的镜像），请参阅[自定义初始化帮助器]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-kubernetes-custom/#自定义初始化帮助器)。
+默认情况下，初始化容器使用 `busybox` 镜像。要更改此设置（例如，使用私有注册表中的镜像），请参阅[自定义初始化帮助器](/install-and-configure/install-opensearch/operator/operator-kubernetes-custom#自定义初始化帮助器)。
 
 ## 配置快照仓库
 
@@ -350,7 +338,6 @@ spec:
           region: us-east-1
           base_path: os-snapshot_1
 ```
-{% include copy.html %}
 
 ### 配置快照仓库的前提条件
 
@@ -363,7 +350,6 @@ spec:
      general:
        pluginsList: ["repository-s3"]
    ```
-   {% include copy.html %}
 
 2. 预先创建了后端云所需的角色/权限。以下示例显示为 Kubernetes 节点添加了 Amazon Web Services（AWS）身份和访问管理（IAM）角色，以便可以将快照发布到 `opensearch-s3-snapshot` S3 存储桶：
 
@@ -395,4 +381,3 @@ spec:
      "Version": "2012-10-17"
    }
    ```
-   {% include copy.html %}

@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 扁平化图
-parent: 词元过滤器
-nav_order: 150
 ---
 
 # Flatten graph token filter
 
 The `flatten_graph` token filter is used to handle complex token relationships that occur when multiple tokens are generated at the same position in a graph structure. Some token filters, like `synonym_graph` and `word_delimiter_graph`, generate multi-position tokens---tokens that overlap or span multiple positions. These token graphs are useful for search queries but are not directly supported during indexing. The `flatten_graph` token filter resolves multi-position tokens into a linear sequence of tokens. Flattening the graph ensures compatibility with the indexing process. 
 
+::: warning IMPORTANT
 Token graph flattening is a lossy process. Whenever possible, avoid using the `flatten_graph` filter. Instead, apply graph token filters exclusively in search analyzers, removing the need for the `flatten_graph` filter.
-{: .important}
+:::
 
 ## 示例
 
@@ -41,7 +39,6 @@ PUT /test_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -54,7 +51,6 @@ POST /test_index/_analyze
   "text": "OpenSearch helped many employers"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

@@ -1,24 +1,19 @@
 ---
-layout: default
 title: k-NN（gRPC）
-parent: gRPC APIs
-nav_order: 30
 ---
 
 # k-NN（gRPC）API
-**3.2 版本引入**
-{: .label .label-purple }
-
+<Badge type="tip" text="3.2 版本引入" />
 
 gRPC k-NN API 已正式发布。但是，随着功能在未来版本中的成熟，protobuf 结构可能会有更新。
 
 gRPC k-NN API 提供了一个高效的二进制编码接口，用于使用 protocol buffers 通过 gRPC 执行 k-近邻搜索。k-NN 插件为向量相似性搜索提供了特定的搜索查询类型。与传统的基于 HTTP 的方法相比，此 API 提供了卓越的性能，非常适合大规模机器学习和向量数据库应用。
 
-有关基于 HTTP 的 k-NN 查询的信息，请参阅 [k-NN 查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/k-nn/)。
+有关基于 HTTP 的 k-NN 查询的信息，请参阅 [k-NN 查询](/query-dsl/specialized/k-nn/)。
 
 ## 先决条件
 
-要提交 gRPC 请求，您必须在客户端拥有一组 protobuf。有关获取 protobuf 的方法，请参阅[使用 gRPC API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#how-to-use-grpc-apis)。
+要提交 gRPC 请求，您必须在客户端拥有一组 protobuf。有关获取 protobuf 的方法，请参阅[使用 gRPC API](/api-reference/grpc-apis/#how-to-use-grpc-apis)。
 
 ## gRPC 服务和方法
 
@@ -65,7 +60,6 @@ gRPC k-NN API 在 [`QueryContainer`](https://github.com/opensearch-project/opens
   }
 }
 ```
-{% include copy.html %}
 
 ## Java gRPC 客户端示例
 
@@ -132,31 +126,28 @@ public class KnnGrpcClient {
     }
 }
 ```
-{% include copy.html %}
 
 ## 响应字段
 
-k-NN 搜索请求返回与常规搜索操作相同的 [`SearchResponse`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L262) 结构。有关响应字段的信息，请参阅[搜索（gRPC）响应字段]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/search/#response-fields)。
+k-NN 搜索请求返回与常规搜索操作相同的 [`SearchResponse`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L262) 结构。有关响应字段的信息，请参阅[搜索（gRPC）响应字段](/api-reference/grpc-apis/search#response-fields)。
 
 响应包括标准搜索元数据（`took`、`timed_out` 和 `shards`）以及一个包含 k-NN 文档及其相似度分数的 `hits` 数组。
 
 ## 过滤器限制
 
-与 HTTP API 相比，gRPC k-NN API 对 `filter` 子句的支持有限。有关 gRPC 中当前支持的查询类型列表，请参阅[搜索 API QueryContainer 文档]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/search/#querycontainer-fields)和[支持的查询]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/search/#supported-queries)。
+与 HTTP API 相比，gRPC k-NN API 对 `filter` 子句的支持有限。有关 gRPC 中当前支持的查询类型列表，请参阅[搜索 API QueryContainer 文档](/api-reference/grpc-apis/search#querycontainer-fields)和[支持的查询](/api-reference/grpc-apis/search#supported-queries)。
 
 对于复杂的过滤要求，请考虑使用 HTTP k-NN API，简化过滤逻辑，或等待下一版本的 k-NN gRPC。
 
-
-
 ## 相关 API
 
-- [搜索（gRPC）]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/search/) - 一般 gRPC 搜索功能
-- [批量操作（gRPC）]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/bulk/) - 使用 gRPC 的批量操作
-- [k-NN 查询]({{site.url}}{{site.baseurl}}/query-dsl/specialized/k-nn/) - 基于 HTTP 的 k-NN 查询文档
+- [搜索（gRPC）](/api-reference/grpc-apis/search) - 一般 gRPC 搜索功能
+- [批量操作（gRPC）](/api-reference/grpc-apis/bulk) - 使用 gRPC 的批量操作
+- [k-NN 查询](/query-dsl/specialized/k-nn/) - 基于 HTTP 的 k-NN 查询文档
 
 ## 下一步
 
-- 了解更多关于 [OpenSearch 中的向量搜索]({{site.url}}{{site.baseurl}}/search-plugins/knn/index/)。
-- 探索 [k-NN 索引设置]({{site.url}}{{site.baseurl}}/search-plugins/knn/knn-index/)。
-- 查看 [k-NN 性能调优]({{site.url}}{{site.baseurl}}/search-plugins/knn/performance-tuning/)。
-- 阅读 [gRPC 配置]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#grpc-settings)。
+- 了解更多关于 [OpenSearch 中的向量搜索](/search-plugins/knn/)。
+- 探索 [k-NN 索引设置](/search-plugins/knn/knn-index)。
+- 查看 [k-NN 性能调优](/search-plugins/knn/performance-tuning)。
+- 阅读 [gRPC 配置](/api-reference/grpc-apis/#grpc-settings)。

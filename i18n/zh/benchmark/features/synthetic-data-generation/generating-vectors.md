@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 生成向量
-nav_order: 40
-parent: 合成数据生成
-grand_parent: 其他功能
 ---
 
 # 生成向量
@@ -12,7 +8,7 @@ grand_parent: 其他功能
 
 ## 密集向量
 
-密集向量（在 OpenSearch 中由 [`knn_vector`]({{site.url}}{{site.baseurl}}/field-types/supported-field-types/knn-vector/) 字段类型表示）是数据（如文本或图像）的数值表示，其中大多数或所有维度都具有非零值。这些向量通常包含 -1.0 和 1.0 之间的浮点数，每个维度都对整体意义有贡献。
+密集向量（在 OpenSearch 中由 [`knn_vector`](/field-types/supported-field-types/knn-vector) 字段类型表示）是数据（如文本或图像）的数值表示，其中大多数或所有维度都具有非零值。这些向量通常包含 -1.0 和 1.0 之间的浮点数，每个维度都对整体意义有贡献。
 
 单词"dog"的嵌入示例：
 
@@ -24,7 +20,7 @@ grand_parent: 其他功能
 
 ## 稀疏向量
 
-稀疏向量（在 OpenSearch 中由 [`sparse_vector`]({{site.url}}{{site.baseurl}}/field-types/supported-field-types/sparse-vector/) 字段类型表示）是大多数维度为零的向量，表示为非零令牌 ID 及其权重的键值对。
+稀疏向量（在 OpenSearch 中由 [`sparse_vector`](/field-types/supported-field-types/sparse-vector/) 字段类型表示）是大多数维度为零的向量，表示为非零令牌 ID 及其权重的键值对。
 
 示例文本：`Korean jindos are hunting dogs that have a reputation for being loyal, independent, and confident`。
 
@@ -67,7 +63,6 @@ grand_parent: 其他功能
   }
 }
 ```
-{% include copy.html %}
 
 **2. 生成数据**：
 
@@ -78,7 +73,6 @@ opensearch-benchmark generate-data \
   --output-path ./output \
   --total-size 1
 ```
-{% include copy.html %}
 
 #### 生成的输出
 
@@ -109,7 +103,6 @@ opensearch-benchmark generate-data \
   }
 }
 ```
-{% include copy.html %}
 
 **2. 生成数据**（相同的命令模式）：
 
@@ -120,7 +113,6 @@ opensearch-benchmark generate-data \
   --output-path ./output \
   --total-size 1
 ```
-{% include copy.html %}
 
 #### 生成的输出
 
@@ -150,7 +142,7 @@ opensearch-benchmark generate-data \
 
 ## 密集向量（k-NN 向量）参数
 
-以下是您可以添加到合成数据生成配置文件（YAML 配置）以微调密集向量生成的参数。这些参数在 `field_overrides` 部分与 `generate_knn_vector` 生成器一起使用。有关完整配置详细信息，请参阅[高级配置](/benchmark/features/synthetic-data-generation/mapping-sdg/#advanced-configuration)。
+以下是您可以添加到合成数据生成配置文件（YAML 配置）以微调密集向量生成的参数。这些参数在 `field_overrides` 部分与 `generate_knn_vector` 生成器一起使用。有关完整配置详细信息，请参阅[高级配置](/benchmark/features/synthetic-data-generation/mapping-sdg#advanced-configuration)。
 
 <!-- vale off -->
 #### dimension
@@ -188,7 +180,6 @@ field_overrides:
     params:
       dimension: 768  # 如果需要，覆盖映射维度
 ```
-{% include copy.html %}
 
 **最佳实践**：此参数必须与您的嵌入模型的维度匹配。
 
@@ -213,7 +204,6 @@ field_overrides:
         - [-0.23, 0.45, -0.12, ..., -0.15]  # 向量 2（768 个值）
         - [0.34, 0.21, -0.45, ..., 0.42]  # 向量 3（768 个值）
 ```
-{% include copy.html %}
 
 使用以下指南确定您提供的向量数量：
 
@@ -244,7 +234,6 @@ texts = [
 embeddings = model.encode(texts)
 print(embeddings.tolist())  # 复制到您的合成数据生成配置文件（YAML 配置）
 ```
-{% include copy.html %}
 
 ---
 
@@ -280,7 +269,6 @@ field_overrides:
       noise_factor: 0.1
       distribution_type: uniform   # 更可预测
 ```
-{% include copy.html %}
 
 **最佳实践**：对于类似生产的基准测试，使用 `gaussian`。
 
@@ -321,7 +309,6 @@ field_overrides:
       sample_vectors: [...]
       noise_factor: 0.2   # 更多变化
 ```
-{% include copy.html %}
 
 **最佳实践**：从 `0.1` 开始，然后根据搜索召回率或精确度要求进行调整。
 
@@ -367,7 +354,6 @@ field_overrides:
       sample_vectors: [...]
       normalize: false  # 保持原始大小
 ```
-{% include copy.html %}
 
 **最佳实践**：匹配 OpenSearch 索引的 `space_type` 设置。
 
@@ -375,7 +361,7 @@ field_overrides:
 
 ## 稀疏向量参数
 
-以下是您可以添加到合成数据生成配置文件以微调稀疏向量生成方式的参数。这些参数在 `field_overrides` 部分与 `generate_sparse_vector` 生成器一起使用。有关完整配置详细信息，请参阅[高级配置](/benchmark/features/synthetic-data-generation/mapping-sdg/#advanced-configuration)。
+以下是您可以添加到合成数据生成配置文件以微调稀疏向量生成方式的参数。这些参数在 `field_overrides` 部分与 `generate_sparse_vector` 生成器一起使用。有关完整配置详细信息，请参阅[高级配置](/benchmark/features/synthetic-data-generation/mapping-sdg#advanced-configuration)。
 
 <!-- vale off -->
 #### num_tokens
@@ -411,7 +397,6 @@ field_overrides:
     params:
       num_tokens: 30  # 更丰富的表示
 ```
-{% include copy.html %}
 
 **最佳实践**：从 `10-15` 开始；如果召回率不足则增加。
 
@@ -454,7 +439,6 @@ field_overrides:
       min_weight: 0.2   # 更高的最小值
       max_weight: 0.8   # 更低的最大值
 ```
-{% include copy.html %}
 
 **约束**：
 - `min_weight` 必须 > `0.0`（OpenSearch 需要正权重）。
@@ -488,7 +472,6 @@ field_overrides:
   "1400": 0.9102   // start + 4*step
 }
 ```
-{% include copy.html %}
 
 下表显示了不同的令牌 ID 配置及其用例。
 
@@ -530,7 +513,6 @@ field_overrides:
     params:
       token_id_start: 5000
 ```
-{% include copy.html %}
 
 **注意**：生成的数据中的令牌 ID 是顺序的。在真实的稀疏向量中，ID 可能基于实际词汇表而不是顺序的。这种差异不会影响 OpenSearch 索引或搜索功能。
 
@@ -549,6 +531,5 @@ field_overrides:
 | 真实基准测试 | 复杂生成（带配置） | 需要真实的向量聚类和分布以反映真实世界的行为。 |
 | 生产模拟 | 复杂生成 | 需要与实际嵌入模型产生的向量特征密切匹配的向量特征。 |
 | 搜索质量测试 | 复杂生成 | 需要有意义的向量聚类以准确评估召回率和精确度。 |
-
 
 **推荐**：对于搜索质量测试或算法比较，使用带有样本向量的复杂配置以确保真实的数据分布。

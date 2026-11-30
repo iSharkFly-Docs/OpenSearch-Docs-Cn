@@ -1,8 +1,5 @@
 ---
-layout: default
 title: User agent（用户代理）
-parent: 摄取处理器
-nav_order: 330
 ---
 
 # User agent 处理器
@@ -19,7 +16,6 @@ nav_order: 330
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -36,7 +32,7 @@ nav_order: 330
 `if` | 可选 | 运行处理器的条件。 |
 `ignore_failure` | 可选 | 指定处理器即使遇到错误也继续运行。如果设置为 `true`，则忽略失败。默认为 `false`。 |
 `on_failure` | 可选 | 如果处理器失败则运行的处理器列表。 |
-`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。 |
+`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。 |
 
 ## 使用处理器
 
@@ -60,12 +56,12 @@ PUT _ingest/pipeline/user_agent_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -81,7 +77,6 @@ POST _ingest/pipeline/user_agent_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -127,7 +122,6 @@ PUT testindex1/_doc/1?pipeline=user_agent_pipeline
   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
 }
 ```
-{% include copy-curl.html %}
 
 前面的请求将 `user_agent` 字符串解析为其组件，并将文档（包括解析的组件）索引到 `testindex1` 索引中，如以下响应所示：
 
@@ -154,7 +148,6 @@ PUT testindex1/_doc/1?pipeline=user_agent_pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含已摄取的文档，如步骤 2 中的响应所示进行转换。
 

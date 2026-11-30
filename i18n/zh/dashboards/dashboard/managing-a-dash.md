@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 管理仪表板
-parent: 创建仪表板
-nav_order: 40
-has_children: false
 ---
 
 # 管理仪表板
 
 从**仪表板**应用程序主页管理 OpenSearch Dashboards 中的仪表板，如下图所示。
 
-![仪表板登录页面]({{site.url}}{{site.baseurl}}/images/dashboards/dash-landing-page.png)
+*仪表板登录页面*
 
 您可以执行以下操作:
 
 - [保存仪表板](#saving-a-dashboard)。
-- 创建和编辑仪表板。请参阅[打开仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/opening-a-dashboard/)。
+- 创建和编辑仪表板。请参阅[打开仪表板](/dashboards/dashboard/opening-a-dashboard)。
 - [将仪表板导出到文件](#exporting-a-dashboard)。
 - [删除仪表板](#deleting-dashboards)。
 
@@ -51,26 +47,27 @@ has_children: false
 
 1. (可选)要更改仪表板名称，请在**标题**框中输入仪表板的新标题。
 
+   ::: danger WARNING
    保存现有仪表板而不选择**另存为新仪表板**会覆盖仪表板的先前状态，即使您已重命名仪表板。
-   {: .warning}
+   :::
 
 1. (可选)更新**描述**。
 
-1. (可选)要保持保存的仪表板处于当前状态并将更改另存为新仪表板，请选择**另存为新仪表板**。您可以选择**复制面板**，以便对新仪表板中的面板的编辑不会影响原始仪表板。有关更多信息，请参阅[复制面板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/opening-a-dashboard/#copying-panels)。
+1. (可选)要保持保存的仪表板处于当前状态并将更改另存为新仪表板，请选择**另存为新仪表板**。您可以选择**复制面板**，以便对新仪表板中的面板的编辑不会影响原始仪表板。有关更多信息，请参阅[复制面板](/dashboards/dashboard/opening-a-dashboard#copying-panels)。
 
 1. (可选)要保存当前时间过滤器以便在重新打开仪表板时应用，请选择**将时间与仪表板一起存储**。
 
 1. 选择**保存**按钮。
 
-
 ## 导出仪表板
 
 您可以将仪表板导出为 PDF 文件或 PNG 图像文件。
 
+::: info NOTE
 导出仪表板是报告功能。您必须激活报告插件才能导出文件。
-{: .note}
+:::
 
-此功能需要报告插件。有关报告的更多信息，请参阅[使用 OpenSearch Dashboards 报告]({{site.url}}{{site.baseurl}}/dashboards/reporting/report-dashboard-index/)。
+此功能需要报告插件。有关报告的更多信息，请参阅[使用 OpenSearch Dashboards 报告](/dashboards/reporting/report-dashboard-index)。
 
 1. 从应用程序菜单中选择**报告**。
 
@@ -80,12 +77,11 @@ has_children: false
 
 1. 报告会在浏览器中打开或下载，具体取决于您的浏览器首选项。
 
-
 ## 删除仪表板
 
 要删除一个或多个仪表板，请执行以下步骤:
 
-1. 在[导航面板]({{site.url}}{{site.baseurl}}/dashboards/navigating-ui/#the-left-navigation-panel)中，选择 **OpenSearch Dashboards** > **仪表板**。
+1. 在[导航面板](/dashboards/navigating-ui#the-left-navigation-panel)中，选择 **OpenSearch Dashboards** > **仪表板**。
 
 1. 从**仪表板**表中的列表中，选中要删除的所有仪表板旁边的复选框。
 

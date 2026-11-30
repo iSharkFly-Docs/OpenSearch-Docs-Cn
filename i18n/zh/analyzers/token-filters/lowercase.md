@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 小写
-parent: 词元过滤器
-nav_order: 260
 ---
 
 # Lowercase token filter
@@ -15,7 +12,7 @@ The `lowercase` token filter can be configured with the following parameter.
 
 Parameter | 是否必需 | Description
 :--- | :--- | :---
- `language` | 可选 | Specifies a language-specific token filter. Valid values are: <br>- [`greek`](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/el/GreekLowerCaseFilter.html) <br>-  [`irish`](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/ga/IrishLowerCaseFilter.html) <br>-  [`turkish`](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/tr/TurkishLowerCaseFilter.html). <br> Default is the [Lucene LowerCaseFilter](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/core/LowerCaseFilter.html). 
+ `language` | 可选 | Specifies a language-specific token filter. Valid values are: <br>- [`greek`](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/el/GreekLowerCaseFilter.html) <br>-  [`irish`](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/ga/IrishLowerCaseFilter.html) <br>-  [`turkish`](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/tr/TurkishLowerCaseFilter.html). <br> Default is the [Lucene LowerCaseFilter](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/core/LowerCaseFilter.html). 
 
 ## 示例
 
@@ -43,7 +40,6 @@ PUT /custom_lowercase_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -56,7 +52,6 @@ GET /custom_lowercase_example/_analyze
   "text": "Αθήνα ΕΛΛΑΔΑ"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

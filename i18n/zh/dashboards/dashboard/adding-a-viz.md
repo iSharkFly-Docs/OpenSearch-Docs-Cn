@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 向仪表板添加可视化
-parent: 创建仪表板
-nav_order: 20
-has_children: false
 ---
 
 # 向仪表板添加可视化
@@ -12,15 +8,15 @@ has_children: false
 
 ## 前提条件
 
-只有在打开仪表板进行编辑时才能向仪表板添加可视化。请参阅[打开仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/opening-a-dashboard/)。
-
+只有在打开仪表板进行编辑时才能向仪表板添加可视化。请参阅[打开仪表板](/dashboards/dashboard/opening-a-dashboard)。
 
 ## 在仪表板中创建新可视化
 
 您可以创建新的可视化，但不能在仪表板中创建新搜索。
 
-要向仪表板添加搜索，您必须在发现应用程序中创建它，然后添加它。请参阅[使用发现探索数据]({{site.url}}{{site.baseurl}}/dashboards/discover/index-discover/)。
-{: .note}
+::: info NOTE
+要向仪表板添加搜索，您必须在发现应用程序中创建它，然后添加它。请参阅[使用发现探索数据](/dashboards/discover/index-discover)。
+:::
 
 要在仪表板中创建新可视化，请执行以下步骤:
 
@@ -30,21 +26,24 @@ has_children: false
 
 1. 在**新 _\<类型\>_/选择源**对话框中，选择索引模式。
 
+   ::: info NOTE
    在此时，像 Maps 和 VisBuilder 这样的高级可视化工具不会显示源选择对话框，而是在工具中内置了源选择。
-   {: .note}
+   :::
 
 1. Dashboards 应用程序打开可视化编辑器并显示默认(计数)可视化。
 
-<!-- 按照[构建可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/viz-index/#building-visualizations)中的描述编辑可视化。 -->
+<!-- 按照[构建可视化](/dashboards/visualize/viz-index#building-visualizations)中的描述编辑可视化。 -->
    
 1. 保存可视化。
 
-<!-- 请参阅[保存新可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/saving-a-viz/#saving-a-new-visualization)。 -->
+<!-- 请参阅[保存新可视化](/dashboards/visualize/saving-a-viz/#saving-a-new-visualization)。 -->
 
    确保在**保存可视化**对话框中选中**保存后添加到仪表板**切换按钮。
    
+
+   ::: info NOTE
    当您通过在仪表板中创建可视化来添加可视化时，**保存可视化**对话框中的**保存**按钮显示为**保存并返回**。
-   {: .note}
+   :::
 
 ## 向仪表板添加面板
 
@@ -66,11 +65,12 @@ has_children: false
 
 1. (可选)在每页行数下拉菜单中，选择每个对话框页面要列出的面板数。默认为 10。
 
-1. (可选)从页码列表中选择要跳转到的页码，或使用 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/arrow-right-icon.png" class="inline-icon" alt="右箭头图标"/>{:/} (右)和 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/arrow-left-icon.png" class="inline-icon" alt="左箭头图标"/>{:/} (左)图标滚动浏览页面。
+1. (可选)从页码列表中选择要跳转到的页码，或使用 右箭头图标 (右)和 左箭头图标 (左)图标滚动浏览页面。
 
 1. 从列表中选择一个或多个面板。
 
+   ::: info NOTE
    对话框保持活动状态，以便您可以选择多个面板添加到仪表板。
-   {: .note}
+   :::
 
-1. 选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/cross-icon.png" class="inline-icon" alt="关闭图标"/>{:/} (关闭)图标以关闭对话框。
+1. 选择 <img src="/images/icons/cross-icon.png" class="inline-icon" alt="关闭图标"/> (关闭)图标以关闭对话框。

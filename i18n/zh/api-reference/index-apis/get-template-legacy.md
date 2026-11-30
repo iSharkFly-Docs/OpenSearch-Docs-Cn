@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 获取模板（已弃用）
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 90
 ---
 
 # 获取模板
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-获取模板 API 已被弃用。请使用新的[获取索引模板]({{site.url}}{{site.baseurl}}/api-reference/index-apis/get-index-template/) API。
-{: .warning}
+::: danger WARNING
+获取模板 API 已被弃用。请使用新的[获取索引模板](/api-reference/index-apis/get-index-template) API。
+:::
 
 获取模板 API 操作用于检索使用旧版 `/_template` 端点创建的一个或多个索引模板。
 
@@ -46,22 +42,13 @@ GET /_template/{template-name}
 component: example_code
 rest: GET /_template/sample-template
 -->
-{% capture step1_rest %}
+
 GET /_template/sample-template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_template(
   name = "sample-template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -99,4 +86,3 @@ response = client.indices.get_template(
 | `settings` | Object | 模板中定义的索引级设置。 |
 | `mappings` | Object | 为匹配模式的索引定义的字段映射。 |
 | `aliases` | Object | 要与匹配索引关联的别名。 |
-

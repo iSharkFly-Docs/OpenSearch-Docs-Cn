@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Fail
-parent: 摄取处理器
-nav_order: 100
 ---
 
 # Fail 处理器
@@ -17,7 +14,6 @@ nav_order: 100
   "message": "Custom error message" 
   }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -25,12 +21,12 @@ nav_order: 100
 
 参数 | 必需/可选 | 描述 |
 |-----------|-----------|-----------|
-`message` | 必需 | 要包含在失败响应中的自定义错误消息。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)，例如 `Order {% raw %}{{order_id}}{% endraw %} is missing a price`。
+`message` | 必需 | 要包含在失败响应中的自定义错误消息。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)，例如 `Order {{order_id}} is missing a price`。
 `description`  | 可选  | 处理器的简要描述。  |  
 `if` | 可选 | 运行处理器的条件。 |  
 `ignore_failure` | 可选 | 指定处理器即使遇到错误也继续执行。如果设置为 `true`，则忽略失败。默认为 `false`。 |  
 `on_failure` | 可选 | 如果处理器失败，要运行的处理器列表。 |  
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。 |  
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。 |  
 
 ## 使用处理器
 
@@ -54,12 +50,12 @@ PUT _ingest/pipeline/fail-log-pipeline
   ]  
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议您在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -75,7 +71,6 @@ POST _ingest/pipeline/fail-log-pipeline/_simulate
   ]  
 }  
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -108,7 +103,6 @@ PUT testindex1/_doc/1?pipeline=fail-log-pipeline
   "user_info": "Sensitive information including credit card"  
 } 
 ```
-{% include copy-curl.html %}
 
 由于 `user_info` 中存在字符串 `credit card`，该请求无法将日志事件索引到索引 `testindex1` 中。以下响应包括失败处理器中指定的自定义错误消息：
 
@@ -135,7 +129,6 @@ PUT testindex1/_doc/1?pipeline=fail-log-pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 由于管道失败，文档未被索引，因此响应包含 `"found": false`：
 

@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 使用 CLI 进行报告
-nav_order: 20
-parent: 报告
-has_children: true
-redirect_from:
-  - /reporting/rep-cli-index/
-  - /dashboards/reporting-cli/rep-cli-index/
 ---
 
 # 使用 CLI 进行报告
@@ -27,4 +20,4 @@ redirect_from:
 - 使用 Okta 作为身份提供者的 SAML 身份验证: 指定 `-a saml` 并提供凭据。
 - 无身份验证: 省略 `-a` 选项。
 
-要开始使用，请参阅[下载并安装报告 CLI 工具]({{site.url}}{{site.baseurl}}/dashboards/reporting/rep-cli-install/)。
+要开始使用，请参阅[下载并安装报告 CLI 工具](/dashboards/reporting/rep-cli-install)。

@@ -1,21 +1,16 @@
 ---
-layout: default
 title: 评估搜索质量
-nav_order: 50
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 评估搜索质量
 
 搜索相关性工作台可以运行逐点实验，使用提供的查询和相关性判断来评估搜索配置质量。
 
-有关创建查询集的更多信息，请参阅[查询集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/query-sets/)。
+有关创建查询集的更多信息，请参阅[查询集](/search-plugins/search-relevance/query-sets)。
 
-有关创建搜索配置的更多信息，请参阅[搜索配置]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/search-configurations/)。
+有关创建搜索配置的更多信息，请参阅[搜索配置](/search-plugins/search-relevance/search-configurations)。
 
-有关创建判断的更多信息，请参阅[判断]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/)。
+有关创建判断的更多信息，请参阅[判断](/search-plugins/search-relevance/judgments)。
 
 ## 创建逐点实验
 
@@ -44,7 +39,7 @@ PUT _plugins/_search_relevance/experiments
 `searchConfigurationList` | 列表 | 用于比较的搜索配置 ID 列表。
 `judgmentList` | 数组[字符串] | 用于评估搜索准确性的判断 ID 列表。
 `size` | 整数 | 要在结果中返回的文档数量。
-`type` | 字符串 | 要运行的实验类型。有效值为 `PAIRWISE_COMPARISON`、`HYBRID_OPTIMIZER` 或 `POINTWISE_EVALUATION`。根据实验类型，您必须在请求中提供不同的正文字段。`PAIRWISE_COMPARISON` 用于比较两个搜索配置与查询集，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/compare-query-sets/)使用。`HYBRID_OPTIMIZER` 用于组合结果，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/optimize-hybrid-search/)使用。`POINTWISE_EVALUATION` 用于根据判断评估搜索配置，在[这里]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/)使用。
+`type` | 字符串 | 要运行的实验类型。有效值为 `PAIRWISE_COMPARISON`、`HYBRID_OPTIMIZER` 或 `POINTWISE_EVALUATION`。根据实验类型，您必须在请求中提供不同的正文字段。`PAIRWISE_COMPARISON` 用于比较两个搜索配置与查询集，在[这里](/search-plugins/search-relevance/compare-query-sets)使用。`HYBRID_OPTIMIZER` 用于组合结果，在[这里](/search-plugins/search-relevance/optimize-hybrid-search)使用。`POINTWISE_EVALUATION` 用于根据判断评估搜索配置，在[这里](/search-plugins/search-relevance/evaluate-search-quality)使用。
 
 ### 示例响应
 
@@ -57,7 +52,7 @@ PUT _plugins/_search_relevance/experiments
 
 ## 管理结果
 
-要检索实验结果，请按照成对实验中[比较查询集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/compare-query-sets/)使用的相同流程操作。
+要检索实验结果，请按照成对实验中[比较查询集](/search-plugins/search-relevance/compare-query-sets)使用的相同流程操作。
 
 以下是已完成响应的示例：
 
@@ -200,13 +195,12 @@ PUT _plugins/_search_relevance/experiments
 
 - `Coverage@k`：来自判断集的评分文档的比例，计算为有分数的文档数除以文档总数。
 
-
 - `Precision@k`：在 k 个文档中（或返回文档总数，如果较低）具有非零判断分数的文档比例。
 
 - `MAP@k`：平均精确度均值，计算所有文档的平均精确度。有关更多信息，请参阅[平均精确度](https://en.wikipedia.org/wiki/Evaluation_measures_(information_retrieval)#Average_precision)。
 
 - `NDCG@k`：归一化折扣累积增益，将结果的实际排名与完美排名进行比较，对顶部结果给予更高的权重。这衡量结果排序的质量。
 
-要直观地查看这些结果，请参阅[探索搜索评估结果]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/explore-experiment-results/)。
+要直观地查看这些结果，请参阅[探索搜索评估结果](/search-plugins/search-relevance/explore-experiment-results)。
 
-要计划自动评估，请参阅[监控搜索质量]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/regularly-scheduled-experiments/)。
+要计划自动评估，请参阅[监控搜索质量](/search-plugins/search-relevance/regularly-scheduled-experiments)。

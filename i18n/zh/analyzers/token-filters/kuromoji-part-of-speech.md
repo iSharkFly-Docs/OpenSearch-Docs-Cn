@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 词性
-parent: 词元过滤器
-nav_order: 233
 ---
 
 # Kuromoji part of speech token filter
@@ -11,7 +8,7 @@ The `kuromoji_part_of_speech` token filter removes tokens whose part-of-speech (
 
 ## 安装
 
-The `kuromoji_part_of_speech` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_part_of_speech` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -43,7 +40,6 @@ PUT /kuromoji-pos-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with a sentence meaning "I eat sushi at the Tokyo restaurant":
 
@@ -54,7 +50,6 @@ POST /kuromoji-pos-index/_analyze
   "text": "東京のレストランで寿司を食べる"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows the particles の (genitive), で (locative), and を (accusative) removed:
 
@@ -119,11 +114,10 @@ PUT /kuromoji-custom-pos-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji base form token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-baseform/)
-- [Japanese stop token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ja-stop/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji base form token filter](/analyzers/token-filters/kuromoji-baseform)
+- [Japanese stop token filter](/analyzers/token-filters/ja-stop)

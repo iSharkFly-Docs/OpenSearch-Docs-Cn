@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 指纹处理器
-parent: 摄取处理器
-nav_order: 105
 ---
 
 # 指纹处理器
-2.16 版本引入
-{: .label .label-purple }
+<Badge type="tip" text="2.16 版本引入" />
 
 `fingerprint` 处理器用于为某些指定字段或文档中的所有字段生成哈希值。哈希值可用于对索引内的文档进行去重以及折叠搜索结果。
 
@@ -24,7 +20,6 @@ nav_order: 105
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -41,7 +36,7 @@ nav_order: 105
 `if` | 可选 | 运行处理器的条件。 |
 `ignore_failure` | 可选 | 如果设置为 `true`,则忽略失败。默认值为 `false`。 |
 `on_failure` | 可选 | 如果处理器失败则运行的处理器列表。 |
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。 |
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。 |
 
 ## 使用处理器
 
@@ -64,12 +59,12 @@ PUT /_ingest/pipeline/fingerprint_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选): 测试管道
 
+::: tip TIP
 建议您在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -88,7 +83,6 @@ POST _ingest/pipeline/fingerprint_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -124,7 +118,6 @@ PUT testindex1/_doc/1?pipeline=fingerprint_pipeline
   "bar": "bar"
 }
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中:
 
@@ -151,6 +144,5 @@ PUT testindex1/_doc/1?pipeline=fingerprint_pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中响应所示进行转换。

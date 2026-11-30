@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 删除重复项
-parent: 词元过滤器
-nav_order: 350
 ---
 
 # Remove duplicates token filter
@@ -33,7 +30,6 @@ PUT /example-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Use the following request to analyze the string `Slower turtle`:
 
@@ -44,7 +40,6 @@ GET /example-index/_analyze
   "text": "Slower turtle"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the token `turtle` twice in the same position:
 
@@ -106,7 +101,6 @@ PUT /index-remove-duplicate
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -119,7 +113,6 @@ GET /index-remove-duplicate/_analyze
   "text": "Slower turtle"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

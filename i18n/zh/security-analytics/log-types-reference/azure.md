@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Azure
-parent: 支持的日志类型
-nav_order: 29
 ---
 
 # Azure 日志类型

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: N-gram
-parent: 分词器
-nav_order: 80
 ---
 
 # N-gram tokenizer
@@ -36,7 +33,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -49,7 +45,6 @@ POST /my_index/_analyze
   "text": "OpenSearch"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -108,4 +103,3 @@ PUT /my-index
   }
 }
 ```
-{% include copy-curl.html %}

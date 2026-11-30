@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 关键词标记
-parent: 词元过滤器
-nav_order: 200
 ---
 
 # Keyword marker token filter
@@ -47,7 +44,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -60,7 +56,6 @@ GET /my_index/_analyze
   "text": "Favorite example"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens. Note that while the word `favorite` was stemmed, the word `example` was not stemmed because it was marked as a keyword:
 
@@ -96,7 +91,6 @@ GET /my_index/_analyze
   "attributes": "keyword"
 }
 ```
-{% include copy-curl.html %}
 
 This will produce additional details in the response similar to the following:
 

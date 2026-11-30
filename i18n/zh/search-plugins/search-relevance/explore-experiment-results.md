@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 探索搜索评估结果
-nav_order: 65
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 探索搜索评估结果
-**3.2 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.2 版本引入" />
 
 除了使用 API 检索实验结果外，您还可以直观地探索结果。搜索相关性工作台附带仪表板，您可以安装这些仪表板来查看搜索评估和混合搜索优化实验结果。
 
@@ -21,11 +15,11 @@ has_children: false
 
 * 选择实验概览右上角的 **Install Dashboards** 按钮。
 
-![搜索相关性工作台的实验概览，包括仪表板安装选项]({{site.url}}{{site.baseurl}}/images/search-relevance-workbench/experiment_overview_dashboard_installation_options.png)
+*搜索相关性工作台的实验概览，包括仪表板安装选项*
 
 模态窗口提供为用户安装仪表板的选项。
 
-![安装仪表板的模态窗口]({{site.url}}{{site.baseurl}}/images/search-relevance-workbench/install_dashboards_modal.png)
+*安装仪表板的模态窗口*
 
 ## 使用仪表板
 
@@ -39,9 +33,9 @@ has_children: false
 
 搜索评估仪表板（如下图所示）聚合了所选实验中所有查询的性能指标。使用搜索评估仪表板获取整体实验性能的高级视图，并识别需要关注的查询。
 
-![带可视化的搜索评估仪表板]({{site.url}}{{site.baseurl}}/images/search-relevance-workbench/search_evaluation_dashboard.png)
+*带可视化的搜索评估仪表板*
 
-**Deep Dive Summary** 面板显示 NDCG、MAP、精确度和覆盖率的聚合指标（请参阅[评估搜索质量]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/search-configurations/)）。
+**Deep Dive Summary** 面板显示 NDCG、MAP、精确度和覆盖率的聚合指标（请参阅[评估搜索质量](/search-plugins/search-relevance/search-configurations)）。
 
 **Deep Dive Query Scores** 面板显示按 NDCG 分数（从高到低）排名的单个查询性能。使用此面板识别表现最好和最差的查询。
 
@@ -53,12 +47,11 @@ has_children: false
 
 使用混合搜索评估仪表板（如下图所示）比较实验变体并识别混合实验的最佳参数配置。
 
-![带可视化的混合搜索优化评估仪表板]({{site.url}}{{site.baseurl}}/images/search-relevance-workbench/hybrid_search_optimizer_dashboard.png)
+*带可视化的混合搜索优化评估仪表板*
 
 **Variant Performance Chart** 显示您的实验变体从最佳到最差的可视化排列（从左到右，按 NDCG 递减）。使用此图表快速识别表现最好的查询，并一目了然地查看不同参数组合的性能模式。
 
 **Variant Performance** 面板以可排序的表格格式显示相同的变体数据，所有指标都可见。使用此面板比较变体之间的特定指标值，并通过按不同性能指标排序来自定义您的分析。要按列排序，请选择列标题。
-
 
 ### 自定义仪表板
 

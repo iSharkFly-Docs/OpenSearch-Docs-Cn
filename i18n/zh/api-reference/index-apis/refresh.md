@@ -1,24 +1,19 @@
 ---
-layout: default
 title: 刷新索引
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 60
 ---
 
 # 刷新索引 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 刷新索引 API 刷新一个或多个索引，使自上次刷新以来对这些索引执行的所有操作可用于搜索。当您索引文档时，它首先写入事务日志并添加到内存缓冲区。文档在刷新操作将这些内存结构转换为磁盘上的可搜索段之前是不可搜索的。对于数据流，刷新索引 API 刷新流的后备索引。
 
-有关刷新操作在 OpenSearch 中如何工作的概念性概述，请参阅[刷新]({{site.url}}{{site.baseurl}}/getting-started/concepts/#refresh)。
+有关刷新操作在 OpenSearch 中如何工作的概念性概述，请参阅[刷新](/getting-started/concepts/#refresh)。
 
 ## 刷新间隔
 
 `index.refresh_interval` 设置控制索引自动刷新的频率。OpenSearch 的刷新行为取决于是否设置了 `index.refresh_interval`：
 
-- 设置时，索引根据 `index.refresh_interval` 设置（以秒为单位）刷新。有关 `index.refresh_interval` 设置的更多信息，请参阅[动态索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#dynamic-index-settings)。
+- 设置时，索引根据 `index.refresh_interval` 设置（以秒为单位）刷新。有关 `index.refresh_interval` 设置的更多信息，请参阅[动态索引设置](/install-and-configure/configuring-opensearch/index-settings#dynamic-index-settings)。
 - 未设置时，每秒刷新一次，直到分片至少在 `index.search.idle.after` 设置（以秒为单位）指定的时间内没有收到搜索请求。默认为 `30s`。
 
 分片空闲后，索引在下一个搜索请求或刷新索引 API 请求发送之前不会刷新。空闲分片上的第一个搜索请求将等待刷新操作完成。
@@ -68,27 +63,17 @@ GET /{index}/_refresh
 
 以下示例请求刷新名为 `my-index-A` 和 `my-index-B` 的两个索引：
 
-
 <!-- spec_insert_start
 component: example_code
 rest: POST /my-index-A,my-index-B/_refresh
 -->
-{% capture step1_rest %}
+
 POST /my-index-A,my-index-B/_refresh
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.refresh(
   index = "my-index-A,my-index-B"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：刷新所有数据流和索引
@@ -98,7 +83,6 @@ response = client.indices.refresh(
 ```json
 POST /_refresh
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：使用 GET 方法刷新
 
@@ -107,7 +91,6 @@ POST /_refresh
 ```json
 GET /my-index/_refresh
 ```
-{% include copy-curl.html %}
 
 `GET` 方法与 `POST` 方法工作方式相同，在限制 `POST` 请求的环境中很有用，或者当您更喜欢对类似读取的操作使用 `GET` 时。
 
@@ -115,7 +98,7 @@ GET /my-index/_refresh
 
 文档 API（如索引、更新、删除和批量 API）支持 `refresh` 查询参数，该参数控制请求所做的更改何时对搜索可见。此参数提供了显式调用刷新索引 API 的替代方法。
 
-有关 `refresh` 参数的更多信息，请参阅[索引文档 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/index-document/)、[更新文档 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/update-document/)、[删除文档 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/delete-document/) 和[批量 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 文档。
+有关 `refresh` 参数的更多信息，请参阅[索引文档 API](/api-reference/document-apis/index-document)、[更新文档 API](/api-reference/document-apis/update-document)、[删除文档 API](/api-reference/document-apis/delete-document) 和[批量 API](/api-reference/document-apis/bulk) 文档。
 
 ## 所需权限
 

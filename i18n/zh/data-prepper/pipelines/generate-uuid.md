@@ -1,9 +1,5 @@
 ---
-layout: default
 title: generateUuid()
-parent: Functions
-grand_parent: 管道
-nav_order: 11
 ---
 
 <!-- vale off -->
@@ -16,7 +12,7 @@ This function is useful when source records do not contain a natural unique iden
 
 ## Usage
 
-Use `generateUuid()` as a `value_expression` in the [`add_entries`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/add-entries/) processor. This example adds a `recordId` field containing a unique UUID to every event passing through the processor:
+Use `generateUuid()` as a `value_expression` in the [`add_entries`](/data-prepper/pipelines/configuration/processors/add-entries) processor. This example adds a `recordId` field containing a unique UUID to every event passing through the processor:
 
 ```yaml
 processor:
@@ -25,8 +21,6 @@ processor:
         - key: recordId
           value_expression: 'generateUuid()'
 ```
-{% include copy.html %}
-
 
 ## Example
 
@@ -53,14 +47,12 @@ uuid-demo-pipeline:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 Given the following input event:
 
 ```json
 { "message": "user login", "user": "alice" }
 ```
-{% include copy.html %}
 
 The document stored in OpenSearch contains the following information:
 

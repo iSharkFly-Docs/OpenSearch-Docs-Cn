@@ -1,9 +1,5 @@
 ---
-layout: default
 title: substringBeforeLast()
-parent: Functions
-grand_parent: 管道
-nav_order: 90
 ---
 
 <!-- vale off -->
@@ -23,7 +19,6 @@ For example, to remove the file extension from a filename field, use the `substr
 ```
 'substringBeforeLast(/filename, ".")'
 ```
-{% include copy.html %}
 
 If the `/filename` field contains `archive.tar.gz`, the function returns `archive.tar`.
 
@@ -32,12 +27,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 'substringBeforeLast("one-two-three", "-")'
 ```
-{% include copy.html %}
 
 The function returns `one-two` because it extracts the portion of the string before the last `-` character.
 
+::: info NOTE
 The `substringBeforeLast()` function performs a case-sensitive search.
-{: .note}
+:::
 
 ## Example
 
@@ -64,7 +59,6 @@ substring-before-last-demo:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -76,7 +70,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
         {"filepath":"/home/user/docs/report.pdf"}
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

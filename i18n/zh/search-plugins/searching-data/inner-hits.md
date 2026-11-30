@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 检索内部命中
-parent: 自定义搜索结果
-has_children: false
-nav_order: 60
 ---
 
 # 检索内部命中
 
-在 OpenSearch 中，当您使用[嵌套对象]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/nested/)或[父子连接]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/)执行搜索时，默认情况下会隐藏底层命中（嵌套内部对象或子文档）。您可以通过在搜索查询中使用 `inner_hits` 参数来检索内部命中。
+在 OpenSearch 中，当您使用[嵌套对象](/mappings/supported-field-types/nested/)或[父子连接](/mappings/supported-field-types/join/)执行搜索时，默认情况下会隐藏底层命中（嵌套内部对象或子文档）。您可以通过在搜索查询中使用 `inner_hits` 参数来检索内部命中。
 
 在以下场景中使用内部命中：
 
@@ -17,8 +13,8 @@ nav_order: 60
 
 您还可以将 `inner_hits` 与以下功能一起使用：
 
-  - [高亮查询匹配]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/highlight/)
-  - [解释]({{site.url}}{{site.baseurl}}/api-reference/explain/)
+  - [高亮查询匹配](/search-plugins/searching-data/highlight)
+  - [解释](/api-reference/explain)
 
 ## 嵌套对象的内部命中
 
@@ -42,7 +38,6 @@ nav_order: 60
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引数据：
 
@@ -62,7 +57,6 @@ nav_order: 60
       ]
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 进行查询：
 
@@ -84,7 +78,6 @@ nav_order: 60
       }
     }
     ```
-    {% include copy-curl.html %}
 
 前面的查询搜索包含名称 John 的嵌套用户对象，并在响应的 `inner_hits` 部分返回匹配的嵌套文档：
 
@@ -149,7 +142,7 @@ nav_order: 60
 
 嵌套对象的每个内部命中都包含一个 `_nested` 对象，用于标识匹配的嵌套对象。`field` 属性包含嵌套字段的名称，`offset` 属性包含对象在原始文档中该字段数组中的位置，从 `0` 开始。在前面的响应中，`offset` 为 `0` 表示内部命中是 `user` 数组中的第一个对象。由于内部命中按分数或您指定的排序顺序排序，内部命中的顺序通常与文档中对象的顺序不同，因此使用 `offset` 来识别原始对象。
 
-默认情况下，每个内部命中的 `_source` 仅包含匹配的嵌套对象，而不是整个源文档。您可以使用[源过滤]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#using-source-filtering)更改返回的字段，禁用内部命中的 `_source`，或通过在 `inner_hits` 中指定 `stored_fields` 来返回嵌套对象的[存储字段]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/store/)。
+默认情况下，每个内部命中的 `_source` 仅包含匹配的嵌套对象，而不是整个源文档。您可以使用[源过滤](/search-plugins/searching-data/retrieve-specific-fields#using-source-filtering)更改返回的字段，禁用内部命中的 `_source`，或通过在 `inner_hits` 中指定 `stored_fields` 来返回嵌套对象的[存储字段](/mappings/mapping-parameters/store/)。
 
 ### 不带源检索嵌套内部命中
 
@@ -180,7 +173,6 @@ PUT /articles
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /articles/_doc/1?refresh=true
@@ -203,7 +195,6 @@ PUT /articles/_doc/1?refresh=true
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下请求查找提到 `wind` 的评论，并仅从 doc values 返回每个匹配评论的 `author`：
 
@@ -225,7 +216,6 @@ GET /articles/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 内部命中包含 `fields` 对象而不是 `_source`：
 
@@ -278,7 +268,6 @@ GET /articles/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 内部命中以完整路径命名。每个内部命中的 `_nested` 对象包含每一级的另一个 `_nested` 对象。在此响应中，反应是第二条评论（`offset` 为 `1`）的 `reactions` 数组中的第一个对象（`offset` 为 `0`）：
 
@@ -363,7 +352,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引数据：
 
@@ -385,7 +373,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 进行搜索：
 
@@ -405,7 +392,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 前面的查询搜索具有匹配查询条件（在本例中，包含词 `"child"`）的子文档的父文档。它在响应的 `inner_hits` 部分返回匹配的子文档：
 
@@ -458,7 +444,7 @@ GET /articles/_search
 }
 ```
 
-您还可以在 [`has_parent`]({{site.url}}{{site.baseurl}}/query-dsl/joining/has-parent/) 查询中指定 `inner_hits`。在这种情况下，查询返回子文档，每个子文档的内部命中包含其匹配的父文档。
+您还可以在 [`has_parent`](/query-dsl/joining/has-parent) 查询中指定 `inner_hits`。在这种情况下，查询返回子文档，每个子文档的内部命中包含其匹配的父文档。
 
 ## 同时使用父子连接和嵌套对象的内部命中
 
@@ -491,7 +477,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引数据：
 
@@ -523,7 +508,6 @@ GET /articles/_search
       ]
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 进行查询：
 
@@ -551,7 +535,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 前面的查询搜索具有包含 John 发表的评论的子文档的父文档。指定 `inner_hits` 确保返回匹配的子文档及其嵌套评论：
 
@@ -651,7 +634,7 @@ GET /articles/_search
 `sort` | 内部命中的排序顺序。默认情况下，内部命中按相关性分数排序。
 `name` | 响应中内部命中的自定义名称。对于区分单个查询中的多个内部命中很有用。默认情况下，名称是 `nested` 查询的嵌套 `path`、`has_child` 查询的子关系名称和 `has_parent` 查询的父关系名称。
 
-内部命中还接受许多可以为搜索请求的命中指定的选项，包括 [`highlight`]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/highlight/)、`explain`、[源过滤]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#using-source-filtering)、[`script_fields`]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#using-scripted-fields)、[`docvalue_fields`]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-doc-value-fields)、`version` 和 `seq_no_primary_term`。嵌套对象没有分配序列号，因此 OpenSearch 会拒绝 `nested` 查询内部命中中的 `seq_no_primary_term`。
+内部命中还接受许多可以为搜索请求的命中指定的选项，包括 [`highlight`](/search-plugins/searching-data/highlight)、`explain`、[源过滤](/search-plugins/searching-data/retrieve-specific-fields#using-source-filtering)、[`script_fields`](/search-plugins/searching-data/retrieve-specific-fields#using-scripted-fields)、[`docvalue_fields`](/search-plugins/searching-data/retrieve-specific-fields#searching-with-doc-value-fields)、`version` 和 `seq_no_primary_term`。嵌套对象没有分配序列号，因此 OpenSearch 会拒绝 `nested` 查询内部命中中的 `seq_no_primary_term`。
 
 ### 示例：嵌套对象的内部命中参数
 
@@ -675,7 +658,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引数据：
 
@@ -690,7 +672,6 @@ GET /articles/_search
       ]
     }
     ```
-    {% include copy-curl.html %}
 
     ```json
     POST /products/_doc/2
@@ -702,7 +683,6 @@ GET /articles/_search
       ]
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 查询并提供额外参数：
 
@@ -727,7 +707,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期结果：
 
@@ -838,7 +817,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 2. 索引数据：
 
@@ -850,7 +828,6 @@ GET /articles/_search
       "my_join_field": "employee"
     }
     ```
-    {% include copy-curl.html %}
     
     ```json
     # 索引子文档
@@ -863,7 +840,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
     
     ```json
     PUT /company/_doc/3?routing=1
@@ -875,7 +851,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
     ```json
     PUT /company/_doc/4?routing=1
@@ -887,7 +862,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 3. 使用 `inner_hits` 参数查询：
 
@@ -912,7 +886,6 @@ GET /articles/_search
       }
     }
     ```
-    {% include copy-curl.html %}
 
 以下是预期结果：
 
@@ -985,4 +958,4 @@ GET /articles/_search
 ```
 ## 下一步
 
-- 了解[嵌套]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/nested/)或[连接]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/)字段上的[连接查询]({{site.url}}{{site.baseurl}}/query-dsl/joining/)。
+- 了解[嵌套](/mappings/supported-field-types/nested/)或[连接](/mappings/supported-field-types/join/)字段上的[连接查询](/query-dsl/joining/)。

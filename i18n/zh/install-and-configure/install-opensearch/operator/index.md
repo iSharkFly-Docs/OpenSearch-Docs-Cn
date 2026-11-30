@@ -1,13 +1,5 @@
 ---
-layout: default
 title: OpenSearch Kubernetes 操作器
-parent: 安装 OpenSearch
-nav_order: 10
-has_children: true
-redirect_from:
-  - /clients/k8s-operator/
-  - /tools/k8s-operator/
-  - /install-and-configure/install-opensearch/operator/
 ---
 
 # OpenSearch Kubernetes 操作器
@@ -25,43 +17,38 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
    ```bash
    helm repo add jetstack https://charts.jetstack.io
    ```
-   {% include copy.html %}
 
    然后安装 `cert-manager` 及其自定义资源定义：
 
    ```bash
    helm install cert-manager jetstack/cert-manager --namespace cert-manager --create-namespace --set crds.enabled=true
    ```
-   {% include copy.html %}
 
 1. 添加操作器 Helm 仓库：
 
    ```bash
    helm repo add opensearch-operator https://opensearch-project.github.io/opensearch-k8s-operator/
    ```
-   {% include copy.html %}
 
 1. 更新本地 Helm chart 信息。如果之前已添加仓库，此步骤确保 Helm 安装最新的操作器版本：
 
    ```bash
    helm repo update
    ```
-   {% include copy.html %}
 
 1. 安装操作器：
 
    ```bash
    helm install opensearch-operator opensearch-operator/opensearch-operator
    ```
-   {% include copy.html %}
-
 
 ## 快速入门
 
 成功安装操作器后，可以通过在 Kubernetes 中创建自定义 `OpenSearchCluster` 对象来部署第一个 OpenSearch 集群。
 
+::: warning IMPORTANT
 以下步骤展示如何部署最小化集群，仅用于演示目的。要了解如何为生产环境配置和管理集群，请参阅[配置和管理](#配置和管理)。
-{: .important}
+:::
 
 按照以下步骤部署集群、验证其运行状态、访问集群以及完成后清理资源：
 
@@ -110,24 +97,22 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
             - "cluster_manager"
             - "data"
     ```
-    {% include copy.html %}
 
-    `version` 值必须是带引号的字符串。`security.tls` 部分是必需的：如果省略它，OpenSearch Pod 将永远无法就绪。`security.tls` 部分启用 Security 插件，`generate: true` 指示操作器生成自签名 TLS 证书。操作器还会创建包含随机生成密码的 `my-first-cluster-admin-password` 和 `my-first-cluster-dashboards-password` Secret。有关详细信息，请参阅 [TLS]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-opensearch-config/#tls) 和[用户和角色管理]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-security/)。
-    {: .note}
+    ::: info NOTE
+    `version` 值必须是带引号的字符串。`security.tls` 部分是必需的：如果省略它，OpenSearch Pod 将永远无法就绪。`security.tls` 部分启用 Security 插件，`generate: true` 指示操作器生成自签名 TLS 证书。操作器还会创建包含随机生成密码的 `my-first-cluster-admin-password` 和 `my-first-cluster-dashboards-password` Secret。有关详细信息，请参阅 [TLS](/install-and-configure/install-opensearch/operator/operator-opensearch-config#tls) 和[用户和角色管理](/install-and-configure/install-opensearch/operator/operator-security)。
+    :::
 
 1. 运行以下命令创建集群：
 
     ```bash
     kubectl apply -f cluster.yaml
     ```
-    {% include copy.html %}
 
 1. （可选）通过运行以下命令监控集群状态：
 
     ```bash
     watch -n 2 kubectl get pods
     ```
-    {% include copy.html %}
 
     操作器会创建多个 Pod：
 
@@ -143,7 +128,6 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
     ```bash
     kubectl get secret my-first-cluster-admin-password -o jsonpath='{.data.password}' | base64 -d; echo
     ```
-    {% include copy.html %}
 
 1. 访问 OpenSearch Dashboards 或使用 OpenSearch REST API：
 
@@ -152,7 +136,6 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
         ```bash
         kubectl port-forward svc/my-first-cluster-dashboards 5601
         ```
-        {% include copy.html %}
 
         然后在浏览器中访问 [`http://localhost:5601`](http://localhost:5601)，使用上一步检索到的密码以 `admin` 用户身份登录。
 
@@ -161,14 +144,12 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
         ```bash
         kubectl port-forward svc/my-first-cluster 9200
         ```
-        {% include copy.html %}
 
         然后打开第二个终端并运行以下命令，将 `<admin-password>` 替换为上一步检索到的密码：
 
         ```bash
         curl -k -u 'admin:<admin-password>' "https://localhost:9200/_cat/nodes?v"
         ```
-        {% include copy.html %}
 
         响应将列出三个已部署的节点。
 
@@ -177,29 +158,28 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
     ```bash
     kubectl delete -f cluster.yaml
     ```
-    {% include copy.html %}
 
     这会删除操作器创建的 Kubernetes 资源，但不会删除持久卷。要完全清理，需删除 PVC：
 
     ```bash
     kubectl delete pvc -l opensearch.org/opensearch-cluster=my-first-cluster
     ```
-    {% include copy.html %}
 
+::: info NOTE
 不支持单节点集群。集群必须至少有 3 个配置了 `master` 或 `cluster_manager` 角色的节点。
-{: .note}
+:::
 
 ## 配置和管理
 
 部署集群后，可以使用以下指南配置和管理集群：
 
-- [操作器配置]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-config/)：操作器级别的设置，如日志级别、命名空间和 `pprof` 端点。
-- [OpenSearch 集群配置]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-opensearch-config/)：OpenSearch 特定的设置，包括节点池、TLS、插件和密钥库管理。
-- [OpenSearch Dashboards 配置]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-dashboards-config/)：OpenSearch Dashboards 设置，包括身份验证、基础路径和 TLS。
-- [Kubernetes 部署自定义]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-kubernetes-custom/)：Kubernetes 级别的设置，如持久化、安全上下文、卷和探针。
-- [集群操作]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-cluster-ops/)：集群生命周期操作，包括恢复、升级和卷扩展。
-- [用户和角色管理]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-security/)：安全设置、用户、角色和访问控制。
-- [高级管理]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/operator-advanced/)：监控、ISM 策略、索引模板和快照策略。
+- [操作器配置](/install-and-configure/install-opensearch/operator/operator-config)：操作器级别的设置，如日志级别、命名空间和 `pprof` 端点。
+- [OpenSearch 集群配置](/install-and-configure/install-opensearch/operator/operator-opensearch-config)：OpenSearch 特定的设置，包括节点池、TLS、插件和密钥库管理。
+- [OpenSearch Dashboards 配置](/install-and-configure/install-opensearch/operator/operator-dashboards-config)：OpenSearch Dashboards 设置，包括身份验证、基础路径和 TLS。
+- [Kubernetes 部署自定义](/install-and-configure/install-opensearch/operator/operator-kubernetes-custom)：Kubernetes 级别的设置，如持久化、安全上下文、卷和探针。
+- [集群操作](/install-and-configure/install-opensearch/operator/operator-cluster-ops)：集群生命周期操作，包括恢复、升级和卷扩展。
+- [用户和角色管理](/install-and-configure/install-opensearch/operator/operator-security)：安全设置、用户、角色和访问控制。
+- [高级管理](/install-and-configure/install-opensearch/operator/operator-advanced)：监控、ISM 策略、索引模板和快照策略。
 
 ## 操作器发布
 
@@ -211,7 +191,7 @@ OpenSearch Kubernetes 操作器是一个开源的 Kubernetes 操作器，可帮�
 
 ## 后续步骤
 
-- 在生产环境中使用集群之前，请参阅[为生产准备集群]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#preparing-a-cluster-for-production)和[为生产准备 OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/install-and-configure/install-dashboards/index/#preparing-opensearch-dashboards-for-production)。
+- 在生产环境中使用集群之前，请参阅[为生产准备集群](/install-and-configure/install-opensearch/#preparing-a-cluster-for-production)和[为生产准备 OpenSearch Dashboards](/install-and-configure/install-dashboards/#preparing-opensearch-dashboards-for-production)。
 
 - 有关在 Kubernetes 上自定义 OpenSearch 集群的更多信息，包括数据持久化、身份验证方法和扩展，请参阅 [OpenSearch Kubernetes 操作器用户指南](https://github.com/opensearch-project/opensearch-k8s-operator/blob/main/docs/userguide/main.md)。
 

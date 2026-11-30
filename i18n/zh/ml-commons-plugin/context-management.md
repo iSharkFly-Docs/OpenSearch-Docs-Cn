@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 上下文管理
-parent: 记忆和上下文
-nav_order: 20
 ---
 
 # 上下文管理
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 上下文管理使 OpenSearch 代理能够在向大型语言模型（LLM）发送请求之前动态优化其上下文。这一灵活功能通过智能管理对话历史、工具交互和其他上下文信息，有助于防止上下文窗口溢出、减少令牌使用并支持长时间运行的代理。
 
@@ -64,7 +60,6 @@ POST /_plugins/_ml/context_management/token-aware-truncation
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 挂钩系统
 
@@ -73,12 +68,13 @@ POST /_plugins/_ml/context_management/token-aware-truncation
 - `PRE_LLM` -- 在向 LLM 发送请求之前运行。
 - `POST_TOOL` -- 在工具执行完成后运行。
 
+::: warning IMPORTANT
 挂钩名称区分大小写，必须为大写。创建上下文管理 API 接受任何挂钩名称，但在小写名称（例如 `post_tool`）下配置的上下文管理器永远不会运行。代理注册请求中的内联 `context_management` 配置会拒绝小写挂钩名称。
-{: .important}
+:::
 
 为每个挂钩注册的上下文管理器按照它们在上下文管理配置中定义的顺序执行。
 
-这些挂钩在 OpenSearch [对话代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/conversational/)和[计划执行代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/plan-execute-reflect/)中受支持。
+这些挂钩在 OpenSearch [对话代理](/ml-commons-plugin/agents-tools/agents/conversational)和[计划执行代理](/ml-commons-plugin/agents-tools/agents/plan-execute-reflect)中受支持。
 
 ## 激活规则
 
@@ -131,7 +127,7 @@ POST /_plugins/_ml/context_management/token-aware-truncation
 
 ## 上下文管理器类型
 
-OpenSearch 提供以下上下文管理器类型。有关完整的配置参数详细信息，请参见[上下文管理器配置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/#context-manager-configurations)。
+OpenSearch 提供以下上下文管理器类型。有关完整的配置参数详细信息，请参见[上下文管理器配置](/ml-commons-plugin/api/context-management-apis/create-context-management#context-manager-configurations)。
 
 ### SlidingWindowManager
 
@@ -149,7 +145,7 @@ OpenSearch 提供以下上下文管理器类型。有关完整的配置参数详
 }
 ```
 
-有关更多信息，请参见 [SlidingWindowManager]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/#slidingwindowmanager)。
+有关更多信息，请参见 [SlidingWindowManager](/ml-commons-plugin/api/context-management-apis/create-context-management#slidingwindowmanager)。
 
 ### SummarizationManager
 
@@ -169,7 +165,7 @@ OpenSearch 提供以下上下文管理器类型。有关完整的配置参数详
 }
 ```
 
-有关更多信息，请参见 [SummarizationManager]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/#summarizationmanager)。
+有关更多信息，请参见 [SummarizationManager](/ml-commons-plugin/api/context-management-apis/create-context-management#summarizationmanager)。
 
 ### ToolsOutputTruncateManager
 
@@ -187,7 +183,7 @@ OpenSearch 提供以下上下文管理器类型。有关完整的配置参数详
 }
 ```
 
-有关更多信息，请参见 [ToolsOutputTruncateManager]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/#toolsoutputtruncatemanager)。
+有关更多信息，请参见 [ToolsOutputTruncateManager](/ml-commons-plugin/api/context-management-apis/create-context-management#toolsoutputtruncatemanager)。
 
 ## 代理集成
 
@@ -213,7 +209,6 @@ POST /_plugins/_ml/agents/_register
   "context_management_name": "token-aware-truncation"
 }
 ```
-{% include copy-curl.html %}
 
 ### 在代理执行期间
 
@@ -228,7 +223,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例用例
 
@@ -262,16 +256,17 @@ POST /_plugins/_ml/agents/{agent_id}/_execute
 
 要在您的代理中实现上下文管理：
 
-1. **[创建上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/)**，包含适当的管理器和挂钩。
-2. **[注册代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/)**，并使用上下文管理或在执行期间指定它。
-3. **[执行代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/)**并观察上下文优化的实际效果。
-4. **[监控和调整]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/update-context-management/)**基于性能的上下文管理配置。
+1. **[创建上下文管理](/ml-commons-plugin/api/context-management-apis/create-context-management)**，包含适当的管理器和挂钩。
+2. **[注册代理](/ml-commons-plugin/api/agent-apis/register-agent)**，并使用上下文管理或在执行期间指定它。
+3. **[执行代理](/ml-commons-plugin/api/agent-apis/execute-agent)**并观察上下文优化的实际效果。
+4. **[监控和调整](/ml-commons-plugin/api/context-management-apis/update-context-management)**基于性能的上下文管理配置。
 
+::: tip TIP
 从保守的设置开始，逐步调整阈值、管理器组合和激活规则，以找到最适合您特定工作负载和性能要求的配置。
-{: .tip}
+:::
 
 ## 下一步
 
-- 探索[上下文管理配置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/)选项。
-- 查看完整的[上下文管理 API 参考]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/)。
-- 了解[代理集成]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)与上下文管理。
+- 探索[上下文管理配置](/ml-commons-plugin/api/context-management-apis/create-context-management)选项。
+- 查看完整的[上下文管理 API 参考](/ml-commons-plugin/api/context-management-apis/)。
+- 了解[代理集成](/ml-commons-plugin/agents-tools/agents/)与上下文管理。

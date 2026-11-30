@@ -1,9 +1,5 @@
 ---
-layout: default
 title: RDS
-parent: 源
-grand_parent: 管道
-nav_order: 95
 ---
 
 # RDS source
@@ -59,7 +55,7 @@ Option | Required | Type | Description
 `tables` | No | Object | The configuration for specifying which tables to include or exclude. See [tables](#tables) for more information.
 `authentication` | Yes | Object | Database authentication credentials. See [authentication](#authentication) for more information.
 `aws` | Yes | Object | The AWS configuration. See [`aws`](#aws) for more information.
-`acknowledgments` | No | Boolean | When `true`, enables the source to receive [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. Default is `true`.
+`acknowledgments` | No | Boolean | When `true`, enables the source to receive [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. Default is `true`.
 `s3_data_file_acknowledgment_timeout` | No | Duration | The amount of time that elapses before the data read from an RDS export expires when used with acknowledgments. Default is 30 minutes.
 `stream_acknowledgment_timeout` | No | Duration | The amount of time that elapses before the data read from database streams expires when used with acknowledgments. Default is 10 minutes.
 `s3_bucket` | Yes | String | The name of the S3 bucket in which RDS export data will be stored.
@@ -187,7 +183,7 @@ rds-pipeline:
 
 ## Exposed metadata attributes
 
-The following metadata will be added to each event that is processed by the `rds` source. These metadata attributes can be accessed using the [expression syntax `getMetadata` function]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/get-metadata/).
+The following metadata will be added to each event that is processed by the `rds` source. These metadata attributes can be accessed using the [expression syntax `getMetadata` function](/data-prepper/pipelines/get-metadata).
 
 * `primary_key`: The primary key of the database record. For tables with composite primary keys, values are concatenated with a `|` separator.
 * `event_timestamp`: The timestamp, in epoch milliseconds, of when the database change occurred. For export events, this represents the export time. For stream events, this represents the transaction commit time.

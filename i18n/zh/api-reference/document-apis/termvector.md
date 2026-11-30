@@ -1,15 +1,11 @@
 ---
-layout: default
 title: 词项向量
-parent: 文档 API
-nav_order: 70
 ---
 
 # 词项向量 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-`_termvectors` API 检索单个文档的词项向量信息。词项向量提供有关文档中词项（单词）的详细信息，包括词项频率、位置、偏移量和有效负载。这对于相关性评分、高亮显示或相似性计算等应用程序很有用。有关更多信息，请参阅[词项向量参数]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/#term-vector-parameter)。
+`_termvectors` API 检索单个文档的词项向量信息。词项向量提供有关文档中词项（单词）的详细信息，包括词项频率、位置、偏移量和有效负载。这对于相关性评分、高亮显示或相似性计算等应用程序很有用。有关更多信息，请参阅[词项向量参数](/mappings/supported-field-types/text/#term-vector-parameter)。
 
 <!-- spec_insert_start
 api: termvectors
@@ -50,7 +46,7 @@ component: path_parameters
 | `offsets` | Boolean | 如果为 `true`，响应包括词项偏移量。*(默认值：`true`)* |
 | `payloads` | Boolean | 如果为 `true`，响应包括词项有效负载。*(默认值：`true`)* |
 | `positions` | Boolean | 如果为 `true`，响应包括词项位置。*(默认值：`true`)* |
-| `preference` | String | 指定应在哪个节点或分片上执行操作。有关可用选项的列表，请参阅 [preference 查询参数]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#the-preference-query-parameter)。默认情况下，请求被随机路由到可用的分片副本（主分片或副本），不保证重复查询之间的一致性。 |
+| `preference` | String | 指定应在哪个节点或分片上执行操作。有关可用选项的列表，请参阅 [preference 查询参数](/api-reference/search-apis/search#the-preference-query-parameter)。默认情况下，请求被随机路由到可用的分片副本（主分片或副本），不保证重复查询之间的一致性。 |
 | `realtime` | Boolean | 如果为 `true`，请求是实时的而不是近实时的。*(默认值：`true`)* |
 | `routing` | List or String | 用于将操作路由到特定分片的自定义值。 |
 | `term_statistics` | Boolean | 如果为 `true`，响应包括词项频率和文档频率。*(默认值：`false`)* |
@@ -72,9 +68,9 @@ component: path_parameters
 | `routing` | String | 用于标识分片的自定义路由值。如果在索引期间使用了自定义路由，则为必需。 |
 | `version` | Integer | 要检索的文档的特定版本。 |
 | `version_type` | String | 要使用的版本控制类型。有效值：`internal`、`external`、`external_gte`、`force`。 |
-| `filter` | Object | 允许过滤响应中返回的词元（例如，按频率或位置）。有关可用选项，请参阅[过滤词项]({{site.url}}{{site.baseurl}}/api-reference/document-apis/termvector/#filtering-terms)。 |
+| `filter` | Object | 允许过滤响应中返回的词元（例如，按频率或位置）。有关可用选项，请参阅[过滤词项](/api-reference/document-apis/termvector#filtering-terms)。 |
 | `per_field_analyzer` | Object | 指定要为每个字段使用的自定义分析器。格式：`{ "field_name": "analyzer_name" }`。 | 
-| `preference` | String | 指定分片或节点路由首选项。请参阅 [preference 查询参数]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#the-preference-query-parameter)。|
+| `preference` | String | 指定分片或节点路由首选项。请参阅 [preference 查询参数](/api-reference/search-apis/search#the-preference-query-parameter)。|
 
 ## 过滤词项
 
@@ -106,7 +102,6 @@ PUT /my-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引文档：
 
@@ -118,15 +113,11 @@ body: |
   "text": "OpenSearch is a search engine."
 }
 -->
-{% capture step1_rest %}
+
 POST /my-index/_doc/1
 {
   "text": "OpenSearch is a search engine."
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.index(
   index = "my-index",
@@ -136,11 +127,6 @@ response = client.index(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求
@@ -156,7 +142,7 @@ body: |
   "term_statistics": true
 }
 -->
-{% capture step1_rest %}
+
 GET /my-index/_termvectors/1
 {
   "fields": [
@@ -164,10 +150,6 @@ GET /my-index/_termvectors/1
   ],
   "term_statistics": true
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.termvectors(
   index = "my-index",
@@ -180,11 +162,6 @@ response = client.termvectors(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 或者，您可以将 `fields` 和 `term_statistics` 作为查询参数提供：
@@ -193,12 +170,8 @@ response = client.termvectors(
 component: example_code
 rest: GET /my-index/_termvectors/1?fields=text&term_statistics=true
 -->
-{% capture step1_rest %}
+
 GET /my-index/_termvectors/1?fields=text&term_statistics=true
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.termvectors(
   index = "my-index",
@@ -206,11 +179,6 @@ response = client.termvectors(
   params = { "fields": "text", "term_statistics": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例响应

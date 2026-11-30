@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 别名是否存在
-parent: 别名 API
-grand_parent: 索引 API
-nav_order: 40
 ---
 
 # 索引别名是否存在 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 检查别名是否存在。
 
@@ -53,22 +48,13 @@ API 返回以下响应代码之一。
 component: example_code
 rest: HEAD /_alias/2030
 -->
-{% capture step1_rest %}
+
 HEAD /_alias/2030
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.exists_alias(
   name = "2030"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 所需权限
@@ -77,4 +63,4 @@ response = client.indices.exists_alias(
 
 ## 相关文档
 
-有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。

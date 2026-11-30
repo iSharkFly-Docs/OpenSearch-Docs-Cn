@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 爱沙尼亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 130
 ---
 
 # 爱沙尼亚语分析器
@@ -23,7 +19,6 @@ PUT /estonian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_estonian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 爱沙尼亚语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /estonian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /estonian-index/_analyze
   "text": "Õpilased õpivad Tallinnas ja Eesti ülikoolides. Nende numbrid on 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

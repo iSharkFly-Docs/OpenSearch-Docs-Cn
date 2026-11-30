@@ -1,23 +1,17 @@
 ---
-layout: default
 title: 滚动查询
-parent: 搜索 API
-nav_order: 30
-redirect_from:
- - /opensearch/rest-api/scroll/
- - /api-reference/scroll/
 ---
 
 # 滚动查询 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 您可以使用 `scroll` 操作检索大量结果。例如，对于机器学习作业，您可以批量请求无限数量的结果。
 
 要使用 `scroll` 操作，请在请求头中添加 `scroll` 参数和搜索上下文，以告知 OpenSearch 您需要保持滚动多长时间。此搜索上下文需要足够长，以便处理单个批次的结果。
 
+::: info NOTE
 由于搜索上下文会消耗大量内存，我们建议您不要对频繁的用户查询使用 `scroll` 操作。相反，对用户查询使用 `sort` 参数配合 `search_after` 参数来滚动响应。
-{: .note }
+:::
 
 请注意以下性能考虑因素：
 
@@ -82,15 +76,11 @@ body: |
   "size": 10000
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search?scroll=10m
 {
   "size": 10000
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search(
   index = "shakespeare",
@@ -100,11 +90,6 @@ response = client.search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 OpenSearch 缓存结果并返回一个滚动 ID 以批量访问它们：
@@ -126,16 +111,12 @@ body: |
   "scroll_id": "DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAUWdmpUZDhnRFBUcWFtV21nMmFwUGJEQQ=="
 }
 -->
-{% capture step1_rest %}
+
 GET /_search/scroll
 {
   "scroll": "10m",
   "scroll_id": "DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAUWdmpUZDhnRFBUcWFtV21nMmFwUGJEQQ=="
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.scroll(
   body =   {
@@ -144,11 +125,6 @@ response = client.scroll(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 使用此滚动 ID，只要搜索上下文仍处于打开状态，您就可以以 10,000 的批次获取结果。通常，滚动 ID 在请求之间不会改变，但它*可能*会改变，因此请确保始终使用最新的滚动 ID。如果您没有在设置的搜索上下文内发送下一个滚动请求，则 `scroll` 操作不会返回任何结果。
@@ -200,7 +176,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search?scroll=10m
 {
   "slice": {
@@ -211,10 +187,6 @@ GET /shakespeare/_search?scroll=10m
     "match_all": {}
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search(
   index = "shakespeare",
@@ -230,11 +202,6 @@ response = client.search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 每个切片产生自己独立的滚动 ID。使用 `"max": 10`，您可以启动 10 个独立的滚动操作（ID 0 到 9），每个返回数据的不同子集。然后您独立地滚动每个切片，直到所有切片都耗尽。切片数量受 `index.max_slices_per_scroll` 设置限制，默认为 `1024`。
@@ -247,22 +214,13 @@ response = client.search(
 component: example_code
 rest: DELETE /_search/scroll/DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAcWdmpUZDhnRFBUcWFtV21nMmFwUGJEQQ==
 -->
-{% capture step1_rest %}
+
 DELETE /_search/scroll/DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAcWdmpUZDhnRFBUcWFtV21nMmFwUGJEQQ==
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.clear_scroll(
   scroll_id = "DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAcWdmpUZDhnRFBUcWFtV21nMmFwUGJEQQ=="
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 要关闭所有打开的滚动上下文：
@@ -271,26 +229,18 @@ response = client.clear_scroll(
 component: example_code
 rest: DELETE /_search/scroll/_all
 -->
-{% capture step1_rest %}
+
 DELETE /_search/scroll/_all
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.clear_scroll(
   scroll_id = "_all"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
+::: warning IMPORTANT
 滚动搜索的结果反映了初始搜索请求时索引的状态。在滚动启动后索引或修改的文档不会出现在滚动结果中，即使它们匹配查询。
-{: .important}
+:::
 
 ## 示例响应
 
@@ -330,5 +280,5 @@ response = client.clear_scroll(
 
 ## 相关文档
 
-- [分页结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/)
-- [时间点 API]({{site.url}}{{site.baseurl}}/search-plugins/point-in-time-api/)
+- [分页结果](/search-plugins/searching-data/paginate)
+- [时间点 API](/search-plugins/searching-data/point-in-time-api)

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Percolate
-parent: 专用查询
-nav_order: 55
 ---
 
 # Percolate 查询
@@ -14,7 +11,7 @@ nav_order: 55
 - 您可以渗透内联提供的文档或从索引中获取现有文档。
 - 文档和存储的查询必须使用相同的字段名称和类型。
 - 您可以将渗透与过滤和评分结合使用来构建复杂的匹配系统。
-- `percolate` 查询被视为[昂贵查询]({{site.url}}{{site.baseurl}}/query-dsl/#expensive-queries)，仅在集群设置 `search.allow_expensive_queries` 设置为 `true`（默认）时才会运行。如果此设置为 `false`，OpenSearch 会拒绝 `percolate` 查询。
+- `percolate` 查询被视为[昂贵查询](/query-dsl/#expensive-queries)，仅在集群设置 `search.allow_expensive_queries` 设置为 `true`（默认）时才会运行。如果此设置为 `false`，OpenSearch 会拒绝 `percolate` 查询。
 
 `percolate` 查询在各种实时匹配场景中非常有用。一些常见用例包括：
 
@@ -23,7 +20,7 @@ nav_order: 55
 - 传入的日志或事件数据会根据保存的安全规则或异常模式进行渗透。
 - 传入的新闻文章会与保存的主题配置文件进行匹配，以对其进行分类或将其传递给感兴趣的读者。
 
-已保存的查询存储在 [`percolator` 字段]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/percolator/)中。当您运行 `percolate` 查询时，OpenSearch 将文档与已保存的查询进行比较，并返回每个匹配的查询，由其 `_id` 标识。如果启用了高亮显示，响应还包含文档中匹配的文本。如果渗透多个文档，`_percolator_document_slot` 字段标识每个查询匹配的文档。
+已保存的查询存储在 [`percolator` 字段](/mappings/supported-field-types/percolator/)中。当您运行 `percolate` 查询时，OpenSearch 将文档与已保存的查询进行比较，并返回每个匹配的查询，由其 `_id` 标识。如果启用了高亮显示，响应还包含文档中匹配的文本。如果渗透多个文档，`_percolator_document_slot` 字段标识每个查询匹配的文档。
 
 ## 示例
 
@@ -31,7 +28,7 @@ nav_order: 55
 
 ### 创建用于存储已保存查询的索引
 
-首先，创建一个索引并配置其 `mappings`，使用 [`percolator` 字段类型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/percolator/)来存储已保存的查询：
+首先，创建一个索引并配置其 `mappings`，使用 [`percolator` 字段类型](/mappings/supported-field-types/percolator/)来存储已保存的查询：
 
 ```json
 PUT /my_percolator_index
@@ -48,7 +45,6 @@ PUT /my_percolator_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引还必须映射已保存查询搜索的每个字段——在此示例中为 `title`。OpenSearch 使用这些映射来解析每个已保存的查询和渗透的文档。如果字段未映射，保存搜索该字段的查询将失败，并显示 `No field mapping can be found for the field with name [title]` 错误。
 
@@ -64,7 +60,6 @@ POST /my_percolator_index/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 添加一个在 `title` 字段中匹配"banana"的查询：
 
@@ -78,7 +73,6 @@ POST /my_percolator_index/_doc/2
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 渗透内联文档
 
@@ -97,7 +91,6 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应提供在 `title` 字段中搜索包含单词"apple"的文档的已保存查询，由 `_id`: `1` 标识：
 
@@ -154,7 +147,6 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 相同的查询匹配，但每个命中都获得 `1.0` 的常量分数：
 
@@ -190,8 +182,9 @@ POST /my_percolator_index/_search
 }
 ```
 
+::: info NOTE
 查询缓存永远不会存储 `percolate` 查询或任何包含它的复合查询，因为这些查询使用大量内存。
-{: .note}
+:::
 
 ### 渗透多个文档
 
@@ -213,7 +206,6 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `_percolator_document_slot` 字段通过文档在 `documents` 数组中的位置（从 `0` 开始）标识已保存查询匹配的每个文档：
 
@@ -285,7 +277,6 @@ PUT /products
   }
 }
 ```
-{% include copy-curl.html %}
 
 添加一个文档：
 
@@ -295,7 +286,6 @@ POST /products/_doc/1
   "title": "Banana Smoothie Special"
 }
 ```
-{% include copy-curl.html %}
 
 检查存储的查询是否与索引文档匹配：
 
@@ -311,10 +301,10 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 使用存储的文档时，必须同时提供 `index` 和 `id`。
-{: .note}
+:::
 
 返回相应的查询：
 
@@ -385,7 +375,6 @@ GET /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 将每个子句的 `name` 附加到 `_percolator_document_slot` 字段，因此字段名称显示每个已保存查询匹配了哪个子句，从而匹配了哪个文档：
 
@@ -481,7 +470,6 @@ GET /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 匹配第二个文档的查询获得更高的分数：
 
@@ -534,7 +522,6 @@ GET /my_percolator_index/_search
 }
 ```
 
-
 ## 批量渗透与单独子句的比较
 
 批量渗透（使用 `documents`）和单独子句（使用 `bool` 加上每个文档的命名 `percolate` 子句）都可以渗透多个文档并返回相同的匹配。下表比较了每种方法如何构造请求、标识匹配的文档以及支持每个文档的评分。
@@ -548,7 +535,6 @@ GET /my_percolator_index/_search
 | 提升                        | 整个子句一个提升，应用于所有文档 | 每个文档的子句有单独的提升 |
 | 查询解析                 | 每个已保存的查询只解析和匹配一次所有文档 | 每个子句单独匹配其文档 |
 | 用例                      | 批量匹配作业、大型事件流        | 每文档追踪、测试、每文档加权 |
-
 
 ## 高亮匹配
 
@@ -576,7 +562,6 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 每个命中都高亮其已保存查询匹配的词项：
 
@@ -668,7 +653,6 @@ POST /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含以文档槽为前缀的高亮字段，如 `0_title` 和 `1_title`：
 
@@ -749,7 +733,6 @@ POST /my_percolator_index/_doc/3?refresh=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 GET /my_percolator_index/_search
@@ -761,7 +744,6 @@ GET /my_percolator_index/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 `wildcard` 查询：
 

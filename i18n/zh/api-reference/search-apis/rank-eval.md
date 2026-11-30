@@ -1,15 +1,9 @@
 ---
-layout: default
 title: Ranking evaluation
-parent: Search APIs
-nav_order: 60
-redirect_from:
-  - /api-reference/rank-eval/
 ---
 
 # Ranking Evaluation API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 Rank Evaluation API 评估排名搜索结果的质量。
 
@@ -79,7 +73,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_rank_eval
 {
   "requests": [
@@ -129,10 +123,6 @@ GET /shakespeare/_rank_eval
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.rank_eval(
   index = "shakespeare",
@@ -186,11 +176,6 @@ response = client.rank_eval(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

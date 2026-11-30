@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 查询面板
-parent: 使用查询创建可视化
-grand_parent: 构建数据可视化
-nav_order: 91
 ---
 
 # 查询面板
@@ -15,7 +11,6 @@ nav_order: 91
 ```yaml
 explore.sqlSupport.enabled: true
 ```
-{% include copy.html %}
 
 当为所选数据集启用提示模式时，AI 查询生成可用。
 
@@ -32,7 +27,7 @@ explore.sqlSupport.enabled: true
 
 下图显示了带有语言切换、数据集选择器、已保存查询菜单和查询编辑器的查询面板。
 
-![显示语言切换、数据集选择器、已保存查询菜单和查询编辑器的查询面板]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/query-panel.png){: width="100%" }
+*显示语言切换、数据集选择器、已保存查询菜单和查询编辑器的查询面板*
 
 ## 选择查询语言
 
@@ -61,14 +56,12 @@ explore.sqlSupport.enabled: true
 ```sql
 | stats count() by response
 ```
-{% include copy.html %}
 
 您也可以显式包含源：
 
 ```sql
 source = opensearch_dashboards_sample_data_logs | stats count() by response
 ```
-{% include copy.html %}
 
 ## 编写 PromQL 查询
 
@@ -76,7 +69,7 @@ source = opensearch_dashboards_sample_data_logs | stats count() by response
 
 下图显示了 PromQL 多查询编辑器。
 
-![一个查询行处于构建器模式的 PromQL 多查询编辑器]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/promql-panel.png)
+*一个查询行处于构建器模式的 PromQL 多查询编辑器*
 
 使用**构建器**模式从指标名称、标签过滤器和操作构建 PromQL 查询。使用**代码**模式直接编写 PromQL。某些代码查询无法在**构建器**模式中表示，因此对于复杂查询可能无法切换回**构建器**模式。
 
@@ -85,11 +78,10 @@ source = opensearch_dashboards_sample_data_logs | stats count() by response
 ```prometheus
 sum(rate(go_gc_heap_allocs_bytes_total[50060s]))
 ```
-{% include copy.html %}
 
 下图显示了在**构建器**模式中从 `sum` 聚合、带有 `50060s` 窗口的 `rate` 函数和 `go_gc_heap_allocs_bytes_total` 指标构建的相同查询。
 
-![在构建器模式中从 sum 聚合、rate 函数和指标名称构建的 PromQL 查询，生成的查询显示在控件下方]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/promql-builder-case.png){: width="100%" }
+*在构建器模式中从 sum 聚合、rate 函数和指标名称构建的 PromQL 查询，生成的查询显示在控件下方*
 
 您可以按以下方式管理 PromQL 查询行：
 
@@ -104,17 +96,17 @@ PromQL 为每个查询行提供单独的选项，并为所有行提供共享选�
 
 下图显示了 PromQL 查询行的单独查询选项。
 
-![PromQL 查询行的单独查询选项，包括系列名称和最小步长，以及估计的步长和速率窗口]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/per-query-option.png){: width="100%" }
+*PromQL 查询行的单独查询选项，包括系列名称和最小步长，以及估计的步长和速率窗口*
 
 ### 系列名称
 
 使用**系列名称**自定义显示的系列名称。您可以使用双大括号引用指标标签。
 
-例如，输入 {% raw %}`{{job}}`{% endraw %} 以按其 job 标签命名每个系列，或输入 {% raw %}`{{job}}-{{instance}}`{% endraw %} 以组合多个标签。
+例如，输入 `{{job}}` 以按其 job 标签命名每个系列，或输入 `{{job}}-{{instance}}` 以组合多个标签。
 
-以下条形图将**系列名称**设置为 {% raw %}`{{operation}}`{% endraw %}，因此图例按其 operation 标签命名每个系列，`Read` 和 `Write`。
+以下条形图将**系列名称**设置为 `{{operation}}`，因此图例按其 operation 标签命名每个系列，`Read` 和 `Write`。
 
-![图例按其 operation 标签命名每个系列 Read 和 Write 的条形图，系列名称选项在查询行中设置]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/series-name-operation.png)
+*图例按其 operation 标签命名每个系列 Read 和 Write 的条形图，系列名称选项在查询行中设置*
 
 ### 最小步长
 
@@ -126,7 +118,7 @@ PromQL 为每个查询行提供单独的选项，并为所有行提供共享选�
 
 下图显示了共享**查询选项**面板中的**最大数据点数**，自动值为 `1440`。
 
-![共享查询选项面板中最大数据点数设置为自动值 1440]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/max-point.png)
+*共享查询选项面板中最大数据点数设置为自动值 1440*
 
 ## 保存和重用查询
 
@@ -134,4 +126,4 @@ PromQL 为每个查询行提供单独的选项，并为所有行提供共享选�
 
 下图显示了带有**保存查询**和**打开查询**选项的**已保存查询**菜单。
 
-![展开的已保存查询菜单，显示保存查询和打开查询选项]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/query-panel/open-saved-query.png){: width="60%" }
+*展开的已保存查询菜单，显示保存查询和打开查询选项*

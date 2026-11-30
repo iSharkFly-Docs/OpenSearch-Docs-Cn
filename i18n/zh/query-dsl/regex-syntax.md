@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 正则表达式语法
-nav_order: 95
 ---
 
 # 正则表达式语法
@@ -10,11 +8,12 @@ nav_order: 95
 
 在 OpenSearch 中，您可以在以下查询类型中使用正则表达式：
 
-* [`regexp`]({{site.url}}{{site.baseurl}}/query-dsl/term/regexp/)
-* [`query_string`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)
+* [`regexp`](/query-dsl/term/regexp)
+* [`query_string`](/query-dsl/full-text/query-string)
 
+::: info NOTE
 OpenSearch 使用 [Apache Lucene](https://lucene.apache.org/core/) 正则表达式引擎，它有自己的语法和限制。它**不**使用 [Perl 兼容正则表达式 (PCRE)](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions)，因此一些熟悉的正则表达式功能可能行为不同或不受支持。
-{: .note}
+:::
 
 ## 在 regexp 和 query_string 查询之间选择
 
@@ -26,8 +25,7 @@ OpenSearch 使用 [Apache Lucene](https://lucene.apache.org/core/) 正则表达�
 | `flags` 支持           | `flags` 启用可选的正则表达式运算符                 | 不支持 `flags`                        |
 | 查询类型                   | 词项级查询（不评分）       | 全文查询（评分和解析）           |
 | 最佳用例             | 对关键字或精确字段进行严格模式匹配 | 使用支持正则表达式模式的灵活查询字符串在分析字段中搜索       |
-| 复杂查询组合 | 仅限于正则表达式模式                         | 支持 `AND`、`OR`、通配符、字段、提升和其他功能。请参阅 [Query string query]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)。 |
-
+| 复杂查询组合 | 仅限于正则表达式模式                         | 支持 `AND`、`OR`、通配符、字段、提升和其他功能。请参阅 [Query string query](/query-dsl/full-text/query-string)。 |
 
 ## 保留字符
 
@@ -48,7 +46,6 @@ Lucene 的正则表达式引擎支持所有 Unicode 字符。但是，以下字�
 - `\&`：匹配字面 `&`
 - `\\`：匹配字面反斜杠（`\`）
 - `"hello@world"`：匹配完整字符串 `hello@world`
-
 
 ## 标准正则表达式运算符
 
@@ -72,7 +69,6 @@ Lucene 支持一组核心正则表达式运算符：
     - `-` – 在括号内提供时，表示范围，除非被转义或是括号内的第一个字符。**示例**：`[a-z]` 匹配任何小写字母；`[-az]` 匹配 `-`、`a` 或 `z`；`[a\\-z]` 匹配 `a`、`-` 或 `z`。
     - `^` – 在括号内提供时，作为逻辑 `NOT`，否定字符范围或集合中的任何字符。**示例**：`[^az]` 匹配除 `a` 或 `z` 之外的任何字符；`[^a-z]` 匹配除小写字母之外的任何字符；`[^-az]` 匹配除 `-`、`a` 和 `z` 之外的任何字符；`[^a\\-z]` 匹配除 `a`、`-` 和 `z` 之外的任何字符。
 
-
 ## 可选运算符
 
 您可以使用 `flags` 参数启用其他正则表达式运算符。使用 `|` 分隔多个标志。
@@ -80,10 +76,6 @@ Lucene 支持一组核心正则表达式运算符：
 以下是可用的标志：
 
 - `ALL`（默认）– 启用所有可选运算符。
-
-{% comment %}
-<!-- COMPLEMENT is deprecated and doesn't work. Leaving it here until https://github.com/opensearch-project/OpenSearch/issues/18397 is resolved. -->
-{% endcomment %}
 
 - `COMPLEMENT` – 启用 `~`，它否定最短的后续表达式。**示例**：`d~ef` 匹配 `dgf`、`dxf`，但不匹配 `def`。
 
@@ -112,7 +104,6 @@ PUT /logs/_doc/1
   "message": "error404"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /logs/_doc/2
@@ -120,7 +111,6 @@ PUT /logs/_doc/2
   "message": "error500"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /logs/_doc/3
@@ -128,7 +118,6 @@ PUT /logs/_doc/3
   "message": "error1a"
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例：包含正则表达式的基本查询
 
@@ -146,10 +135,8 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 此查询匹配 `error404` 和 `error500`：
-
 
 ```json
 {
@@ -206,7 +193,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 此查询匹配 `error404` 和 `error500`：
 
@@ -267,7 +253,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 此查询匹配 `error404` 和 `error500`：
 

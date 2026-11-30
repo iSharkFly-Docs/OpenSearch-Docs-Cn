@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 摄取设置
-parent: 配置 OpenSearch
-nav_order: 150
 ---
 
 # 摄取设置
 
 OpenSearch 提供摄取设置，用于控制数据处理管道允许使用哪些摄取处理器。这些设置通过限制可在摄取管道中使用的处理器来帮助维护数据转换操作的安全性和控制。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## User agent 处理器设置
 

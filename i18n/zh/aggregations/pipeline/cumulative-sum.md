@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 累积求和
-parent: 管道聚合
-has_children: false
-nav_order: 60
 ---
 
 # 累积求和聚合
@@ -18,9 +14,8 @@ nav_order: 60
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
+| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
-
 
 ## 示例
 
@@ -52,7 +47,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

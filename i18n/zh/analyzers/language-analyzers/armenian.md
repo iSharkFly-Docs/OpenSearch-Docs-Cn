@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 亚美尼亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 20
 ---
 
 # 亚美尼亚语分析器
@@ -23,7 +19,6 @@ PUT /arabic-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_armenian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 亚美尼亚语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /armenian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ GET armenian-index/_analyze
   "text": "բարև բոլորին, մենք խաղաղություն ենք ուզում և նոր օր ենք սկսել"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

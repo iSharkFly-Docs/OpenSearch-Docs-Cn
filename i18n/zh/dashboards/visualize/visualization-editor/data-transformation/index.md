@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 数据转换
-parent: 使用查询创建可视化
-grand_parent: 构建数据可视化
-nav_order: 95
-redirect_from:
-  - /dashboards/visualize/visualization-editor/data-transformation/
 ---
 
 # 数据转换
@@ -48,7 +42,7 @@ redirect_from:
 
 下图显示了列出可用转换的**添加转换**弹出窗口。
 
-![转换选项卡旁边列出可用转换的添加转换弹出窗口]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/data-transformation/open-transformation-table.png){: width="100%" }
+*转换选项卡旁边列出可用转换的添加转换弹出窗口*
 
 您可以按以下方式管理管道中的转换：
 

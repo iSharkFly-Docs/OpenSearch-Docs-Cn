@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 表格
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 65
 ---
 
 # 可视化编辑器中的表格
@@ -13,7 +8,7 @@ nav_order: 65
 
 ## 创建表格
 
-以下示例演示基本的表格可视化。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例演示基本的表格可视化。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本表格
 
@@ -22,11 +17,10 @@ nav_order: 65
 ```sql
 source = opensearch_dashboards_sample_data_flights | fields Carrier, AvgTicketPrice, DistanceMiles, FlightDelayMin | head 20
 ```
-{% include copy.html %}
 
 运行此查询后，选择**表格**作为图表类型。结果是一个将所选字段显示为列的表格，如下图所示。
 
-![显示航班数据的表格]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/table-chart-basic-result.png){: width="100%" }
+*显示航班数据的表格*
 
 ## 配置表格
 
@@ -43,7 +37,7 @@ source = opensearch_dashboards_sample_data_flights | fields Carrier, AvgTicketPr
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 表格页脚
 

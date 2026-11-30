@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 日志
-nav_order: 20
-parent: 可观测性工作区应用程序
-redirect_from:
-  - /observability-plugin/discover-logs/
 ---
 
 # 在 Discover 中分析日志
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许您使用管道处理语言（PPL）探索和分析应用程序日志。在此页面上，您可以查询日志数据，从聚合结果创建可视化，并将这些可视化添加到仪表板。
 
@@ -31,16 +25,16 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
    workspace.enabled: true
    explore.enabled: true
    ```
-   {% include copy.html %}
 
    更新配置文件后，重启 OpenSearch Dashboards 以使更改生效。
 
 2. **创建可观测性工作区**：您必须在可观测性工作区中工作。**日志**页面仅在此工作区类型中可用。
 
+   ::: info NOTE
    注意：工作区不兼容多租户。要启用工作区，您必须首先通过设置 `opensearch_security.multitenancy.enabled: false` 来禁用多租户。
-   {: .note}
+   :::
 
-3. **配置日志数据集**：您必须至少配置一个日志数据集。有关详细说明，请参阅[数据集]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/datasets/)。
+3. **配置日志数据集**：您必须至少配置一个日志数据集。有关详细说明，请参阅[数据集](/observing-your-data/exploring-observability-data/datasets)。
 
 ## 访问日志页面
 
@@ -53,7 +47,7 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 
 **日志**页面如下图所示。
 
-![Discover 日志界面]({{site.url}}{{site.baseurl}}/images/discover-logs/discover-logs-interface.png)
+*Discover 日志界面*
 
 它由以下组件组成：
 
@@ -83,7 +77,6 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 ```sql
 | WHERE `resource.attributes.service.name` = 'frontend-proxy'
 ```
-{% include copy.html %}
 
 您可以通过提供多个 `WHERE` 子句来组合多个条件：
 
@@ -91,7 +84,6 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 | WHERE `resource.attributes.service.name` = 'frontend-proxy'
 | WHERE `attributes.url.path` in ("/api/cart","/api/checkout")
 ```
-{% include copy.html %}
 
 ### 管理查询
 
@@ -113,17 +105,16 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 | WHERE `attributes.url.path` in ("/api/cart","/api/checkout")
 | STATS count() by span(time, 1m), `attributes.url.path`
 ```
-{% include copy.html %}
 
 运行此查询时，界面会自动切换到**可视化**选项卡并显示图表，如下图所示。
 
-![日志中的可视化]({{site.url}}{{site.baseurl}}/images/discover-logs/discover-logs-visualization.png)
+*日志中的可视化*
 
 ### 可视化类型
 
 要更改可视化类型，请转到**设置** > **可视化类型**并选择可用选项之一，如下图所示。
 
-![可视化类型选项]({{site.url}}{{site.baseurl}}/images/discover-logs/discover-logs-viz-types.png)
+*可视化类型选项*
 
 以下可视化类型可用。
 
@@ -142,7 +133,7 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 
 要自定义您的可视化，请更新**设置**面板中的选项，如下图所示。
 
-![切换轴的柱状图]({{site.url}}{{site.baseurl}}/images/discover-logs/discover-logs-switch-axes.png)
+*切换轴的柱状图*
 
 您可以更新以下选项：
 
@@ -168,6 +159,6 @@ OpenSearch Dashboards 中的**日志**页面是一个日志分析工具，允许
 
 ## 相关文档
 
-- [数据集]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/datasets/) -- 创建和管理日志数据集。
-- [PPL]({{site.url}}{{site.baseurl}}/search-plugins/sql/ppl/index/) -- 学习 PPL 查询语法。
-- [关联]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/correlations/) -- 链接日志和追踪数据集。
+- [数据集](/observing-your-data/exploring-observability-data/datasets) -- 创建和管理日志数据集。
+- [PPL](/search-plugins/sql/ppl/) -- 学习 PPL 查询语法。
+- [关联](/observing-your-data/exploring-observability-data/correlations) -- 链接日志和追踪数据集。

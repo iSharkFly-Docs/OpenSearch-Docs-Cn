@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 孟加拉语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 40
 ---
 
 # 孟加拉语分析器
@@ -23,7 +19,6 @@ PUT /bengali-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_bengali_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 孟加拉语分析器 internals
 
@@ -111,7 +105,6 @@ PUT /bengali-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -124,7 +117,6 @@ POST /bengali-index/_analyze
   "text": "ছাত্ররা বিশ্ববিদ্যালয়ে পড়াশোনা করে। তাদের নম্বরগুলি ১২৩৪৫৬।"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

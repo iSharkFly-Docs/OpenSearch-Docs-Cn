@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 丹麦语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 100
 ---
 
 # 丹麦语分析器
@@ -23,7 +19,6 @@ PUT /danish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_danish_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 丹麦语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /danish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /danish-index/_analyze
   "text": "Studerende studerer på de danske universiteter. Deres numre er 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

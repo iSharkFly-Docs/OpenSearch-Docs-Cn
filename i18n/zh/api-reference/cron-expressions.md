@@ -1,15 +1,10 @@
 ---
-layout: default
 title: Cron 表达式
-nav_order: 165
-redirect_from:
-  - /monitoring-plugins/alerting/cron/
-  - /observing-your-data/alerting/cron/
 ---
 
 # Cron 表达式
 
-几个 OpenSearch 功能接受 cron 表达式用于调度，包括[索引状态管理]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies/)、[告警]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/monitors/)和[异常检测]({{site.url}}{{site.baseurl}}/observing-your-data/ad/index/)。OpenSearch 使用标准的 UNIX cron 语法。所有调度时间均为 UTC。
+几个 OpenSearch 功能接受 cron 表达式用于调度，包括[索引状态管理](/im-plugin/ism/policies)、[告警](/observing-your-data/alerting/monitors)和[异常检测](/observing-your-data/ad/)。OpenSearch 使用标准的 UNIX cron 语法。所有调度时间均为 UTC。
 
 Cron 表达式具有以下格式：
 
@@ -52,6 +47,6 @@ Cron 表达式具有以下格式：
 
 ## 相关文档
 
-- [常用 REST 参数]({{site.url}}{{site.baseurl}}/api-reference/common-parameters/)
-- [索引名称语法]({{site.url}}{{site.baseurl}}/api-reference/index-name-syntax/)
-- [支持的单位]({{site.url}}{{site.baseurl}}/api-reference/units/)
+- [常用 REST 参数](/api-reference/common-parameters)
+- [索引名称语法](/api-reference/index-name-syntax)
+- [支持的单位](/api-reference/units)

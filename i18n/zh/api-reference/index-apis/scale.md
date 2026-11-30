@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 缩放
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 80
 ---
 
 # 缩放 API
-**引入版本 3.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 3.0" />
 
 缩放 API 允许您在索引上启用或禁用 `search_only` 模式。当索引处于 `search_only` 模式时，它仅保留其搜索副本，并缩减主分片和常规副本分片。这种优化有助于在低写入活动期间减少资源消耗，同时保持搜索能力。
 
 此功能支持诸如零扩展部署和读写器分离模式等场景，这可以显著提高生产环境中的资源利用率并降低成本。
 
+::: info NOTE
 如果您使用安全插件，则必须具有 `manage index` 权限。
-{: .note}
+:::
 
 ## 端点
 
@@ -49,7 +45,6 @@ POST /my-index/_scale
   "search_only": true
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：禁用仅搜索模式
 
@@ -61,7 +56,6 @@ POST /my-index/_scale
   "search_only": false
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

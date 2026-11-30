@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 模式替换
-parent: 字符过滤器
-nav_order: 130
 ---
 
 # 模式替换字符过滤器
@@ -39,7 +36,6 @@ GET /_analyze
   "text": "(555) 123-4567"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -67,11 +63,13 @@ GET /_analyze
 | `replacement` | 可选 | 字符串 | 替换模式匹配的字符串。使用空字符串（`""`）删除匹配的文本。替换可以将 `pattern` 中的捕获组引用为 `$1`、`$2` 等。有关示例，请参阅[使用捕获组](#using-capturing-groups)。默认值为空字符串（`""`）。   |
 | `flags` | 可选 | 字符串 | 一个或多个修改 `pattern` 匹配方式的 [Java 正则表达式标志](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html#field.summary)，例如 `CASE_INSENSITIVE`。要指定多个标志，请用管道字符（`\|`）分隔它们，例如 `"CASE_INSENSITIVE\|COMMENTS"`。 |
 
-编写不当的正则表达式可能会使分析非常慢，在极端情况下会导致 `StackOverflowError` 停止节点。避免可以以多种方式匹配相同文本的模式，例如嵌套量词如 `(a+)+`，并使用 [Analyze API]({{site.url}}{{site.baseurl}}/api-reference/analyze-apis/) 在代表性文本上测试新模式。
-{: .warning}
+::: danger WARNING
+编写不当的正则表达式可能会使分析非常慢，在极端情况下会导致 `StackOverflowError` 停止节点。避免可以以多种方式匹配相同文本的模式，例如嵌套量词如 `(a+)+`，并使用 [Analyze API](/api-reference/analyze-apis) 在代表性文本上测试新模式。
+:::
 
-如果替换更改了文本的长度，搜索结果不受影响，但[高亮显示]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/highlight/)可能不准确。OpenSearch 调整词元的字符偏移量以匹配原始文本，但对于替换旁边的词元，调整可能不精确。例如，如果过滤器从 `Call (555) 123-4567 today` 中删除括号和连字符，对 `555` 的搜索会高亮显示 `(<em>555)</em>`，包括右括号。如果您需要精确的高亮显示，请在您的数据上测试结果。
-{: .note}
+::: info NOTE
+如果替换更改了文本的长度，搜索结果不受影响，但[高亮显示](/search-plugins/searching-data/highlight)可能不准确。OpenSearch 调整词元的字符偏移量以匹配原始文本，但对于替换旁边的词元，调整可能不精确。例如，如果过滤器从 `Call (555) 123-4567 today` 中删除括号和连字符，对 `555` 的搜索会高亮显示 `(<em>555)</em>`，包括右括号。如果您需要精确的高亮显示，请在您的数据上测试结果。
+:::
 
 ## 创建自定义分析器
 
@@ -102,8 +100,6 @@ PUT /my_index
 }
 ```
 
-{% include copy-curl.html %}
-
 使用以下请求检查使用该分析器生成的词元：
 
 ```json
@@ -113,7 +109,6 @@ POST /my_index/_analyze
   "text": "Total: $ 1,200.50 and € 1.100,75"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -180,7 +175,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -191,7 +185,6 @@ POST /my_index/_analyze
   "text": "Call me at 555-123-4567 or 555-987-6543"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

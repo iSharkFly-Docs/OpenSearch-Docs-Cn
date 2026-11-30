@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 在管道中访问数据
-nav_order: 20
 ---
 
 # 在管道中访问数据
@@ -9,7 +7,7 @@ nav_order: 20
 管道处理器对文档的 `_source` 字段和元数据字段都具有读写访问权限。如何引用字段取决于在哪里引用它：
 
 - 在处理器参数（如 `field` 和 `target_field`）中，使用字段名称。
-- 在 [`script` 处理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/script/) 和 `if` 条件中，使用 `ctx` 对象，它代表正在处理的文档，例如 `ctx.user`。
+- 在 [`script` 处理器](/ingest-pipelines/processors/script) 和 `if` 条件中，使用 `ctx` 对象，它代表正在处理的文档，例如 `ctx.user`。
 
 ## 访问文档字段
 
@@ -95,11 +93,10 @@ nav_order: 20
 {
   "set": {
     "field": "_routing",
-    "value": "{% raw %}{{region}}{% endraw %}"
+    "value": "{{region}}"
   }
 }
 ```
-
 
 ## 访问摄取元数据字段
 
@@ -109,7 +106,7 @@ nav_order: 20
 {
   "set": {
     "field": "received_at",
-    "value": "{% raw %}{{_ingest.timestamp}}{% endraw %}"
+    "value": "{{_ingest.timestamp}}"
   }
 }
 ```
@@ -122,16 +119,16 @@ nav_order: 20
 {
   "set": {
     "field": "ingest_source",
-    "value": "{% raw %}{{_source._ingest}}{% endraw %}"
+    "value": "{{_source._ingest}}"
   }
 }
 ```
 
 ## 在 Mustache 模板中使用字段值
 
-使用 Mustache 模板将字段值插入到处理器设置中。只有某些处理器参数支持模板；每个处理器的参数表都会说明支持哪些参数。有关更多信息，请参阅 [模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。模板通过字段名称引用字段，不使用 `ctx`。
+使用 Mustache 模板将字段值插入到处理器设置中。只有某些处理器参数支持模板；每个处理器的参数表都会说明支持哪些参数。有关更多信息，请参阅 [模板片段](/ingest-pipelines/create-ingest#template-snippets)。模板通过字段名称引用字段，不使用 `ctx`。
 
-双花括号（{% raw %}`{{` 和 `}}`{% endraw %}）通过在特殊字符（如引号和反斜杠）前添加反斜杠来转义值中的特殊字符。三花括号（{% raw %}`{{{` 和 `}}}`{% endraw %}）插入值时不进行转义。例如，如果 `title` 字段包含 `say "hi"`，那么 {% raw %}`{{title}}`{% endraw %} 会产生 `say \"hi\"`，而 {% raw %}`{{{title}}}`{% endraw %} 会产生 `say "hi"`。
+双花括号（`{{` 和 `}}`）通过在特殊字符（如引号和反斜杠）前添加反斜杠来转义值中的特殊字符。三花括号（`{{{` 和 `}}}`）插入值时不进行转义。例如，如果 `title` 字段包含 `say "hi"`，那么 `{{title}}` 会产生 `say \"hi\"`，而 `{{{title}}}` 会产生 `say "hi"`。
 
 ### 示例：组合源字段
 
@@ -141,7 +138,7 @@ nav_order: 20
 {
   "set": {
     "field": "log_label",
-    "value": "{% raw %}{{{app}}}_{{{env}}}{% endraw %}"
+    "value": "{{{app}}}_{{{env}}}"
   }
 }
 ```
@@ -154,7 +151,7 @@ nav_order: 20
 {
   "set": {
     "field": "greeting",
-    "value": "Hello, {% raw %}{{{user}}}{% endraw %}!"
+    "value": "Hello, {{{user}}}!"
   }
 }
 ```
@@ -166,8 +163,8 @@ nav_order: 20
 ```json
 {
   "set": {
-    "field": "{% raw %}{{service}}{% endraw %}",
-    "value": "{% raw %}{{code}}{% endraw %}"
+    "field": "{{service}}",
+    "value": "{{code}}"
   }
 }
 ```
@@ -180,7 +177,7 @@ nav_order: 20
 {
   "set": {
     "field": "_index",
-    "value": "{% raw %}{{status}}{% endraw %}-events"
+    "value": "{{status}}-events"
   }
 }
 ```
@@ -227,7 +224,7 @@ PUT _ingest/pipeline/example-pipeline
     {
       "set": {
         "field": "tagline",
-        "value": "{% raw %}{{{user.first}}} from {{{department}}}{% endraw %}"
+        "value": "{{{user.first}}} from {{{department}}}"
       }
     },
     {
@@ -239,7 +236,7 @@ PUT _ingest/pipeline/example-pipeline
     {
       "set": {
         "field": "received_at",
-        "value": "{% raw %}{{_ingest.timestamp}}{% endraw %}"
+        "value": "{{_ingest.timestamp}}"
       }
     }
   ]

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 选择工作负载
-nav_order: 15
-redirect_from:
-  - /benchmark/user-guide/understanding-workloads/choosing-a-workload/
 ---
 
 # 选择工作负载
@@ -18,9 +14,9 @@ redirect_from:
 
 - 集群的用例和集群的大小。小型集群通常包含 1--10 个节点，适用于开发环境。中型集群通常包含 11--50 个节点，用于更接近生产集群的测试环境。
 - 集群使用的数据类型与工作负载中包含的文档的数据结构的比较。每个工作负载都包含一个示例文档，以便您可以比较数据类型，或者您可以在 `index.json` 文件中查看索引映射和数据类型。
-- 集群内最常用的查询类型。`operations/default.json` 文件包含有关查询类型和工作负载操作的信息。有关常见操作的列表，请参阅[常见操作]({{site.url}}{{site.baseurl}}/benchmark/common-operations/)。
+- 集群内最常用的查询类型。`operations/default.json` 文件包含有关查询类型和工作负载操作的信息。有关常见操作的列表，请参阅[常见操作](/benchmark/common-operations)。
 
 ## 后续步骤
 
-- 有关每个预打包工作负载的数据、集群要求和查询类型，请参阅[工作负载类型]({{site.url}}{{site.baseurl}}/benchmark/workload-types/)。
-- 如果找不到适合您需求的官方工作负载，可以创建自定义工作负载。有关更多信息，请参阅[创建自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)。
+- 有关每个预打包工作负载的数据、集群要求和查询类型，请参阅[工作负载类型](/benchmark/workload-types)。
+- 如果找不到适合您需求的官方工作负载，可以创建自定义工作负载。有关更多信息，请参阅[创建自定义工作负载](/benchmark/creating-custom-workloads)。

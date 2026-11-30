@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 模拟索引模板
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 50
 ---
 
 # 模拟索引模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 您可以使用模拟索引模板 API 来预览索引模板将如何应用于索引，或在创建索引模板之前模拟它。
 
@@ -52,22 +47,13 @@ POST /_index_template/_simulate_index/{index_name}
 component: example_code
 rest: POST /_index_template/_simulate_index/logs-sim-1
 -->
-{% capture step1_rest %}
+
 POST /_index_template/_simulate_index/logs-sim-1
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.simulate_index_template(
   name = "logs-sim-1"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：模拟命名模板
@@ -75,22 +61,13 @@ response = client.indices.simulate_index_template(
 component: example_code
 rest: POST /_index_template/_simulate/template_for_simulation
 -->
-{% capture step1_rest %}
+
 POST /_index_template/_simulate/template_for_simulation
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.simulate_template(
   name = "template_for_simulation"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 您可以通过指定模板名称来模拟特定模板。
 
@@ -129,7 +106,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/template_for_simulation
 {
   "index_patterns": [
@@ -161,10 +138,6 @@ PUT /_index_template/template_for_simulation
     "owner": "Docs Team"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "template_for_simulation",
@@ -200,11 +173,6 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 现在您可以模拟名为 `template_for_simulation` 的模板：
@@ -213,22 +181,13 @@ response = client.indices.put_index_template(
 component: example_code
 rest: POST /_index_template/_simulate/template_for_simulation
 -->
-{% capture step1_rest %}
+
 POST /_index_template/_simulate/template_for_simulation
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.simulate_template(
   name = "template_for_simulation"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：在特定索引上模拟模板
@@ -240,22 +199,13 @@ response = client.indices.simulate_template(
 component: example_code
 rest: POST /_index_template/_simulate_index/logs-sim-1
 -->
-{% capture step1_rest %}
+
 POST /_index_template/_simulate_index/logs-sim-1
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.simulate_index_template(
   name = "logs-sim-1"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

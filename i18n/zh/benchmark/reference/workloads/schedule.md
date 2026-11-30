@@ -1,8 +1,5 @@
 ---
-layout: default
 title: schedule
-parent: 工作负载详解
-nav_order: 40
 ---
 
 <!-- vale off -->
@@ -14,7 +11,7 @@ nav_order: 40
 您可以在以下任一位置定义 `schedule`：
 
 - 在 `workload.json` 的顶层。当工作负载定义单个基准测试场景时使用此形式。OpenSearch 基准测试将调度视为隐式默认测试程序。
-- 在测试程序内部，在 [`test_procedures`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/test-procedures/) 元素中。当工作负载定义多个场景时使用此形式，每个场景都有自己的名称、描述和调度。
+- 在测试程序内部，在 [`test_procedures`](/benchmark/reference/workloads/test-procedures) 元素中。当工作负载定义多个场景时使用此形式，每个场景都有自己的名称、描述和调度。
 
 ## 示例
 
@@ -69,7 +66,7 @@ nav_order: 40
 3. `clients` 字段定义并发运行批量索引操作的客户端数量，在此示例中为 8 个。
 4. `search` 操作在文档使用指定的客户端通过 `bulk` API 索引后运行 `match_all` 查询以匹配所有文档。
    - `iterations` 字段定义每个客户端运行 `search` 操作的次数。基准测试报告会根据此数字自动调整百分位数。要生成精确的百分位数，基准测试需要至少运行 1,000 次迭代。
-   - `target-throughput` 字段定义每个客户端每秒执行的请求数。此设置可以帮助降低基准测试延迟。例如，100 个请求的 `target-throughput` 除以 8 个客户端意味着每个客户端每秒发出 12 个请求。有关如何在 OpenSearch 基准测试中定义目标吞吐量的更多信息，请参阅[目标吞吐量]({{site.url}}{{site.baseurl}}/benchmark/target-throughput/)。
+   - `target-throughput` 字段定义每个客户端每秒执行的请求数。此设置可以帮助降低基准测试延迟。例如，100 个请求的 `target-throughput` 除以 8 个客户端意味着每个客户端每秒发出 12 个请求。有关如何在 OpenSearch 基准测试中定义目标吞吐量的更多信息，请参阅[目标吞吐量](/benchmark/target-throughput)。
 
 ## 定义任务
 
@@ -114,7 +111,7 @@ nav_order: 40
 }
 ```
 
-有关可用操作类型的完整列表，请参阅 [`operations`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/operations/)。
+有关可用操作类型的完整列表，请参阅 [`operations`](/benchmark/reference/workloads/operations)。
 
 ### 内联定义操作
 

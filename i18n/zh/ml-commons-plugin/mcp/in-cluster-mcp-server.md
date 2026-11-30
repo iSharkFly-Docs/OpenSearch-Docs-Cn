@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 集群内 MCP 服务器
-parent: MCP 服务器和客户端
-nav_order: 10
 ---
 
 # 使用集群内 MCP 服务器
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 集群内模型上下文协议（MCP）服务器允许外部 MCP 客户端（例如 AI 助手和代理框架）发现并调用 OpenSearch 集群中的工具。服务器在 OpenSearch 内部运行，因此不需要额外安装。服务器在 `/_plugins/_ml/mcp` 端点暴露，并使用[可流式 HTTP 传输](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports)。客户端只能调用您注册的工具。
 
 服务器是无状态的：所有通信都通过单独的 HTTP `POST` 请求进行，服务器不会打开服务器发送事件（SSE）流。如果客户端发送 `GET` 请求（通常是为了打开 SSE 流），服务器返回 `405 Method Not Allowed` 响应，客户端继续使用 `POST` 请求。
 
-要比较集群内 MCP 服务器和独立 MCP 服务器，请参阅[选择 MCP 服务器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/mcp/#choosing-an-mcp-server)。
+要比较集群内 MCP 服务器和独立 MCP 服务器，请参阅[选择 MCP 服务器](/ml-commons-plugin/mcp/#choosing-an-mcp-server)。
 
 ## 步骤 1：启用 MCP 服务器
 
@@ -27,7 +23,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 2：注册工具
 
@@ -35,13 +30,13 @@ PUT /_cluster/settings
 
 | 字段 | 数据类型 | 必需/可选 | 描述 |
 | :--- | :--- | :--- | :--- |
-| `type` | String | 必需 | 工具类型，例如 `ListIndexTool`。有关工具类型列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。 |
+| `type` | String | 必需 | 工具类型，例如 `ListIndexTool`。有关工具类型列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。 |
 | `name` | String | 可选 | 客户端用于调用工具的名称。默认为 `type` 值。要注册同一类型的多个工具，请为每个工具提供不同的名称。 |
 | `description` | String | 可选 | 工具的描述。客户端中的大型语言模型（LLM）使用描述来决定何时调用工具。 |
-| `parameters` | Object | 可选 | 工具参数。某些工具类型需要参数。有关每种工具类型的参数，请参阅相应的[工具文档]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。 |
+| `parameters` | Object | 可选 | 工具参数。某些工具类型需要参数。有关每种工具类型的参数，请参阅相应的[工具文档](/ml-commons-plugin/agents-tools/tools/)。 |
 | `attributes` | Object | 可选 | 工具属性。使用 `input_schema` 属性提供 JSON 模式，定义工具接受的参数。客户端将此模式发送给 LLM，以便 LLM 可以提供格式正确的参数。 |
 
-以下请求注册[列出索引工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/list-index-tool/)和[搜索索引工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/search-index-tool/)：
+以下请求注册[列出索引工具](/ml-commons-plugin/agents-tools/tools/list-index-tool)和[搜索索引工具](/ml-commons-plugin/agents-tools/tools/search-index-tool)：
 
 ```json
 POST /_plugins/_ml/mcp/tools/_register
@@ -92,7 +87,6 @@ POST /_plugins/_ml/mcp/tools/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 对于每个节点，响应包含节点 ID 和注册状态：
 
@@ -144,7 +138,6 @@ async def main():
 
 asyncio.run(main())
 ```
-{% include copy.html %}
 
 脚本打印工具名称、索引信息和搜索结果：
 
@@ -179,7 +172,6 @@ async def main():
 
 asyncio.run(main())
 ```
-{% include copy.html %}
 
 用户必须具有[权限](#permissions)中描述的权限。
 
@@ -212,7 +204,6 @@ POST /_plugins/_ml/mcp
   }
 }
 ```
-{% include copy-curl.html %}
 
 服务器响应其能力和服务器信息。`tools.listChanged` 能力表示服务器支持动态工具发现：
 
@@ -256,7 +247,6 @@ POST /_plugins/_ml/mcp
   "params": {}
 }
 ```
-{% include copy-curl.html %}
 
 服务器返回 `202 Accepted` 状态，响应体为空。
 
@@ -273,7 +263,6 @@ POST /_plugins/_ml/mcp
   "params": {}
 }
 ```
-{% include copy-curl.html %}
 
 服务器返回已注册的工具，包括每个工具的名称、描述和输入模式（`inputSchema`）：
 
@@ -281,7 +270,6 @@ POST /_plugins/_ml/mcp
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -352,7 +340,6 @@ POST /_plugins/_ml/mcp
   }
 }
 ```
-{% include copy-curl.html %}
 
 服务器运行工具并在 `content` 数组中返回结果。`isError` 字段指示工具是否成功运行：
 
@@ -380,7 +367,6 @@ POST /_plugins/_ml/mcp
 ```json
 GET /_plugins/_ml/mcp/tools/_list
 ```
-{% include copy-curl.html %}
 
 要更新工具，请提供工具名称和要更改的字段。您省略的字段保持其当前值。例如，以下请求仅更新 `SearchIndexTool` 工具的描述：
 
@@ -395,7 +381,6 @@ POST /_plugins/_ml/mcp/tools/_update
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要删除工具，请提供工具名称数组：
 
@@ -403,9 +388,8 @@ POST /_plugins/_ml/mcp/tools/_update
 POST /_plugins/_ml/mcp/tools/_remove
 ["ListIndexTool", "SearchIndexTool"]
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅 [MCP 服务器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/mcp-server-apis/)。
+有关更多信息，请参阅 [MCP 服务器 API](/ml-commons-plugin/api/mcp-server-apis/)。
 
 ## 权限
 
@@ -423,8 +407,8 @@ POST /_plugins/_ml/mcp/tools/_remove
 
 工具使用客户端进行身份验证的用户的权限运行。要调用访问索引数据的工具，用户还需要相应的索引权限。例如，要调用[步骤 2](#step-2-register-tools) 中注册的 `SearchIndexTool` 工具，用户需要对工具搜索的索引具有 `read` 权限。`ml_full_access` 角色不授予对您的索引的权限。
 
-有关更多信息，请参阅[权限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/)。
+有关更多信息，请参阅[权限](/security/access-control/permissions)。
 
 ## 后续步骤
 
-- [MCP 服务器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/mcp-server-apis/)。
+- [MCP 服务器 API](/ml-commons-plugin/api/mcp-server-apis/)。

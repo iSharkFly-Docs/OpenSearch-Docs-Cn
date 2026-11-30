@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Join 处理器
-parent: 摄取处理器
-nav_order: 160
 ---
 
 # Join 处理器
@@ -19,7 +16,6 @@ nav_order: 160
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -32,9 +28,9 @@ nav_order: 160
 `target_field` | 可选 | 分配清理后值的字段。如果未指定,则就地更新字段。
 `description` | 可选 | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器的失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`on_failure` | 可选 | 指定处理处理器的失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
-`tag` | 可选 | 处理器的标识符。对于调试和指标很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`ignore_failure` | 可选 | 指定忽略处理器的失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`on_failure` | 可选 | 指定处理处理器的失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
+`tag` | 可选 | 处理器的标识符。对于调试和指标很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -58,12 +54,12 @@ PUT _ingest/pipeline/example-join-pipeline
   ]  
 }  
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -83,7 +79,6 @@ POST _ingest/pipeline/example-join-pipeline/_simulate
   ]  
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -120,7 +115,6 @@ POST testindex1/_doc/1?pipeline=example-join-pipeline
   ]  
 } 
 ```
-{% include copy-curl.html %}
 
 ### 步骤 4(可选):检索文档
 
@@ -129,6 +123,5 @@ POST testindex1/_doc/1?pipeline=example-join-pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。

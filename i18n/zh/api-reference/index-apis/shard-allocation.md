@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 分片分配
-parent: 索引块和分配
-grand_parent: 索引 API
-nav_order: 20
 ---
 
 # 分片分配过滤
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
-分片分配过滤允许您通过匹配节点属性来约束索引分片的放置位置。您可以使用它将分片固定到某些节点、避开节点或要求特定的硬件或区域。分片仅分配给满足所有活动过滤器的节点，包括索引级分片分配过滤和[集群级路由感知]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-awareness/)。
+分片分配过滤允许您通过匹配节点属性来约束索引分片的放置位置。您可以使用它将分片固定到某些节点、避开节点或要求特定的硬件或区域。分片仅分配给满足所有活动过滤器的节点，包括索引级分片分配过滤和[集群级路由感知](/api-reference/cluster-api/cluster-awareness)。
 
 ## 端点
 
@@ -65,7 +60,6 @@ PUT /test-index/_settings
   "index.routing.allocation.require.zone": "zone-a"
 }
 ```
-{% include copy-curl.html %}
 
 ### 按 IP 分配给节点子集
 
@@ -75,7 +69,6 @@ PUT /test-index/_settings
   "index.routing.allocation.include._ip": "10.0.0.12,10.0.0.13"
 }
 ```
-{% include copy-curl.html %}
 
 ### 从节点中排除索引
 
@@ -87,7 +80,6 @@ PUT /test-index/_settings
   "index.routing.allocation.exclude._name": "data-node-3"
 }
 ```
-{% include copy-curl.html %}
 
 ### 组合过滤器
 
@@ -102,7 +94,6 @@ PUT /test-index/_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 清除过滤器
 
@@ -116,7 +107,6 @@ PUT /test-index/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -125,5 +115,3 @@ PUT /test-index/settings
   "acknowledged": true
 }
 ```
-
-

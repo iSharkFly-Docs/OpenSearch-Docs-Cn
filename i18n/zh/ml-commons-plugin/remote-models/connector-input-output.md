@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 连接器输入和输出
-has_children: false
-nav_order: 15
-parent: 连接器
-grand_parent: 连接到外部托管的模型
-great_grand_parent: 集成 ML 模型
 ---
 
 # 连接器输入和输出
-**2.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.9 版本引入" />
 
 连接器构建 OpenSearch 发送到模型 API 的请求，并将模型响应转换为 OpenSearch 所需的格式。
 
@@ -34,11 +27,11 @@ great_grand_parent: 集成 ML 模型
 }
 ```
 
-当您发送[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 请求时，OpenSearch 会将每个占位符替换为相应的参数值，并将结果发送到模型。OpenSearch 从预测 API 请求获取参数值，或者如果请求未提供该值，则从连接器 `parameters` 对象获取。在此示例中，`model` 默认为 `gpt-4o-mini`，因此预测 API 请求只需提供 `messages`。
+当您发送[预测 API](/ml-commons-plugin/api/train-predict/predict) 请求时，OpenSearch 会将每个占位符替换为相应的参数值，并将结果发送到模型。OpenSearch 从预测 API 请求获取参数值，或者如果请求未提供该值，则从连接器 `parameters` 对象获取。在此示例中，`model` 默认为 `gpt-4o-mini`，因此预测 API 请求只需提供 `messages`。
 
-OpenSearch 将每个值插入模板时不会添加引号。如果占位符的值是字符串，请用引号括起来，如前面示例中的 `model`。如果占位符的值是数字、布尔值或 JSON 数组或对象，请不要用引号括起来，如 `messages`。OpenSearch 会转义预测 API 请求中提供的字符串值中的特殊字符，例如引号。有关例外情况，请参见[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/#request-body-fields) 中的 `parameters` 字段。
+OpenSearch 将每个值插入模板时不会添加引号。如果占位符的值是字符串，请用引号括起来，如前面示例中的 `model`。如果占位符的值是数字、布尔值或 JSON 数组或对象，请不要用引号括起来，如 `messages`。OpenSearch 会转义预测 API 请求中提供的字符串值中的特殊字符，例如引号。有关例外情况，请参见[预测 API](/ml-commons-plugin/api/train-predict/predict#request-body-fields) 中的 `parameters` 字段。
 
-`url` 字段也可以包含参数占位符，例如 `"url": "https://${parameters.endpoint}/v1/chat/completions"`，其中连接器 `parameters` 对象提供 `endpoint` 值。要在标头中使用参数占位符，请参见[动态标头替换]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/dynamic-header-substitution/)。
+`url` 字段也可以包含参数占位符，例如 `"url": "https://${parameters.endpoint}/v1/chat/completions"`，其中连接器 `parameters` 对象提供 `endpoint` 值。要在标头中使用参数占位符，请参见[动态标头替换](/ml-commons-plugin/remote-models/dynamic-header-substitution)。
 
 要向模型平台进行身份验证，连接器操作可以在其 `headers` 对象中包含 `${credential.<credential_name>}` 占位符，例如 `"Authorization": "Bearer ${credential.openAI_key}"`。OpenSearch 使用连接器 `credential` 对象中的值填充这些占位符。凭证占位符仅在标头中填充，预测 API 请求无法提供凭证值。
 
@@ -56,9 +49,9 @@ OpenSearch 接受以下格式之一的输入。当您直接调用模型时，请
 
 在预测请求中，`parameters` 对象将占位符名称映射到值：每个键命名一个占位符，其值替换该占位符。为连接器 `parameters` 对象中没有默认值的每个占位符提供一个值。
 
-以下示例使用[创建独立连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-standalone-connector)中显示的 OpenAI 聊天连接器。连接器 `parameters` 对象为 `endpoint` 和 `model` 提供默认值。`request_body` 模板包含 `model` 和 `messages` 占位符。因为 `messages` 没有默认值，所以每个预测请求都必须提供它。
+以下示例使用[创建独立连接器](/ml-commons-plugin/remote-models/connectors#creating-a-standalone-connector)中显示的 OpenAI 聊天连接器。连接器 `parameters` 对象为 `endpoint` 和 `model` 提供默认值。`request_body` 模板包含 `model` 和 `messages` 占位符。因为 `messages` 没有默认值，所以每个预测请求都必须提供它。
 
-使用此连接器[注册模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#step-2-register-an-externally-hosted-model)后，在预测 API 请求中提供 `messages` 值：
+使用此连接器[注册模型](/ml-commons-plugin/remote-models/#step-2-register-an-externally-hosted-model)后，在预测 API 请求中提供 `messages` 值：
 
 ```json
 POST /_plugins/_ml/models/{model_id}/_predict
@@ -73,7 +66,6 @@ POST /_plugins/_ml/models/{model_id}/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 使用请求中的 `messages` 值和连接器中的 `model` 值填充模板，并将以下请求体发送到模型：
 
@@ -129,9 +121,8 @@ POST /_plugins/_ml/models/{model_id}/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
-`ml_inference` 摄取处理器也以参数形式提供输入。它的 `input_map` 将文档字段映射到参数名称。有关更多信息，请参见 [ML 推理处理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/ml-inference/)。
+`ml_inference` 摄取处理器也以参数形式提供输入。它的 `input_map` 将文档字段映射到参数名称。有关更多信息，请参见 [ML 推理处理器](/ingest-pipelines/processors/ml-inference)。
 
 ## 以文本文档形式提供输入
 
@@ -170,7 +161,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要使用这些功能发送的输入测试连接器，请在预测 API 请求中提供 `text_docs` 数组。将 `algorithm` 查询参数设置为 `text_embedding`，以便 OpenSearch 读取 `text_docs` 字段：
 
@@ -180,7 +170,6 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_embedding
   "text_docs": ["red shoes", "blue hat"]
 }
 ```
-{% include copy-curl.html %}
 
 预处理函数将字符串转换为 `input` 参数，OpenSearch 将以下请求体发送到模型：
 
@@ -216,12 +205,13 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_embedding
 }
 ```
 
-如果您不指定算法，OpenSearch 只读取 `parameters` 对象，因此模板占位符没有值，请求将失败。您也可以将算法指定为路径参数。有关更多信息，请参见[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)。
+如果您不指定算法，OpenSearch 只读取 `parameters` 对象，因此模板占位符没有值，请求将失败。您也可以将算法指定为路径参数。有关更多信息，请参见[预测 API](/ml-commons-plugin/api/train-predict/predict)。
 
 如果连接器未定义后处理函数，预测 API 响应将包含未更改的模型响应。有关每个内置函数接受的输入和产生的输出，请参见[内置预处理和后处理函数](#built-in-pre--and-post-processing-functions)。要编写自己的函数，请参见[自定义预处理和后处理函数](#custom-pre--and-post-processing-functions)。
 
+::: info NOTE
 如果连接器使用内置预处理函数，您也可以在 `parameters` 对象中提供输入。例如，发送 `{"parameters": {"input": ["red shoes", "blue hat"]}}` 会产生与前面 `text_docs` 请求相同的模型请求体。
-{: .note}
+:::
 
 ## 为文本相似性提供输入
 
@@ -257,7 +247,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要使用 `rerank` 处理器发送的输入测试连接器，请在预测 API 请求中提供 `query_text` 和 `text_docs`。将 `algorithm` 查询参数设置为 `text_similarity`，以便 OpenSearch 读取这些字段：
 
@@ -268,7 +257,6 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_similarity
   "text_docs": ["Waterproof hiking boots", "Canvas sneakers"]
 }
 ```
-{% include copy-curl.html %}
 
 预处理函数将输入转换为 `query`、`documents` 和 `top_n` 参数，OpenSearch 将以下请求体发送到模型：
 
@@ -302,7 +290,7 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_similarity
 }
 ```
 
-有关重排序搜索结果的更多信息，请参见[重排序搜索结果]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/reranking-search-results/)。
+有关重排序搜索结果的更多信息，请参见[重排序搜索结果](/search-plugins/search-relevance/reranking-search-results)。
 
 ## 内置预处理和后处理函数
 
@@ -327,7 +315,7 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_similarity
 | `connector.pre_process.bedrock.nova.audio_embedding` | Amazon Bedrock 中的 Amazon Nova Multimodal Embeddings，用于音频输入 | `text_docs` | 返回包含 `text_docs` 中第一个字符串的 `inputAudio` 参数。 |
 | `connector.pre_process.default.rerank` | 接受查询、文档数组和要返回的结果数量的重排序模型，例如您在 Amazon SageMaker 上部署的模型 | `query_text` 和 `text_docs`（文本相似性输入，例如来自 `rerank` 搜索处理器） | 返回包含查询文本的 `query` 参数、包含 `text_docs` 数组的 `documents` 参数，以及包含 `text_docs` 中字符串数量的 `top_n` 参数。 |
 | `connector.pre_process.cohere.rerank` | Cohere Rerank 模型 | `query_text` 和 `text_docs`（文本相似性输入，例如来自 `rerank` 搜索处理器） | 返回包含查询文本的 `query` 参数、包含 `text_docs` 数组的 `documents` 参数，以及包含 `text_docs` 中字符串数量的 `top_n` 参数。 |
-| `connector.pre_process.bedrock.rerank` | 通过 Amazon Bedrock Rerank API 访问的重排序模型，例如 Amazon Rerank。有关示例，请参见[使用 Amazon Bedrock 模型重排序搜索结果]({{site.url}}{{site.baseurl}}/tutorials/reranking/reranking-bedrock/)。 | `query_text` 和 `text_docs`（文本相似性输入，例如来自 `rerank` 搜索处理器） | 以 Amazon Bedrock Rerank API 格式返回 `queries`、`sources` 和 `numberOfResults` 参数。 |
+| `connector.pre_process.bedrock.rerank` | 通过 Amazon Bedrock Rerank API 访问的重排序模型，例如 Amazon Rerank。有关示例，请参见[使用 Amazon Bedrock 模型重排序搜索结果](/tutorials/reranking/reranking-bedrock/)。 | `query_text` 和 `text_docs`（文本相似性输入，例如来自 `rerank` 搜索处理器） | 以 Amazon Bedrock Rerank API 格式返回 `queries`、`sources` 和 `numberOfResults` 参数。 |
 
 下表列出了内置后处理函数。对于每个函数，该表提供了包含嵌入或结果的模型响应字段的 JSON 路径。
 
@@ -347,12 +335,12 @@ POST /_plugins/_ml/models/{model_id}/_predict?algorithm=text_similarity
 | `connector.post_process.bedrock.nova.embedding` | Amazon Bedrock 中的 Amazon Nova Multimodal Embeddings | `$.embeddings[*].embedding` |
 | `connector.post_process.default.rerank` | 返回包含 `index` 和 `relevance_score` 的结果顶级数组的重排序模型，例如您在 Amazon SageMaker 上部署的模型 | `$[*]`：顶级数组的每个条目。预测 API 响应按输入文档的顺序为每个文档包含一个分数。 |
 | `connector.post_process.cohere.rerank` | Cohere Rerank 模型 | `$.results` |
-| `connector.post_process.bedrock.rerank` | 通过 Amazon Bedrock Rerank API 访问的重排序模型，例如 Amazon Rerank。有关示例，请参见[使用 Amazon Bedrock 模型重排序搜索结果]({{site.url}}{{site.baseurl}}/tutorials/reranking/reranking-bedrock/)。 | `$.results` |
-| `connector.post_process.mlcommons.passthrough` | 以预测 API 格式返回响应的端点，例如另一个 OpenSearch 集群中的 ML Commons 或 OpenSearch Agent Server。有关示例，请参见[在代理服务器中填充模板]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/agent-server/)。 | `$`：整个响应。如果响应包含 `inference_results` 数组，该函数返回数组中的 `output` 对象，因此预测 API 响应不会包含嵌套在另一个 `inference_results` 数组中的一个 `inference_results` 数组。 |
+| `connector.post_process.bedrock.rerank` | 通过 Amazon Bedrock Rerank API 访问的重排序模型，例如 Amazon Rerank。有关示例，请参见[使用 Amazon Bedrock 模型重排序搜索结果](/tutorials/reranking/reranking-bedrock/)。 | `$.results` |
+| `connector.post_process.mlcommons.passthrough` | 以预测 API 格式返回响应的端点，例如另一个 OpenSearch 集群中的 ML Commons 或 OpenSearch Agent Server。有关示例，请参见[在代理服务器中填充模板](/vector-search/ai-search/agentic-search/agentic-search-templates/agent-server/)。 | `$`：整个响应。如果响应包含 `inference_results` 数组，该函数返回数组中的 `output` 对象，因此预测 API 响应不会包含嵌套在另一个 `inference_results` 数组中的一个 `inference_results` 数组。 |
 
 ## 默认嵌入函数
 
-当您使用[语义搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)时，OpenSearch 将文本发送到模型并需要返回嵌入。[OpenSearch 提供的预训练模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/)接受并返回这些格式。但是，托管在外部平台上的模型可能期望不同的格式。例如，部署在 Amazon SageMaker 上的模型可能接受字符串数组并为每个字符串返回一个嵌入。默认嵌入函数 `connector.pre_process.default.embedding` 和 `connector.post_process.default.embedding` 在这些格式之间进行转换。
+当您使用[语义搜索](/vector-search/ai-search/semantic-search/)时，OpenSearch 将文本发送到模型并需要返回嵌入。[OpenSearch 提供的预训练模型](/ml-commons-plugin/pretrained-models)接受并返回这些格式。但是，托管在外部平台上的模型可能期望不同的格式。例如，部署在 Amazon SageMaker 上的模型可能接受字符串数组并为每个字符串返回一个嵌入。默认嵌入函数 `connector.pre_process.default.embedding` 和 `connector.post_process.default.embedding` 在这些格式之间进行转换。
 
 以下示例请求创建一个使用默认函数的 Amazon SageMaker 文本嵌入连接器。连接器未定义预处理函数，因此 OpenSearch 使用 `connector.pre_process.default.embedding`：
 
@@ -386,10 +374,10 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: warning IMPORTANT
 将 `request_body` 模板设置为 `${parameters.input}`，以便 OpenSearch 将字符串数组作为整个请求体发送。
-{: .important}
+:::
 
 ### 预处理函数
 
@@ -440,7 +428,7 @@ POST /_plugins/_ml/connectors/_create
 
 ## 自定义预处理和后处理函数
 
-如果内置函数不支持您的模型 API 的请求或响应格式，请将您自己的函数编写为 [Painless]({{site.url}}{{site.baseurl}}/scripting/painless/) 脚本。
+如果内置函数不支持您的模型 API 的请求或响应格式，请将您自己的函数编写为 [Painless](/scripting/painless/) 脚本。
 
 自定义预处理函数从 `params` 读取输入，例如 `params.text_docs`，并返回包含 `parameters` 对象的 JSON 字符串。`parameters` 对象中的值填充 `request_body` 模板。
 
@@ -510,10 +498,9 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 下一步
 
-- 要为没有 OpenSearch 提供的蓝图的模型编写连接器定义，请参见[创建自定义蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
-- 有关所有连接器字段的描述，请参见[创建连接器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields)。
-- 有关所有预测 API 参数和请求字段，请参见[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/)。
+- 要为没有 OpenSearch 提供的蓝图的模型编写连接器定义，请参见[创建自定义蓝图](/ml-commons-plugin/remote-models/blueprints)。
+- 有关所有连接器字段的描述，请参见[创建连接器 API](/ml-commons-plugin/api/connector-apis/create-connector#request-body-fields)。
+- 有关所有预测 API 参数和请求字段，请参见[预测 API](/ml-commons-plugin/api/train-predict/predict)。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: gsub 处理器
-parent: 摄取处理器
-nav_order: 125
 ---
 
 <!-- vale off -->
@@ -20,7 +17,6 @@ nav_order: 125
   "replacement": "replacement_string"
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -37,7 +33,7 @@ nav_order: 125
 `ignore_missing` | 可选 | 指定处理器是否应忽略不包含指定字段或字段为 `null` 的文档。默认值为 `false`。
 `ignore_failure` | 可选 | 指定处理器是否即使在遇到错误时也继续执行。如果设置为 `true`,则忽略失败。默认值为 `false`。
 `on_failure` | 可选 | 如果处理器失败,要运行的处理器列表。
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -62,12 +58,12 @@ PUT _ingest/pipeline/gsub_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -83,7 +79,6 @@ POST _ingest/pipeline/gsub_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下响应确认管道按预期工作:
 
@@ -116,7 +111,6 @@ PUT logs/_doc/1?pipeline=gsub_pipeline
   "message": "This is an error message"
 }
 ```
-{% include copy-curl.html %}
 
 以下响应显示请求已将文档索引到名为 `logs` 的索引中,并且 `gsub` 处理器已将 `message` 字段中所有出现的 `error` 替换为 `warning`:
 
@@ -143,6 +137,5 @@ PUT logs/_doc/1?pipeline=gsub_pipeline
 ```json
 GET logs/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。

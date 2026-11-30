@@ -1,14 +1,10 @@
 ---
-layout: default
 title: Span within
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 90
 ---
 
 # Span within 查询
 
-`span_within` 查询匹配被另一个 span 查询包围的 span。它与 [`span_containing`]({{site.url}}{{site.baseurl}}/query-dsl/span/span-containing/) 相反：`span_containing` 返回包含较小 span 的较大 span，而 `span_within` 返回被较大 span 包围的较小 span。
+`span_within` 查询匹配被另一个 span 查询包围的 span。它与 [`span_containing`](/query-dsl/span/span-containing) 相反：`span_containing` 返回包含较小 span 的较大 span，而 `span_within` 返回被较大 span 包围的较小 span。
 
 例如，您可以使用 `span_within` 查询来：
 - 查找出现在较长短语中的较短短语。
@@ -17,8 +13,9 @@ nav_order: 90
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询搜索单词"dress"当它出现在包含"shirt"和"long"的 span 内时：
 
@@ -54,7 +51,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1，因为：
 - 单词"dress"出现在较大的 span 内（"Long-sleeved dress shirt..."）。
@@ -64,7 +60,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

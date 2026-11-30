@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 模式替换
-parent: 词元过滤器
-nav_order: 320
 ---
 
 # Pattern replace token filter
@@ -18,7 +15,6 @@ Parameter | 是否必需 | 数据类型 | Description
 `pattern` | 必需 | String | A regular expression pattern that matches the text that needs to be replaced.
 `all` | 可选 | Boolean | Whether to replace all pattern matches. If `false`, only the first match is replaced. Default is `true`.
 `replacement` | 可选 | String | A string with which to replace the matched pattern. Default is an empty string.
-
 
 ## 示例
 
@@ -49,7 +45,6 @@ PUT /text_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -62,7 +57,6 @@ POST /text_index/_analyze
   "analyzer": "number_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 准入控制设置
-parent: 配置 OpenSearch
-nav_order: 130
 ---
 
 # 准入控制设置
 
 OpenSearch 提供准入控制设置，通过限制不同类型操作的资源使用来帮助防止集群过载。准入控制监控 CPU 和 I/O 使用情况，并可以在资源利用率超过配置的阈值时拒绝请求。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## 传输层设置
 

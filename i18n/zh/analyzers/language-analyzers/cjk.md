@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 中日韩
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 80
 ---
 
 # CJK 分析器
 
 内置的 `cjk` 分析器专为中文、日文和韩文（CJK）文本设计。它使用二元分词将 CJK 文本分解为重叠的双字符序列，这对于不使用空格分隔单词的语言非常有效。
 
+::: info NOTE
 您可能会发现 ICU 分析插件中的 `icu_analyzer` 对于 CJK 文本比 `cjk` 分析器效果更好。请使用您的文本和查询进行实验。
-{: .note}
+:::
 
 可以使用以下命令将 `cjk` 分析器应用于文本字段：
 
@@ -28,7 +25,6 @@ PUT /cjk-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -49,7 +45,6 @@ PUT index_with_stem_exclusion_cjk_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## CJK 分析器内部组件
 
@@ -107,7 +102,6 @@ PUT /cjk-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -120,7 +114,6 @@ POST /cjk-index/_analyze
   "text": "学生们在中国、日本和韩国的大学学习。123456"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 
@@ -148,4 +141,4 @@ POST /cjk-index/_analyze
 
 ## 相关文档
 
-- [ICU 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/) -- CJK 文本的替代方案
+- [ICU 分析器](/analyzers/language-analyzers/icu) -- CJK 文本的替代方案

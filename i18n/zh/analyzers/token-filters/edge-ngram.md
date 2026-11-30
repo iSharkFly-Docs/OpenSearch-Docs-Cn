@@ -1,9 +1,7 @@
 ---
-layout: default
 title: 边缘 n-gram
-parent: 词元过滤器
-nav_order: 120
 ---
+
 # Edge n-gram token filter
 The `edge_ngram` token filter is very similar to the `ngram` token filter, where a particular string is split into substrings of different lengths. The `edge_ngram` token filter, however, generates n-grams (substrings) only from the beginning (edge) of a token. It's particularly useful in scenarios like autocomplete or prefix matching, where you want to match the beginning of words or phrases as the user types them.
 
@@ -44,7 +42,6 @@ PUT /edge_ngram_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -57,7 +54,6 @@ POST /edge_ngram_example/_analyze
   "text": "slow green turtle"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

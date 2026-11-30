@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 流式预测模型（gRPC）
-parent: gRPC APIs
-nav_order: 40
 ---
 
 # 流式预测模型 API（gRPC）
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
 gRPC 流式预测模型 API 提供了一个二进制接口，用于使用 protocol buffers 通过 gRPC 从远程机器学习（ML）模型流式预测。服务器在底层模型生成响应块时将其流式传输到客户端，因此客户端可以在推理完成之前开始处理输出。对于大型语言模型（LLM）的逐令牌生成，请使用流式传输。
 
 您可以通过 REST 或 gRPC 流式预测。两种传输方式都返回相同的增量生成模型输出，因此请选择最适合您客户端的方式：
 
-- **REST 流式传输**使用 HTTP 上的服务器发送事件（SSE），浏览器、标准 HTTP 客户端和命令行工具（如 cURL）都直接支持。这是一个实验性功能，不建议在生产环境中使用。有关更多信息，请参阅[流式预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict-stream/)。
+- **REST 流式传输**使用 HTTP 上的服务器发送事件（SSE），浏览器、标准 HTTP 客户端和命令行工具（如 cURL）都直接支持。这是一个实验性功能，不建议在生产环境中使用。有关更多信息，请参阅[流式预测 API](/ml-commons-plugin/api/train-predict/predict-stream)。
 - **gRPC 流式传输**使用 HTTP/2 上的 protocol buffers。此传输提供更低的序列化开销和更小的有效负载、具有 HTTP/2 流量控制和连接多路复用的原生服务器流式传输语义，以及强类型 schema，您可以从中生成任何 [gRPC 支持语言](https://grpc.io/docs/languages/)的客户端。
 
 支持以下外部托管模型的流式预测：
@@ -25,9 +21,9 @@ gRPC 流式预测模型 API 提供了一个二进制接口，用于使用 protoc
 
 在使用 gRPC 流式预测模型 API 之前，请确保您已满足以下先决条件：
 
-- 在集群上启用 gRPC 传输。有关更多信息，请参阅[使用 gRPC API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#how-to-use-grpc-apis)。
-- 在客户端获取 ML Commons protobuf。有关获取 protobuf 的方法，请参阅[使用 gRPC API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#how-to-use-grpc-apis)。
-- 为支持的模型类型配置外部托管模型和流式连接器。有关模型和连接器配置，请参阅[流式预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict-stream/#step-2-register-a-compatible-externally-hosted-model)。
+- 在集群上启用 gRPC 传输。有关更多信息，请参阅[使用 gRPC API](/api-reference/grpc-apis/#how-to-use-grpc-apis)。
+- 在客户端获取 ML Commons protobuf。有关获取 protobuf 的方法，请参阅[使用 gRPC API](/api-reference/grpc-apis/#how-to-use-grpc-apis)。
+- 为支持的模型类型配置外部托管模型和流式连接器。有关模型和连接器配置，请参阅[流式预测 API](/ml-commons-plugin/api/train-predict/predict-stream#step-2-register-a-compatible-externally-hosted-model)。
 
 ## gRPC 服务和方法
 
@@ -35,8 +31,9 @@ gRPC 流式预测模型 API 位于 [`MLService`](https://github.com/opensearch-p
 
 您可以通过在 `MLService` 中调用 [`PredictModelStream`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.6.0/protos/services/ml_service.proto#L24) 方法来提交流式预测请求。该方法接受一个 [`MlPredictModelStreamRequest`](#mlpredictmodelstreamrequest-fields) 并返回一个 [`PredictResponse`](#response-fields) 消息流。
 
+::: info NOTE
 `PredictModelStream` 是一个服务器流式远程过程调用（RPC）：客户端发送单个请求，服务器返回一系列响应消息。最终消息将 `is_last` 设置为 `true`，然后服务器关闭流。
-{: .note}
+:::
 
 ## 请求字段
 
@@ -119,7 +116,6 @@ gRPC 流式预测模型 API 支持以下请求字段。
   }
 }
 ```
-{% include copy.html %}
 
 对于 Amazon Bedrock Converse Stream 模型，在 `inputs` 字段中提供输入文本，并将 `x_llm_interface` 设置为 `bedrock/converse/claude`：
 
@@ -134,7 +130,6 @@ gRPC 流式预测模型 API 支持以下请求字段。
   }
 }
 ```
-{% include copy.html %}
 
 以下示例显示了从 OpenAI Chat Completion 模型流式预测的 Java gRPC 客户端。将模型 ID 和消息替换为与您的模型配置匹配的值：
 
@@ -200,7 +195,6 @@ public class PredictModelStreamClient {
     }
 }
 ```
-{% include copy.html %}
 
 对于 Amazon Bedrock Converse Stream 模型，使用 `setInputs` 而不是 `addMessages` 构建请求参数。其余客户端代码保持不变：
 
@@ -217,7 +211,6 @@ MlPredictModelStreamRequest request = MlPredictModelStreamRequest.newBuilder()
         .build())
     .build();
 ```
-{% include copy.html %}
 
 ## 示例响应
 
@@ -243,5 +236,5 @@ MlPredictModelStreamRequest request = MlPredictModelStreamRequest.newBuilder()
 
 ## 相关文档
 
-- [流式预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict-stream/) -- 用于流式预测的 REST 等效项
-- [使用 gRPC API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/) -- gRPC 传输配置和客户端要求
+- [流式预测 API](/ml-commons-plugin/api/train-predict/predict-stream) -- 用于流式预测的 REST 等效项
+- [使用 gRPC API](/api-reference/grpc-apis/) -- gRPC 传输配置和客户端要求

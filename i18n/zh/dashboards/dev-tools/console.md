@@ -1,22 +1,18 @@
 ---
-layout: default
 title: 控制台
-parent: 使用开发工具
-grand_parent: 探索数据
-nav_order: 10
 ---
 
 # 开发工具控制台
 
-使用**开发工具**中的**控制台**选项卡向 OpenSearch 发送 REST API 请求，包括 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/) 搜索查询、索引管理操作和集群管理命令。
+使用**开发工具**中的**控制台**选项卡向 OpenSearch 发送 REST API 请求，包括 [Query DSL](/query-dsl/) 搜索查询、索引管理操作和集群管理命令。
 
 控制台支持所有 OpenSearch REST API。例如，您可以使用控制台执行以下常见操作:
 
-- 使用 [`match`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match/)、[`term`]({{site.url}}{{site.baseurl}}/query-dsl/term/term/)、[`range`]({{site.url}}{{site.baseurl}}/query-dsl/term/range/) 和其他查询类型搜索文档。
-- 使用 [`match_all`]({{site.url}}{{site.baseurl}}/query-dsl/match-all/) 查询从索引中检索所有文档。
-- 使用 [`_count`]({{site.url}}{{site.baseurl}}/api-reference/search-apis/count/) 端点计算匹配文档的数量而不检索它们。
-- 使用[聚合]({{site.url}}{{site.baseurl}}/aggregations/)计算数据的指标、统计数据和摘要。
-- 通过[将查询与过滤器组合]({{site.url}}{{site.baseurl}}/query-dsl/query-filter-context/)来缩小搜索结果范围。
+- 使用 [`match`](/query-dsl/full-text/match)、[`term`](/query-dsl/term/term)、[`range`](/query-dsl/term/range) 和其他查询类型搜索文档。
+- 使用 [`match_all`](/query-dsl/match-all) 查询从索引中检索所有文档。
+- 使用 [`_count`](/api-reference/search-apis/count) 端点计算匹配文档的数量而不检索它们。
+- 使用[聚合](/aggregations/)计算数据的指标、统计数据和摘要。
+- 通过[将查询与过滤器组合](/query-dsl/query-filter-context)来缩小搜索结果范围。
 
 ## 编写和发送请求
 
@@ -30,18 +26,18 @@ PUT students/_doc/1
   "grad_year": 2022
 }
 ```
-{% include copy-curl.html %}
 
+::: tip TIP
 对于长查询，您可以通过选择行号旁边的小三角形来折叠和展开查询的部分。
-{: .tip}
+:::
 
-要向 OpenSearch 发送查询，请通过将光标放在查询文本中的任意位置来选择查询。然后选择请求右上角的播放图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dev-tools/play-icon.png" class="inline-icon" alt="播放图标"/>{:/}) 或按 `Ctrl/Cmd+Enter`，如下图所示。
+要向 OpenSearch 发送查询，请通过将光标放在查询文本中的任意位置来选择查询。然后选择请求右上角的播放图标 (<img src="/images/dev-tools/play-icon.png" class="inline-icon" alt="播放图标"/>) 或按 `Ctrl/Cmd+Enter`，如下图所示。
 
-![发送请求]({{site.url}}{{site.baseurl}}/images/dev-tools/dev-tools-send.png)
+![发送请求](/images/dev-tools/dev-tools-send.png)
 
 OpenSearch 在控制台右侧的响应窗格中显示响应。对于索引请求，响应确认文档已创建，如下图所示。
 
-![响应窗格]({{site.url}}{{site.baseurl}}/images/dev-tools/dev-tools-response.png)
+![响应窗格](/images/dev-tools/dev-tools-response.png)
 
 要搜索您索引的文档，请输入以下请求:
 
@@ -55,11 +51,10 @@ GET students/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应在 `hits` 数组中包含匹配的文档，如下图所示。
 
-![搜索响应]({{site.url}}{{site.baseurl}}/images/dev-tools/dev-tools-search-response.png)
+*搜索响应*
 
 ### 使用 cURL 和控制台格式
 
@@ -77,7 +72,6 @@ curl -XGET http://localhost:9200/students/_search?pretty -H 'Content-Type: appli
   }
 }'
 ```
-{% include copy.html %}
 
 相同的查询在控制台格式中有更简单的语法:
 
@@ -91,7 +85,6 @@ GET students/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 如果您直接将 `curl` 命令粘贴到控制台中，该命令会自动转换为控制台使用的格式。要将控制台中的查询转换为 cURL 格式，请参阅[将查询复制为 cURL](#copying-a-query-as-curl)。
 
@@ -107,7 +100,6 @@ PUT /testindex/_doc/1
   "test_query": "{ \"query\": { \"query_string\": { \"query\": \"host:\\\"127.0.0.1\\\"\" } } }"
 }
 ```
-{% include copy-curl.html %}
 
 或者，您可以使用三引号获得更简单的格式:
 
@@ -117,13 +109,14 @@ PUT /testindex/_doc/1
   "test_query": """{ "query": { "query_string": { "query": "host:\"127.0.0.1\"" } } }"""
 }
 ```
-{% include copy-curl.html %}
 
+::: tip TIP
 三引号仅在控制台中支持---在 `curl` 或其他 HTTP 客户端中不支持。要将包含三引号的查询转换为其他客户端接受的格式，请使用**复制为 cURL**。
-{: .tip}
+:::
 
+::: tip TIP
 如果响应包含 `\n`、`\t`、`\` 或 `"` 特殊字符，控制台会使用三引号格式化响应。要关闭此行为，请从顶部菜单中选择**设置**并切换 **JSON 语法**。
-{: .tip}
+:::
 
 ### 提交长时间运行的操作
 
@@ -131,9 +124,9 @@ PUT /testindex/_doc/1
 
 ## 使用请求选项菜单
 
-要打开请求选项菜单，请选择请求右上角的扳手图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dev-tools/wrench-icon.png" class="inline-icon" alt="扳手图标"/>{:/})，如下图所示。
+要打开请求选项菜单，请选择请求右上角的扳手图标 (<img src="/images/dev-tools/wrench-icon.png" class="inline-icon" alt="扳手图标"/>)，如下图所示。
 
-![控制台工具]({{site.url}}{{site.baseurl}}/images/dev-tools/dev-tools-tools.png){: width="640" }
+![控制台工具](/images/dev-tools/dev-tools-tools.png)
 
 ### 将查询复制为 cURL
 
@@ -149,8 +142,9 @@ PUT /testindex/_doc/1
 
 自动缩进折叠的查询会将其展开。
 
-自动缩进格式良好的查询会将请求正文放在一行上。这对于使用[批量 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 很有用。
-{: .tip}
+::: tip TIP
+自动缩进格式良好的查询会将请求正文放在一行上。这对于使用[批量 API](/api-reference/document-apis/bulk) 很有用。
+:::
 
 ## 使用顶部菜单
 
@@ -191,5 +185,5 @@ PUT /testindex/_doc/1
 
 ## 后续步骤
 
-- 要尝试在控制台中运行更多查询，请参阅[摄取数据]({{site.url}}{{site.baseurl}}/getting-started/ingest-data/)和[搜索数据]({{site.url}}{{site.baseurl}}/getting-started/search-data/)。
-- 有关编写查询的信息，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+- 要尝试在控制台中运行更多查询，请参阅[摄取数据](/getting-started/ingest-data/)和[搜索数据](/getting-started/search-data/)。
+- 有关编写查询的信息，请参阅 [Query DSL](/query-dsl/)。

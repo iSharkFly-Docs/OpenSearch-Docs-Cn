@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Trim（修剪）
-parent: 摄取处理器
-nav_order: 300
 ---
 
 # Trim 处理器
@@ -19,7 +16,6 @@ nav_order: 300
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -34,7 +30,7 @@ nav_order: 300
 `if` | 可选 | 运行处理器的条件。
 `ignore_failure` | 可选 | 指定处理器即使遇到错误也继续执行。如果设置为 `true`，则忽略失败。默认为 `false`。
 `on_failure` | 可选 | 如果处理器失败则运行的处理器列表。
-`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -58,12 +54,12 @@ PUT _ingest/pipeline/trim_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -79,7 +75,6 @@ POST _ingest/pipeline/trim_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -113,7 +108,6 @@ PUT testindex1/_doc/1?pipeline=trim_pipeline
   "raw_text": "   Hello, world!   "
 }
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中。`trim_pipeline` 修剪 `raw_text` 值并将结果存储在 `trimmed_text` 字段中，如以下响应所示：
 
@@ -140,6 +134,5 @@ PUT testindex1/_doc/1?pipeline=trim_pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含已摄取的文档，如步骤 2 中的响应所示进行转换。

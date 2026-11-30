@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 面积图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 30
-redirect_from:
-  - /dashboards/visualize/area/
 ---
 
 # 面积图
@@ -19,8 +12,9 @@ redirect_from:
 
 ## 创建面积图
 
-本页面上的示例使用**示例航班数据**数据集并相互构建。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集并相互构建。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建显示随时间变化航班计数的面积图，请按照以下步骤操作：
 
@@ -32,8 +26,9 @@ redirect_from:
 3. 在**分桶**下，选择**添加** > **X 轴**。
 4. 将**聚合**设置为**日期直方图**，将**字段**设置为 **timestamp**。
 
+   ::: info NOTE
    timestamp 字段是示例航班数据中唯一可用的日期时间字段。
-   {: .note}
+   :::
 
 5. 选择**更新**。
 
@@ -49,7 +44,7 @@ redirect_from:
 
    图表显示取消和未取消航班的计数叠加在时间线上，如下图所示。
 
-   ![叠加航班取消状态的面积图]({{site.url}}{{site.baseurl}}/images/dashboards/example-area-normal-count.png)
+   *叠加航班取消状态的面积图*
 
    注意以下几点：
    - 取消（`Cancelled = true`）和未取消航班的计数叠加在图表上。取消的航班计数似乎平均约为未取消航班的 10%。
@@ -66,7 +61,7 @@ redirect_from:
 
 区域现在堆叠，显示单个类别量和组合总量，如下图所示。
 
-![显示航班取消状态的堆叠面积图]({{site.url}}{{site.baseurl}}/images/dashboards/example-area-stacked-count.png)
+*显示航班取消状态的堆叠面积图*
 
 ### 多个指标
 
@@ -175,5 +170,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

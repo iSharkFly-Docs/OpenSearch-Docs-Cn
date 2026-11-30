@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 混合搜索代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 70
 ---
 
 # 混合搜索代理记忆 API
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 使用此 API 结合 BM25 关键词匹配和语义搜索来搜索长期记忆。当您的查询同时受益于精确关键词精度和语义理解时，这很有用。
 
@@ -19,8 +14,9 @@ nav_order: 70
 
 使用内联归一化处理器管道结合结果，使用 `min_max` 归一化和 `arithmetic_mean` 组合。`bm25_weight` 和 `neural_weight` 参数控制每种搜索方法的相对重要性。不需要预配置搜索管道。
 
-记忆容器必须配置嵌入模型和至少一个[记忆策略]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-processing-strategies)。
-{: .note}
+::: info NOTE
+记忆容器必须配置嵌入模型和至少一个[记忆策略](/ml-commons-plugin/agentic-memory#memory-processing-strategies)。
+:::
 
 ## 端点
 
@@ -48,7 +44,7 @@ GET /_plugins/_ml/memory_containers/{memory_container_id}/memories/long-term/_hy
 | `namespace` | 对象 | 可选 | 不适用 | 按命名空间字段过滤结果。例如，`{"user_id": "alice"}`。 |
 | `tags` | 对象 | 可选 | 不适用 | 按标签字段过滤结果。例如，`{"topic": "food"}`。 |
 | `min_score` | 浮点数 | 可选 | 不适用 | 最小相关性得分阈值。低于此得分的结果将被排除。 |
-| `filter` | 对象 | 可选 | 不适用 | 与混合查询一起应用的附加 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/) 过滤器。 |
+| `filter` | 对象 | 可选 | 不适用 | 与混合查询一起应用的附加 [Query DSL](/query-dsl/) 过滤器。 |
 | `bm25_weight` | 浮点数 | 可选 | 0.5 | BM25 关键词搜索组件的权重。有效值为 `0.0`–`1.0`。`bm25_weight` 和 `neural_weight` 的总和必须等于 `1.0`。 |
 | `neural_weight` | 浮点数 | 可选 | 0.5 | 神经向量搜索组件的权重。有效值为 `0.0`–`1.0`。`bm25_weight` 和 `neural_weight` 的总和必须等于 `1.0`。 |
 
@@ -64,7 +60,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_hy
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：自定义权重
 
@@ -82,7 +77,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_hy
   "neural_weight": 0.7
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：最小得分和标签过滤
 
@@ -100,7 +94,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_hy
   "min_score": 0.3
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -168,10 +161,10 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_hy
 
 ## 响应字段
 
-响应使用标准的 OpenSearch 搜索响应格式。有关字段描述，请参阅[语义搜索记忆响应字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/semantic-search-memory/#response-fields)。
+响应使用标准的 OpenSearch 搜索响应格式。有关字段描述，请参阅[语义搜索记忆响应字段](/ml-commons-plugin/api/agentic-memory-apis/semantic-search-memory#response-fields)。
 
 响应中排除了 `memory_embedding` 字段。
 
 ## 相关文档
 
-- [混合搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/)
+- [混合搜索](/vector-search/ai-search/hybrid-search/)

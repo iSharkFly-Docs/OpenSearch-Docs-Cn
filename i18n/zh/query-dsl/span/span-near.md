@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span near
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 50
 ---
 
 # Span near 查询
@@ -17,8 +13,9 @@ nav_order: 50
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询搜索"sleeve"和"long"的任何形式以任何顺序彼此相邻出现：
 
@@ -45,7 +42,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1（"Long-sleeved..."）和 2（"...long fluttered sleeves..."）。在文档 1 中，单词彼此相邻，而在文档 2 中，它们在指定的 slop 距离 `1` 内（它们之间有 1 个单词）。
 
@@ -53,7 +49,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

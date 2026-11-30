@@ -1,19 +1,16 @@
 ---
-layout: default
 title: 日语停用词
-parent: 词元过滤器
-nav_order: 178
 ---
 
 # Japanese stop token filter
 
-The `ja_stop` token filter removes Japanese stop words from a token stream. It matches tokens against a word list, either the built-in Japanese stop set or a custom list that you provide. To remove tokens by grammatical category instead, use [`kuromoji_part_of_speech`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/).
+The `ja_stop` token filter removes Japanese stop words from a token stream. It matches tokens against a word list, either the built-in Japanese stop set or a custom list that you provide. To remove tokens by grammatical category instead, use [`kuromoji_part_of_speech`](/analyzers/token-filters/kuromoji-part-of-speech).
 
 The filter also supports a suggest-friendly mode (`remove_trailing: false`) in which trailing stop words are preserved. This is important for autocomplete use cases where a user may be in the middle of typing a phrase that ends with a stop word or particle.
 
 ## 安装
 
-The `ja_stop` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `ja_stop` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -47,7 +44,6 @@ PUT /ja-stop-minimal-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with the sentence `新聞を読んでいるばかりだ` ("I do nothing but read the newspaper"), which the tokenizer segments into `新聞`, `を`, `読ん`, `で`, `いる`, `ばかり`, and `だ`:
 
@@ -58,7 +54,6 @@ POST /ja-stop-minimal-index/_analyze
   "text": "新聞を読んでいるばかりだ"
 }
 ```
-{% include copy-curl.html %}
 
 The filter removes `を`, `で`, `いる`, and `だ` because they are in the `_japanese_` stop set. The inflected stem `読ん` and the adverbial particle `ばかり` are not in the stop set, so they remain unchanged alongside the content token `新聞`, because `ja_stop` does not normalize inflections or filter by grammatical category:
 
@@ -118,7 +113,6 @@ PUT /ja-stop-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with the same sentence:
 
@@ -129,7 +123,6 @@ POST /ja-stop-index/_analyze
   "text": "新聞を読んでいるばかりだ"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 only the two content tokens with the verb in its base form:
 
@@ -156,7 +149,7 @@ POST /ja-stop-index/_analyze
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji base form token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-baseform/)
-- [Kuromoji part-of-speech token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji base form token filter](/analyzers/token-filters/kuromoji-baseform)
+- [Kuromoji part-of-speech token filter](/analyzers/token-filters/kuromoji-part-of-speech)

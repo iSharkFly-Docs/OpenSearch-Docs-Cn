@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 保存对象 API
-parent: 保存的对象
-grand_parent: Dashboards 管理
-nav_order: 15
 ---
 
 # 保存对象 API
@@ -14,22 +10,23 @@ nav_order: 15
 
 使用 `curl` 发送这些请求，如本页示例所示。要在没有 `curl` 的情况下运行 `GET` 端点，请在您已登录 OpenSearch Dashboards 的浏览器地址栏中输入其完整 URL。
 
+::: info NOTE
 开发工具控制台无法调用这些端点，因为它将每个请求转发到 OpenSearch REST 端口，而该端口不存在保存对象路径。
-{: .note}
+:::
 
 如果启用了安全插件，请使用 `-u` 选项传递凭据，如果集群使用自签名证书，请添加 `-k`:
 
 ```bash
 curl -k -u admin:<password> "https://localhost:5601/api/saved_objects/_find?type=visualization"
 ```
-{% include copy.html %}
 
 如果 OpenSearch Dashboards 从基本路径提供服务，例如在代理后面运行或在托管服务上运行时，请在请求中包含该基本路径，例如 `https://<host>/_dashboards/api/saved_objects/_find`。
 
-这些 API 返回可视化的定义，例如其聚合和索引模式引用。它们不运行可视化或返回其显示的数据。要将保存的搜索的基础行导出为 CSV 或 Excel 文件，请参阅[报告 API]({{site.url}}{{site.baseurl}}/dashboards/reporting/api/)。
-{: .note}
+::: info NOTE
+这些 API 返回可视化的定义，例如其聚合和索引模式引用。它们不运行可视化或返回其显示的数据。要将保存的搜索的基础行导出为 CSV 或 Excel 文件，请参阅[报告 API](/dashboards/reporting/api)。
+:::
 
-要从 OpenSearch Dashboards 导出和导入相同的对象，请参阅[导出和导入保存的对象]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects/)。
+要从 OpenSearch Dashboards 导出和导入相同的对象，请参阅[导出和导入保存的对象](/dashboards/management/saved-objects)。
 
 ## 选择租户
 
@@ -38,7 +35,6 @@ curl -k -u admin:<password> "https://localhost:5601/api/saved_objects/_find?type
 ```bash
 curl -k -u admin:<password> -H 'securitytenant: global' "https://localhost:5601/api/saved_objects/_find?type=dashboard&fields=title"
 ```
-{% include copy.html %}
 
 全局租户使用 `global`，请求用户的私有租户使用 `__user__`。
 
@@ -52,7 +48,7 @@ curl -k -u admin:<password> -H 'securitytenant: global' "https://localhost:5601/
 
 `curl` 请求不携带会话 cookie，因此在默认配置下由全局租户提供服务。
 
-将租户作为查询参数传递不起作用，因为保存对象端点没有定义: `securitytenant` 或 `security_tenant` 查询参数会被拒绝并返回 `400` 错误。有关租户的更多信息，请参阅 [OpenSearch Dashboards 多租户]({{site.url}}{{site.baseurl}}/security/multi-tenancy/tenant-index/)。
+将租户作为查询参数传递不起作用，因为保存对象端点没有定义: `securitytenant` 或 `security_tenant` 查询参数会被拒绝并返回 `400` 错误。有关租户的更多信息，请参阅 [OpenSearch Dashboards 多租户](/security/multi-tenancy/tenant-index)。
 
 ## 查找保存的对象
 
@@ -85,7 +81,6 @@ GET {osd_host}:{port}/api/saved_objects/_find
 ```bash
 curl "http://localhost:5601/api/saved_objects/_find?type=visualization&fields=title&per_page=5"
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -149,7 +144,6 @@ GET {osd_host}:{port}/api/saved_objects/{type}/{id}
 ```bash
 curl "http://localhost:5601/api/saved_objects/visualization/test-viz"
 ```
-{% include copy.html %}
 
 要在一个请求中检索多个保存对象，请将其类型和 ID 发送到 `_bulk_get` 端点:
 
@@ -159,14 +153,14 @@ curl -X POST "http://localhost:5601/api/saved_objects/_bulk_get" \
   -H 'Content-Type: application/json' \
   -d '[{"type": "visualization", "id": "test-viz", "fields": ["title"]}]'
 ```
-{% include copy.html %}
 
 ## 创建保存的对象
 
 创建保存对象 API 创建保存的对象。提供 ID 以控制对象的 ID，或省略以自动生成一个。
 
+::: info NOTE
 使用此 API 创建对象需要拥有类型的应用程序期望的相同属性，这些属性不是公共合同的一部分。从工作实例导出对象并将它们导入到其他地方，而不是手动组合可视化或仪表板。
-{: .note}
+:::
 
 ### 端点
 
@@ -213,7 +207,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/visualization/sales-by-reg
     ]
   }'
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -252,7 +245,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/_bulk_create" \
   -H 'Content-Type: application/json' \
   -d '[{"type": "visualization", "id": "sales-by-day", "attributes": {"title": "Sales by day", "visState": "{}", "kibanaSavedObjectMeta": {"searchSourceJSON": "{}"}}}]'
 ```
-{% include copy.html %}
 
 响应在 `saved_objects` 数组中包含创建的对象。
 
@@ -283,7 +275,6 @@ curl -X PUT "http://localhost:5601/api/saved_objects/visualization/sales-by-regi
   -H 'Content-Type: application/json' \
   -d '{"attributes": {"title": "Sales by region and month"}}'
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -318,7 +309,6 @@ DELETE {osd_host}:{port}/api/saved_objects/{type}/{id}
 curl -X DELETE "http://localhost:5601/api/saved_objects/visualization/sales-by-day" \
   -H 'osd-xsrf: true'
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -356,7 +346,6 @@ POST {osd_host}:{port}/api/saved_objects/_export
 ```json
 POST {osd_host}:{port}/w/{workspace_id}/api/saved_objects/_export
 ```
-{% include copy.html %}
 
 相同的路径前缀将导入的对象与工作区关联，因此您可以使用它代替[导入保存对象 API](#导入保存的对象) 的 `workspaces` 查询参数。
 
@@ -377,7 +366,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/_export" \
   -d '{"objects": [{"type": "visualization", "id": "test-viz"}], "includeReferencesDeep": true}' \
   -o export.ndjson
 ```
-{% include copy.html %}
 
 要导出每个可视化而不是特定的，请将 `objects` 替换为 `"type": "visualization"`。
 
@@ -400,7 +388,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/_export" \
   -d '{"type": ["config", "index-pattern", "search", "visualization", "dashboard", "url", "query"], "includeReferencesDeep": true}' \
   -o backup.ndjson
 ```
-{% include copy.html %}
 
 启用多租户时，如[选择租户](#选择租户)中所述，对每个租户重复请求。
 
@@ -438,7 +425,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/_import?overwrite=true" \
   -H 'osd-xsrf: true' \
   --form file=@export.ndjson
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -508,8 +494,9 @@ curl -X POST "http://localhost:5601/api/saved_objects/_import?overwrite=true" \
 | `conflict` | 具有相同类型和 ID 的对象已存在。| 使用 `overwrite=true` 或 `createNewCopies=true` 重试。|
 | `unsupported_type` | 没有已安装的插件注册该对象的类型。| 安装提供该类型的插件或从文件中删除该对象。|
 
+::: info NOTE
 因为即使对象导入失败，响应也返回 `200` 状态代码，所以在编写导入脚本时检查 `success` 字段而不是状态代码。
-{: .note}
+:::
 
 ## 解决导入错误
 
@@ -556,7 +543,6 @@ curl -X POST "http://localhost:5601/api/saved_objects/_resolve_import_errors" \
   --form file=@export.ndjson \
   --form 'retries=[{"type": "visualization", "id": "orphan-viz", "ignoreMissingReferences": true}]'
 ```
-{% include copy.html %}
 
 ### 示例响应
 
@@ -613,7 +599,7 @@ Document "test-viz" has property "visualization" which belongs to a more recent 
 
 ## 相关文档
 
-- [导出和导入保存的对象]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects/)
-- [报告 API]({{site.url}}{{site.baseurl}}/dashboards/reporting/api/)
-- [保存对象的访问控制列表]({{site.url}}{{site.baseurl}}/dashboards/management/acl/)
-- [索引模式]({{site.url}}{{site.baseurl}}/dashboards/management/index-patterns/)
+- [导出和导入保存的对象](/dashboards/management/saved-objects)
+- [报告 API](/dashboards/reporting/api)
+- [保存对象的访问控制列表](/dashboards/management/acl)
+- [索引模式](/dashboards/management/index-patterns)

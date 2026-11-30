@@ -1,18 +1,15 @@
 ---
-layout: default
 title: Combined fields
-parent: 全文查询
-nav_order: 60
 ---
 
 # Combined fields 查询
-**3.2 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.2 版本引入" />
 
-`combined_fields` 查询使用 BM25F 算法将多个文本字段视为统一字段，以实现一致的相关性评分。与 `multi_match` 的 [`cross_fields`]({{site.url}}{{site.baseurl}}/query-dsl/full-text/multi-match/#cross-fields) 类型不同，后者为每个字段执行单独的查询，而 `combined_fields` 将所有字段一起处理，从而实现更好的性能和更准确的评分。您可以应用不同的字段权重，同时在所有字段中保持统一的评分。
+`combined_fields` 查询使用 BM25F 算法将多个文本字段视为统一字段，以实现一致的相关性评分。与 `multi_match` 的 [`cross_fields`](/query-dsl/full-text/multi-match#cross-fields) 类型不同，后者为每个字段执行单独的查询，而 `combined_fields` 将所有字段一起处理，从而实现更好的性能和更准确的评分。您可以应用不同的字段权重，同时在所有字段中保持统一的评分。
 
+::: info NOTE
 `combined_fields` 查询中的所有字段必须是 `text` 字段，并且必须使用相同的文本分析器。
-{: .note }
+:::
 
 ## 设置
 
@@ -25,7 +22,6 @@ POST /books/_bulk
 {"index":{"_id":"2"}}
 {"title":"Introduction to Systems","description":"This book covers database architectures and distributed systems"}
 ```
-{% include copy-curl.html %}
 
 ## 示例
 
@@ -42,7 +38,6 @@ GET /books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应显示"Database Systems"的分数明显高于"Introduction to Systems"，因为两个查询词项都出现在权重较高的 `title` 字段中：
 
@@ -95,7 +90,7 @@ GET /books/_search
 | `query` | String | 要搜索的查询字符串。必需。 |
 | `fields` | Array of strings | 要搜索的字段。支持字段名称模式和使用 `^` 语法的字段权重（例如，`title^2`）。必需。 |
 | `operator` | String | 用于解释查询字符串的布尔逻辑。有效值为 `OR`（默认）和 `AND`。可选。 |
-| `minimum_should_match` | String | 文档返回所需匹配的最小词项数。可以是绝对数字、百分比或组合。有关更多信息，请参阅 [Minimum should match]({{site.url}}{{site.baseurl}}/query-dsl/minimum-should-match/)。可选。 |
+| `minimum_should_match` | String | 文档返回所需匹配的最小词项数。可以是绝对数字、百分比或组合。有关更多信息，请参阅 [Minimum should match](/query-dsl/minimum-should-match)。可选。 |
 | `boost` | Floating-point | 指定此字段对相关性分数权重的浮点值。大于 1.0 的值会增加字段的相关性。介于 0.0 和 1.0 之间的值会降低字段的相关性。默认值为 1.0。可选。 |
 | `_name` | String | 可用于在响应中标识查询的名称。可选。 |
 
@@ -115,7 +110,6 @@ GET /books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含唯一一个在组合字段中同时出现两个词项（"introduction"和"systems"）的文档：
 
@@ -166,7 +160,6 @@ GET /books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含唯一一个匹配 4 个查询词项中至少 3 个（75%）的文档：
 
@@ -220,7 +213,6 @@ GET /books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `combined_fields` 查询将词项频率一起计算在所有字段中，提供更准确的 BM25F 评分：
 
@@ -278,7 +270,6 @@ GET /books/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `cross_fields` 方法为每个字段执行单独的查询，然后合并结果，这可能导致评分不够精确：
 

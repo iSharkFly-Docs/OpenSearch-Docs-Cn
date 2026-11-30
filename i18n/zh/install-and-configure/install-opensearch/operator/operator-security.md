@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 用户和角色管理
-parent: OpenSearch Kubernetes 操作器
-grand_parent: 安装 OpenSearch
-nav_order: 60
 ---
 
 # 用户和角色管理
@@ -15,12 +11,13 @@ nav_order: 60
 - 定义自己的安全配置
 - 使用 Kubernetes 资源管理用户和角色
 
+::: info NOTE
 不支持两种方法的组合。开始使用 CRD 后，就无法提供自己的安全配置，因为它们会相互覆盖。
-{: .note}
+:::
 
 ## 定义自己的安全配置
 
-可以提供包含自定义用户和角色的自己的[安全配置]({{site.url}}{{site.baseurl}}/security/configuration/yaml/)。提供包含所有必需安全配置 YAML 文件的 Secret。
+可以提供包含自定义用户和角色的自己的[安全配置](/security/configuration/yaml)。提供包含所有必需安全配置 YAML 文件的 Secret。
 
 使用 `OpenSearchCluster` 自定义资源中的以下字段配置安全性：
 
@@ -37,17 +34,18 @@ spec:
         name: # 包含管理员访问的用户名/密码的 Secret 名称
 # ...
 ```
-{% include copy.html %}
 
 将包含安全配置 YAML 文件的 Secret 名称作为 `securityConfigSecret.name` 提供。此 Secret 充当您管理的权威配置。
 
 操作器创建自己的运行时 Secret，名为 `<cluster-name>-security-config-generated`，并将您的文件复制到其中。如果未提供 Secret，操作器使用捆绑的默认值。操作器在将配置应用于集群之前，会自动更新 admin 和 OpenSearch Dashboards（`kibanaserver`）用户的密码哈希。
 
+::: warning IMPORTANT
 您不再需要在安全配置 Secret 中为 `admin` 或 `kibanaserver` 用户提供密码哈希。操作器会自动从凭据 Secret 生成密码哈希，并覆盖您在安全配置 Secret 中为这些用户提供的任何哈希值。这意味着您只需要在一个地方（凭据 Secret）管理密码，而不是在凭据 Secret 和安全配置 Secret 中都管理。
-{: .important}
+:::
 
+::: info NOTE
 OpenSearch 要求在首次创建集群时应用所有文件。对于您在安全配置 Secret 中未提供的文件，操作器使用 Security 插件中提供的默认文件。
-{: .note}
+:::
 
 要避免使用默认文件，请为每个文件至少提供最小配置：
 
@@ -57,7 +55,6 @@ tenants.yml: |-
     type: "tenants"
     config_version: 2
 ```
-{% include copy.html %}
 
 这些最小配置文件稍后可以从 Secret 中删除，这样在修改其他配置文件时就不会覆盖使用 CRD 或 REST API 创建的资源。
 
@@ -73,8 +70,9 @@ tenants.yml: |-
 
 如果为 HTTP 上的 TLS 提供自己的证书，还必须提供管理员客户端证书（作为带有字段 `ca.crt`、`tls.key` 和 `tls.crt` 的 Kubernetes TLS Secret）作为 `adminSecret.name`。证书的 DN 必须列在 `security.tls.http.adminDn` 下。
 
+::: warning IMPORTANT
 必须定义 `adminDn`，以便管理员证书不能用作或识别为节点证书。否则，OpenSearch 将拒绝使用管理员证书的任何身份验证请求。
-{: .important}
+:::
 
 要将安全配置应用于 OpenSearch 集群，操作器使用单独的 Kubernetes 作业（名为 `<cluster-name>-securityconfig-update`）。此作业在集群的初始配置期间运行。操作器还会监视包含安全配置的 Secret 是否有任何更改，然后重新运行更新作业以应用新配置。请注意，操作器仅在特定间隔检查更改，因此可能需要一两分钟才能应用更改。如果几分钟后未应用更改，请使用 `kubectl` 检查 `<cluster-name>-securityconfig-update` 作业的 Pod 日志。如果配置中有错误，将在那里报告。
 
@@ -101,12 +99,12 @@ spec:
   backendRoles:
     - kibanauser
 ```
-{% include copy.html %}
 
 `OpenSearchUser` 的命名空间必须是部署 OpenSearch 集群本身的命名空间。
 
+::: info NOTE
 必须在 `default` 命名空间中存在名为 `sample-user-password` 的 Secret，其 `password` 键中包含 Base64 编码的密码。
-{: .note}
+:::
 
 还可以在同一 Secret 中存储多个用户密码。为此，创建一个 Secret，其中每个键等于用户名，值是用户密码。否则，Secret 中的更改不会触发用户协调。
 
@@ -133,7 +131,6 @@ spec:
         - index
         - read
 ```
-{% include copy.html %}
 
 ### 链接 OpenSearch 用户和角色
 
@@ -155,7 +152,6 @@ spec:
   roles:
     - sample-role
 ```
-{% include copy.html %}
 
 ### OpenSearch 操作组
 
@@ -176,7 +172,6 @@ spec:
   type: index
   description: Sample action group
 ```
-{% include copy.html %}
 
 ### OpenSearch 租户
 
@@ -193,7 +188,6 @@ spec:
     name: my-first-cluster
   description: Sample tenant
 ```
-{% include copy.html %}
 
 ## 自定义管理员用户
 
@@ -213,13 +207,13 @@ data:
   # admin123
   password: YWRtaW4xMjM=
 ```
-{% include copy.html %}
 
+::: warning IMPORTANT
 > 您不需要在安全配置 Secret 中包含密码哈希。操作器会自动：
 > 1. 从您的 `adminCredentialsSecret` 读取密码
 > 2. 生成 `bcrypt` 哈希
 > 3. 覆盖生成的安全配置 Secret（`<cluster-name>-security-config-generated`）中 `admin` 用户的哈希
-{: .important}
+:::
 
 如果提供自己的安全配置 Secret，可以选择性地包含管理员用户定义，但您提供的任何哈希都会被操作器自动覆盖：
 
@@ -235,7 +229,6 @@ internal_users.yml: |-
     - "admin"
     description: "Demo admin user"
 ```
-{% include copy.html %}
 
 将以下安全配置添加到 `cluster.yaml` 文件中：
 
@@ -252,10 +245,10 @@ security:
     http:
       generate: true
 ```
-{% include copy.html %}
 
+::: info NOTE
 至少需要 `security.tls` 部分才能在启用安全性的情况下启动集群。为 `transport` 和 `http` 设置 `generate: true` 会指示操作器自动生成所需的 TLS 证书。当未明确指定时，操作器还会自动创建管理员和 OpenSearch Dashboards 凭据 Secret（`<cluster-name>-admin-password` 和 `<cluster-name>-dashboards-password`）。
-{: .note}
+:::
 
 ### 更改管理员密码
 
@@ -285,10 +278,10 @@ spec:
     opensearchCredentialsSecret:
       name: dashboards-credentials # 这是包含 OpenSearch Dashboards 要使用的凭据的 Secret 名称
 ```
-{% include copy.html %}
 
+::: warning IMPORTANT
 > 与配置管理员用户类似，您不需要在安全配置 Secret 中包含 `kibanaserver` 用户的密码哈希。操作器会自动：
 > 1. 从您的 `opensearchCredentialsSecret` 读取密码（或如果未提供则使用生成的随机密码）
 > 2. 生成 `bcrypt` 哈希
 > 3. 覆盖生成的安全配置 Secret 中 `kibanaserver` 用户的哈希
-{: .important}
+:::

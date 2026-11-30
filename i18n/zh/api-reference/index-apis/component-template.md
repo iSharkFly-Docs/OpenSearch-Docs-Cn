@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 组件模板 API
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 60
 ---
 
 # 组件模板 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 您可以使用组件模板 API 来创建、检索、更新和删除组件模板。组件模板是可重用的构建块，用于定义可在多个索引模板之间共享的设置、映射和别名。
 
@@ -63,7 +58,6 @@ PUT _component_template/{component-template-name}
 
 下表列出了可用的请求正文字段。
 
-
 参数 | 数据类型 | 描述
 :--- | :--- | :---
 `template` | Object | 包含索引的 `aliases`、`mappings` 或 `settings` 的模板。有关更多信息，请参阅 [#template]。必需。
@@ -71,7 +65,6 @@ PUT _component_template/{component-template-name}
 `_meta` | Object | 提供有关索引模板的详细信息的元数据。可选。
 `allow_auto_create` | Boolean | 当为 `true` 时，即使禁用了 `actions.auto_create_index`，也可以使用此模板自动创建索引。当为 `false` 时，无法自动创建与模板匹配的索引和数据流。可选。
 `deprecated` | Boolean | 当为 `true` 时，组件模板已弃用。如果已弃用，每当引用该模板时，OpenSearch 都会输出警告。
-
 
 ### 模板
 
@@ -94,11 +87,11 @@ PUT _component_template/{component-template-name}
 
 #### `mappings`
 
-索引中存在的字段映射。有关更多信息，请参阅[映射和字段类型]({{site.url}}{{site.baseurl}}/mappings/)。可选。
+索引中存在的字段映射。有关更多信息，请参阅[映射和字段类型](/mappings/)。可选。
 
 #### `settings`
 
-索引的任何配置选项。有关更多信息，请参阅[索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)。
+索引的任何配置选项。有关更多信息，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
 ### 示例请求：创建包含索引别名的组件模板
 
@@ -126,7 +119,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_component_template/alias_template
 {
   "template": {
@@ -147,10 +140,6 @@ PUT /_component_template/alias_template
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.put_component_template(
   name = "alias_template",
@@ -175,11 +164,6 @@ response = client.cluster.put_component_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：添加组件版本控制
@@ -199,7 +183,7 @@ body: |
   "version": 3
 }
 -->
-{% capture step1_rest %}
+
 PUT /_component_template/version_template
 {
   "template": {
@@ -209,10 +193,6 @@ PUT /_component_template/version_template
   },
   "version": 3
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.put_component_template(
   name = "version_template",
@@ -226,11 +206,6 @@ response = client.cluster.put_component_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：添加模板元数据
@@ -256,7 +231,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /_component_template/meta_template
 {
   "template": {
@@ -272,10 +247,6 @@ PUT /_component_template/meta_template
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.put_component_template(
   name = "meta_template",
@@ -295,11 +266,6 @@ response = client.cluster.put_component_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 检索组件模板
@@ -327,22 +293,13 @@ GET /_component_template
 component: example_code
 rest: GET /_component_template/my_template
 -->
-{% capture step1_rest %}
+
 GET /_component_template/my_template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.get_component_template(
   name = "my_template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：使用通配符模式检索组件模板
@@ -351,22 +308,13 @@ response = client.cluster.get_component_template(
 component: example_code
 rest: GET /_component_template/my_template*
 -->
-{% capture step1_rest %}
+
 GET /_component_template/my_template*
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.get_component_template(
   name = "my_template*"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 示例请求：检索所有组件模板
@@ -375,18 +323,11 @@ response = client.cluster.get_component_template(
 component: example_code
 rest: GET /_component_template
 -->
-{% capture step1_rest %}
-GET /_component_template
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_component_template
 
 response = client.cluster.get_component_template()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 删除组件模板
@@ -410,22 +351,13 @@ DELETE _component_template/{component-template-name}
 component: example_code
 rest: DELETE /_component_template/my_template
 -->
-{% capture step1_rest %}
+
 DELETE /_component_template/my_template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.delete_component_template(
   name = "my_template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 检查组件模板是否存在
@@ -444,22 +376,13 @@ HEAD _component_template/{component-template-name}
 component: example_code
 rest: HEAD /_component_template/my_template
 -->
-{% capture step1_rest %}
+
 HEAD /_component_template/my_template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.exists_component_template(
   name = "my_template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 响应代码

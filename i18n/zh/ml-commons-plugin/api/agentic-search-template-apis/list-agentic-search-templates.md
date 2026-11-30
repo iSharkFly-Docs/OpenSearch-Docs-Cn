@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 列出代理搜索模板
-parent: 代理搜索模板 API
-grand_parent: ML API
-nav_order: 40
 ---
 
 # 列出代理搜索模板 API
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/opensearch-agent-server/issues/150)。
-{: .warning}
+:::
 
 使用此 API 列出已注册的代理搜索模板。
 
@@ -35,7 +31,6 @@ GET /_plugins/_ml/agentic_search_templates
 ```json
 GET /_plugins/_ml/agentic_search_templates?from=0&size=10
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -70,7 +65,7 @@ GET /_plugins/_ml/agentic_search_templates?from=0&size=10
 字段 | 数据类型 | 描述
 :--- | :--- | :---
 `total` | Long | 已注册模板的总数。
-`templates` | Array | 请求页面上的模板。每个模板包含[获取代理搜索模板 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-search-template-apis/get-agentic-search-template/#response-body-fields) 中描述的字段。
+`templates` | Array | 请求页面上的模板。每个模板包含[获取代理搜索模板 API](/ml-commons-plugin/api/agentic-search-template-apis/get-agentic-search-template#response-body-fields) 中描述的字段。
 
 ## 所需权限
 

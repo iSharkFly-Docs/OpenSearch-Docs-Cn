@@ -1,9 +1,5 @@
 ---
-layout: default
 title: AWS Lambda
-parent: 接收器
-grand_parent: 管道
-nav_order: 10
 ---
 
 # AWS Lambda sink
@@ -66,7 +62,6 @@ sink:
           sts_role_arn: "arn:aws:iam::123456789012:role/my-sqs-role"
           bucket: "<<your-dlq-bucket-name>>"
 ```
-{% include copy.html %}
 
 ## Timeout configuration
 
@@ -87,8 +82,9 @@ The invocation types are as follows:
 - `batch`: Automatically groups events based on configured thresholds. 
 - `dlq`: Supports the DLQ configuration for failed invocations after retry attempts.
 
+::: info NOTE
 Data Prepper components use an AWS Identity and Access Management (IAM) role assumption, `aws.sts_role_arn`, for secure Lambda function invocation and respect Lambda's concurrency limits during event processing. For more information, see the [AWS Lambda documentation](https://docs.aws.amazon.com/lambda).
-{: .note}
+:::
 
 ## Developer guide
 
@@ -97,4 +93,3 @@ Integration tests must be executed separately from the main Data Prepper build. 
 ```bash
 ./gradlew :data-prepper-plugins:aws-lambda:integrationTest -Dtests.sink.lambda.region="us-east-1" -Dtests.sink.lambda.functionName="lambda_test_function"  -Dtests.sink.lambda.sts_role_arn="arn:aws:iam::123456789012:role/dataprepper-role
 ```
-{% include copy.html %}

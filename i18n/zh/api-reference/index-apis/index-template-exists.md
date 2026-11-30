@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 索引模板存在
-parent: 索引模板
-grand_parent: 索引 API
-nav_order: 40
 ---
 
 # 索引模板存在
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 索引模板存在 API 操作用于验证索引模板是否存在。
 
@@ -41,22 +36,13 @@ HEAD /_index_template/{template-name}
 component: example_code
 rest: HEAD /_index_template/my-template
 -->
-{% capture step1_rest %}
+
 HEAD /_index_template/my-template
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.exists_index_template(
   name = "my-template"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

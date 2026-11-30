@@ -1,15 +1,11 @@
 ---
-layout: default
 title: 描述集群设置
-nav_order: 52
-parent: 集群 API
 ---
 
 # 描述集群设置 API
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
 
-返回指定集群设置的定义。对于每个设置，响应说明该设置是动态的还是静态的、其默认值以及值类型和边界。动态设置可以在运行的集群上更新。静态设置需要重新启动节点才能更改。有关更多信息，请参阅[静态设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/#static-settings)和[动态设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/#dynamic-settings)。
+返回指定集群设置的定义。对于每个设置，响应说明该设置是动态的还是静态的、其默认值以及值类型和边界。动态设置可以在运行的集群上更新。静态设置需要重新启动节点才能更改。有关更多信息，请参阅[静态设置](/install-and-configure/configuring-opensearch/#static-settings)和[动态设置](/install-and-configure/configuring-opensearch/#dynamic-settings)。
 
 该 API 不返回配置值，因此不会暴露来自 `opensearch.yml`、密钥库或集群状态的值。
 
@@ -36,7 +32,6 @@ GET /_cluster/settings/_describe
 ```json
 GET /_cluster/settings/_describe?settings=cluster.max_shards_per_node,cluster.blocks.read_only,cluster.name
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -82,7 +77,7 @@ GET /_cluster/settings/_describe?settings=cluster.max_shards_per_node,cluster.bl
 
 | 字段 | 数据类型 | 描述 |
 | :--- | :--- | :--- |
-| `dynamic` | Boolean | 如果为 `true`，则可以使用[集群设置 API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/) 在运行的集群上更新该设置。如果为 `false`，则该设置是静态的，只能在节点启动前在 `opensearch.yml` 中设置。此字段仅描述设置定义。它不表示调用用户是否有权更新该设置。此字段始终存在。 |
+| `dynamic` | Boolean | 如果为 `true`，则可以使用[集群设置 API](/api-reference/cluster-api/cluster-settings) 在运行的集群上更新该设置。如果为 `false`，则该设置是静态的，只能在节点启动前在 `opensearch.yml` 中设置。此字段仅描述设置定义。它不表示调用用户是否有权更新该设置。此字段始终存在。 |
 | `default` | String | 设置定义中声明的默认值，采用集群设置 API 接受的字符串形式，例如 `"30s"`、`"85%"` 或 `"[]"` 表示空列表。对于安全（密钥库）设置和声明空默认值的设置，此字段将被省略。某些默认值由响应请求的节点计算。例如，`node.processors` 默认为该节点的处理器计数。 |
 | `validation` | Object | 声明的值类型和边界。仅当使用下表中列出的类型之一定义设置时才存在。使用自定义解析的设置（例如字符串、列表或枚举设置）没有 `validation` 对象。 |
 | `description` | String | 设置定义中声明的描述。当定义不包含描述时省略。 |
@@ -103,5 +98,5 @@ GET /_cluster/settings/_describe?settings=cluster.max_shards_per_node,cluster.bl
 
 ## 相关文档
 
-- [集群设置 API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/)
-- [配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)
+- [集群设置 API](/api-reference/cluster-api/cluster-settings)
+- [配置 OpenSearch](/install-and-configure/configuring-opensearch/)

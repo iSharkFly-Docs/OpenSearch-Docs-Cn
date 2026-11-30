@@ -1,35 +1,31 @@
 ---
-layout: default
 title: 使用坐标和区域地图
-parent: 构建数据可视化
-has_children: true
-nav_order: 15
-redirect_from:
-  - /dashboards/geojson-regionmaps/
 ---
 
 # 使用坐标和区域地图
 
-OpenSearch 有一组标准的 GeoJSON 文件，为每个区域地图提供矢量地图。OpenSearch Dashboards 还提供带有标准矢量地图的基本地图切片来创建区域地图。您可以使用 [Web 地图服务（WMS）](https://www.ogc.org/standards/wms) 配置基础地图切片。有关更多信息，请参阅[在 OpenSearch Dashboards 中配置 WMS]({{site.url}}{{site.baseurl}}/dashboards/maptiles/)。
+OpenSearch 有一组标准的 GeoJSON 文件，为每个区域地图提供矢量地图。OpenSearch Dashboards 还提供带有标准矢量地图的基本地图切片来创建区域地图。您可以使用 [Web 地图服务（WMS）](https://www.ogc.org/standards/wms) 配置基础地图切片。有关更多信息，请参阅[在 OpenSearch Dashboards 中配置 WMS](/dashboards/visualize/maptiles)。
 
-对于隔离网络环境，OpenSearch Dashboards 提供自托管地图服务器。有关更多信息，请参阅[使用自托管地图服务器]({{site.url}}{{site.baseurl}}/dashboards/selfhost-maps-server/)
+对于隔离网络环境，OpenSearch Dashboards 提供自托管地图服务器。有关更多信息，请参阅[使用自托管地图服务器](/dashboards/visualize/selfhost-maps-server)
 
+::: info NOTE
 虽然您无法配置服务器以支持用户定义的矢量地图图层，但您可以配置自己的 GeoJSON 文件并上传以用于此目的。
-{: .note}
+:::
 
 ## 使用 GeoJSON 自定义矢量地图
 
-如果您有 OpenSearch Dashboards 矢量地图未提供的特定地区，例如美国县或美国邮政编码，您可以使用 GeoJSON 文件创建自己的自定义矢量地图。要创建自定义区域地图，您需要定义地理形状，例如具有多个坐标的多边形。要了解更多关于支持自定义区域地图位置的各种地理形状，请参阅 [Geoshape 字段类型]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-shape/)。
+如果您有 OpenSearch Dashboards 矢量地图未提供的特定地区，例如美国县或美国邮政编码，您可以使用 GeoJSON 文件创建自己的自定义矢量地图。要创建自定义区域地图，您需要定义地理形状，例如具有多个坐标的多边形。要了解更多关于支持自定义区域地图位置的各种地理形状，请参阅 [Geoshape 字段类型](/field-types/supported-field-types/geo-shape)。
 
 GeoJSON 格式允许您编码地理数据结构。要了解更多关于 GeoJSON 规范的信息，请访问 [geojson.org](https://geojson.org/)。
 
 您可以使用 [geojson.io](https://geojson.io/#map=2/20.0/0.0) 提取 GeoJSON 文件。
 
+::: info NOTE
 >   **先决条件**
 >   要使用带有 GeoJSON 的自定义矢量地图，请安装以下两个必需的插件：
 >   * OpenSearch Dashboards Maps [`dashboards-maps`](https://github.com/opensearch-project/dashboards-maps) 前端插件
 >   * OpenSearch [`geospatial`](https://github.com/opensearch-project/geospatial) 后端插件
-{: .note}
+:::
 
 ### 步骤 1：创建区域地图可视化
 
@@ -43,11 +39,11 @@ GeoJSON 格式允许您编码地理数据结构。要了解更多关于 GeoJSON 
 1. 在右侧面板中，选择**导入矢量地图**。
 1. 在**上传地图**中，选择或拖放您的 JSON 文件，然后输入**地图名称前缀**（例如，`usa-counties`）。您的地图将具有您定义的前缀，后跟 `-map` 后缀（例如，`usa-counties-map`），如下图所示：
 
-   <img src="{{site.url}}{{site.baseurl}}/images/dashboards/import-geojson-file.png" alt="导入 GeoJSON 文件" width="300"/>
+   <img src="/images/dashboards/import-geojson-file.png" alt="导入 GeoJSON 文件" width="300"/>
 
 1. 选择**导入文件**按钮，然后在确认上传成功的弹出窗口中选择**刷新**按钮，如下图所示。
   
-  <img src="{{site.url}}{{site.baseurl}}/images/dashboards/upload-success.png" alt="确认文件上传成功的消息" width="300"/>
+  <img src="/images/dashboards/upload-success.png" alt="确认文件上传成功的消息" width="300"/>
 
 ### 步骤 2：在 OpenSearch Dashboards 中查看自定义区域地图
 
@@ -59,7 +55,7 @@ GeoJSON 格式允许您编码地理数据结构。要了解更多关于 GeoJSON 
 1. 选择**更新**按钮。
 1. 在 Dashboards 中查看您的区域地图。例如，下图显示了洛杉矶和圣地亚哥县区域：
 
-  <img src="{{site.url}}{{site.baseurl}}/images/dashboards/county-region-map.png" alt="自定义 GeoJSON 区域地图" width="600"/>
+  <img src="/images/dashboards/county-region-map.png" alt="自定义 GeoJSON 区域地图" width="600"/>
 
 #### GeoJSON 文件示例
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 关键词 analyzer
-parent: 分析器
-nav_order: 80
 ---
 
 # Keyword analyzer
@@ -26,7 +23,6 @@ PUT /my_keyword_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Configuring a custom analyzer
 
@@ -46,7 +42,6 @@ PUT /my_custom_keyword_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -59,7 +54,6 @@ POST /my_custom_keyword_index/_analyze
   "text": "Just one token"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

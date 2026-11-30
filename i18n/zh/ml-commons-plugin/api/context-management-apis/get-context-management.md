@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取上下文管理
-parent: 上下文管理 API
-grand_parent: ML API
-nav_order: 20
 ---
 
 # 获取上下文管理 API
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 使用此 API 通过名称检索上下文管理配置。
 
@@ -31,7 +26,6 @@ GET /_plugins/_ml/context_management/{context_management_name}
 ```json
 GET /_plugins/_ml/context_management/token-aware-truncation
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -74,11 +68,11 @@ GET /_plugins/_ml/context_management/token-aware-truncation
 :--- | :--- | :---
 `name` | String | 上下文管理的名称。
 `description` | String | 上下文管理的描述。
-`hooks` | Object | 钩子名称到上下文管理器配置列表的映射。有关更多信息，请参阅 [`hooks` 对象]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/context-management-apis/create-context-management/#the-hooks-object)。
+`hooks` | Object | 钩子名称到上下文管理器配置列表的映射。有关更多信息，请参阅 [`hooks` 对象](/ml-commons-plugin/api/context-management-apis/create-context-management#the-hooks-object)。
 `created_time` | Long | 创建上下文管理的时间，以毫秒为单位的纪元时间。
 `last_modified` | Long | 上次更新上下文管理的时间，以毫秒为单位的纪元时间。
 `created_by` | String | 创建上下文管理的用户。仅在启用安全插件时显示。
 
 ## 相关文档
 
-有关更多信息，请参阅[上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
+有关更多信息，请参阅[上下文管理](/ml-commons-plugin/context-management)。

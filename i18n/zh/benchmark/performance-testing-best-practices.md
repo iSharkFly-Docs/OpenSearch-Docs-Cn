@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 性能测试最佳实践
-nav_order: 70
-redirect_from:
-  - /benchmark/user-guide/optimizing-benchmarks/performance-testing-best-practices/
-  - /benchmark/user-guide/optimizing-benchmarks/
 ---
 
 # 性能测试最佳实践
@@ -24,9 +19,7 @@ redirect_from:
 - 存储：固态硬盘 (SSD)/NVMe
 - 网络：10 Gbps
 
-
 我们建议配置测试集群并配置其设置以反映您最有可能在生产中部署的内容。
-
 
 ## 测试配置
 
@@ -50,7 +43,6 @@ redirect_from:
       ]
     }
 ```
-{% include copy.html %}
 
 ### 索引设置
 
@@ -68,12 +60,11 @@ redirect_from:
 
 这些设置为您的文档和测试结果提供了充足的存储空间，每个索引有 3 个分片和 1 个副本。
 
-
 ## 运行测试
 
 运行基准测试涉及在测试期间监控系统并确保测试运行之间的条件一致。
 
-虽然您可以运行基本测试，但您也可以使用其他[基准测试命令选项]({{site.url}}{{site.baseurl}}/benchmark/reference/commands/index/)自定义测试运行。以下示例运行针对特定主机的 `geonames` 工作负载测试，并将测试结果输出为 `csv`，可用于进一步分析基准测试的指标：
+虽然您可以运行基本测试，但您也可以使用其他[基准测试命令选项](/benchmark/reference/commands/)自定义测试运行。以下示例运行针对特定主机的 `geonames` 工作负载测试，并将测试结果输出为 `csv`，可用于进一步分析基准测试的指标：
 
 ```bash
 opensearch-benchmark run \
@@ -84,7 +75,6 @@ opensearch-benchmark run \
   --report-format=csv \
   --report-file=benchmark-results.csv
 ```
-{% include copy.html %}
 
 ### 测试期间的监控
 
@@ -101,7 +91,6 @@ curl localhost:9200/_cat/indices?v
 # 监控集群健康状况
 curl localhost:9200/_cluster/health?pretty
 ```
-{% include copy.html %}
 
 ## 收集指标
 
@@ -123,7 +112,6 @@ curl localhost:9200/_cluster/health?pretty
   }
 }
 ```
-{% include copy.html %}
 
 ### 要跟踪的示例指标
 
@@ -148,20 +136,18 @@ metrics_to_track = {
     }
 }
 ```
-{% include copy.html %}
 
 ### 计算指标
 
-OpenSearch Benchmark 计算指标的方式与传统的客户端-服务器系统不同。有关如何计算指标的详细信息，请参阅 [OpenSearch Benchmark 与传统客户端-服务器系统之间的差异]({{site.url}}{{site.baseurl}}/benchmark/user-guide/concepts/#differences-between-opensearch-benchmark-and-a-traditional-client-server-system)。
+OpenSearch Benchmark 计算指标的方式与传统的客户端-服务器系统不同。有关如何计算指标的详细信息，请参阅 [OpenSearch Benchmark 与传统客户端-服务器系统之间的差异](/benchmark/user-guide/concepts#differences-between-opensearch-benchmark-and-a-traditional-client-server-system)。
 
 ## 与 OpenSearch Dashboards 集成
 
 要将 OpenSearch Benchmark 结果与 OpenSearch Dashboards 集成，请使用以下步骤：
 
-1. [配置 OpenSearch Benchmark]({{site.url}}{{site.baseurl}}/benchmark/user-guide/install-and-configure/configuring-benchmark/) 以将结果存储在 OpenSearch 中。
+1. [配置 OpenSearch Benchmark](/benchmark/user-guide/install-and-configure/configuring-benchmark) 以将结果存储在 OpenSearch 中。
 2. 在 OpenSearch Dashboards 中为基准测试结果创建索引模式。
 3. 创建可视化和仪表板以分析基准测试数据。
-
 
 ## 常见陷阱
 
@@ -209,7 +195,6 @@ def run_benchmark():
     results = opensearch_benchmark.run()
     return {'environment': environment, 'results': results}
 ```
-{% include copy.html %}
 
 通过记录这些详细信息，您可以确保正确解释测试结果，并且在必要时可以重现测试。
 
@@ -242,7 +227,6 @@ security:
   client_certificate: /path/to/client.crt
   client_key: /path/to/client.key
 ```
-{% include copy.html %}
 
 ## 维护
 
@@ -260,7 +244,6 @@ opensearch-benchmark update-workload geonames
 # 清理旧数据
 opensearch-benchmark clean
 ```
-{% include copy.html %}
 
 ## Amazon OpenSearch Serverless 注意事项
 

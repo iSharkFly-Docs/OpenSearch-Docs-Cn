@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 饼图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 50
 ---
 
 # 可视化编辑器中的饼图
@@ -13,7 +8,7 @@ nav_order: 50
 
 ## 创建饼图
 
-以下示例相互构建，从基本图表开始逐步添加自定义设置。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本图表开始逐步添加自定义设置。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本饼图
 
@@ -22,7 +17,6 @@ nav_order: 50
 ```sql
 source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 ```
-{% include copy.html %}
 
 运行此查询后，可视化编辑器会自动映射字段：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 
 默认渲染为**环形**图。每个航空公司显示为与其事件数量成比例的彩色扇区，如下图所示。
 
-![按航空公司显示计数的环形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/pie-chart-donut-result.png){: width="100%" }
+*按航空公司显示计数的环形图*
 
 ### 自定义饼图
 
@@ -42,11 +36,11 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 1. 启用**显示标签**以在每个扇区旁边显示航空公司名称。
 1. 将**截断后**设置为 `300` 以显示较长的标签文本，如下图所示。
 
-![启用饼图模式、显示值和显示标签的饼图设置]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/pie-chart-settings-custom.png){: width="400" }
+*启用饼图模式、显示值和显示标签的饼图设置*
 
 结果是一个完整的饼图，每个扇区上都显示类别标签和数值，如下图所示。
 
-![显示标签和值的饼图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/pie-chart-labels-result.png){: width="100%" }
+*显示标签和值的饼图*
 
 ## 配置饼图
 
@@ -63,7 +57,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 饼图
 
@@ -78,7 +72,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 
 ### 标准选项
 
-有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 图例
 

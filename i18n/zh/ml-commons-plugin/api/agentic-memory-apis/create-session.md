@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 创建会话
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 40
 ---
 
 # 创建会话 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 使用此 API 在记忆容器中创建新会话。会话表示用户和代理之间的不同交互上下文。
 
@@ -50,7 +45,6 @@ POST /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN/memories/sessions
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：自定义会话 ID
 
@@ -75,7 +69,6 @@ POST /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN/memories/sessions
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：自动生成的会话 ID
 

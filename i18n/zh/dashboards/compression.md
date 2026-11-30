@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 网络压缩
-parent: 设置和管理
-nav_order: 50
 ---
 
 # 网络压缩
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 OpenSearch Dashboards 支持自动压缩 JavaScript 和 CSS 包以减少网络传输大小。当将 OpenSearch Dashboards 部署在具有响应大小限制的代理、网关或负载均衡器后面时，此功能特别有用。
 
@@ -49,7 +45,6 @@ OpenSearch Dashboards 使用以下压缩算法生成所有插件包的预压缩�
     compression:
       enabled: true
   ```
-  {% include copy.html %}
 
 ### `server.compression.referrerWhitelist`
 
@@ -67,7 +62,6 @@ OpenSearch Dashboards 使用以下压缩算法生成所有插件包的预压缩�
         - trusted-proxy.example.com
         - api-gateway.example.com
   ```
-  {% include copy.html %}
 
 ## 在代理中使用压缩
 
@@ -79,7 +73,6 @@ OpenSearch Dashboards 使用以下压缩算法生成所有插件包的预压缩�
 curl -H 'Accept-Encoding: br' \
   https://your-dashboards-host/bundles/plugin/observabilityDashboards/observabilityDashboards.plugin.js
 ```
-{% include copy.html %}
 
 响应包含 `Content-Encoding: br` 标头，表示已应用 Brotli 压缩:
 
@@ -102,7 +95,6 @@ Transfer-Encoding: chunked
 curl -H 'Accept-Encoding: gzip' \
   https://your-dashboards-host/bundles/plugin/observabilityDashboards/observabilityDashboards.plugin.js
 ```
-{% include copy.html %}
 
 响应包含 `Content-Encoding: gzip` 标头:
 
@@ -126,7 +118,6 @@ Transfer-Encoding: chunked
 ```bash
 curl https://your-dashboards-host/bundles/plugin/observabilityDashboards/observabilityDashboards.plugin.js
 ```
-{% include copy.html %}
 
 ### 代理配置示例
 
@@ -143,7 +134,6 @@ location / {
     proxy_set_header Host $host;
 }
 ```
-{% include copy.html %}
 
 #### Apache
 
@@ -156,7 +146,6 @@ location / {
     RequestHeader set Accept-Encoding "br, gzip"
 </Location>
 ```
-{% include copy.html %}
 
 ## 代理响应大小限制
 
@@ -166,7 +155,6 @@ location / {
    ```
    Accept-Encoding: br, gzip
    ```
-   {% include copy.html %}
 
 2. 验证压缩包的大小是否在代理限制范围内。大多数 OpenSearch Dashboards 插件包使用 Brotli 压缩后小于 3 MB。
 

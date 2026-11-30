@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 散点图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 55
 ---
 
 # 可视化编辑器中的散点图
@@ -13,7 +8,7 @@ nav_order: 55
 
 ## 创建散点图
 
-以下示例相互构建，从基本的双变量散点图开始逐步添加维度。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本的双变量散点图开始逐步添加维度。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本散点图
 
@@ -22,7 +17,6 @@ nav_order: 55
 ```sql
 source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, DistanceMiles
 ```
-{% include copy.html %}
 
 运行此查询后，选择**散点图**作为图表类型。字段映射如下：
 
@@ -31,15 +25,15 @@ source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, Dist
 
 结果是一个显示票价与飞行距离关系的散点图。每个点代表一次航班，如下图所示。
 
-![显示平均航班价格与距离比较的基本散点图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/scatter/scatter-two-num-fields.png){: width="100%" }
+*显示平均航班价格与距离比较的基本散点图*
 
 ### 使用阈值
 
 要应用阈值，请在**散点图**部分启用**使用阈值颜色**。然后打开**阈值**部分并添加 `6000` 的阈值以突出显示长途航班，如下图所示。
 
-![在 6000 处设置阈值以突出显示长途航班的散点图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/scatter/scatter-with-threshold.png){: width="100%" }
+*在 6000 处设置阈值以突出显示长途航班的散点图*
 
-有关更多信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关更多信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 添加颜色维度
 
@@ -48,13 +42,12 @@ source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, Dist
 ```sql
 source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, DistanceMiles, DestWeather
 ```
-{% include copy.html %}
 
 此查询返回两个数值字段：`AvgTicketPrice` 和 `DistanceMiles`。选择 `DestWeather` 作为**颜色**字段。
 
 结果是一个将点拆分为颜色编码组的散点图——每种天气条件以不同颜色渲染，如下图所示。
 
-![带有颜色编码天气类别的散点图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/scatter/scatter-two-numerical-one-cate-fields.png){: width="100%" }
+*带有颜色编码天气类别的散点图*
 
 ### 添加大小维度
 
@@ -63,13 +56,12 @@ source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, Dist
 ```sql
 source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, DistanceMiles, DestWeather, FlightDelayMin
 ```
-{% include copy.html %}
 
 此查询返回三个数值字段：`AvgTicketPrice`、`DistanceMiles` 和 `FlightDelayMin`。选择 `DestWeather` 作为**颜色**字段并将 `FlightDelayMin` 映射到**大小**字段。
 
 点现在大小不同——较大的气泡代表较长的延误。每种颜色仍然代表一种天气条件，使得可以识别某些天气类型是否与较高的价格和较长的延误相关，如下图所示。
 
-![大小代表航班延误分钟数的散点图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/scatter/scatter-two-numerical-one-cate-fields-one-size.png){: width="100%" }
+*大小代表航班延误分钟数的散点图*
 
 ## 配置散点图
 
@@ -87,7 +79,7 @@ source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, Dist
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 散点图
 
@@ -102,15 +94,15 @@ source = opensearch_dashboards_sample_data_flights | fields AvgTicketPrice, Dist
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 图例
 

@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 解析索引
-parent: 核心索引 API
-grand_parent: 索引 API
-nav_order: 70
 ---
 
 # 解析索引 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 解析索引 API 帮助您了解 OpenSearch 如何解析匹配指定名称或通配符表达式的别名、数据流和具体索引。
 
@@ -38,55 +33,34 @@ GET /_resolve/index/{name}
 
 以下部分提供了解析 API 请求的示例。
 
-
 ### 解析具体索引
-
 
 <!-- spec_insert_start
 component: example_code
 rest: GET /_resolve/index/my-index-001
 -->
-{% capture step1_rest %}
+
 GET /_resolve/index/my-index-001
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.resolve_index(
   name = "my-index-001"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 使用通配符解析索引
-
 
 <!-- spec_insert_start
 component: example_code
 rest: GET /_resolve/index/my-index-*
 -->
-{% capture step1_rest %}
+
 GET /_resolve/index/my-index-*
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.resolve_index(
   name = "my-index-*"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 解析数据流或别名
@@ -97,22 +71,13 @@ response = client.indices.resolve_index(
 component: example_code
 rest: GET /_resolve/index/logs-app
 -->
-{% capture step1_rest %}
+
 GET /_resolve/index/logs-app
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.resolve_index(
   name = "logs-app"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 在远程集群中使用通配符解析隐藏索引
@@ -123,23 +88,14 @@ response = client.indices.resolve_index(
 component: example_code
 rest: GET /_resolve/index/my-index-*,remote-cluster:my-index-*?expand_wildcards=hidden
 -->
-{% capture step1_rest %}
+
 GET /_resolve/index/my-index-*,remote-cluster:my-index-*?expand_wildcards=hidden
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.resolve_index(
   name = "my-index-*,remote-cluster:my-index-*",
   params = { "expand_wildcards": "hidden" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

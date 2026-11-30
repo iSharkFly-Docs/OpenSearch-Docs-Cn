@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 泰语
-parent: 分词器
-nav_order: 140
 ---
 
 # Thai tokenizer
@@ -41,7 +38,6 @@ PUT /thai_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -54,7 +50,6 @@ POST /thai_index/_analyze
   "text": "ฉันชอบไปเที่ยวที่เชียงใหม่"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

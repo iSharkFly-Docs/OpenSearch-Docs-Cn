@@ -1,16 +1,5 @@
 ---
-layout: default
 title: 工作负载剖析
-nav_order: 22
-has_children: true
-has_toc: false
-redirect_from:
-  - /benchmark/user-guide/understanding-workloads/anatomy-of-a-workload/
-  - /benchmark/reference/workloads/
-  - /benchmark/reference/workloads/index/
-  - /benchmark/workloads/
-  - /benchmark/workloads/index/
-  - /benchmark/user-guide/understanding-workloads/
 ---
 
 # 工作负载剖析
@@ -30,10 +19,10 @@ redirect_from:
 
 `workload.json` 文件通常包含以下元素:
 
-- [`indices`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/indices/): 定义工作负载使用的相关索引和索引模板。要创建索引，请指定其 `name`。要向索引添加定义，请使用 `body` 选项并将其指向包含索引定义的 JSON 文件。
-- [`corpora`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/corpora/): 定义工作负载使用的所有文档语料库，包括包含文档的源文件以及每个文件中的文档数量。
-- [`operations`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/operations/): **可选**。列出工作负载执行的 OpenSearch API 操作以及它们的参数化方式。例如，您可以列出一个名为 `create-index` 的操作，该操作在基准测试集群中创建一个索引，OpenSearch Benchmark 可以向其中写入文档。
-- [`schedule`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/schedule/): 内联定义操作及其运行顺序。或者，您可以使用 `operations` 对操作进行分组，并使用 [`test_procedures`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/test-procedures/) 参数指定操作顺序。
+- [`indices`](/benchmark/reference/workloads/indices): 定义工作负载使用的相关索引和索引模板。要创建索引，请指定其 `name`。要向索引添加定义，请使用 `body` 选项并将其指向包含索引定义的 JSON 文件。
+- [`corpora`](/benchmark/reference/workloads/corpora): 定义工作负载使用的所有文档语料库，包括包含文档的源文件以及每个文件中的文档数量。
+- [`operations`](/benchmark/reference/workloads/operations): **可选**。列出工作负载执行的 OpenSearch API 操作以及它们的参数化方式。例如，您可以列出一个名为 `create-index` 的操作，该操作在基准测试集群中创建一个索引，OpenSearch Benchmark 可以向其中写入文档。
+- [`schedule`](/benchmark/reference/workloads/schedule): 内联定义操作及其运行顺序。或者，您可以使用 `operations` 对操作进行分组，并使用 [`test_procedures`](/benchmark/reference/workloads/test-procedures) 参数指定操作顺序。
 
 以下示例工作负载展示了这些元素如何协同工作。您可以在自己的基准测试配置中运行此工作负载:
 
@@ -109,14 +98,14 @@ redirect_from:
 ```json
 {
   "settings": {
-    "index.number_of_shards": {% raw %}{{number_of_shards | default(1)}}{% endraw %},
-    "index.number_of_replicas": {% raw %}{{number_of_replicas | default(0)}}{% endraw %},
-    "index.queries.cache.enabled": {% raw %}{{query_cache_enabled | default(false) | tojson}}{% endraw %},
-    "index.requests.cache.enable": {% raw %}{{requests_cache_enabled | default(false) | tojson}}{% endraw %}
+    "index.number_of_shards": {{number_of_shards | default(1)}},
+    "index.number_of_replicas": {{number_of_replicas | default(0)}},
+    "index.queries.cache.enabled": {{query_cache_enabled | default(false) | tojson}},
+    "index.requests.cache.enable": {{requests_cache_enabled | default(false) | tojson}}
   },
   "mappings": {
     "_source": {
-      "enabled": {% raw %}{{ source_enabled | default(true) | tojson }}{% endraw %}
+      "enabled": {{ source_enabled | default(true) | tojson }}
     },
     "properties": {
       "surcharge": {
@@ -189,10 +178,10 @@ redirect_from:
         "scaling_factor": 100,
         "type": "scaled_float"
       },
-      "trip_distance": {% raw %}{%- if trip_distance_mapping is defined %} {{ trip_distance_mapping | tojson }} {%- else %}{% endraw %} {
+      "trip_distance": {%- if trip_distance_mapping is defined %} {{ trip_distance_mapping | tojson }} {%- else %} {
         "scaling_factor": 100,
         "type": "scaled_float"
-      }{% raw %}{%- endif %}{% endraw %},
+      }{%- endif %},
       "pickup_location": {
         "type": "geo_point"
       }
@@ -220,18 +209,18 @@ redirect_from:
     {
       "name": "index",
       "operation-type": "bulk",
-      "bulk-size": {% raw %}{{bulk_size | default(10000)}}{% endraw %},
-      "ingest-percentage": {% raw %}{{ingest_percentage | default(100)}}{% endraw %}
+      "bulk-size": {{bulk_size | default(10000)}},
+      "ingest-percentage": {{ingest_percentage | default(100)}}
     },
     {
       "name": "update",
       "operation-type": "bulk",
-      "bulk-size": {% raw %}{{bulk_size | default(10000)}},
+      "bulk-size": {{bulk_size | default(10000)}},
       "ingest-percentage": {{ingest_percentage | default(100)}},
       "conflicts": "{{conflicts | default('random')}}",
       "on-conflict": "{{on_conflict | default('update')}}",
       "conflict-probability": {{conflict_probability | default(25)}},
-      "recency": {{recency | default(0)}}{% endraw %}
+      "recency": {{recency | default(0)}}
     },
     {
       "name": "wait-until-merges-finish",
@@ -587,11 +576,11 @@ redirect_from:
         {
           "operation": {
             "operation-type": "create-index",
-            "settings": {% raw %}{%- if index_settings is defined %} {{ index_settings | tojson }} {%- else %}{
+            "settings": {%- if index_settings is defined %} {{ index_settings | tojson }} {%- else %}{
               "index.codec": "best_compression",
               "index.refresh_interval": "30s",
               "index.translog.flush_threshold_size": "4g"
-            }{%- endif %}{% endraw %}
+            }{%- endif %}
           }
         },
         {
@@ -600,7 +589,7 @@ redirect_from:
             "operation-type": "cluster-health",
             "index": "nyc_taxis",
             "request-params": {
-              "wait_for_status": {% raw %}"{{ cluster_health | default('green') }}"{% endraw %},
+              "wait_for_status": "{{ cluster_health | default('green') }}",
               "wait_for_no_relocating_shards": "true"
             },
             "retry-until-success": true
@@ -609,8 +598,8 @@ redirect_from:
         {
           "operation": "index",
           "warmup-time-period": 240,
-          "clients": {% raw %}{{ bulk_indexing_clients | default(8) }},
-          "ignore-response-error-level": "{{ error_level | default('non-fatal') }}"{% endraw %}
+          "clients": {{ bulk_indexing_clients | default(8) }},
+          "ignore-response-error-level": "{{ error_level | default('non-fatal') }}"
         },
         {
           "name": "refresh-after-index",
@@ -620,9 +609,9 @@ redirect_from:
           "operation": {
             "operation-type": "force-merge",
             "request-timeout": 7200
-            {% raw %}{%- if force_merge_max_num_segments is defined %}{% endraw %},
-            "max-num-segments": {% raw %}{{ force_merge_max_num_segments | tojson }}{% endraw %}
-            {% raw %}{%- endif %}{% endraw %}
+            {%- if force_merge_max_num_segments is defined %},
+            "max-num-segments": {{ force_merge_max_num_segments | tojson }}
+            {%- endif %}
           }
         },
         {
@@ -657,71 +646,71 @@ redirect_from:
           "operation": "default",
           "warmup-iterations": 50,
           "iterations": 100
-          {% raw %}{%- if not target_throughput %}{% endraw %}
+          {%- if not target_throughput %}
           ,"target-throughput": 3
-          {% raw %}{%- elif target_throughput is string and target_throughput.lower() == 'none' %}{% endraw %}
-          {% raw %}{%- else %}{% endraw %}
-          ,"target-throughput": {% raw %}{{ target_throughput | tojson }}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
-          {% raw %}{%-if search_clients is defined and search_clients %}{% endraw %}
-          ,"clients": {% raw %}{{ search_clients | tojson}}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
+          {%- elif target_throughput is string and target_throughput.lower() == 'none' %}
+          {%- else %}
+          ,"target-throughput": {{ target_throughput | tojson }}
+          {%- endif %}
+          {%-if search_clients is defined and search_clients %}
+          ,"clients": {{ search_clients | tojson}}
+          {%- endif %}
         },
         {
           "operation": "range",
           "warmup-iterations": 50,
           "iterations": 100
-          {% raw %}{%- if not target_throughput %}{% endraw %}
+          {%- if not target_throughput %}
           ,"target-throughput": 0.7
-          {% raw %}{%- elif target_throughput is string and target_throughput.lower() == 'none' %}{% endraw %}
-          {% raw %}{%- else %}{% endraw %}
-          ,"target-throughput": {% raw %}{{ target_throughput | tojson }}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
-          {% raw %}{%-if search_clients is defined and search_clients %}{% endraw %}
-          ,"clients": {% raw %}{{ search_clients | tojson}}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
+          {%- elif target_throughput is string and target_throughput.lower() == 'none' %}
+          {%- else %}
+          ,"target-throughput": {{ target_throughput | tojson }}
+          {%- endif %}
+          {%-if search_clients is defined and search_clients %}
+          ,"clients": {{ search_clients | tojson}}
+          {%- endif %}
         },
         {
           "operation": "distance_amount_agg",
           "warmup-iterations": 50,
           "iterations": 50
-          {% raw %}{%- if not target_throughput %}{% endraw %}
+          {%- if not target_throughput %}
           ,"target-throughput": 2
-          {% raw %}{%- elif target_throughput is string and target_throughput.lower() == 'none' %}{% endraw %}
-          {% raw %}{%- else %}{% endraw %}
-          ,"target-throughput": {% raw %}{{ target_throughput | tojson }}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
-          {% raw %}{%-if search_clients is defined and search_clients %}{% endraw %}
-          ,"clients": {% raw %}{{ search_clients | tojson}}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
+          {%- elif target_throughput is string and target_throughput.lower() == 'none' %}
+          {%- else %}
+          ,"target-throughput": {{ target_throughput | tojson }}
+          {%- endif %}
+          {%-if search_clients is defined and search_clients %}
+          ,"clients": {{ search_clients | tojson}}
+          {%- endif %}
         },
         {
           "operation": "autohisto_agg",
           "warmup-iterations": 50,
           "iterations": 100
-          {% raw %}{%- if not target_throughput %}{% endraw %}
+          {%- if not target_throughput %}
           ,"target-throughput": 1.5
-          {% raw %}{%- elif target_throughput is string and target_throughput.lower() == 'none' %}{% endraw %}
-          {% raw %}{%- else %}{% endraw %}
-          ,"target-throughput": {% raw %}{{ target_throughput | tojson }}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
-          {% raw %}{%-if search_clients is defined and search_clients %}{% endraw %}
-          ,"clients": {% raw %}{{ search_clients | tojson}}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
+          {%- elif target_throughput is string and target_throughput.lower() == 'none' %}
+          {%- else %}
+          ,"target-throughput": {{ target_throughput | tojson }}
+          {%- endif %}
+          {%-if search_clients is defined and search_clients %}
+          ,"clients": {{ search_clients | tojson}}
+          {%- endif %}
         },
         {
           "operation": "date_histogram_agg",
           "warmup-iterations": 50,
           "iterations": 100
-          {% raw %}{%- if not target_throughput %}{% endraw %}
+          {%- if not target_throughput %}
           ,"target-throughput": 1.5
-          {% raw %}{%- elif target_throughput is string and target_throughput.lower() == 'none' %}{% endraw %}
-          {% raw %}{%- else %}{% endraw %}
-          ,"target-throughput": {% raw %}{{ target_throughput | tojson }}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
-          {% raw %}{%-if search_clients is defined and search_clients %}{% endraw %}
-          ,"clients": {% raw %}{{ search_clients | tojson}}{% endraw %}
-          {% raw %}{%- endif %}{% endraw %}
+          {%- elif target_throughput is string and target_throughput.lower() == 'none' %}
+          {%- else %}
+          ,"target-throughput": {{ target_throughput | tojson }}
+          {%- endif %}
+          {%-if search_clients is defined and search_clients %}
+          ,"clients": {{ search_clients | tojson}}
+          {%- endif %}
         }
       ]
     }
@@ -769,7 +758,7 @@ redirect_from:
 
 ### 具有单个任务的工作负载
 
-以下工作负载运行具有单个任务的基准测试: `match_all` 查询。由于没有指示 `clients`，因此只使用一个客户端。根据 [`schedule`]({{site.url}}{{site.baseurl}}/benchmark/reference/workloads/schedule/)，工作负载以 10 次操作/秒的速度使用 1 个客户端运行 `match_all` 查询，使用 100 次迭代进行预热，并使用接下来的 100 次迭代来衡量基准测试:
+以下工作负载运行具有单个任务的基准测试: `match_all` 查询。由于没有指示 `clients`，因此只使用一个客户端。根据 [`schedule`](/benchmark/reference/workloads/schedule)，工作负载以 10 次操作/秒的速度使用 1 个客户端运行 `match_all` 查询，使用 100 次迭代进行预热，并使用接下来的 100 次迭代来衡量基准测试:
 
 ```json
 {
@@ -813,5 +802,5 @@ redirect_from:
 
 ## 下一步
 
-- 有关每个预打包工作负载的数据、集群要求和查询类型，请参阅[工作负载类型]({{site.url}}{{site.baseurl}}/benchmark/workload-types/)。
-- 有关创建自己的工作负载的信息，请参阅[创建自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)。
+- 有关每个预打包工作负载的数据、集群要求和查询类型，请参阅[工作负载类型](/benchmark/workload-types)。
+- 有关创建自己的工作负载的信息，请参阅[创建自定义工作负载](/benchmark/creating-custom-workloads)。

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: substringAfter()
-parent: Functions
-grand_parent: 管道
-nav_order: 60
 ---
 
 <!-- vale off -->
@@ -23,7 +19,6 @@ For example, to extract the value after the first occurrence of the `=` characte
 ```
 'substringAfter(/header, "=")'
 ```
-{% include copy.html %}
 
 If `/header` contains `Content-Type=application/json`, the function returns `application/json`.
 
@@ -32,12 +27,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 'substringAfter("hello-world-foo", "-")'
 ```
-{% include copy.html %}
 
 The function returns `world-foo` because it extracts the portion of the string after the first `-` character.
 
+::: info NOTE
 The `substringAfter()` function performs a case-sensitive search.
-{: .note}
+:::
 
 ## Example
 
@@ -64,7 +59,6 @@ substring-after-demo:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -76,7 +70,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
         {"email":"admin@opensearch.org"}
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

@@ -1,11 +1,5 @@
 ---
-layout: default
 title: HTTP 身份验证
-has_children: false
-nav_order: 40
-parent: 连接器
-grand_parent: 连接到外部托管的模型
-great_grand_parent: 集成 ML 模型
 ---
 
 # HTTP 身份验证
@@ -43,13 +37,11 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
-有关您的平台期望的令牌字段名称和标头格式，请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)中您的平台和模型的蓝图。
+有关您的平台期望的令牌字段名称和标头格式，请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)中您的平台和模型的蓝图。
 
 ## 客户端证书身份验证
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
 客户端证书身份验证（也称为双向 TLS (mTLS)）允许连接器在连接到外部托管的模型时提供客户端证书。连接的双方在 TLS 握手期间相互验证：端点使用服务器证书证明其身份，连接器使用客户端证书证明其身份。当模型端点需要客户端证书而不是在请求标头中传递的令牌时，请使用 mTLS。
 
@@ -67,7 +59,7 @@ POST /_plugins/_ml/connectors/_create
 | `keystore_password` | String | 可选 | 保护 PKCS12 密钥库的密码。对于没有密码的密钥库，请省略它。 |
 | `ca_cert_pem` | String | 可选 | PEM 格式的一个或多个 CA 证书，用于验证端点的服务器证书。接受中间证书和根证书的捆绑包。如果省略，则使用 Java 默认信任库。当端点使用私有 CA 时提供此字段。 |
 
-`mutual_tls_enabled` 和 `keystore_type` 字段属于连接器的 `client_config` 对象。有关两者的描述，请参阅 [client_config 对象]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-client_config-object)。
+`mutual_tls_enabled` 和 `keystore_type` 字段属于连接器的 `client_config` 对象。有关两者的描述，请参阅 [client_config 对象](/ml-commons-plugin/api/connector-apis/create-connector#the-client_config-object)。
 
 ### 先决条件
 
@@ -83,23 +75,20 @@ POST /_plugins/_ml/connectors/_create
     }
   }
   ```
-  {% include copy-curl.html %}
 
 - 连接器使用 `http` 协议。有关更多信息，请参阅[限制](#restrictions)。
-- 端点 URL 与受信任的端点匹配。有关更多信息，请参阅[添加受信任的端点]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index#adding-trusted-endpoints)。
+- 端点 URL 与受信任的端点匹配。有关更多信息，请参阅[添加受信任的端点](/ml-commons-plugin/remote-models/#adding-trusted-endpoints)。
 - PEM 格式的私钥未加密且使用 PKCS #8 编码（`-----BEGIN PRIVATE KEY-----`）。不支持 PKCS #1 密钥（`-----BEGIN RSA PRIVATE KEY-----`）。要将 PKCS #1 密钥转换为 PKCS #8，请使用以下命令：
 
 ```bash
 openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in rsa_key.pem -out pkcs8_key.pem
 ```
-{% include copy.html %}
 
 Base64 编码的 PEM 值会自动检测和解码。由于 Base64 编码避免了手动转义换行符，因此它是多行证书的更方便选项。要对证书或密钥进行 Base64 编码，请使用以下命令：
 
 ```bash
 base64 -i client-cert.pem
 ```
-{% include copy.html %}
 
 ### 使用 PEM 证书
 
@@ -137,10 +126,10 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 由于 `PEM` 是默认值，因此在使用 PEM 证书时可以省略 `keystore_type`。
-{: .note}
+:::
 
 ### 使用 PKCS12 密钥库
 
@@ -178,7 +167,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 要从现有的 PEM 证书和密钥创建 PKCS12 密钥库并对其进行 Base64 编码，请使用以下命令：
 
@@ -186,7 +174,6 @@ POST /_plugins/_ml/connectors/_create
 openssl pkcs12 -export -in client-cert.pem -inkey client-key.pem -out client.p12 -name client
 base64 -i client.p12
 ```
-{% include copy.html %}
 
 ### 证书链和自定义 CA 证书
 
@@ -197,12 +184,13 @@ base64 -i client.p12
 - 如果您提供 `ca_cert_pem`，OpenSearch 仅根据它包含的证书验证服务器证书。该字段接受捆绑包，因此您可以包括中间证书和根证书。当端点使用私有 CA 时提供此字段。
 - 如果省略 `ca_cert_pem`，OpenSearch 将根据 Java 默认信任库验证服务器证书。
 
+::: warning IMPORTANT
 由于私有 CA 通常不存在于默认信任库中，请提供 `ca_cert_pem` 而不是将 `skip_ssl_verification` 设置为 `true`。启用 mTLS 时会拒绝跳过验证。
-{: .important}
+:::
 
 ### 轮换证书
 
-要轮换即将到期的证书，请在更新请求中发送新的证书材料，如[更新连接器凭证]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#updating-connector-credentials)中所述。您无需取消部署模型或重新启动任何节点。
+要轮换即将到期的证书，请在更新请求中发送新的证书材料，如[更新连接器凭证](/ml-commons-plugin/remote-models/connectors#updating-connector-credentials)中所述。您无需取消部署模型或重新启动任何节点。
 
 OpenSearch 检测到更改并为后续预测请求构建新的 HTTP 客户端。被替换的客户端在宽限期后关闭，因此已在进行中的请求针对先前的证书完成。
 
@@ -218,6 +206,6 @@ OpenSearch 检测到更改并为后续预测请求构建新的 HTTP 客户端。
 
 ## 后续步骤
 
-- 要查找您的平台和模型的蓝图，请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
-- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
-- 有关所有连接器字段（包括 `client_config` 对象）的描述，请参阅[创建连接器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields)。
+- 要查找您的平台和模型的蓝图，请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)。
+- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。
+- 有关所有连接器字段（包括 `client_config` 对象）的描述，请参阅[创建连接器 API](/ml-commons-plugin/api/connector-apis/create-connector#request-body-fields)。

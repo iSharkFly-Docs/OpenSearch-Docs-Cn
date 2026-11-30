@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 获取摄取状态
-parent: 拉取式摄取管理
-grand_parent: 索引 API
-nav_order: 30
 ---
 
 # 获取摄取状态 API
-**引入版本 3.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 3.0" />
 
-返回使用[拉取式摄取]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/)的一个或多个索引中每个分片的当前摄取状态。此 API 支持分页。
+返回使用[拉取式摄取](/im-plugin/pull-based-ingestion/)的一个或多个索引中每个分片的当前摄取状态。此 API 支持分页。
 
 ## 端点
 
@@ -44,22 +39,13 @@ GET /{index}/ingestion/_state
 component: example_code
 rest: GET /my-index/ingestion/_state
 -->
-{% capture step1_rest %}
+
 GET /my-index/ingestion/_state
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.get_state(
   index = "my-index"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -98,23 +84,14 @@ response = client.ingestion.get_state(
 component: example_code
 rest: GET /my-index/ingestion/_state?size=20
 -->
-{% capture step1_rest %}
+
 GET /my-index/ingestion/_state?size=20
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.get_state(
   index = "my-index",
   params = { "size": "20" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 如果有更多可用结果，响应将包含 `next_page_token` 字段。要检索下一页，在 `next_token` 查询参数中提供其值：
@@ -123,23 +100,14 @@ response = client.ingestion.get_state(
 component: example_code
 rest: GET /my-index/ingestion/_state?size=20&next_token=<next_page_token>
 -->
-{% capture step1_rest %}
+
 GET /my-index/ingestion/_state?size=20&next_token=<next_page_token>
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.ingestion.get_state(
   index = "my-index",
   params = { "size": "20", "next_token": "<next_page_token>" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 响应正文字段
@@ -182,7 +150,7 @@ response = client.ingestion.get_state(
 | :--- | :--- | :--- |
 | `shard` | Integer | 分片编号。 |
 | `poller_state` | String | 分片轮询器的当前状态。有效值为 `NONE`、`POLLING`、`PROCESSING`、`PAUSED` 和 `CLOSED`。 |
-| `error_policy` | String | 处理失败消息的策略：`DROP` 或 `BLOCK`。参见[更新错误策略]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/#updating-the-error-policy)。 |
+| `error_policy` | String | 处理失败消息的策略：`DROP` 或 `BLOCK`。参见[更新错误策略](/im-plugin/pull-based-ingestion/#updating-the-error-policy)。 |
 | `poller_paused` | Boolean | 分片的摄取是否已暂停。 |
 | `write_block_enabled` | Boolean | 是否为分片启用了写入块。 |
 | `batch_start_pointer` | String | 源中轮询器在分片恢复期间恢复的位置，例如 Kafka 偏移量或 Kinesis 序列号。 |

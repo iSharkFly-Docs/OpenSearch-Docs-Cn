@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 更新代理
-parent: 代理 API
-grand_parent: ML API
-nav_order: 15
 ---
 
 # 更新代理 API
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 使用此 API 更新现有代理的配置。
 
@@ -61,7 +56,6 @@ PUT /_plugins/_ml/agents/N8AE1osB0jLkkocYjz7D
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

@@ -1,17 +1,10 @@
 ---
-layout: default
 title: 在报告 CLI 中使用环境变量
-nav_order: 35
-parent: 使用 CLI 进行报告
-grand_parent: 报告
-redirect_from:
-  - /reporting/rep-cli-env-var/
-  - /dashboards/reporting-cli/rep-cli-env-var/
 ---
 
 # 在报告 CLI 中使用环境变量
 
-您可以将值设置为环境变量，而不是在命令行上提供。有关具有对应环境变量的选项列表，请参阅[报告 CLI 选项]({{site.url}}{{site.baseurl}}/dashboards/reporting/rep-cli-options/)。
+您可以将值设置为环境变量，而不是在命令行上提供。有关具有对应环境变量的选项列表，请参阅[报告 CLI 选项](/dashboards/reporting/rep-cli-options)。
 
 通过以下方式之一设置环境变量:
 
@@ -44,7 +37,6 @@ OPENSEARCH_PASSWORD=<password>
 ```bash
 opensearch-reporting-cli --format png --auth basic
 ```
-{% include copy.html %}
 
 报告保存到当前目录为 `daily-traffic.png`。
 
@@ -68,7 +60,6 @@ OPENSEARCH_TO=<recipient-email>
 ```bash
 opensearch-reporting-cli --url '<dashboards-url>'
 ```
-{% include copy.html %}
 
 如果您的 SMTP 服务器不需要身份验证，请省略 `OPENSEARCH_SMTP_USERNAME` 和 `OPENSEARCH_SMTP_PASSWORD`。
 
@@ -97,14 +88,12 @@ opensearch-reporting-cli --url '<dashboards-url>'
 ```bash
 opensearch-reporting-cli --url '<dashboards-url>' --transport ses --from <sender-email> --to <recipient-email>
 ```
-{% include copy.html %}
 
 或者，在 `.env` 文件中设置 `OPENSEARCH_TRANSPORT`、`OPENSEARCH_FROM` 和 `OPENSEARCH_TO`，然后仅提供 URL:
 
 ```bash
 opensearch-reporting-cli --url '<dashboards-url>'
 ```
-{% include copy.html %}
 
 ## 自定义电子邮件
 

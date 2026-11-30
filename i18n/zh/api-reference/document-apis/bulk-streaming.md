@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 流式批量操作
-parent: 文档 API
-nav_order: 25
-redirect_from:
- - /opensearch/rest-api/document-apis/bulk/streaming/
 ---
 
 # 流式批量操作 API
-**2.17.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.17.0 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/OpenSearch/issues/9065)。
-{: .warning}
+:::
 
-流式批量操作允许您通过流式传输请求并以流式响应获取结果的方式来添加、更新或删除多个文档。与传统的[批量操作 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 相比，流式摄取消除了估算批次大小的需要（批次大小受任何给定时间集群运行状态的影响），并自然地在多个客户端和集群之间应用背压。流式传输通过 HTTP/2 或 HTTP/1.1（使用分块传输编码）工作，具体取决于客户端和集群的能力。
+流式批量操作允许您通过流式传输请求并以流式响应获取结果的方式来添加、更新或删除多个文档。与传统的[批量操作 API](/api-reference/document-apis/bulk) 相比，流式摄取消除了估算批次大小的需要（批次大小受任何给定时间集群运行状态的影响），并自然地在多个客户端和集群之间应用背压。流式传输通过 HTTP/2 或 HTTP/1.1（使用分块传输编码）工作，具体取决于客户端和集群的能力。
 
-默认的 HTTP 传输方法不支持流式传输。您必须安装 [`transport-reactor-netty4`]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/network-settings/#selecting-the-transport) HTTP 传输插件并将其用作默认的 HTTP 传输层。`transport-reactor-netty4` 插件和流式批量操作 API 都是实验性的。
-{: .note}
+::: info NOTE
+默认的 HTTP 传输方法不支持流式传输。您必须安装 [`transport-reactor-netty4`](/install-and-configure/configuring-opensearch/network-settings#selecting-the-transport) HTTP 传输插件并将其用作默认的 HTTP 传输层。`transport-reactor-netty4` 插件和流式批量操作 API 都是实验性的。
+:::
 
 ## 端点
 
@@ -26,11 +22,11 @@ POST _bulk/stream
 POST {index}/_bulk/stream
 ```
 
-如果您在路径中指定索引，则无需在[请求正文块]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/#request-body)中包含它。
+如果您在路径中指定索引，则无需在[请求正文块](/api-reference/document-apis/bulk#request-body)中包含它。
 
+::: info NOTE
 OpenSearch 也接受对 `_bulk/stream` 路径的 PUT 请求，但我们强烈建议使用 POST。PUT 的公认用法——在给定路径上添加或替换单个资源——对于流式批量请求没有意义。
-{: .note }
-
+:::
 
 ## 查询参数
 
@@ -46,13 +42,10 @@ OpenSearch 也接受对 `_bulk/stream` 路径的 PUT 请求，但我们强烈建
 `wait_for_active_shards` | String | 指定在 OpenSearch 处理批量请求之前必须可用的活动分片数。默认值为 `1`（仅主分片）。设置为 `all` 或正整数。大于 1 的值需要副本。例如，如果您指定值为 3，则索引必须在 2 个额外节点上分布有 2 个副本才能使请求成功。
 `batch_interval` | Time | 指定批量操作在发送到数据节点之前应累积到批次中的时间。必须大于 0。如果未指定，则不按时间批处理操作。
 `batch_size` | Integer | 指定在发送到数据节点之前应累积到批次中的批量操作数。必须大于 0。默认值为 `1`。
-{% comment %}_source | List | asdf
-`_source_excludes` | List | asdf
-`_source_includes` | List | asdf{% endcomment %}
 
 ## 请求正文字段
 
-流式批量操作 API 请求正文与[批量操作 API 请求正文]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/#request-body)完全兼容，其中每个批量操作（create/index/update/delete）作为单独的块发送。
+流式批量操作 API 请求正文与[批量操作 API 请求正文](/api-reference/document-apis/bulk#request-body)完全兼容，其中每个批量操作（create/index/update/delete）作为单独的块发送。
 
 ## 示例请求
 
@@ -67,7 +60,6 @@ curl -X POST "http://localhost:9200/_bulk/stream" -H "Transfer-Encoding: chunked
 { "doc" : { "title": "World War Z" } }
 '
 ```
-{% include copy.html %}
 
 ## 示例响应
 

@@ -1,16 +1,11 @@
 ---
-layout: default
 title: Clone snapshot
-parent: Snapshot APIs
-nav_order: 100
 ---
 
 # 克隆快照 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 在原始快照所在的同一存储库中创建快照的全部或部分克隆。
-
 
 <!-- spec_insert_start
 api: snapshot.clone
@@ -38,7 +33,6 @@ component: path_parameters
 
 <!-- spec_insert_end -->
 
-
 <!-- spec_insert_start
 api: snapshot.clone
 component: query_parameters
@@ -50,10 +44,9 @@ include_deprecated: false
 
 | 参数 | 数据类型 | 描述 |
 | :--- | :--- | :--- |
-| `cluster_manager_timeout` | String | 等待集群管理器节点响应的时间。有关支持的时间单位的更多信息，请参阅[通用参数]({{site.url}}{{site.baseurl}}/api-reference/units/#time-units)。 |
+| `cluster_manager_timeout` | String | 等待集群管理器节点响应的时间。有关支持的时间单位的更多信息，请参阅[通用参数](/api-reference/units#time-units)。 |
 
 <!-- spec_insert_end -->
-
 
 ## 示例请求
 
@@ -67,15 +60,11 @@ body: |
 	"indices" : "index_a,index_b"
 }
 -->
-{% capture step1_rest %}
+
 PUT /_snapshot/my-opensearch-repo/my_snapshot/_clone/my_new_snapshot
 {
 	"indices" : "index_a,index_b"
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.snapshot.clone(
   repository = "my-opensearch-repo",
@@ -88,13 +77,7 @@ response = client.snapshot.clone(
 '''
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应
 

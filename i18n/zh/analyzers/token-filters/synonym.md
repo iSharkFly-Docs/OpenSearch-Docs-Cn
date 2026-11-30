@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 同义词
-parent: 词元过滤器
-nav_order: 415
 ---
 
 # Synonym token filter
@@ -55,7 +52,6 @@ PUT /my-synonym-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -68,7 +64,6 @@ GET /my-synonym-index/_analyze
   "text": "The quick dog jumps into the car with a laptop"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -204,7 +199,6 @@ PUT /my-wordnet-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -217,7 +211,6 @@ GET /my-wordnet-index/_analyze
   "text": "I have a fast car"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -283,14 +276,14 @@ Unless you specify a `synonym_analyzer`, OpenSearch parses synonym rules using t
 
 A synonym rule can contain only one token at each position, so token filters that produce several tokens at the same position are handled as follows when they precede `synonym`:
 
-- Some filters produce only one version of each token when parsing rules. For example, the [`asciifolding`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/asciifolding/) filter with `preserve_original` set to `true` produces only the folded token. Given the rule `café, coffee shop`, the text `coffee shop` produces the synonym `cafe`, not `café`.
-- The [`word_delimiter`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/word-delimiter/), [`word_delimiter_graph`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/word-delimiter-graph/), [`ngram`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ngram/), [`edge_ngram`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/edge-ngram/), [`shingle`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/shingle/), and [`multiplexer`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/multiplexer/) filters cannot parse synonym rules. If one of them precedes `synonym`, OpenSearch rejects the request to create the index.
+- Some filters produce only one version of each token when parsing rules. For example, the [`asciifolding`](/analyzers/token-filters/asciifolding) filter with `preserve_original` set to `true` produces only the folded token. Given the rule `café, coffee shop`, the text `coffee shop` produces the synonym `cafe`, not `café`.
+- The [`word_delimiter`](/analyzers/token-filters/word-delimiter), [`word_delimiter_graph`](/analyzers/token-filters/word-delimiter-graph), [`ngram`](/analyzers/token-filters/ngram), [`edge_ngram`](/analyzers/token-filters/edge-ngram), [`shingle`](/analyzers/token-filters/shingle), and [`multiplexer`](/analyzers/token-filters/multiplexer) filters cannot parse synonym rules. If one of them precedes `synonym`, OpenSearch rejects the request to create the index.
 
 To use one of these filters in the same analyzer as `synonym`, set `synonym_analyzer` to an analyzer that does not contain the filter. OpenSearch then parses the rules using that analyzer and applies the filter only to the text.
 
 ## Synonym rules containing stop words
 
-If a [`stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/) filter precedes `synonym`, it also removes stop words from the synonym rules. By default, OpenSearch rejects the request to create the index if a term in a rule contains a stop word. If you set `lenient` to `true`, OpenSearch skips each term that contains a stop word and keeps the rest of the rule.
+If a [`stop`](/analyzers/token-filters/stop) filter precedes `synonym`, it also removes stop words from the synonym rules. By default, OpenSearch rejects the request to create the index if a term in a rule contains a stop word. If you set `lenient` to `true`, OpenSearch skips each term that contains a stop word and keeps the rest of the rule.
 
 The following example request creates an index containing a `stop` filter that removes `the` and a `synonym` filter whose rule contains the term `the flask`:
 
@@ -325,7 +318,6 @@ PUT /kitchenware
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch skips `the flask` and keeps `flask` and `thermos` as synonyms. Use the following request to analyze the text `thermos`:
 
@@ -336,7 +328,6 @@ GET /kitchenware/_analyze
   "text": "thermos"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the synonym `flask`:
 

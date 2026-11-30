@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 从日志中派生指标
-parent: 常见用例
-nav_order: 15
 ---
 
 # 从日志中派生指标
 
 您可以使用 OpenSearch Data Prepper 从日志中派生指标。
 
-以下示例管道使用 [`http` 源插件]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/http-source) 和 [`grok` 处理器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/grok/) 接收传入的日志。然后使用 [`aggregate` 处理器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/aggregate/) 提取在 30 秒窗口期间聚合的字节指标，并从结果中派生直方图。
+以下示例管道使用 [`http` 源插件](/data-prepper/pipelines/configuration/sources/http-source) 和 [`grok` 处理器](/data-prepper/pipelines/configuration/processors/grok) 接收传入的日志。然后使用 [`aggregate` 处理器](/data-prepper/pipelines/configuration/processors/aggregate) 提取在 30 秒窗口期间聚合的字节指标，并从结果中派生直方图。
 
 此管道将数据写入两个不同的 OpenSearch 索引：
 
@@ -67,4 +64,3 @@ log-to-metrics-pipeline:
         ...
         index: "histogram_metrics"
 ```
-{% include copy-curl.html %}

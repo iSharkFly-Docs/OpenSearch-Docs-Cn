@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 希腊语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 180
 ---
 
 # 希腊语分析器
@@ -23,7 +19,6 @@ PUT /greek-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_greek_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 希腊语分析器 internals
 
@@ -109,7 +103,6 @@ PUT /greek-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -122,7 +115,6 @@ POST /greek-index/_analyze
   "text": "Οι φοιτητές σπουδάζουν στα ελληνικά πανεπιστήμια. Οι αριθμοί τους είναι 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

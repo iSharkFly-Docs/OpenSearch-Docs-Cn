@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 桶排序
-parent: 管道聚合
-nav_order: 40
 ---
 
 # 桶排序聚合
@@ -11,7 +8,7 @@ nav_order: 40
 
 在 `bucket_sort` 聚合中，您可以按多个字段对桶进行排序，每个字段都有自己的排序顺序。桶可以按其键、文档计数或子聚合的值进行排序。您还可以使用 `from` 和 `size` 参数来截断结果，无论是否进行排序。
 
-有关指定排序顺序的信息，请参阅[排序结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/sort/)。
+有关指定排序顺序的信息，请参阅[排序结果](/search-plugins/searching-data/sort)。
 
 ## 参数
 
@@ -19,13 +16,14 @@ nav_order: 40
 
 | 参数        | 必需/可选 | 数据类型       | 描述 |
 | :--              | :--               |  :--            | :--         |
-| `gap_policy`     | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#data-gaps)。 |
-| `sort`           | 可选          | String          | 用于排序的字段列表。请参阅[排序结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/sort/)。 |
-| `from`           | 可选          | String          | 要返回的第一个结果的索引。必须是非负整数。默认值为 `0`。请参阅[`from` 和 `size` 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。 |
-| `size`           | 可选          | String          | 要返回的最大结果数。必须是正整数。请参阅[`from` 和 `size` 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。|
+| `gap_policy`     | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。 |
+| `sort`           | 可选          | String          | 用于排序的字段列表。请参阅[排序结果](/search-plugins/searching-data/sort)。 |
+| `from`           | 可选          | String          | 要返回的第一个结果的索引。必须是非负整数。默认值为 `0`。请参阅[`from` 和 `size` 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。 |
+| `size`           | 可选          | String          | 要返回的最大结果数。必须是正整数。请参阅[`from` 和 `size` 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。|
 
+::: info NOTE
 您必须至少提供 `sort`、`from` 和 `size` 中的一个。
-{: .note}
+:::
 
 ## 示例
 
@@ -59,7 +57,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -150,7 +147,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 聚合返回两个已排序的桶：
 
@@ -226,4 +222,3 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}

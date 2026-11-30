@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 爱尔兰语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 210
 ---
 
 # 爱尔兰语分析器
@@ -23,7 +19,6 @@ PUT /irish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_irish_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 爱尔兰语分析器 internals
 
@@ -123,7 +117,6 @@ PUT /irish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -136,7 +129,6 @@ POST /irish-index/_analyze
   "text": "Tá mic léinn ag staidéar in ollscoileanna na hÉireann. Is iad a gcuid uimhreacha ná 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 管理预测器
-nav_order: 8
-parent: 预测
-has_children: false
 ---
 
 # 管理预测器
 
-在[创建预测器]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/getting-started/)后，您可以使用**详细信息**页面管理其生命周期和配置。这包括启动或停止预测器、更新其设置或完全删除它。使用此页面监视预测器状态、排除问题并随时间微调行为。
+在[创建预测器](/observing-your-data/forecast/getting-started)后，您可以使用**详细信息**页面管理其生命周期和配置。这包括启动或停止预测器、更新其设置或完全删除它。使用此页面监视预测器状态、排除问题并随时间微调行为。
 
 ## 预测器表
 
@@ -42,7 +38,7 @@ has_children: false
 
 下图说明了状态之间的关系和转换。
 
-![Forecast state diagram]({{site.url}}{{site.baseurl}}/images/forecast/state.png){: width="1600" height="1600" }
+*Forecast state diagram*
 
 ## 查找和过滤预测器
 
@@ -50,13 +46,12 @@ has_children: false
 
 ## 对预测值发出警报
 
-由于预测结果索引不是系统索引，因此您可以像对任何其他用户索引一样为结果索引创建[告警监视器]({{site.url}}{{site.baseurl}}/monitoring-plugins/alerting/)。
+由于预测结果索引不是系统索引，因此您可以像对任何其他用户索引一样为结果索引创建[告警监视器](/observing-your-data/alerting/)。
 
 ### 示例警报监视器
 
 例如，以下是高基数预测器的监视器。您可以修改计划、查询和聚合以匹配您的用例：
 
-{% raw %}
 ```json
 {
    "name": "test",
@@ -185,8 +180,6 @@ has_children: false
    }
 }
 ```
-{% endraw %}
-{% include copy-curl.html %}
 
 ### 监视器设计
 
@@ -202,7 +195,6 @@ has_children: false
 | 每 1 分钟监视一次，查询窗口 15 分钟 | 每分钟评估预测以快速检测异常。15 分钟的回看窗口增加了对定时延迟的弹性。结合 15 分钟的警报节流，这避免了同一事件的重复通知。 |
 | Mustache 块打印所有实体维度 | 显示单维度（`host=server_3`）和多维度（`host=server_3`，`service=auth`）实体值。您还可以包含指向预过滤仪表板的链接以加快分类。 |
 | 阈值 | 使用 OpenSearch Dashboards 可视化编辑器分析最近的预测值，并确定可靠指示异常的适当阈值。 |
-
 
 ### 示例警报
 
@@ -221,4 +213,4 @@ Entity
 
 ## 后续步骤
 
-在设置和管理预测器后，您可能希望控制谁可以访问和修改它们。要了解如何管理权限、保护结果索引和应用细粒度访问控制，请参阅[安全性页面]({{site.url}}{{site.baseurl}}/observing-your-data/forecast/security/)。
+在设置和管理预测器后，您可能希望控制谁可以访问和修改它们。要了解如何管理权限、保护结果索引和应用细粒度访问控制，请参阅[安全性页面](/observing-your-data/forecast/security)。

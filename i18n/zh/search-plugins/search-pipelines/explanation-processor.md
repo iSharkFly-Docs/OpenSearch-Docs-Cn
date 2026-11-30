@@ -1,23 +1,19 @@
 ---
-layout: default
 title: 混合分数解释
-nav_order: 15
-has_children: false
-parent: 用户定义的搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 混合分数解释处理器
-**2.19 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.19 版本引入" />
 
-`hybrid_score_explanation` 响应处理器将归一化和组合结果添加到返回的搜索响应中。您可以将其用作调试工具来了解分数归一化过程。有关更多信息，请参阅[混合查询]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/)。
+`hybrid_score_explanation` 响应处理器将归一化和组合结果添加到返回的搜索响应中。您可以将其用作调试工具来了解分数归一化过程。有关更多信息，请参阅[混合查询](/query-dsl/compound/hybrid)。
 
+::: warning IMPORTANT
 要将 `explain` 参数与通过搜索管道运行的混合查询一起使用，您必须在该管道中配置 `hybrid_score_explanation` 响应处理器。
-{: .important}
+:::
 
-在[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)下运行的混合查询不需要此处理器。在融合模式下，`explain` 描述归一化和组合，而无需搜索管道，使用与本页显示的相同描述。
-{: .note}
+::: info NOTE
+在[融合模式](/vector-search/ai-search/hybrid-search/fusion-mode/)下运行的混合查询不需要此处理器。在融合模式下，`explain` 描述归一化和组合，而无需搜索管道，使用与本页显示的相同描述。
+:::
 
 ## 请求正文字段
 
@@ -27,13 +23,13 @@ grand_parent: 搜索管道
 :--- | :--- | :---
 `tag` | 字符串 | 处理器的标识符。可选。
 `description` | 字符串 | 处理器的描述。可选。
-`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
+`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败](/search-plugins/search-pipelines/creating-search-pipeline#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
 
 ## 示例
 
 以下示例演示如何使用带有 `hybrid_score_explanation` 处理器的搜索管道。
 
-有关完整示例，请参阅[语义和混合搜索入门]({{site.url}}{{site.baseurl}}/ml-commons-plugin/semantic-search#tutorial)。
+有关完整示例，请参阅[语义和混合搜索入门](/search-plugins/neural-search-tutorial#tutorial)。
 
 ### 创建搜索管道
 
@@ -62,7 +58,6 @@ PUT /_search/pipeline/nlp-search-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用搜索管道
 
@@ -100,7 +95,6 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -221,4 +215,4 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
 ...
 ```
 
-有关设置混合搜索的更多信息，请参阅[混合搜索]({{site.url}}{{site.baseurl}}/search-plugins/hybrid-search/)。
+有关设置混合搜索的更多信息，请参阅[混合搜索](/search-plugins/hybrid-search)。

@@ -1,18 +1,12 @@
 ---
-layout: default
 title: Service map
-parent: 处理器
-grand_parent: 管道
-nav_order: 330
-redirect_from:
-  - /data-prepper/pipelines/configuration/processors/service-map-stateful/
 ---
 
 # Service map processor
 
 The `service_map` processor uses OpenTelemetry data to create a distributed service map for visualization in OpenSearch Dashboards.
 
-The `service_map` processor generates a static service map and doesn't reflect the changes in the topology over time. The new [`otel_apm_service_map` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/otel-apm-service-map/) provides a time-based service map.
+The `service_map` processor generates a static service map and doesn't reflect the changes in the topology over time. The new [`otel_apm_service_map` processor](/data-prepper/pipelines/configuration/processors/otel-apm-service-map) provides a time-based service map.
 
 ## Configuration
 
@@ -64,7 +58,6 @@ service-map-pipeline:
          hosts: [<host>]
          index_type: trace-analytics-service-map
 ```
-{% include copy.html %}
 
 ## Metrics
 

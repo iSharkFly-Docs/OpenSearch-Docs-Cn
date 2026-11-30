@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 使用 LTR 优化搜索
-nav_order: 70
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 使用 LTR 优化搜索
@@ -24,7 +19,6 @@ has_children: false
         }
     }
 ```
-{% include copy-curl.html %}
 
 ## 重新评分前 N 个结果
 
@@ -53,7 +47,6 @@ has_children: false
         }
     }
 ```
-{% include copy-curl.html %}
 
 首先对术语 `rambo` 执行 `match`，然后将 `my_model` 应用于前 1,000 个结果。此基线查询用于生成初始结果集，然后使用默认相似性 BM25 概率排名框架对这些结果进行评分以计算相关性分数。
 
@@ -85,7 +78,6 @@ has_children: false
         }
     }
 ```
-{% include copy-curl.html %}
 
 应用 `my_model` 模型，但仅对 `title_query` 特征进行评分。
 
@@ -100,4 +92,4 @@ has_children: false
 
 ## 后续步骤
 
-了解[高级功能]({{site.url}}{{site.baseurl}}/search-plugins/ltr/advanced-functionality/)。
+了解[高级功能](/search-plugins/ltr/advanced-functionality)。

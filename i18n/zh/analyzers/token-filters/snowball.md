@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Snowball
-parent: 词元过滤器
-nav_order: 380
 ---
 
 # Snowball token filter
@@ -69,7 +66,6 @@ PUT /my-snowball-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -82,7 +78,6 @@ GET /my-snowball-index/_analyze
   "text": "running runners"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

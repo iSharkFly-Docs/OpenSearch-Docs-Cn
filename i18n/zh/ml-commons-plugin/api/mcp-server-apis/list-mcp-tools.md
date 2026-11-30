@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 列出 MCP 工具
-parent: MCP 服务器 API
-grand_parent: ML API
-nav_order: 30
 ---
 
 # 列出 MCP 工具 API
-**3.1 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.1 版本引入" />
 
 使用此 API 按名称列出所有基于模型上下文协议 (MCP) 的工具。
 
@@ -23,7 +18,6 @@ GET /_plugins/_ml/mcp/tools/_list
 ```json
 GET /_plugins/_ml/mcp/tools/_list
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

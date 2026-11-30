@@ -1,8 +1,5 @@
 ---
-layout: default
 title: AD LDAP
-parent: 支持的日志类型
-nav_order: 20
 ---
 
 # AD LDAP 日志类型

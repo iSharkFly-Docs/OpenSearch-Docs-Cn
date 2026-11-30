@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 使用索引映射生成数据
-nav_order: 15
-parent: 合成数据生成
-grand_parent: 其他功能
 ---
 
 # 使用索引映射生成数据
@@ -60,7 +56,6 @@ OpenSearch 基准测试适用于任何有效的索引映射，无论复杂程度
   <summary>
     映射
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -286,9 +281,8 @@ OpenSearch 基准测试适用于任何有效的索引映射，无论复杂程度
 ```shell
 osb generate-data --index-name <NAME_OF_DATA_CORPORA> --index-mappings <PATH_TO_INDEX_MAPPINGS> --output-path <DESIRED_OUTPUT_PATH> --total-size <TOTAL_SIZE_OF_DATA_CORPORA_GENERATED_IN_GB>
 ```
-{% include copy.html %}
 
-有关可用参数及其描述的完整列表，请参阅 [`generate-data` 命令参考]({{site.url}}{{site.baseurl}}/benchmark/reference/commands/generate-data/)。
+有关可用参数及其描述的完整列表，请参阅 [`generate-data` 命令参考](/benchmark/reference/commands/generate-data)。
 
 ## 示例输出
 
@@ -301,7 +295,6 @@ osb generate-data --index-name <NAME_OF_DATA_CORPORA> --index-mappings <PATH_TO_
 / /_/ / /_/ /  __/ / / /__/ /  __/ /_/ / /  / /__/ / / /  / /_/ /  __/ / / / /__/ / / / / / / / / /_/ / /  / ,<
 \____/ .___/\___/_/ /_/____/\___/\__,_/_/   \___/_/ /_/  /_____/\___/_/ /_/\___/_/ /_/_/ /_/ /_/\__,_/_/  /_/|_|
     /_/
-
 
 [NOTE] ✨ Dashboard link to monitor processes and task streams: [http://127.0.0.1:8787/status]
 [NOTE] ✨ For users who are running generation on a virtual machine, consider SSH port forwarding (tunneling) to localhost to view dashboard.
@@ -371,7 +364,6 @@ MappingGenerationValues:
       params:
         choices: ["Python", "English"]
 ```
-{% include copy.html %}
 
 `MappingGenerationValues` 支持以下参数。
 
@@ -380,8 +372,9 @@ MappingGenerationValues:
 | `generator_overrides` | 为特定 OpenSearch 字段类型定义自定义生成器规则。任何使用相应类型的字段都将遵循这些规则。请参阅[生成器覆盖参数](#generator-overrides-parameters)。 |
 | `field_overrides` | 按字段名称为各个字段定义生成器规则。这些仅适用于明确列出的字段。对于嵌套字段，使用点表示法（例如 `orders.items.product_id`）。请参阅[字段覆盖参数](#field-overrides-parameters)。 |
 
+::: warning IMPORTANT
 如果 `generator_overrides` 和 `field_overrides` 都存在，则 `field_overrides` 优先。
-{: .important}
+:::
 
 #### 生成器覆盖参数
 
@@ -413,8 +406,8 @@ MappingGenerationValues:
 | `generate_date` | `format`、`start_date`、`end_date` |
 | `generate_ip` | 不适用 |
 | `generate_geo_point` | 不适用 |
-| `generate_knn_vector` | `dimension`、`sample_vectors`、`noise_factor`、`distribution_type`、`normalize`。请参阅[生成向量](/benchmark/features/synthetic-data-generation/generating-vectors/)。 |
-| `generate_sparse_vector` | `num_tokens`、`min_weight`、`max_weight`、`token_id_start`、`token_id_step`。请参阅[生成向量](/benchmark/features/synthetic-data-generation/generating-vectors/)。 |
+| `generate_knn_vector` | `dimension`、`sample_vectors`、`noise_factor`、`distribution_type`、`normalize`。请参阅[生成向量](/benchmark/features/synthetic-data-generation/generating-vectors)。 |
+| `generate_sparse_vector` | `num_tokens`、`min_weight`、`max_weight`、`token_id_start`、`token_id_step`。请参阅[生成向量](/benchmark/features/synthetic-data-generation/generating-vectors)。 |
 
 ### 使用配置
 
@@ -423,9 +416,8 @@ MappingGenerationValues:
 ```shell
 osb generate-data --index-name <NAME_OF_DATA_CORPORA> --index-mappings <PATH_TO_INDEX_MAPPINGS> --output-path <DESIRED_OUTPUT_PATH> --total-size <TOTAL_SIZE_OF_DATA_CORPORA_GENERATED_IN_GB> --custom-config ~/Desktop/sdg-config.yml
 ```
-{% include copy.html %}
 
 ## 相关文档
 
-- [`generate-data` 命令参考]({{site.url}}{{site.baseurl}}/benchmark/reference/commands/generate-data/)
-- [使用自定义逻辑生成数据]({{site.url}}{{site.baseurl}}/benchmark/features/synthetic-data-generation/custom-logic-sdg/)
+- [`generate-data` 命令参考](/benchmark/reference/commands/generate-data)
+- [使用自定义逻辑生成数据](/benchmark/features/synthetic-data-generation/custom-logic-sdg)

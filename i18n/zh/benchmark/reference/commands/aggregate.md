@@ -1,11 +1,5 @@
 ---
-layout: default
 title: aggregate
-nav_order: 10
-parent: 命令参考
-grand_parent: 参考
-redirect_from:
-  - /benchmark/commands/aggregate/
 ---
 
 <!-- vale off -->
@@ -28,7 +22,6 @@ redirect_from:
 ```bash
 opensearch-benchmark execute --test-iterations=2 --aggregate=true --workload=geonames --target-hosts=127.0.0.1:9200
 ```
-{% include copy-curl.html %}
 
 ### 自动聚合标志
 
@@ -50,7 +43,6 @@ opensearch-benchmark execute --test-iterations=2 --aggregate=true --workload=geo
 ```bash
 opensearch-benchmark aggregate --test-executions=<test_run_id1>,<test_run_id2>,...
 ```
-{% include copy-curl.html %}
 
 ### 响应
 

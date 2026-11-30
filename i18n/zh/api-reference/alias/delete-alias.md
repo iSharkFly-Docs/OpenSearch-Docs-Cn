@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 删除别名
-parent: 别名 API
-grand_parent: 索引 API
-nav_order: 30
 ---
 
 # 删除索引别名 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 删除现有别名。
 
@@ -45,23 +40,14 @@ DELETE /{index}/_aliases/{alias}
 component: example_code
 rest: DELETE /logs_20302801/_alias/alias1
 -->
-{% capture step1_rest %}
+
 DELETE /logs_20302801/_alias/alias1
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.delete_alias(
   index = "logs_20302801",
   name = "alias1"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -86,4 +72,4 @@ response = client.indices.delete_alias(
 
 ## 相关文档
 
-有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。

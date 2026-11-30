@@ -1,23 +1,20 @@
 ---
-layout: default
 title: 索引的集群设置
-parent: 配置 OpenSearch
-nav_order: 60
 ---
 
 # 索引的集群设置
 
-以下集群设置适用于集群中的所有索引。有关适用于单个索引的设置，请参阅[索引设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)。
+以下集群设置适用于集群中的所有索引。有关适用于单个索引的设置，请参阅[索引设置](/install-and-configure/configuring-opensearch/index-settings)。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## 静态设置
 
 OpenSearch 支持以下静态集群索引设置：
 
-- `indices.cache.cleanup_interval`（静态，时间单位）：安排一个定期后台任务，以指定的间隔清理缓存中的过期条目。默认值为 `1m`（1 分钟）。有关更多信息，请参阅[索引请求缓存]({{site.url}}{{site.baseurl}}/search-plugins/caching/request-cache/)。
+- `indices.cache.cleanup_interval`（静态，时间单位）：安排一个定期后台任务，以指定的间隔清理缓存中的过期条目。默认值为 `1m`（1 分钟）。有关更多信息，请参阅[索引请求缓存](/search-plugins/caching/request-cache)。
 
-- `indices.requests.cache.size`（静态，字符串）：缓存大小占堆大小的百分比（例如，要使用堆的 1%，指定 `1%`）。默认值为 `1%`。有关更多信息，请参阅[索引请求缓存]({{site.url}}{{site.baseurl}}/search-plugins/caching/request-cache/)。
+- `indices.requests.cache.size`（静态，字符串）：缓存大小占堆大小的百分比（例如，要使用堆的 1%，指定 `1%`）。默认值为 `1%`。有关更多信息，请参阅[索引请求缓存](/search-plugins/caching/request-cache)。
 
 - `indices.analysis.hunspell.dictionary.ignore_case`（静态，布尔值）：控制 Hunspell 字典匹配是否对所有区域设置全局忽略大小写。启用后，字典匹配变为不区分大小写。此设置可以在多个级别配置：节点级别（此设置）、使用 `indices.analysis.hunspell.dictionary.<locale>.ignore_case`（例如 `indices.analysis.hunspell.dictionary.en_US.ignore_case`）的每个区域设置，或在每个字典目录中的字典特定 `settings.yml` 文件中。每个区域设置和字典特定的设置会覆盖全局设置。默认值为 `false`。
 
@@ -77,7 +74,7 @@ OpenSearch 支持以下动态集群索引设置：
 
 - `indices.replication.max_bytes_per_sec`（动态，字符串）：限制每个节点的总入站和出站复制流量。如果未在配置的值中指定值，则使用 `indices.recovery.max_bytes_per_sec` 设置，默认为 40 Mb。如果将复制流量值设置为小于或等于 0 Mb，则禁用速率限制，这会导致复制数据以尽可能高的速率传输。
 
-- `indices.fielddata.cache.size`（动态，字符串）：字段数据缓存的最大大小。可以指定为绝对值（例如 `8GB`）或节点堆的百分比（例如 `50%`）。此设置是动态的。如果不指定此设置，最大大小为 `35%`。此值应小于 `indices.breaker.fielddata.limit`。有关更多信息，请参阅[字段数据断路器]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/circuit-breaker/#field-data-circuit-breaker-settings)。
+- `indices.fielddata.cache.size`（动态，字符串）：字段数据缓存的最大大小。可以指定为绝对值（例如 `8GB`）或节点堆的百分比（例如 `50%`）。此设置是动态的。如果不指定此设置，最大大小为 `35%`。此值应小于 `indices.breaker.fielddata.limit`。有关更多信息，请参阅[字段数据断路器](/install-and-configure/configuring-opensearch/circuit-breaker#field-data-circuit-breaker-settings)。
 
 - `indices.query.bool.max_clause_count`（动态，整数）：定义可以同时搜索的字段和术语的最大乘积。在 OpenSearch 2.16 之前，需要重新启动集群才能应用此静态设置。现在是动态的，现有搜索线程池可能最初使用旧的静态值，导致 `TooManyClauses` 异常。新线程池使用更新的值。默认值为 `1024`。
 

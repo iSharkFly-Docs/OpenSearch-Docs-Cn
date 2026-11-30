@@ -1,16 +1,9 @@
 ---
-layout: default
 title: Count
-parent: Search APIs
-nav_order: 35
-redirect_from:
- - /opensearch/rest-api/count/
- - /api-reference/count/
 ---
 
 # Count API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 Count API 返回与查询匹配的文档数量。您可以使用它来检索索引、数据流或集群的文档数量。常见的使用场景包括：
 
@@ -21,8 +14,9 @@ Count API 返回与查询匹配的文档数量。您可以使用它来检索索�
 
 当您只需要文档计数时，Count API 比使用 `size: 0` 的 Search API 更高效，因为它专门针对计数操作进行了优化。为了提高性能，OpenSearch 会将计数查询并行分发到所有分片。每个分片使用其一个可用副本处理请求，允许随着副本数量的增加进行水平扩展。
 
-或者，您可以使用 [CAT Indices API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-indices/) 或 [CAT Count API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-count/) 来检索每个索引或数据流中的文档数量。
-{: .note }
+::: info NOTE
+或者，您可以使用 [CAT Indices API](/api-reference/cat/cat-indices) 或 [CAT Count API](/api-reference/cat/cat-count) 来检索每个索引或数据流中的文档数量。
+:::
 
 <!-- spec_insert_start
 api: count
@@ -84,7 +78,7 @@ component: query_parameters
 
 字段 | 数据类型 | 描述
 :--- | :--- | :---
-`query` | Object | 用于过滤文档的查询。如果未指定，将使用 `match_all` 查询来计数目标中的所有文档。有关 OpenSearch 查询的更多信息，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+`query` | Object | 用于过滤文档的查询。如果未指定，将使用 `match_all` 查询来计数目标中的所有文档。有关 OpenSearch 查询的更多信息，请参阅 [Query DSL](/query-dsl/)。
 
 ## 示例：统计集群中的所有文档
 
@@ -94,18 +88,11 @@ component: query_parameters
 component: example_code
 rest: GET /_count
 -->
-{% capture step1_rest %}
-GET /_count
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_count
 
 response = client.count()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：统计多个索引中的所有文档
@@ -116,22 +103,13 @@ response = client.count()
 component: example_code
 rest: GET /movies,tv_shows/_count
 -->
-{% capture step1_rest %}
+
 GET /movies,tv_shows/_count
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.count(
   index = "movies,tv_shows"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：统计匹配查询的文档
@@ -150,7 +128,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /movies/_count
 {
   "query": {
@@ -159,10 +137,6 @@ POST /movies/_count
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.count(
   index = "movies",
@@ -175,11 +149,6 @@ response = client.count(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：使用查询字符串统计文档
@@ -190,23 +159,14 @@ response = client.count(
 component: example_code
 rest: GET /movies/_count?q=genre:drama
 -->
-{% capture step1_rest %}
+
 GET /movies/_count?q=genre:drama
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.count(
   index = "movies",
   params = { "q": "genre:drama" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：提前终止的文档统计
@@ -223,17 +183,13 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /movies/_count?terminate_after=3
 {
   "query": {
     "match_all": {}
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.count(
   index = "movies",
@@ -245,11 +201,6 @@ response = client.count(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

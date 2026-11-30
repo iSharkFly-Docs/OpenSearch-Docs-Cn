@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 唯一
-parent: 词元过滤器
-nav_order: 450
 ---
 
 # Unique token filter
@@ -46,7 +43,6 @@ PUT /unique_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -59,7 +55,6 @@ GET /unique_example/_analyze
   "text": "OpenSearch OpenSearch is powerful powerful and scalable"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

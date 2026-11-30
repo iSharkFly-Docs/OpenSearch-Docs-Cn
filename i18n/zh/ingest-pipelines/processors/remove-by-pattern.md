@@ -1,10 +1,5 @@
 ---
-layout: default
 title: Remove by pattern 处理器
-parent: 摄取处理器
-nav_order: 225
-redirect_from:
-   - /ingest-pipelines/processors/remove_by_pattern/
 ---
 
 # Remove by pattern 处理器
@@ -22,7 +17,6 @@ redirect_from:
     }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -36,7 +30,7 @@ redirect_from:
 `if` | 可选 | 运行处理器的条件。 |
 `ignore_failure` | 可选 | 指定处理器是否即使在遇到错误时也继续执行。如果设置为 `true`,则忽略失败。默认值为 `false`。 |
 `on_failure` | 可选 | 如果处理器失败,要运行的处理器列表。 |
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。 |
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。 |
 
 ## 使用处理器
 
@@ -59,12 +53,12 @@ PUT /_ingest/pipeline/remove_fields_by_pattern
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选):测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -84,7 +78,6 @@ POST _ingest/pipeline/remove_fields_by_pattern/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作:
 
@@ -119,7 +112,6 @@ PUT testindex1/_doc/1?pipeline=remove_fields_by_pattern
   "bar": "bar"
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 4(可选):检索文档
 
@@ -128,6 +120,5 @@ PUT testindex1/_doc/1?pipeline=remove_fields_by_pattern
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中的响应所示进行转换。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Okta
-parent: 支持的日志类型
-nav_order: 80
 ---
 
 # Okta 日志类型

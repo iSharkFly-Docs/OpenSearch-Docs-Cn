@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 线程池设置
-parent: 配置 OpenSearch
-nav_order: 110
 ---
 
 # 线程池设置
 
 OpenSearch 使用多个线程池来管理内存消耗并有效处理不同类型的操作。可以配置线程池以根据集群的工作负载模式优化性能。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## 节点处理器设置
 
@@ -64,17 +61,15 @@ OpenSearch 支持以下伸缩线程池：
 - `thread_pool.<pool_name>.keep_alive`（静态，时间单位）：确定空闲线程在被终止之前保持在池中的时间。超过核心大小的线程在此不活动期后被终止。
 
 ### Fork-join 线程池
-**3.2 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.2 版本引入" />
 
-Fork-join 线程池使用 Java `ForkJoinPool` 为受益于工作窃取和任务分割的工作负载提供高效的并行性。这对于计算密集型操作很有用。在 OpenSearch 中，fork-join 线程池支持依赖于并行计算的功能，例如 [`opensearch-jvector` 插件]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/)，它加速索引构建。
+Fork-join 线程池使用 Java `ForkJoinPool` 为受益于工作窃取和任务分割的工作负载提供高效的并行性。这对于计算密集型操作很有用。在 OpenSearch 中，fork-join 线程池支持依赖于并行计算的功能，例如 [`opensearch-jvector` 插件](/install-and-configure/additional-plugins/opensearch-jvector)，它加速索引构建。
 
 Fork-join 线程池支持以下设置：
 
 - `thread_pool.<pool_name>.parallelism`（静态，整数）：设置池的目标并行度级别（工作线程数）。通常，此值与可用处理器的数量匹配，但可以针对特定工作负载进行调整。
 - `thread_pool.<pool_name>.async_mode`（静态，布尔值）：如果设置为 `true`，则使用 fork-join 池调度的异步模式。
 - `thread_pool.<pool_name>.queue_size`（静态，整数）：设置任务提交队列的大小。将此值设置为 `-1` 表示无界队列大小。
-
 
 ## 示例配置
 
@@ -86,7 +81,6 @@ thread_pool:
     size: 30
     queue_size: 1000
 ```
-{% include copy.html %}
 
 要配置伸缩线程池，请按如下方式更新配置文件：
 
@@ -97,7 +91,6 @@ thread_pool:
     max: 8
     keep_alive: 2m
 ```
-{% include copy.html %}
 
 要配置 fork-join 线程池，请按如下方式更新配置文件：
 
@@ -106,14 +99,12 @@ thread_pool:
   fork_join:
     parallelism: 8
 ```
-{% include copy.html %}
 
 要设置自定义处理器数量，请按如下方式更新配置文件：
 
 ```yaml
 node.processors: 8
 ```
-{% include copy.html %}
 
 ## 线程池计时设置
 
@@ -135,14 +126,15 @@ OpenSearch 支持集群级动态设置，允许您覆盖集群中所有节点的
 
 - `cluster.thread_pool.<scaling-threadpool>.core`（动态，整数）：指定伸缩线程池的核心大小。覆盖 `opensearch.yml` 中提供的默认值。
 
+::: danger WARNING
 在动态调整线程池设置之前，请注意这些是专家级设置，可能会破坏集群的稳定性。修改线程池设置会将相同的线程池大小应用于所有节点，因此不建议用于具有相同角色的不同硬件的集群。同样，避免调整数据节点和集群管理器节点共享的线程池。进行这些更改后，我们建议监控您的集群以确保它保持稳定并按预期执行。
-{: .warning}
+:::
 
 ## 最佳实践
 
 更新线程池设置时，请遵循以下最佳实践：
 
-- 监控线程池使用情况：使用 [Nodes Stats API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/) 监控线程池指标。
+- 监控线程池使用情况：使用 [Nodes Stats API](/api-reference/nodes-apis/nodes-stats) 监控线程池指标。
 - 避免过度配置：将线程池大小设置得太高会导致内存压力和上下文切换开销。
 - 考虑工作负载模式：根据集群的特定读/写模式调整线程池大小。
 - 测试配置更改：始终先在非生产环境中测试线程池修改。

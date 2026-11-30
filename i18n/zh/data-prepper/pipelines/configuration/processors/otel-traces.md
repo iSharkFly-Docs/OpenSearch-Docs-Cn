@@ -1,19 +1,14 @@
 ---
-layout: default
 title: OTel trace
-parent: 处理器
-grand_parent: 管道
-nav_order: 260
-redirect_from:
-  - /data-prepper/pipelines/configuration/processors/otel-trace-raw/
 ---
 
 # OTel trace processor
 
 The `otel_traces` processor completes trace-group-related fields in all incoming OpenSearch Data Prepper span records by caching the root span information for each `traceId`. It also enriches traces from generative AI (GenAI) agents and large language model (LLM) applications. For more information, see [GenAI agent trace enrichment](#genai-agent-trace-enrichment).
 
+::: info NOTE
 The processor was previously named `otel_trace_raw`. You can still use the `otel_trace_raw` name, but it is deprecated and is planned for removal in Data Prepper 3.0.
-{: .note}
+:::
 
 ## Usage
 
@@ -44,15 +39,17 @@ Option | Required | Type | Description
 `genai_coverage_cache_max_size` | No | Integer | The maximum number of GenAI span IDs to keep in the coverage cache across all traces. The cache prevents GenAI spans that arrive after their ancestors from being marked as a trace's AI root. Must be at least `1`. Cannot be set when `disable_genai_enrichment` is `true`. For more information, see [Late spans and the coverage cache](#late-spans-and-the-coverage-cache). Default is `500000`.
 `genai_root_propagation` | No | String | Determines which root spans receive the GenAI attributes and token totals copied from their child spans. Valid values are `ai_root`, `all_roots`, and `none`. Cannot be set when `disable_genai_enrichment` is `true`. For more information, see [Root span enrichment](#root-span-enrichment). Default is `ai_root`.
 
+::: info NOTE
 The `disable_genai_enrichment`, `genai_coverage_cache_max_size`, and `genai_root_propagation` options are available in Data Prepper 2.17 and later.
-{: .note}
+:::
 
 ## GenAI agent trace enrichment
 
 The `otel_traces` processor enriches traces from GenAI agents and LLM applications so that agent runs can be found, listed, and measured from the spans themselves, for example, in the OpenSearch Dashboards **Agent Traces** page. Enrichment is turned on by default, is available in Data Prepper 2.14 and later, and does not change traces that contain no GenAI data.
 
-Enrichment matches attributes by their OpenTelemetry (OTel) key names, for example, `gen_ai.operation.name`, so the source must emit spans in the OTel format. The [`otel_trace_source`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/) source defaults to the `opensearch` format, so set its `output_format` to `otel`. The [`otlp`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otlp-source/) source uses the `otel` format by default. The `opensearch` format rewrites attribute keys (for example, `http.method` becomes `span.attributes.http@method`), and the enrichment then finds no GenAI data.
-{: .important}
+::: warning IMPORTANT
+Enrichment matches attributes by their OpenTelemetry (OTel) key names, for example, `gen_ai.operation.name`, so the source must emit spans in the OTel format. The [`otel_trace_source`](/data-prepper/pipelines/configuration/sources/otel-trace-source) source defaults to the `opensearch` format, so set its `output_format` to `otel`. The [`otlp`](/data-prepper/pipelines/configuration/sources/otlp-source) source uses the `otel` format by default. The `opensearch` format rewrites attribute keys (for example, `http.method` becomes `span.attributes.http@method`), and the enrichment then finds no GenAI data.
+:::
 
 For each trace in a batch, the processor applies the following steps in order:
 
@@ -96,8 +93,9 @@ With `ai_root`, a non-GenAI root span keeps only its own attributes. Copying age
 
 Marking does not depend on this option: with `none`, an agent span that the processor marks still receives its descendants' token totals.
 
+::: warning IMPORTANT
 In Data Prepper 2.17, the default changed from copying onto every root span to `ai_root`. If your queries or dashboards read agent data, such as `gen_ai.agent.name` or token totals, from non-GenAI root spans, set `genai_root_propagation` to `all_roots` to keep the previous behavior, or read the data from the marked agent span.
-{: .important}
+:::
 
 ### Agent root marker
 
@@ -155,7 +153,6 @@ otel-traces-pipeline:
         hosts: ["https://opensearch:9200"]
         index_type: trace-analytics-plain-raw
 ```
-{% include copy.html %}
 
 ## Metrics
 

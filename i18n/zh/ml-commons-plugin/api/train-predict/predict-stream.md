@@ -1,22 +1,19 @@
 ---
-layout: default
 title: 流式预测
-parent: 模型 API
-grand_parent: ML API
-nav_order: 65
 ---
 
 # 流式预测 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能的进展更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
-流式预测 API 提供与[预测 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 相同的功能，但以流式格式返回响应，在数据可用时以块的形式传递数据。这种流式方法对于具有冗长响应的大型语言模型交互特别有益，允许您立即查看部分结果，而不是等待完整响应。
+流式预测 API 提供与[预测 API](/ml-commons-plugin/api/train-predict/predict) 相同的功能，但以流式格式返回响应，在数据可用时以块的形式传递数据。这种流式方法对于具有冗长响应的大型语言模型交互特别有益，允许您立即查看部分结果，而不是等待完整响应。
 
-或者，您可以通过 gRPC 进行流式预测。有关更多信息，请参阅 [gRPC 预测模型流 API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/predict-model-stream/)。
-{: .note}
+::: info NOTE
+或者，您可以通过 gRPC 进行流式预测。有关更多信息，请参阅 [gRPC 预测模型流 API](/api-reference/grpc-apis/predict-model-stream)。
+:::
 
 此 API 支持以下远程模型类型：
 - [OpenAI 聊天完成](https://platform.openai.com/docs/api-reference/completions)
@@ -46,7 +43,7 @@ bin/opensearch-plugin install arrow-base
 bin/opensearch-plugin install arrow-flight-rpc
 ```
 
-有关更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
+有关更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins)。
 
 #### 步骤 2：配置 OpenSearch 设置
 
@@ -69,12 +66,12 @@ transport.stream.type.default: FLIGHT-SECURE
 flight.ssl.enable: true
 transport.ssl.enforce_hostname_verification: false
 ```
-{% include copy.html %}
 
+::: info NOTE
 如果您使用安全演示证书，请在 `opensearch.yml` 文件中将 `plugins.security.ssl.transport.enforce_hostname_verification: false` 更改为 `transport.ssl.enforce_hostname_verification: false`。
-{: .note}
+:::
 
-有关启用实验性功能的更多信息，请参阅[实验性功能标志]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/experimental/)。
+有关启用实验性功能的更多信息，请参阅[实验性功能标志](/install-and-configure/configuring-opensearch/experimental)。
 
 #### 步骤 3：配置 JVM 选项
 
@@ -87,7 +84,6 @@ transport.ssl.enforce_hostname_verification: false
 -Dio.netty.tryReflectionSetAccessible=true
 --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED
 ```
-{% include copy.html %}
 
 ### 配置必要的 API
 
@@ -105,7 +101,6 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 步骤 2：注册兼容的外部托管模型
 
@@ -144,7 +139,6 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 要注册 Amazon Bedrock Converse Stream 模型，请发送以下请求：
 
@@ -184,7 +178,6 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求
 
@@ -212,7 +205,6 @@ POST /_plugins/_ml/models/{model_id}/_predict/stream
   }
 }
 ```
-{% include copy-curl.html %}
 
 对于 Amazon Bedrock Converse Stream，请发送以下请求：
 
@@ -225,7 +217,6 @@ POST /_plugins/_ml/models/{model_id}/_predict/stream
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

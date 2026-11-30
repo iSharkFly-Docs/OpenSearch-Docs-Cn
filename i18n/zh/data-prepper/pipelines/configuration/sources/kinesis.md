@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Kinesis
-parent: 源
-grand_parent: 管道
-nav_order: 45
 ---
 
 # Kinesis source
@@ -36,7 +32,7 @@ The `kinesis` source supports the following configuration options.
 Option | Required | Type     | Description
 :--- |:---------|:---------| :---
 `aws` | Yes      | AWS      | Specifies the AWS configuration. See [`aws`](#aws).
-`acknowledgments` | No       | Boolean  | When set to `true`, enables the `kinesis` source to receive [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. Default is `false`.
+`acknowledgments` | No       | Boolean  | When set to `true`, enables the `kinesis` source to receive [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. Default is `false`.
 `streams` | Yes      | List     | Configures a list of multiple Kinesis data streams that the `kinesis` source uses to read records. You can configure up to four streams. See [Streams](#streams).
 `codec` | Yes      | Codec    | Specifies the [codec](#codec) to apply.
 `buffer_timeout` | No       | Duration | Sets the amount of time allowed for writing events to the Data Prepper buffer before timeout occurs. Any events that the source cannot write to the buffer during the specified amount of time are discarded. Default is `1s`.
@@ -66,7 +62,7 @@ Option | Required | Type | Description
 ## codec
 <!-- vale on -->
 
-The `codec` determines how the `kinesis` source parses each Kinesis stream record. For increased and more efficient performance, you can use [codec combinations]({{site.url}}{{site.baseurl}}/data-prepper/common-use-cases/codec-processor-combinations/) with certain processors.
+The `codec` determines how the `kinesis` source parses each Kinesis stream record. For increased and more efficient performance, you can use [codec combinations](/data-prepper/common-use-cases/codec-processor-combinations) with certain processors.
 
 <!-- vale off -->
 ### json codec
@@ -82,10 +78,9 @@ Option | Required | Type    | Description
 `include_keys_metadata` | No | List | The list of input fields to be extracted and added to the Data Prepper event metadata object.
 `max_event_length` | No | Integer | The maximum size of any single event being read by the JSON codec. Default is 20,000,000 characters.
 
-
 ### `newline` codec
 
-The `newline` codec parses each Kinesis stream record as a single log event, making it ideal for processing single-line records. It also works well with the [`parse_json` processor]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/parse-json/) to parse each line.   
+The `newline` codec parses each Kinesis stream record as a single log event, making it ideal for processing single-line records. It also works well with the [`parse_json` processor](/data-prepper/pipelines/configuration/processors/parse-json) to parse each line.   
 
 You can use the following options to configure the `newline` codec.
 
@@ -132,7 +127,7 @@ Option | Required | Type | Description
 
 ## Exposed metadata attributes
 
-The `kinesis` source adds the following metadata to each processed event. You can access the metadata attributes using the [expression syntax `getMetadata` function]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/get-metadata/).
+The `kinesis` source adds the following metadata to each processed event. You can access the metadata attributes using the [expression syntax `getMetadata` function](/data-prepper/pipelines/get-metadata).
 
 - `stream_name`: Contains the name of the Kinesis data stream from which the event was obtained.
 

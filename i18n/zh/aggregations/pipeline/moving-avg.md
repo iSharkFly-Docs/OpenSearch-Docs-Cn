@@ -1,16 +1,13 @@
 ---
-layout: default
 title: 移动平均
-parent: 管道聚合
-nav_order: 120
 ---
 
 # 移动平均聚合
-**已弃用**
-{: .label .label-red }
+<Badge type="danger" text="已弃用" />
 
+::: warning IMPORTANT
 `moving_avg` 聚合已被弃用，推荐使用 `moving_fn` 聚合。
-{: .important}
+:::
 
 `moving_avg` 聚合是一种父管道聚合，用于计算有序数据集的窗口（相邻子集）中包含的指标的一系列平均值。
 
@@ -38,14 +35,13 @@ nav_order: 120
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#data-gaps)。 |
+| `buckets_path`        | 必需          | String          | 要聚合的桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。 |
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
 | `window`              | 可选          | Numerical       | 窗口中包含的数据点数量。默认值为 `5`。 |
 | `model`               | 可选          | String          | 要使用的加权移动平均模型。选项为 `ewma`、`holt`、`holt_winters`、`linear` 和 `simple`。默认值为 `simple`。请参阅[模型](#models)。 |
 | `settings`            | 可选          | Object          | 用于调整窗口的参数。请参阅[模型](#models)。 |
 | `predict`             | 可选          | Numerical        | 要追加到结果末尾的预测值数量。默认值为 `0`。 |
-
 
 ## 示例
 
@@ -75,7 +71,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -138,7 +133,6 @@ GET opensearch_dashboards_sample_data_logs/_search
 }
 ```
 
-
 ## 示例：预测
 
 您可以使用 `moving_avg` 聚合来预测未来的桶。
@@ -172,7 +166,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含五个预测。请注意，预测桶的 `doc_count` 为 `0`：
 
@@ -386,9 +379,7 @@ GET opensearch_dashboards_sample_data_logs/_search
 |       | `period`           | Integer         | 1       | 组成周期的桶数量。 |
 |      | `pad`              | Boolean         | `true`    | 对于 `mult` 类型模型，是否向 `0` 值添加小偏移量以避免除以零错误。 |
 
-
 有关这些模型及其参数的讨论，请参阅 [Wikipedia](https://en.wikipedia.org/wiki/Moving_average)。
-
 
 ### 示例：Holt 模型
 
@@ -425,7 +416,6 @@ GET opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 移动平均从第二个桶开始：
 

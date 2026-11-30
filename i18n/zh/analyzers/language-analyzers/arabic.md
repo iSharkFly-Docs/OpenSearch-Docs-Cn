@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 阿拉伯语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 10
 ---
 
 # 阿拉伯语分析器
@@ -23,7 +19,6 @@ PUT /arabic-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_arabic
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 阿拉伯语分析器内部组件
 
@@ -115,7 +109,6 @@ PUT /arabic-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -128,7 +121,6 @@ POST /arabic-index/_analyze
   "text": "الطلاب يدرسون في الجامعات العربية. أرقامهم ١٢٣٤٥٦."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

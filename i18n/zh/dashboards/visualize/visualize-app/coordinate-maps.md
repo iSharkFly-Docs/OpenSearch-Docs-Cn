@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 坐标地图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 55
-redirect_from:
-  - /dashboards/visualize/coordinate-maps/
 ---
 
 # 坐标地图
@@ -15,12 +8,13 @@ redirect_from:
 
 ## 何时使用坐标地图
 
-使用坐标地图来揭示位置上的分布模式和空间相关性，例如客户位置、服务覆盖区域、事件分布或具有地理坐标的事件。您可以选择地理区域来过滤同一仪表板上的其他可视化。对于多图层地理可视化，请使用[地图应用]({{site.url}}{{site.baseurl}}/dashboards/visualize/maps/)。
+使用坐标地图来揭示位置上的分布模式和空间相关性，例如客户位置、服务覆盖区域、事件分布或具有地理坐标的事件。您可以选择地理区域来过滤同一仪表板上的其他可视化。对于多图层地理可视化，请使用[地图应用](/dashboards/visualize/maps)。
 
 ## 创建坐标地图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建坐标地图，请按照以下步骤操作：
 
@@ -32,7 +26,7 @@ redirect_from:
 
 地图在航班出发地位置显示标记，标记大小与每个位置的文档计数成比例，如下图所示。
 
-![显示航班出发地的坐标地图]({{site.url}}{{site.baseurl}}/images/dashboards/coordinate-map-example.png)
+*显示航班出发地的坐标地图*
 
 ### 自定义地图显示
 
@@ -43,7 +37,7 @@ redirect_from:
 
 ## 配置坐标地图
 
-有关通用可视化配置的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+有关通用可视化配置的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 选项选项卡
 
@@ -52,13 +46,13 @@ redirect_from:
 | **地图类型** | 标记样式。支持的值：**缩放圆形标记**（按值缩放大小）、**阴影圆形标记**（按值着色）、**阴影 Geohash 网格**（按值着色的矩形单元格）、**热力图**（连续颜色渐变）。 |
 | **精度** | 控制 geohash 网格分辨率。较高的值产生更小、更多的桶。 |
 | **显示工具提示** | 启用后，悬停时显示聚合值。 |
-| **WMS 兼容地图服务器** | 启用后，使用 WMS 服务器作为底图。有关更多信息，请参阅[配置 Web 地图服务]({{site.url}}{{site.baseurl}}/dashboards/visualize/maptiles/)。 |
+| **WMS 兼容地图服务器** | 启用后，使用 WMS 服务器作为底图。有关更多信息，请参阅[配置 Web 地图服务](/dashboards/visualize/maptiles)。 |
 
 ## 相关文档
 
-- [配置地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-maps/)
+- [配置地图](/dashboards/visualize/visualize-app/configuring-maps)
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

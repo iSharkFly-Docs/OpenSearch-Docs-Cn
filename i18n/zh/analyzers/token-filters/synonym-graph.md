@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 同义词图
-parent: 词元过滤器
-nav_order: 420
 ---
 
 # Synonym graph token filter
 
 The `synonym_graph` token filter is a more advanced version of the `synonym` token filter. It supports multiword synonyms and processes synonyms across multiple tokens, making it ideal for phrases or scenarios in which relationships between tokens are important.
 
-Use the `synonym_graph` filter only in a [search analyzer]({{site.url}}{{site.baseurl}}/analyzers/search-analyzers/#specifying-a-search-analyzer-in-the-mappings). At index time, OpenSearch ignores the `positionLength` of each token, so a multiword synonym shifts the positions of the tokens that follow it. For example, if an index analyzer maps `ev` to `electric car`, then `charger` in the text `ev charger` is indexed at position 2, and a `match_phrase` query for `ev charger` no longer matches the document. To apply synonyms at index time, use the [`synonym`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/synonym/) token filter.
-{: .note}
+::: info NOTE
+Use the `synonym_graph` filter only in a [search analyzer](/analyzers/search-analyzers#specifying-a-search-analyzer-in-the-mappings). At index time, OpenSearch ignores the `positionLength` of each token, so a multiword synonym shifts the positions of the tokens that follow it. For example, if an index analyzer maps `ev` to `electric car`, then `charger` in the text `ev charger` is indexed at position 2, and a `match_phrase` query for `ev charger` no longer matches the document. To apply synonyms at index time, use the [`synonym`](/analyzers/token-filters/synonym) token filter.
+:::
 
 ## 参数
 
@@ -60,7 +58,6 @@ PUT /my-index
 }
 
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -73,7 +70,6 @@ GET /my-index/_analyze
   "text": "I just bought a sports car and it is a fast car."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -135,7 +131,6 @@ PUT /my-wordnet-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -148,7 +143,6 @@ GET /my-wordnet-index/_analyze
   "text": "I just bought a sports car and it is a fast car."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -189,14 +183,14 @@ Unless you specify a `synonym_analyzer`, OpenSearch parses synonym rules using t
 
 A synonym rule can contain only one token at each position, so token filters that produce several tokens at the same position are handled as follows when they precede `synonym_graph`:
 
-- Some filters produce only one version of each token when parsing rules. For example, the [`asciifolding`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/asciifolding/) filter with `preserve_original` set to `true` produces only the folded token. Given the rule `café, coffee shop`, the text `coffee shop` produces the synonym `cafe`, not `café`.
-- The [`word_delimiter_graph`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/word-delimiter-graph/), [`ngram`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ngram/), [`edge_ngram`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/edge-ngram/), [`shingle`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/shingle/), and [`multiplexer`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/multiplexer/) filters cannot parse synonym rules. If one of them precedes `synonym_graph`, OpenSearch rejects the request to create the index.
+- Some filters produce only one version of each token when parsing rules. For example, the [`asciifolding`](/analyzers/token-filters/asciifolding) filter with `preserve_original` set to `true` produces only the folded token. Given the rule `café, coffee shop`, the text `coffee shop` produces the synonym `cafe`, not `café`.
+- The [`word_delimiter_graph`](/analyzers/token-filters/word-delimiter-graph), [`ngram`](/analyzers/token-filters/ngram), [`edge_ngram`](/analyzers/token-filters/edge-ngram), [`shingle`](/analyzers/token-filters/shingle), and [`multiplexer`](/analyzers/token-filters/multiplexer) filters cannot parse synonym rules. If one of them precedes `synonym_graph`, OpenSearch rejects the request to create the index.
 
 To use one of these filters in the same analyzer as `synonym_graph`, set `synonym_analyzer` to an analyzer that does not contain the filter. OpenSearch then parses the rules using that analyzer and applies the filter only to the text.
 
 ## Synonym rules containing stop words
 
-If a [`stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/) filter precedes `synonym_graph`, it also removes stop words from the synonym rules. By default, OpenSearch rejects the request to create the index if a term in a rule contains a stop word. If you set `lenient` to `true`, OpenSearch skips each term that contains a stop word and keeps the rest of the rule.
+If a [`stop`](/analyzers/token-filters/stop) filter precedes `synonym_graph`, it also removes stop words from the synonym rules. By default, OpenSearch rejects the request to create the index if a term in a rule contains a stop word. If you set `lenient` to `true`, OpenSearch skips each term that contains a stop word and keeps the rest of the rule.
 
 The following example request creates an index containing a `stop` filter that removes `the` and a `synonym_graph` filter whose rule contains the term `the flask`:
 
@@ -231,7 +225,6 @@ PUT /drinkware
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch skips `the flask` and keeps `flask` and `thermos` as synonyms. Use the following request to analyze the text `thermos`:
 
@@ -242,7 +235,6 @@ GET /drinkware/_analyze
   "text": "thermos"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the synonym `flask`:
 
@@ -275,5 +267,6 @@ Rule | `expand` | Result
 `the flask, flask, thermos` | `false` | No synonyms are added because, when `expand` is `false`, all terms map to the first term, which contains a stop word.
 `flask, the flask, thermos` | `false` | `thermos` maps to `flask`.
 
+::: danger WARNING
 If a `stop` filter follows `synonym_graph`, the stop words are removed from the synonym graph after synonym matching, which breaks the graph. For example, given the rule `thermos, the flask` and a `stop` filter that follows `synonym_graph`, a `match` query for `the flask` searches only for `thermos` and does not match documents containing `flask`. Remove such words from the synonym rules, or place the `stop` filter before `synonym_graph`.
-{: .warning}
+:::

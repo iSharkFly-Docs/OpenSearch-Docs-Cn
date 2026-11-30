@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 长度
-parent: 词元过滤器
-nav_order: 240
 ---
 
 # Length token filter
@@ -45,7 +42,6 @@ PUT my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -58,7 +54,6 @@ GET /my_index/_analyze
   "text": "OpenSearch is a great tool!"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

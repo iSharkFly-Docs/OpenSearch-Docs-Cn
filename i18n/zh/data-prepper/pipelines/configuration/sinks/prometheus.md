@@ -1,19 +1,16 @@
 ---
-layout: default
 title: Prometheus
-parent: 接收器
-grand_parent: 管道
-nav_order: 59
 ---
 
 # Prometheus sink
 
+::: danger WARNING
 This is an experimental feature and is not recommended for use in a production environment. For updates on the progress of the feature or if you want to leave feedback, see the [`prometheus` sink plugin](https://github.com/opensearch-project/data-prepper/tree/main/data-prepper-plugins/prometheus-sink) in the OpenSearch Data Prepper repository.
-{: .warning}
+:::
 
 The Prometheus sink buffers OpenTelemetry metrics and exports them in Prometheus time series format using the Remote Write API. It supports both open-source Prometheus and Amazon Managed Service for Prometheus (AMP).
 
-The `prometheus` sink processes only metric data. All other data types are sent to the [DLQ pipeline]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/dlq/), if it is configured.
+The `prometheus` sink processes only metric data. All other data types are sent to the [DLQ pipeline](/data-prepper/pipelines/dlq), if it is configured.
 
 To ensure compatibility, the Prometheus sink sorts metrics by timestamp within each batch before sending them to the server. It also supports an out-of-order window, which allows ingestion of metrics with older timestamps.
 
@@ -27,7 +24,6 @@ experimental:
     sink:
       - prometheus
 ```
-{% include copy.html %}
 
 ## Usage
 
@@ -48,7 +44,6 @@ pipeline:
           max_events: 1000
           flush_interval: PT5S
 ```
-{% include copy.html %}
 
 ### Open-source Prometheus with HTTP Basic authentication
 
@@ -65,7 +60,6 @@ pipeline:
             username: "promuser"
             password: "prompass"
 ```
-{% include copy.html %}
 
 ### AMP
 
@@ -84,7 +78,6 @@ pipeline:
           max_events: 1000
           flush_interval: PT5S
 ```
-{% include copy.html %}
 
 ## IAM permissions
 
@@ -105,7 +98,6 @@ When using AMP, configure AWS Identity and Access Management (IAM) to grant Open
     ]
 }
 ```
-{% include copy.html %}
 
 ## Configuration
 
@@ -143,7 +135,6 @@ sink:
       url: "http://localhost:9090/api/v1/write"
       instance_label: dp_instance
 ```
-{% include copy.html %}
 
 To calculate the total across instances, aggregate the label away in your queries, for example, `sum without (dp_instance) (my_metric)`.
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 字段数据缓存
-parent: 缓存
-grand_parent: 改进搜索性能
-nav_order: 20
 ---
 
 # 字段数据缓存
@@ -20,7 +16,7 @@ nav_order: 20
 
 如果字段具有映射参数 `"eager_global_ordinals": true`（默认为 `false`），则全局序数会在索引刷新时计算和存储，而不是在查询时延迟计算。
 
-有关全局序数的更多信息，请参阅[即时全局序数]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/eager_global_ordinals/)。
+有关全局序数的更多信息，请参阅[即时全局序数](/mappings/mapping-parameters/eager_global_ordinals/)。
 
 ## 最佳实践
 
@@ -37,12 +33,11 @@ nav_order: 20
 
 ## 监控字段数据缓存
 
-[节点统计 API]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/) 返回集群中所有节点的缓存统计信息：
+[节点统计 API](/api-reference/nodes-apis/nodes-stats) 返回集群中所有节点的缓存统计信息：
 
 ```json
 GET /_nodes/stats/indices/fielddata
 ```
-{% include copy-curl.html %}
 
 响应包含缓存统计信息：
 
@@ -61,8 +56,7 @@ GET /_nodes/stats/indices/fielddata
   }
 }
 ```
-{% include copy-curl.html %}
 
 您可以通过提供参数 `level=indices` 按索引聚合值。
 
-您还可以使用 [Cat 字段数据 API]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-field-data/) 获取每个节点上每个字段的字段数据大小列表。
+您还可以使用 [Cat 字段数据 API](/api-reference/cat/cat-field-data) 获取每个节点上每个字段的字段数据大小列表。

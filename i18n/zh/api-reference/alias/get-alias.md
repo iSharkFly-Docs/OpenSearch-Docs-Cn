@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取别名
-parent: 别名 API
-grand_parent: 索引 API
-nav_order: 20
 ---
 
 # 获取索引别名 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 返回有关一个或多个别名的信息。
 
@@ -64,7 +59,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 PUT /logs_20302801
 {
   "aliases": {
@@ -78,10 +73,6 @@ PUT /logs_20302801
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.create(
   index = "logs_20302801",
@@ -99,11 +90,6 @@ response = client.indices.create(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 以下获取索引别名 API 请求返回索引 `logs_20302801` 的所有别名：
@@ -112,23 +98,14 @@ response = client.indices.create(
 component: example_code
 rest: GET /logs_20302801/_alias/*
 -->
-{% capture step1_rest %}
+
 GET /logs_20302801/_alias/*
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_alias(
   name = "*",
   index = "logs_20302801"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：获取特定别名
@@ -139,22 +116,13 @@ response = client.indices.get_alias(
 component: example_code
 rest: GET /_alias/2030
 -->
-{% capture step1_rest %}
+
 GET /_alias/2030
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_alias(
   name = "2030"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：基于通配符获取别名
@@ -165,22 +133,13 @@ response = client.indices.get_alias(
 component: example_code
 rest: GET /_alias/20*
 -->
-{% capture step1_rest %}
+
 GET /_alias/20*
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_alias(
   name = "20*"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -223,4 +182,4 @@ response = client.indices.get_alias(
 
 ## 相关文档
 
-有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。

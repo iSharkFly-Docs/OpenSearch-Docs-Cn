@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 波斯语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 250
 ---
 
 # 波斯语分析器
@@ -23,7 +19,6 @@ PUT /persian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_persian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 波斯语分析器 internals
 
@@ -114,7 +108,6 @@ PUT /persian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -127,7 +120,6 @@ POST /persian-index/_analyze
   "text": "دانشجویان در دانشگاه‌های ایرانی تحصیل می‌کنند. شماره‌های آن‌ها ۱۲۳۴۵۶ است."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

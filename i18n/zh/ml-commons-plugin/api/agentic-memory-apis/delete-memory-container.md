@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 删除记忆容器
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 30
 ---
 
 # 删除记忆容器 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 使用此 API 通过 ID 删除记忆容器。
 
@@ -42,21 +37,18 @@ DELETE /_plugins/_ml/memory_containers/{memory_container_id}
 ```json
 DELETE /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：删除容器和所有记忆索引
 
 ```json
 DELETE /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN?delete_all_memories=true
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：删除容器和特定记忆类型
 
 ```json
 DELETE /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN?delete_memories=sessions,working
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -97,8 +89,9 @@ DELETE /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN?delete_memories=sess
 }
 ```
 
+::: info NOTE
 只有当没有其他记忆容器使用相同的 `index_prefix` 时，才能删除记忆索引。如果另一个容器共享该前缀，指定 `delete_all_memories` 或 `delete_memories` 的请求将失败并返回 409 冲突错误，且不会删除容器。要删除容器，请在不使用这些参数的情况下发送请求。
-{: .note}
+:::
 
 ## 响应字段
 

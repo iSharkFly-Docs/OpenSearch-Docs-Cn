@@ -1,9 +1,5 @@
 ---
-layout: default
 title: substringBefore()
-parent: Functions
-grand_parent: 管道
-nav_order: 80
 ---
 
 <!-- vale off -->
@@ -23,7 +19,6 @@ For example, to extract the username from an email address field, use the `subst
 ```
 'substringBefore(/email, "@")'
 ```
-{% include copy.html %}
 
 If the `/email` field contains `user@example.com`, the function returns `user`.
 
@@ -32,12 +27,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 'substringBefore("hello-world-foo", "-")'
 ```
-{% include copy.html %}
 
 The function returns `hello` because it extracts the portion of the string before the first `-` character.
 
+::: info NOTE
 The `substringBefore()` function performs a case-sensitive search.
-{: .note}
+:::
 
 ## Example
 
@@ -64,7 +59,6 @@ substring-before-demo:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -76,7 +70,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
         {"url":"http://example.com/page"}
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

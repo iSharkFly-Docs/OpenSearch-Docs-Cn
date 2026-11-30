@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 数据集
-nav_order: 10
-parent: 可观测性工作区应用程序
-redirect_from:
-  - /observability-plugin/datasets/
 ---
 
 # 数据集
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 _数据集_表示您想要一起分析的索引集合。数据集提供了一种用户友好的方式来组织和访问 OpenSearch Dashboards 中的可观测性数据。数据集允许您为数据源和索引分配类型、名称和描述，使处理日志和追踪变得更容易。
 
@@ -43,9 +37,8 @@ OpenSearch 支持以下数据集类型。
    # 从其他 OpenSearch 集群中的索引创建数据集所需
    data_source.enabled: true
    ```
-   {% include copy.html %}
 
-   `data_source.enabled` 设置启用多个数据源。有关更多信息，请参阅[配置和使用多个数据源]({{site.url}}{{site.baseurl}}/dashboards/management/multi-data-sources/)。启用多个数据源时，某些经典可观测性应用程序不可用。有关更多信息，请参阅[经典可观测性应用程序]({{site.url}}{{site.baseurl}}/observing-your-data/classic-observability-apps/)。
+   `data_source.enabled` 设置启用多个数据源。有关更多信息，请参阅[配置和使用多个数据源](/dashboards/management/multi-data-sources)。启用多个数据源时，某些经典可观测性应用程序不可用。有关更多信息，请参阅[经典可观测性应用程序](/observing-your-data/classic-observability-apps)。
 
    更新配置文件后，重启 OpenSearch Dashboards 以使更改生效。
 
@@ -63,11 +56,11 @@ OpenSearch 支持以下数据集类型。
 
 3. 在**步骤 1：选择数据**中，选择您的数据源，如下图所示。您可以使用通配符模式（例如，`logs-*`）来匹配多个索引。
 
-   ![选择数据源]({{site.url}}{{site.baseurl}}/images/datasets/datasets-select-data-source.png)
+   *选择数据源*
 
 4. 在**步骤 2：配置数据**中，配置数据集设置，如下图所示。
 
-   ![配置日志数据集设置]({{site.url}}{{site.baseurl}}/images/datasets/datasets-configure-logs.png)
+   *配置日志数据集设置*
 
    您可以配置以下设置：
 
@@ -94,7 +87,7 @@ OpenSearch 支持以下数据集类型。
 
 4. 在**步骤 2：配置数据**中，配置数据集设置，如下图所示。
 
-   ![配置追踪数据集设置]({{site.url}}{{site.baseurl}}/images/datasets/datasets-configure-traces.png)
+   *配置追踪数据集设置*
 
    您可以配置以下设置：
 
@@ -112,7 +105,7 @@ OpenSearch 支持以下数据集类型。
 
 2. 列表视图显示所有数据集及其名称、类型和数据源，如下图所示。
 
-   ![数据集列表视图]({{site.url}}{{site.baseurl}}/images/datasets/datasets-list.png)
+   *数据集列表视图*
 
 3. 选择数据集以查看其详情，包括配置设置和任何关联。
 
@@ -138,6 +131,6 @@ OpenSearch 支持以下数据集类型。
 
 ## 相关文档
 
-- [索引模式]({{site.url}}{{site.baseurl}}/dashboards/management/index-patterns/) -- 将数据集与传统索引模式进行比较。
-- [Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/) -- 将 OpenTelemetry 数据摄取到 OpenSearch。
-- [关联]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/correlations/) -- 链接追踪和日志数据集。
+- [索引模式](/dashboards/management/index-patterns) -- 将数据集与传统索引模式进行比较。
+- [Data Prepper](/data-prepper/) -- 将 OpenTelemetry 数据摄取到 OpenSearch。
+- [关联](/observing-your-data/exploring-observability-data/correlations) -- 链接追踪和日志数据集。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: AWS CloudTrail
-parent: 支持的日志类型
-nav_order: 28
 ---
 
 # AWS CloudTrail 日志类型

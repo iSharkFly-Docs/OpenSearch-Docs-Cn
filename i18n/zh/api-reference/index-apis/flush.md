@@ -1,21 +1,16 @@
 ---
-layout: default
 title: 刷新
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 30
 ---
 
 # 刷新 API
 
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 刷新 API 将所有内存中的操作存储到磁盘上的段中。刷新到索引段的操作在集群重启期间不再需要在事务日志中，因为这些操作现在存储在 Lucene 索引中。
 
 OpenSearch 根据事务日志大小等条件在后台自动执行刷新，该条件由 `index.translog.flush_threshold_size` 设置控制。谨慎使用刷新 API，例如用于手动重启或释放内存。
 
-有关刷新与事务日志、刷新和合并操作的关系的更多信息，请参阅 OpenSearch 概念中的[刷新]({{site.url}}{{site.baseurl}}/getting-started/concepts/#flush)。
+有关刷新与事务日志、刷新和合并操作的关系的更多信息，请参阅 OpenSearch 概念中的[刷新](/getting-started/concepts/#flush)。
 
 ## 端点
 
@@ -57,25 +52,14 @@ component: example_code
 rest: POST /shakespeare/_flush
 body: 
 -->
-{% capture step1_rest %}
+
 POST /shakespeare/_flush
-
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.flush(
   index = "shakespeare"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例请求：刷新所有索引
 
@@ -86,19 +70,11 @@ component: example_code
 rest: POST /_flush
 body: 
 -->
-{% capture step1_rest %}
+
 POST /_flush
 
-{% endcapture %}
-
-{% capture step1_python %}
-
 response = client.indices.flush()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

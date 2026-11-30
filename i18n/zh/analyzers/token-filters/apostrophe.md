@@ -1,14 +1,10 @@
 ---
-layout: default
 title: 撇号
-parent: 词元过滤器
-nav_order: 10
 ---
 
 # Apostrophe token filter
 
 The `apostrophe` token filter's primary function is to remove possessive apostrophes and anything following them. This can be very useful in analyzing text in languages that rely heavily on apostrophes, such as Turkish, in which apostrophes separate the root word from suffixes, including possessive suffixes, case markers, and other grammatical endings.
-
 
 ## 示例
 
@@ -41,7 +37,6 @@ PUT /custom_text_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -54,7 +49,6 @@ POST /custom_text_index/_analyze
   "text": "John's car is faster than Peter's bike"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -114,5 +108,6 @@ POST /custom_text_index/_analyze
 }
 ```
 
+::: info NOTE
 The built-in `apostrophe` token filter is not suitable for languages such as French, in which apostrophes are used at the beginning of words. For example, `"C'est l'amour de l'école"` will result in four tokens: "C", "l", "de", and "l".
-{: .note}
+:::

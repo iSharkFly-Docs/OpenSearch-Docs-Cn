@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 停用词 analyzer
-parent: 分析器
-nav_order: 110
 ---
 
 # Stop analyzer
@@ -35,7 +32,6 @@ PUT /my_stop_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Configuring a custom analyzer
 
@@ -66,7 +62,6 @@ PUT /my_custom_stop_analyzer_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -79,7 +74,6 @@ POST /my_custom_stop_analyzer_index/_analyze
   "text": "The large turtle is green and brown"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -145,7 +139,6 @@ PUT /my_new_custom_stop_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 The following example request specifies a path to the file containing stopwords:
 
@@ -172,6 +165,5 @@ PUT /my_new_custom_stop_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 In this example, the file is located in the config directory. You can also specify a full path to the file.

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: WAF
-parent: 支持的日志类型
-nav_order: 95
 ---
 
 # WAF 日志类型

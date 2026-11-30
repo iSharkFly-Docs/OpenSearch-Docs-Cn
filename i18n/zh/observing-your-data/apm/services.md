@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 服务
-nav_order: 40
-parent: 应用性能监控
-grand_parent: 可观测性工作区应用
 ---
 
 # 服务
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 **服务**页面提供了应用程序中所有已检测服务的集中目录，一目了然地显示速率、错误、持续时间（RED）。使用此页面可以识别错误率高、延迟问题或吞吐量异常的服务。
 
@@ -16,7 +11,7 @@ grand_parent: 可观测性工作区应用
 
 要访问**服务**页面，在您的可观测性工作区中，选择左侧导航栏中的 **应用性能** > **服务**。下图显示了**服务**页面。
 
-![服务主页]({{site.url}}{{site.baseurl}}/images/apm/services-home.png)
+*服务主页*
 
 服务主页显示所有已发现服务的表格，包含以下信息：
 
@@ -32,7 +27,7 @@ grand_parent: 可观测性工作区应用
 
 选择服务名称以打开服务详细视图。下图显示了服务概览。
 
-![服务概览]({{site.url}}{{site.baseurl}}/images/apm/services-overview.png)
+*服务概览*
 
 **概览**选项卡显示汇总服务当前健康状况的指标磁贴，以及以下时间序列图表：
 
@@ -45,7 +40,7 @@ grand_parent: 可观测性工作区应用
 
 下图显示了操作选项卡。
 
-![服务操作]({{site.url}}{{site.baseurl}}/images/apm/service-operations.png)
+*服务操作*
 
 **操作**选项卡提供了服务性能的按操作细分。操作表中的每一行代表一个不同的 API 端点或方法，并显示以下指标：
 
@@ -63,7 +58,7 @@ grand_parent: 可观测性工作区应用
 
 下图显示了依赖关系选项卡。
 
-![服务依赖关系]({{site.url}}{{site.baseurl}}/images/apm/service-dependencies.png)
+*服务依赖关系*
 
 **依赖关系**选项卡显示所选服务调用的下游服务。对于每个依赖关系，显示以下信息：
 
@@ -83,7 +78,7 @@ grand_parent: 可观测性工作区应用
 
 APM 提供上下文关联，允许您从服务指标直接导航到相关追踪和日志。可以从**服务主页**、**服务概览**和**操作**页面访问关联。
 
-![服务 span 关联]({{site.url}}{{site.baseurl}}/images/apm/service-span-correlations.png)
+*服务 span 关联*
 
 查看服务时，您可以：
 
@@ -91,7 +86,7 @@ APM 提供上下文关联，允许您从服务指标直接导航到相关追踪�
 - **查看相关日志**：弹出面板还显示与所选追踪相关的日志条目，为您提供调试问题的完整上下文。
 - **按属性过滤**：使用服务属性（如环境、操作名称或错误类型）缩小关联结果的范围。
 
-有关在追踪和日志数据集之间配置关联的更多信息，请参阅[关联]({{site.url}}{{site.baseurl}}/observing-your-data/exploring-observability-data/correlations/)。
+有关在追踪和日志数据集之间配置关联的更多信息，请参阅[关联](/observing-your-data/exploring-observability-data/correlations)。
 
 ## 过滤服务
 
@@ -102,5 +97,6 @@ APM 提供上下文关联，允许您从服务指标直接导航到相关追踪�
 - **吞吐量**：按请求量过滤服务。
 - **失败率**：过滤失败率超过指定百分比的服务。
 
+::: tip TIP
 您可以组合多个过滤器以快速隔离符合特定条件的服务，例如失败率大于 5% 的生产服务。
-{: .tip}
+:::

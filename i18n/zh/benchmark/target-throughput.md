@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 目标吞吐量
-nav_order: 60
-redirect_from:
-  - /benchmark/user-guide/target-throughput/
-  - /benchmark/user-guide/optimizing-benchmarks/target-throughput/
 ---
 
 # 目标吞吐量
@@ -37,18 +32,18 @@ OpenSearch Benchmark 一次为单个客户端发出一个请求。客户端数�
 - `search-clients` 设置为 `1`。
 - `target-throughput` 设置为每秒 `1` 次操作。
 
-![显示每秒 1 次操作时预期 200 毫秒响应时间的请求调度]({{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-1.png)
+![显示每秒 1 次操作时预期 200 毫秒响应时间的请求调度](/images/benchmark/latency-explanation-1.png)
 
 当请求花费的时间超过 200 毫秒时,例如当请求花费 1110 毫秒而不是 400 毫秒时,OpenSearch Benchmark 会发送原本应该在 4.00 秒时基于 `target-throughput` 发生的下一个请求,改为在 4.10 秒时发送。4.10 秒请求之后的所有后续请求都会尝试重新与 `target-throughput` 设置同步,如下图所示:
 
-![显示延迟请求与目标吞吐量重新同步的请求调度]({{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-2.png)
+![显示延迟请求与目标吞吐量重新同步的请求调度](/images/benchmark/latency-explanation-2.png)
 
 在测量总体延迟时,OpenSearch Benchmark 包括所有执行的请求。所有请求的延迟都为 200 毫秒,除了以下两个请求:
 
 - 持续 1100 毫秒的请求。
 - 应该在 4.00 秒开始的后续请求。此请求延迟了 100 毫秒,在下图中用橙色区域表示,响应时间为 200 毫秒。在计算此请求的延迟时,OpenSearch Benchmark 考虑了延迟的开始时间并将其与响应时间相结合。此请求的延迟为 **300 毫秒**。
 
-![显示延迟请求的延迟计算,包含等待时间和响应时间]({{site.url}}{{site.baseurl}}/images/benchmark/latency-explanation-3.png)
+![显示延迟请求的延迟计算,包含等待时间和响应时间](/images/benchmark/latency-explanation-3.png)
 
 ### 示例 B
 
@@ -59,15 +54,15 @@ OpenSearch Benchmark 一次为单个客户端发出一个请求。客户端数�
 
 下图显示了 OpenSearch Benchmark 使用预期响应时间构建的调度。
 
-![目标吞吐量为每秒 10 次操作和预期 200 毫秒响应时间的请求调度]({{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-1.png)
+![目标吞吐量为每秒 10 次操作和预期 200 毫秒响应时间的请求调度](/images/benchmark/b-latency-explanation-1.png)
 
 但是,如果假设所有响应的延迟都为 200 毫秒,那么每秒 10 次操作是不可能的。因此,OpenSearch Benchmark 可以达到的最高吞吐量是每秒 5 次操作,如下图所示。
 
-![由于 200 毫秒响应时间,实际吞吐量限制为每秒 5 次操作]({{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-2.png)
+![由于 200 毫秒响应时间,实际吞吐量限制为每秒 5 次操作](/images/benchmark/b-latency-explanation-2.png)
 
 OpenSearch Benchmark 不考虑此限制,继续尝试达到每秒 10 次操作的 `target-throughput`。因此,每个请求的延迟开始级联,如下图所示。
 
-![OpenSearch Benchmark 尝试维持超出容量的目标吞吐量时的级联延迟]({{site.url}}{{site.baseurl}}/images/benchmark/b-latency-explanation-3.png)
+![OpenSearch Benchmark 尝试维持超出容量的目标吞吐量时的级联延迟](/images/benchmark/b-latency-explanation-3.png)
 
 通过组合每个操作的服务时间和延迟,为每个操作提供以下延迟测量:
 
@@ -82,5 +77,3 @@ OpenSearch Benchmark 不考虑此限制,继续尝试达到每秒 10 次操作的
 ### 建议
 
 如前面的示例所示,您应该了解每个任务的平均服务时间,并提供考虑服务时间的 `target-throughput`。OpenSearch Benchmark 延迟是根据用户设置的 `target-throughput` 计算的;因此,*延迟*可以重新定义为*基于吞吐量的延迟*。
-
-

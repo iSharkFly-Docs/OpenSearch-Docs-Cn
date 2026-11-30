@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span multi-term
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 40
 ---
 
 # Span multi-term 查询
@@ -15,16 +11,18 @@ nav_order: 40
 - 在 span 内匹配单词的模糊变体。
 - 在 span 查询中使用正则表达式。
 
+::: info NOTE
 >`span_multi` 查询可能匹配许多词项。为避免过度使用内存，您可以：
 >- 为多词项查询设置 `rewrite` 参数。
 >- 使用 `top_terms_*` 重写方法。
 >- 如果您仅对 `prefix` 查询使用 `span_multi`，请考虑为文本字段启用 `index_prefixes` 选项。这会自动将字段上的任何 `prefix` 查询重写为匹配索引前缀的单词项查询。
-{: .note}
+:::
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/index/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 `span_multi` 查询使用以下语法包装 `prefix` 查询：
 
@@ -76,7 +74,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1（"Long-sleeved dress..."）和 4（"...dresses with long fluttered sleeves..."），因为"dress"和"long"在两个文档中都在最大距离内出现。
 
@@ -84,7 +81,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

@@ -1,18 +1,14 @@
 ---
-layout: default
 title: 预测
-nav_order: 130
-has_children: true
-redirect_from:
-  - /observing-your-data/forecast/
 ---
 
 # 预测
 
 OpenSearch 中的预测功能可以使用随机切割森林（RCF）模型将任何时间序列字段转换为自更新信号。RCF 是一种在线学习模型，可以在每个新数据点到达时增量更新。由于 RCF 实时刷新，它可以立即适应技术条件的变化，而无需昂贵的批量重新训练。每个模型仅使用少量存储空间（通常为几百千字节），因此计算和存储开销都保持在较低水平。
 
-将预测与[告警]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/index/)配对使用，可以在预测值预计突破阈值的那一刻收到通知。
-{: .note}
+::: info NOTE
+将预测与[告警](/observing-your-data/alerting/)配对使用，可以在预测值预计突破阈值的那一刻收到通知。
+:::
 
 ## 典型用例
 

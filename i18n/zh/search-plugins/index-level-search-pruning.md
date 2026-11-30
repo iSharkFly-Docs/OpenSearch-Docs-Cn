@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 索引级搜索剪枝
-parent: 改进搜索性能
-nav_order: 35
-has_children: false
 ---
 
 # 索引级搜索剪枝
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
 索引级搜索剪枝允许 OpenSearch 在向分片发送请求之前排除整个索引。
 
@@ -21,7 +16,6 @@ has_children: false
 因为字段域是索引值的快照，所以它仅在索引保持写入阻止时有效。如果索引仍然接受写入，新文档可能会落在字段域之外，剪枝会跳过包含匹配文档的索引，从搜索中静默删除结果。这使得剪枝对于时间序列数据特别有用，其中较旧的索引通常在滚动后被写入阻止。
 
 _分片组_是搜索可以定位的一个分片的副本集，包括主分片及其副本。搜索从每个组中的一个副本读取。例如，具有 5 个主分片和每个分片 1 个副本的索引有 10 个分片副本，但有 5 个分片组。剪枝会跳过字段域完全落在查询范围之外的索引的分片组。当索引没有字段域或其字段域不可用时，OpenSearch 会搜索分片组。
-
 
 ## 配置搜索剪枝
 
@@ -41,16 +35,16 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关剪枝设置的更多信息，请参阅[搜索设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/search-settings/#index-pruning-settings)。
+有关剪枝设置的更多信息，请参阅[搜索设置](/install-and-configure/configuring-opensearch/search-settings#index-pruning-settings)。
 
 ### 发布字段域
 
-您希望 OpenSearch 剪枝的每个索引都必须对查询过滤的字段有一个字段域，并且该字段必须列在 `search.index_pruning.fields` 中。要发布一个，请在 `read_only` 操作之后，将索引状态管理（ISM）[`publish_field_domains`]({{site.url}}{{site.baseurl}}/im-plugin/ism/policies-operations/#publish-field-domains) 操作添加到策略状态。然后，ISM 会计算该索引字段的最小值和最大值并存储它们。
+您希望 OpenSearch 剪枝的每个索引都必须对查询过滤的字段有一个字段域，并且该字段必须列在 `search.index_pruning.fields` 中。要发布一个，请在 `read_only` 操作之后，将索引状态管理（ISM）[`publish_field_domains`](/im-plugin/ism/policies-operations#publish-field-domains) 操作添加到策略状态。然后，ISM 会计算该索引字段的最小值和最大值并存储它们。
 
+::: warning IMPORTANT
 仅为保持写入阻止的索引发布字段域。
-{: .important}
+:::
 
 ## 限制
 
@@ -83,4 +77,3 @@ GET logs-*/_search
   }
 }
 ```
-{% include copy-curl.html %}

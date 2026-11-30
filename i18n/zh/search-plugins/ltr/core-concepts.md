@@ -1,10 +1,5 @@
 ---
-layout: default
 title: ML 排序核心概念
-nav_order: 10
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # ML 排序核心概念
@@ -94,7 +89,7 @@ grade,keywords,movie,titleScore,descScore,popularity,...
 ...
 ```
 
-在实际系统中，您可能会记录这些值，然后稍后使用它们来注释判断列表。在其他情况下，判断列表可能来自用户分析，因此在与搜索应用程序交互时记录特征值。有关更多信息，请参阅[记录特征]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)。
+在实际系统中，您可能会记录这些值，然后稍后使用它们来注释判断列表。在其他情况下，判断列表可能来自用户分析，因此在与搜索应用程序交互时记录特征值。有关更多信息，请参阅[记录特征](/search-plugins/ltr/logging-features)。
 
 ## 训练排序函数
 
@@ -139,4 +134,4 @@ grade,keywords,movie,titleScore,descScore,popularity,...
 - **模型重新训练：**如何知道模型何时需要重新训练？
 - **A/B 测试：**如何将新模型与当前搜索解决方案进行比较？将使用哪些关键绩效指标（KPI）来确定搜索系统的成功？
 
-请参阅[插件如何适应？]({{site.url}}{{site.baseurl}}/search-plugins/ltr/fits-in/)以了解更多关于学习排序插件的功能如何适应完整 LTR 系统的信息。
+请参阅[插件如何适应？](/search-plugins/ltr/fits-in)以了解更多关于学习排序插件的功能如何适应完整 LTR 系统的信息。

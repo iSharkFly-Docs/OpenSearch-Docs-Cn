@@ -1,17 +1,14 @@
 ---
-layout: default
 title: Nested
-parent: 连接查询
-nav_order: 5
 ---
 
 # Nested 查询
 
-`nested` 查询作为其他查询的包装器来搜索 [nested]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/nested/) 字段。嵌套字段对象被搜索时就像它们是作为单独的文档索引的一样。如果对象匹配搜索，`nested` 查询将在根级别返回父文档。
+`nested` 查询作为其他查询的包装器来搜索 [nested](/mappings/supported-field-types/nested/) 字段。嵌套字段对象被搜索时就像它们是作为单独的文档索引的一样。如果对象匹配搜索，`nested` 查询将在根级别返回父文档。
 
 ## 示例
 
-在运行 `nested` 查询之前，您的索引必须包含 [nested]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/nested/) 字段。
+在运行 `nested` 查询之前，您的索引必须包含 [nested](/mappings/supported-field-types/nested/) 字段。
 
 要配置包含嵌套字段的示例索引，请发送以下请求：
 
@@ -35,7 +32,6 @@ PUT /testindex
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，将文档索引到示例索引中：
 
@@ -48,7 +44,6 @@ PUT /testindex/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 要搜索嵌套的 `patient` 字段，请将您的查询包装在 `nested` 查询中并提供嵌套字段的 `path`：
 
@@ -67,7 +62,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询返回匹配的文档：
 
@@ -124,7 +118,6 @@ GET /testindex/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含额外的 `inner_hits` 字段。`_nested` 字段标识内部命中来源的特定内部对象。它包含嵌套命中及其相对于 `_source` 中位置的偏移量。由于排序和评分，`inner_hits` 中命中对象的位置通常与它们在嵌套对象中的原始位置不同。
 
@@ -189,10 +182,11 @@ GET /testindex/_search
 }
 ```
 
-您可以通过在映射中配置 `_source` 字段来禁用返回 `_source`。有关更多信息，请参阅 [Source]({{site.url}}{{site.baseurl}}/mappings/metadata-fields/source/)。
-{: .tip}
+::: tip TIP
+您可以通过在映射中配置 `_source` 字段来禁用返回 `_source`。有关更多信息，请参阅 [Source](/mappings/metadata-fields/source/)。
+:::
 
-有关检索内部命中的更多信息，请参阅 [Inner hits]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/inner-hits/)。
+有关检索内部命中的更多信息，请参阅 [Inner hits](/search-plugins/searching-data/inner-hits)。
 
 ## 多级嵌套查询
 
@@ -231,7 +225,6 @@ PUT /patients
   }
 }
 ```
-{% include copy-curl.html %}
 
 接下来，将两个文档索引到示例索引中：
 
@@ -255,7 +248,6 @@ PUT /patients/_doc/1
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /patients/_doc/2?refresh
@@ -277,7 +269,6 @@ PUT /patients/_doc/2?refresh
   }
 }
 ```
-{% include copy-curl.html %}
 
 要搜索嵌套的 `patient` 字段，请使用多级 `nested` 查询。以下查询搜索联系人信息包含名为 `Jane` 且关系为 `mother` 的人的患者：
 
@@ -304,7 +295,6 @@ GET /patients/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 内部 `bool` 查询中的两个条件必须匹配同一个联系人对象。文档 2 有一个名为 `Jane` 的联系人和一个关系为 `mother` 的联系人，但它们是不同的联系人，因此只返回文档 1。如果 `contacts` 被映射为 `object` 字段而不是 `nested`，联系人值将被展平为数组，相同的条件将匹配两个文档。
 
@@ -368,4 +358,4 @@ GET /patients/_search
 
 ## 后续步骤
 
-- 了解更多关于 [检索内部命中]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/inner-hits/)。
+- 了解更多关于 [检索内部命中](/search-plugins/searching-data/inner-hits)。

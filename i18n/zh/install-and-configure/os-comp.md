@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 兼容的操作系统
-nav_order: 120
 ---
 
 # 兼容的操作系统
@@ -10,7 +8,7 @@ OpenSearch 和 OpenSearch Dashboards 与使用 [`systemd`](https://en.wikipedia.
 
 ## 支持的操作系统
 
-下表列出了我们为 OpenSearch 和 OpenSearch Dashboards {{site.opensearch_major_minor_version}} 测试的操作系统版本。要查看为不同 OpenSearch 版本测试的操作系统，请在文档版本选择器中选择该版本。
+下表列出了我们为 OpenSearch 和 OpenSearch Dashboards 2.12 测试的操作系统版本。要查看为不同 OpenSearch 版本测试的操作系统，请在文档版本选择器中选择该版本。
 
 操作系统 | 版本
 :---------- | :-------- 
@@ -19,7 +17,6 @@ Alma Linux | 8
 Amazon Linux | 2023
 Ubuntu | 24.04
 Windows Server | 2019
-
 
 ## 更改日志
 

@@ -1,19 +1,14 @@
 ---
-layout: default
 title: 在 Amazon OpenSearch Service 中收集 UBI 格式的数据
-parent: 用户行为洞察
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 30
 ---
-
 
 # 在 Amazon OpenSearch Service 中收集 UBI 格式的数据
 
 本教程向您展示如何在使用 Amazon OpenSearch Service 时以用户行为洞察（UBI）格式收集查询和事件。
 
+::: warning IMPORTANT
 原生 UBI 插件仅在开源 OpenSearch 发行版中可用，不是 Amazon OpenSearch Service 的一部分。如果您正在使用 OpenSearch Service 并希望实现 UBI 风格的数据收集，本教程演示了一种替代方法来实现这一点。
-{: .important}
+:::
 
 完成本教程后，您将能够使用 `curl` 命令行工具将经过身份验证的查询和事件同时发送到 Amazon Simple Storage Service（Amazon S3）进行长期存储和 OpenSearch 进行实时处理。
 
@@ -119,7 +114,6 @@ nav_order: 30
    ]
 }
 ```
-{% include copy.html %}
 
 您的 `DataPrepperOpenSearchRole` 必须具有类似于以下的权限：
 
@@ -147,7 +141,6 @@ nav_order: 30
     ]
 }
 ```
-{% include copy.html %}
 
 ### 步骤 3(a)：创建查询管道
 
@@ -183,7 +176,7 @@ nav_order: 30
 
 1. 从**管道设置**页面检索摄取 URL，如下图所示。
 
-    ![管道设置]({{site.url}}{{site.baseurl}}/images/ubi/opensearch-ingestion-pipeline.png "管道设置")
+    *管道设置*
 
 1. 将 UBI 查询发布到摄取管道。以下是使用 [`awscurl`](https://github.com/okigan/awscurl) 发布查询的示例：
 
@@ -224,7 +217,6 @@ nav_order: 30
       }]' \
     https://ubi-queries-pipeline-il3g3pwe4ve4nov4bwhnzlrm4q.us-east-1.osis.amazonaws.com/ubi/queries
     ```
-    {% include copy.html %}
 
     您应该收到 `200 OK` 响应。
 
@@ -241,14 +233,12 @@ nav_order: 30
       ]
     }
     ```
-    {% include copy-curl.html %}
 
     如果您希望新写入的数据立即出现，请运行以下请求：
 
     ```json
     POST /ubi_queries/_refresh
     ```
-    {% include copy-curl.html %}
 
 ### 步骤 3(c)：创建事件管道
 
@@ -293,6 +283,5 @@ awscurl --service osis --region us-east-1 \
 ' \
 https://ubi-events-pipeline-il3g3pwe4ve4nov4bwhnzlrm4q.us-east-1.osis.amazonaws.com/ubi/events
 ```
-{% include copy.html %}
 
 现在您已准备好开始为您的应用程序收集 UBI 数据了。

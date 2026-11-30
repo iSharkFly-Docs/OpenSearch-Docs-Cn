@@ -1,25 +1,22 @@
 ---
-layout: default
 title: 查询分析器
-parent: 使用开发工具
-grand_parent: 探索数据
-nav_order: 30
 ---
 
 # 查询分析器
 
-使用开发工具中的**查询分析器**选项卡来测量搜索查询的每个组件运行需要多长时间。查询分析器使用 [Profile API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/profile/) 运行您的查询，并以可视化形式呈现结果，以便您可以识别消耗最多时间的查询和聚合。
+使用开发工具中的**查询分析器**选项卡来测量搜索查询的每个组件运行需要多长时间。查询分析器使用 [Profile API](/api-reference/search-apis/profile) 运行您的查询，并以可视化形式呈现结果，以便您可以识别消耗最多时间的查询和聚合。
 
 当您打开查询分析器时，编辑器包含以下默认查询，其中包含 `profile` 参数，如下图所示。
 
-![查询分析器默认查询]({{site.url}}{{site.baseurl}}/images/dev-tools/query-profiler-default.png)
+*查询分析器默认查询*
 
+::: info NOTE
 当您选择**可视化分析**时，即使您的查询不包含 `profile` 参数，查询分析器也会收集分析数据。要在响应窗格中包含分析数据，请在查询中保留 `"profile": true`。
-{: .note}
+:::
 
 ## 前提条件
 
-此页面上的示例使用**示例电商订单**数据集。如果您使用 OpenSearch Dashboards 的本地安装并且尚未添加示例数据，请参阅[添加示例数据]({{site.url}}{{site.baseurl}}/dashboards/getting-started/data-setup/#add-sample-data)。
+此页面上的示例使用**示例电商订单**数据集。如果您使用 OpenSearch Dashboards 的本地安装并且尚未添加示例数据，请参阅[添加示例数据](/dashboards/getting-started/data-setup#add-sample-data)。
 
 ## 分析查询
 
@@ -53,9 +50,8 @@ nav_order: 30
      }
    }
    ```
-   {% include copy-curl.html %}
 
-1. 选择播放图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dev-tools/play-icon.png" class="inline-icon" alt="播放图标"/>{:/}) 或按 `Ctrl/Cmd+Enter` 运行查询。OpenSearch 在右窗格中显示响应。
+1. 选择播放图标 (<img src="/images/dev-tools/play-icon.png" class="inline-icon" alt="播放图标"/>) 或按 `Ctrl/Cmd+Enter` 运行查询。OpenSearch 在右窗格中显示响应。
 1. 选择**可视化分析**。
 
 要恢复默认查询并清除结果，请选择播放图标旁边的重置图标。
@@ -64,7 +60,7 @@ nav_order: 30
 
 **分析结果**部分列出了处理查询的分片，以及每个分片的**搜索时间**和**聚合时间**，如下图所示。
 
-![查询分析器分片结果]({{site.url}}{{site.baseurl}}/images/dev-tools/query-profiler-results.png)
+*查询分析器分片结果*
 
 条形颜色表示每个分片消耗的最大时间百分比:
 
@@ -86,7 +82,7 @@ nav_order: 30
 
 选择一个组件以显示其详细信息，如下图所示。
 
-![查询分析器操作细分]({{site.url}}{{site.baseurl}}/images/dev-tools/query-profiler-breakdown.png)
+*查询分析器操作细分*
 
 详细信息窗格包含以下信息:
 
@@ -116,5 +112,5 @@ nav_order: 30
 
 ## 后续步骤
 
-- 有关查询分析器使用的 API 的信息，请参阅 [Profile API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/profile/)。
-- 有关编写查询的信息，请参阅 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+- 有关查询分析器使用的 API 的信息，请参阅 [Profile API](/api-reference/search-apis/profile)。
+- 有关编写查询的信息，请参阅 [Query DSL](/query-dsl/)。

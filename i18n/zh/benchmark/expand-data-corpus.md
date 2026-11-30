@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 扩展工作负载的数据语料库
-nav_order: 55
-redirect_from:
-  - /benchmark/user-guide/optimizing-benchmarks/expand-data-corpus/
 ---
 
 # 扩展工作负载的数据语料库
 
 本教程向您展示如何使用 [`expand-data-corpus.py`](https://github.com/opensearch-project/opensearch-benchmark/blob/main/scripts/expand-data-corpus.py) 脚本来增加 OpenSearch Benchmark 工作负载的数据语料库大小。这在针对大型 OpenSearch 集群运行 `http_logs` 工作负载时非常有用。
 
+::: danger WARNING
 此脚本仅适用于 `http_logs` 工作负载。
-{: .warning}
+:::
 
 ## 先决条件
 

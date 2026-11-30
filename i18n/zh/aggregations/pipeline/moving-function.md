@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 移动函数
-parent: 管道聚合
-nav_order: 130
 ---
 
 # 移动函数聚合
@@ -17,20 +14,18 @@ nav_order: 130
 - 自定义平滑算法
 - 数字信号处理（DSP）
 
-
 ## 参数
 
 `moving_fn` 聚合接受以下参数。
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 包含要处理的指标值的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
+| `buckets_path`        | 必需          | String          | 包含要处理的指标值的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
 | `script`              | 必需          | String 或 Object | 为每个数据窗口计算值的脚本。可以是内联脚本、存储脚本或脚本文件。脚本可以访问 `buckets_path` 参数中定义的变量名称。 |
 | `window`              | 必需          | Integer         | 滑动窗口中的桶数量。必须是正整数。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/#data-gaps)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。 |
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
 | `shift`               | 可选          | Integer         | 窗口移动的桶数。可以是正数（向右移动到未来的桶）或负数（向过去的桶）。默认值为 `0`，它将窗口放置在当前桶的左侧。请参阅[移动窗口](#shifting-the-window)。 |
-
 
 ## 移动函数的工作原理
 
@@ -42,18 +37,17 @@ nav_order: 130
 4. 将此值作为当前桶的结果返回。
 5. 向前移动一个桶并重复此过程。
 
+::: info NOTE
 "过去"和"未来"值暗示时间序列数据，这是移动窗口函数最常见的用例。更一般地说，它们分别指任何有序数据序列中的先前和即将到来的值。
-{: .note}
+:::
 
 `moving_fn` 应用的脚本可以是[预定义函数](#predefined-functions)或[自定义脚本](#custom-scripts)。桶值在 `values` 数组中提供给脚本。脚本返回一个双精度值作为结果。允许结果值 `NaN` 和 `+/- Inf`，但不允许 `null`。
-
 
 ### 窗口大小
 
 `window` 参数指定定义窗口大小的桶数量。
 
 传递给 `script` 函数的数组是零索引的。其值在脚本中作为 `values[0]` 到 `values[n]` 访问，其中 `n = values.length - 1`。
-
 
 ### 移动窗口
 
@@ -79,7 +73,6 @@ nav_order: 130
 -----[x-]
 ------[x]
 ```
-
 
 ## 预定义函数
 
@@ -121,9 +114,9 @@ nav_order: 130
 |      | `pad`              | Boolean         | true    | 对于 `mult` 类型模型，是否向 `0` 值添加小偏移量以避免除以零错误。 |
 | `stdDev`            | `avg`              | Any double      | None    | 窗口的标准差。要计算有意义的标准差，请使用滑动窗口数组的平均值，通常为 `MovingFunctions.unweightedAvg(values)`。 |
 
+::: warning IMPORTANT
 预定义函数不支持缺少参数的函数签名。因此，即使使用默认值，您也必须提供额外的参数。
-{: .important}  
-
+:::
 
 ### 示例：预定义函数
 
@@ -155,7 +148,6 @@ POST /opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -304,10 +296,9 @@ POST /opensearch_dashboards_sample_data_logs/_search
 ```
 </details>
 
-
 ## 自定义脚本
 
-您可以提供任意自定义脚本来计算 `moving_fn` 结果。自定义脚本使用 Painless 脚本语言。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。
+您可以提供任意自定义脚本来计算 `moving_fn` 结果。自定义脚本使用 Painless 脚本语言。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。
 
 ### 示例：自定义脚本
 
@@ -339,7 +330,6 @@ POST /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 该示例从第三个桶开始返回计算结果，此时存在足够的先前数据来执行计算：
 
@@ -431,7 +421,6 @@ POST /opensearch_dashboards_sample_data_ecommerce/_search
 ```
 </details>
 
-
 ## 示例：移动平均
 
 `moving_fn` 聚合替代了已弃用的 `moving_avg` 聚合。`moving_fn` 聚合与 `moving_avg` 聚合类似，但更通用，因为它计算任意函数而不仅仅是平均值。所有预定义的 `moving_avg` 函数也在 `moving_fn` 中实现。
@@ -464,7 +453,6 @@ POST /opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 聚合从第二个桶开始返回移动 `holt` 平均值：
 
@@ -610,4 +598,3 @@ POST /opensearch_dashboards_sample_data_logs/_search
 }
 ```
 </details>
-

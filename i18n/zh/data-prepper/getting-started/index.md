@@ -1,25 +1,5 @@
 ---
-layout: default
 title: 入门指南
-nav_order: 5
-has_children: true
-has_toc: false
-redirect_from:
-  - /clients/data-prepper/get-started/
-  - /data-prepper/getting-started/
-steps:
-  - heading: "Install and configure Data Prepper"
-    description: "Install Data Prepper using the Docker image or a Linux archive and learn how it's configured."
-    link: "/data-prepper/getting-started/installing/"
-  - heading: "Configure pipelines"
-    description: "Learn about the pipeline structure and the server and logging configuration files."
-    link: "/data-prepper/getting-started/configuring-pipelines/"
-  - heading: "Run Data Prepper"
-    description: "Start Data Prepper using a minimal pipeline, send a test event, and then stop Data Prepper."
-    link: "/data-prepper/getting-started/running/"
-  - heading: "Ingest log data into OpenSearch"
-    description: "Build a pipeline that parses raw Apache access logs, writes them to an OpenSearch index, and lets you search the parsed fields."
-    link: "/data-prepper/getting-started/ingesting-log-data/"
 ---
 
 # Getting started with OpenSearch Data Prepper
@@ -38,8 +18,8 @@ Data Prepper uses the following configuration files.
 
 | File | Required | Description |
 | :--- | :--- | :--- |
-| Pipeline configuration | Yes | One or more YAML files that define the pipelines to run, including their sources, processors, and sinks. Data Prepper does not provide a default pipeline and does not start if no pipeline configuration file exists. For more information, see [Configuring pipelines]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/configuring-pipelines/). |
-| `data-prepper-config.yaml` | No | Settings for the Data Prepper server, such as the port, TLS, and authentication for the [core APIs]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/core-apis/). Data Prepper includes a default server configuration file. |
+| Pipeline configuration | Yes | One or more YAML files that define the pipelines to run, including their sources, processors, and sinks. Data Prepper does not provide a default pipeline and does not start if no pipeline configuration file exists. For more information, see [Configuring pipelines](/data-prepper/getting-started/configuring-pipelines). |
+| `data-prepper-config.yaml` | No | Settings for the Data Prepper server, such as the port, TLS, and authentication for the [core APIs](/data-prepper/managing-data-prepper/core-apis). Data Prepper includes a default server configuration file. |
 | `log4j2-rolling.properties` | No | The [Log4j 2](https://logging.apache.org/log4j/2.x/) logging configuration. Data Prepper includes a default logging configuration file. |
 
 Because a pipeline is required, you define at least one pipeline before you start Data Prepper.
@@ -47,5 +27,3 @@ Because a pipeline is required, you define at least one pipeline before you star
 ## Next steps
 
 To get started with Data Prepper, follow these steps in order:
-
-{% include list.html list_items=page.steps %}

@@ -1,9 +1,5 @@
 ---
-
-layout: default
 title: Wrapper
-parent: 专用查询
-nav_order: 80
 ---
 
 # Wrapper 查询
@@ -26,7 +22,6 @@ PUT /products
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引示例文档：
 
@@ -39,14 +34,12 @@ POST /products/_bulk
 { "index": { "_id": 3 } }
 { "title": "Over-ear headphones with rich bass" }
 ```
-{% include copy-curl.html %}
 
 将以下查询编码为 Base64 格式：
 
 ```bash
 echo -n '{ "match": { "title": "headphones" } }' | base64
 ```
-{% include copy.html %}
 
 执行编码的查询：
 
@@ -60,7 +53,6 @@ POST /products/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含两个匹配的文档：
 

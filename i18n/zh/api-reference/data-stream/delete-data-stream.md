@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 删除数据流
-parent: 数据流 API
-nav_order: 50
 ---
 
 # 删除数据流 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 删除数据流 API 删除数据流及其后备索引。
 
@@ -55,22 +51,13 @@ component: path_parameters
 component: example_code
 rest: DELETE /_data_stream/logs-app
 -->
-{% capture step1_rest %}
+
 DELETE /_data_stream/logs-app
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.delete_data_stream(
   name = "logs-app"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -87,5 +74,5 @@ response = client.indices.delete_data_stream(
 
 ## 相关文档
 
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [创建或更新数据流]({{site.url}}{{site.baseurl}}/api-reference/data-stream/create-data-stream/)
+- [数据流](/im-plugin/data-streams)
+- [创建或更新数据流](/api-reference/data-stream/create-data-stream)

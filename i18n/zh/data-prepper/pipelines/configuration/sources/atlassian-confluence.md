@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Atlassian Confluence
-parent: 源
-grand_parent: 管道
-nav_order: 5
 ---
 
 # Atlassian Confluence source
@@ -41,18 +37,18 @@ atlassian-confluence-pipeline:
         # Provide one of the authentication method to use. Supported methods are 'basic', 'oauth2', and 'bearer_token'.
         # For basic authentication, password is the API key that you generate using your confluence account
         basic:
-          username: {% raw %} ${{aws_secrets:confluence-account-credentials:username}} {% endraw %} 
-          password: {% raw %} ${{aws_secrets:confluence-account-credentials:password}} {% endraw %} 
+          username:  ${{aws_secrets:confluence-account-credentials:username}}  
+          password:  ${{aws_secrets:confluence-account-credentials:password}}  
           # For OAuth 2.0-based authentication, we require the following 4 key values stored in the secret
           # Follow atlassian instructions at the following link to generate these keys
           # https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/
           # If you are using OAuth 2.0 authentication, we also require, write permission to your aws secret to
           # be able to write the renewed tokens back into the secret
           # oauth2:
-          # client_id: {% raw %} ${{aws_secrets:confluence-account-credentials:clientId}} {% endraw %} 
-          # client_secret: {% raw %} ${{aws_secrets:confluence-account-credentials:clientSecret}} {% endraw %} 
-          # access_token: {% raw %} ${{aws_secrets:confluence-account-credentials:accessToken}} {% endraw %} 
-          # refresh_token: {% raw %} ${{aws_secrets:confluence-account-credentials:refreshToken}} {% endraw %} 
+          # client_id:  ${{aws_secrets:confluence-account-credentials:clientId}}  
+          # client_secret:  ${{aws_secrets:confluence-account-credentials:clientSecret}}  
+          # access_token:  ${{aws_secrets:confluence-account-credentials:accessToken}}  
+          # refresh_token:  ${{aws_secrets:confluence-account-credentials:refreshToken}}  
       filter:
         space:
           key:
@@ -72,7 +68,6 @@ atlassian-confluence-pipeline:
               # exclude:
             # - "attachment"
 ```
-{% include copy.html %}
 
 ## Configuration options
 
@@ -81,7 +76,7 @@ The `confluence` source supports the following configuration options.
 | Option            | Required | Type                              | Description                                                                                                                                                                                                                         |
 |:------------------|:---------|:----------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `hosts`           | Yes      | List                              | The Atlassian Confluence hostname. Currently, only one host is supported, so this list is expected to be of size 1.                                                                                                                 |
-| `acknowledgments` | No       | Boolean                           | When set to `true`, enables the `confluence` source to receive [end-to-end acknowledgments]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. |
+| `acknowledgments` | No       | Boolean                           | When set to `true`, enables the `confluence` source to receive [end-to-end acknowledgments](/data-prepper/pipelines/pipelines#end-to-end-acknowledgments) when events are received by OpenSearch sinks. |
 | `preserve_formatting` | No       | Boolean                           | When set to `true`, Confluence content formatting markup tags are kept as is. Default is `false` (remove markup tags and convert to plain text).                                                                 |
 | `allow_internal_address` | No | Boolean | When set to `true`, allows the host specified in `hosts` to resolve to a private, loopback, or link-local IP address. When set to `false`, the source rejects hosts that resolve to these addresses. Default is `false`. |
 | `authentication`  | Yes      | [authentication](#Authentication) | Configures the authentication method used to access `confluence` source records from the specified host.                                                                                                                            |

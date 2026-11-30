@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 大写
-parent: 词元过滤器
-nav_order: 460
 ---
 
 # Uppercase token filter
@@ -37,7 +34,6 @@ PUT /uppercase_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -50,7 +46,6 @@ GET /uppercase_example/_analyze
   "text": "OpenSearch is powerful"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

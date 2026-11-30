@@ -1,16 +1,12 @@
 ---
-layout: default
 title: Geo IP
-parent: 处理器
-grand_parent: 管道
-nav_order: 150
 ---
 
 # Geo IP processor
 
 The `geoip` processor enriches events with geographic information extracted from IP addresses contained in the events.
 By default, OpenSearch Data Prepper uses the [MaxMind GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) geolocation database.
-Data Prepper administrators can configure the databases using the [`geoip_service`]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/extensions/geoip-service/) extension configuration.
+Data Prepper administrators can configure the databases using the [`geoip_service`](/data-prepper/managing-data-prepper/extensions/geoip-service) extension configuration.
 
 ## Usage
 
@@ -28,7 +24,6 @@ my-pipeline:
         entries:
           - source: clientip
 ```
-{% include copy.html %}
 
 The following example excludes Autonomous System Number (ASN) fields and puts the geolocation data into a field named `clientlocation`:
 
@@ -41,8 +36,6 @@ my-pipeline:
             target: clientlocation
             include_fields: [asn, asn_organization, network]
 ```
-{% include copy.html %}
-
 
 ## Configuration
 
@@ -69,4 +62,3 @@ Option | Required | Type | Description
 `target` | No | String | The key of the target field in which to save the geolocation data. Default is `geo`.
 `include_fields` | No | String list | The list of geolocation fields to include in the `target` object. By default, this is all the fields provided by the configured databases.
 `exclude_fields` | No | String list | The list of geolocation fields to exclude from the `target` object.
-

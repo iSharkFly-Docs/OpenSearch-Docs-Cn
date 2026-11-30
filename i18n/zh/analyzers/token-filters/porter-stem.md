@@ -1,14 +1,10 @@
 ---
-layout: default
 title: Porter 词干
-parent: 词元过滤器
-nav_order: 340
 ---
 
 # Porter stem token filter
 
 The `porter_stem` token filter reduces words to their base (or _stem_) form and removes common suffixes from words, which helps in matching similar words by their root. For example, the word `running` is stemmed to `run`. This token filter is primarily used for the English language and provides stemming based on the [Porter stemming algorithm](https://snowballstem.org/algorithms/porter/stemmer.html).
-
 
 ## 示例
 
@@ -37,7 +33,6 @@ PUT /my_stem_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -50,7 +45,6 @@ POST /my_stem_index/_analyze
   "analyzer": "porter_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

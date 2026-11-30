@@ -1,14 +1,5 @@
 ---
-layout: default
 title: 搜索模板
-parent: 搜索 API
-has_children: true
-nav_order: 90
-redirect_from:
-  - /opensearch/search-template/
-  - /search-plugins/search-template/
-  - /api-reference/search-template/
-  - /api-reference/search-apis/search-template/
 ---
 
 # 搜索模板 API
@@ -19,12 +10,13 @@ redirect_from:
 
 当您编写代码将用户输入转换为 OpenSearch 查询时，可以使用搜索模板简化代码。如果您需要向搜索查询添加字段，可以修改模板而无需更改代码。
 
+::: info NOTE
 搜索模板使用 Mustache 语言。有关所有语法选项的列表,请参阅 [Mustache 手册](https://mustache.github.io/mustache.5.html)。
-{: .note }
+:::
 
 ## 查询参数
 
-`_search/template` 端点接受与搜索 API 相同的查询参数，包括 `typed_keys` 和 `rest_total_hits_as_int`。有关更多信息，请参阅[搜索 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/)。
+`_search/template` 端点接受与搜索 API 相同的查询参数，包括 `typed_keys` 和 `rest_total_hits_as_int`。有关更多信息，请参阅[搜索 API](/api-reference/search-apis/search)。
 
 ## 请求体字段
 
@@ -41,7 +33,7 @@ redirect_from:
 
 ## 创建搜索模板
 
-搜索模板有两个组件：查询和参数。参数是用户输入的值，这些值被放入变量中。变量在 Mustache 表示法中用双大括号表示。当在查询中遇到像 `{% raw %}{{var}}{% endraw %}` 这样的变量时，OpenSearch 会转到 `params` 部分，查找名为 `var` 的参数，并用指定的值替换它。
+搜索模板有两个组件：查询和参数。参数是用户输入的值，这些值被放入变量中。变量在 Mustache 表示法中用双大括号表示。当在查询中遇到像 `{{var}}` 这样的变量时，OpenSearch 会转到 `params` 部分，查找名为 `var` 的参数，并用指定的值替换它。
 
 您可以编写应用程序代码来询问用户想要搜索什么，然后在运行时将该值插入到 `params` 对象中。
 
@@ -61,7 +53,6 @@ PUT /shakespeare
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后将戏剧中的一些台词添加到索引中：
 
@@ -82,9 +73,8 @@ POST /_bulk
 { "index": { "_index": "shakespeare", "_id": "7" } }
 { "line_id": 7, "play_name": "As You Like It", "speech_number": 1, "speaker": "JAQUES", "text_entry": "Then a soldier, full of strange oaths," }
 ```
-{% include copy.html %}
 
-此命令定义了一个搜索模板，通过剧本名称查找剧本。查询中的 `{% raw %}{{play_name}}{% endraw %}` 被值 `Henry IV` 替换：
+此命令定义了一个搜索模板，通过剧本名称查找剧本。查询中的 `{{play_name}}` 被值 `Henry IV` 替换：
 
 <!-- spec_insert_start
 component: example_code
@@ -94,7 +84,7 @@ body: |
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -103,13 +93,13 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search/template
 {
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -117,10 +107,6 @@ GET /shakespeare/_search/template
     "play_name": "Henry IV"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   index = "shakespeare",
@@ -128,7 +114,7 @@ response = client.search_template(
     "source": {
       "query": {
         "match": {
-          "play_name": "{% raw %}{{play_name}}{% endraw %}"
+          "play_name": "{{play_name}}"
         }
       }
     },
@@ -138,11 +124,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 此模板在 `shakespeare` 索引上运行搜索。要在集群中的所有索引上运行搜索，请从请求中省略索引名称：
@@ -155,7 +136,7 @@ body: |
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -164,13 +145,13 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /_search/template
 {
   "source": {
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -178,17 +159,13 @@ GET /_search/template
     "play_name": "Henry IV"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   body =   {
     "source": {
       "query": {
         "match": {
-          "play_name": "{% raw %}{{play_name}}{% endraw %}"
+          "play_name": "{{play_name}}"
         }
       }
     },
@@ -198,11 +175,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 指定 `from` 和 `size` 参数：
@@ -213,11 +185,11 @@ rest: GET /_search/template
 body: |
 {
   "source": {
-    "from": "{% raw %}{{from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{% endraw %}",
+    "from": "{{from}}",
+    "size": "{{size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -228,15 +200,15 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /_search/template
 {
   "source": {
-    "from": "{% raw %}{{from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{% endraw %}",
+    "from": "{{from}}",
+    "size": "{{size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -246,19 +218,15 @@ GET /_search/template
     "size": 10
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   body =   {
     "source": {
-      "from": "{% raw %}{{from}}{% endraw %}",
-      "size": "{% raw %}{{size}}{% endraw %}",
+      "from": "{{from}}",
+      "size": "{{size}}",
       "query": {
         "match": {
-          "play_name": "{% raw %}{{play_name}}{% endraw %}"
+          "play_name": "{{play_name}}"
         }
       }
     },
@@ -270,11 +238,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 为了改善搜索体验，您可以定义默认值，这样用户就不必指定每个可能的参数。如果参数未在 `params` 部分定义，OpenSearch 使用默认值。
@@ -282,9 +245,8 @@ response = client.search_template(
 为变量 `var` 定义默认值的语法如下：
 
 ```
-{% raw %}{{var}}{{^var}}default value{{/var}}{% endraw %}
+{{var}}{{^var}}default value{{/var}}
 ```
-{% include copy.html %}
 
 此命令将 `from` 的默认值设置为 10，`size` 的默认值设置为 10：
 
@@ -294,11 +256,11 @@ rest: GET /_search/template
 body: |
 {
   "source": {
-    "from": "{% raw %}{{from}}{{^from}}10{{/from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+    "from": "{{from}}{{^from}}10{{/from}}",
+    "size": "{{size}}{{^size}}10{{/size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -307,15 +269,15 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /_search/template
 {
   "source": {
-    "from": "{% raw %}{{from}}{{^from}}10{{/from}}{% endraw %}",
-    "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+    "from": "{{from}}{{^from}}10{{/from}}",
+    "size": "{{size}}{{^size}}10{{/size}}",
     "query": {
       "match": {
-        "play_name": "{% raw %}{{play_name}}{% endraw %}"
+        "play_name": "{{play_name}}"
       }
     }
   },
@@ -323,19 +285,15 @@ GET /_search/template
     "play_name": "Henry IV"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   body =   {
     "source": {
-      "from": "{% raw %}{{from}}{{^from}}10{{/from}}{% endraw %}",
-      "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+      "from": "{{from}}{{^from}}10{{/from}}",
+      "size": "{{size}}{{^size}}10{{/size}}",
       "query": {
         "match": {
-          "play_name": "{% raw %}{{play_name}}{% endraw %}"
+          "play_name": "{{play_name}}"
         }
       }
     },
@@ -345,13 +303,7 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 保存和执行搜索模板
 
@@ -365,11 +317,11 @@ POST _scripts/play_search_template
   "script": {
     "lang": "mustache",
     "source": {
-      "from": "{% raw %}{{from}}{{^from}}0{{/from}}{% endraw %}",
-      "size": "{% raw %}{{size}}{{^size}}10{{/size}}{% endraw %}",
+      "from": "{{from}}{{^from}}0{{/from}}",
+      "size": "{{size}}{{^size}}10{{/size}}",
       "query": {
         "match": {
-          "play_name": "{% raw %}{{play_name}}{% endraw %}"
+          "play_name": "{{play_name}}"
         }
       }
     }
@@ -377,7 +329,7 @@ POST _scripts/play_search_template
 }
 ```
 
-存储的脚本不保留默认参数值。如果在保存脚本时包含 `params` 对象，OpenSearch 会丢弃它。要在存储的模板中设置默认值，请在模板源中使用 `{% raw %}{{var}}{{^var}}default value{{/var}}{% endraw %}` 语法，如前面请求中的 `from` 和 `size` 所示。
+存储的脚本不保留默认参数值。如果在保存脚本时包含 `params` 对象，OpenSearch 会丢弃它。要在存储的模板中设置默认值，请在模板源中使用 `{{var}}{{^var}}default value{{/var}}` 语法，如前面请求中的 `from` 和 `size` 所示。
 
 现在您可以通过引用其 `id` 参数来重用模板。您可以为不同的输入值重用此源模板：
 
@@ -394,7 +346,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search/template
 {
   "id": "play_search_template",
@@ -404,10 +356,6 @@ GET /shakespeare/_search/template
     "size": 1
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   index = "shakespeare",
@@ -421,11 +369,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 响应包含第一个匹配的文档：
@@ -478,7 +421,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /_render/template
 {
   "id": "play_search_template",
@@ -486,10 +429,6 @@ POST /_render/template
     "play_name": "Henry IV"
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.render_search_template(
   body =   {
@@ -500,14 +439,9 @@ response = client.render_search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
-有关更多信息，请参阅[渲染模板 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/render-template/)。
+有关更多信息，请参阅[渲染模板 API](/api-reference/search-apis/search-template/render-template)。
 
 ## 使用搜索模板进行高级参数转换
 
@@ -519,11 +453,10 @@ Mustache 中有许多不同的语法选项可将输入参数转换为查询。
 在 Mustache 中使用节标签表示条件：
 
 ```json
-{% raw %}{{#var}}var{{/var}}{% endraw %}
+{{#var}}var{{/var}}
 ```
-{% include copy.html %}
 
-当 `var` 是布尔值时，此语法充当 `if` 条件。`{% raw %}{{#var}}{% endraw %}` 和 `{% raw %}{{/var}}{% endraw %}` 标签仅在 `var` 计算为 `true` 时插入它们之间放置的值。
+当 `var` 是布尔值时，此语法充当 `if` 条件。`{{#var}}` 和 `{{/var}}` 标签仅在 `var` 计算为 `true` 时插入它们之间放置的值。
 
 使用节标签会使您的 JSON 无效，因此您必须以字符串格式编写查询。
 
@@ -535,7 +468,7 @@ component: example_code
 rest: POST /_render/template
 body: |
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true,
@@ -543,24 +476,20 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 POST /_render/template
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true,
     "size": 2
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.render_search_template(
   body =   {
-    "source": "{% raw %}{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+    "source": "{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
     "params": {
       "play_name": "Henry IV",
       "limit": true,
@@ -569,11 +498,6 @@ response = client.render_search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 您还可以设计 `if-else` 条件。如果 `limit` 为 `true`，此命令将 `size` 设置为 `2`。否则，它将 `size` 设置为 `10`：
@@ -583,30 +507,26 @@ component: example_code
 rest: GET /_search/template
 body: |
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /_search/template
 {
-  "source": "{% raw %}{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+  "source": "{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
   "params": {
     "play_name": "Henry IV",
     "limit": true
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   body =   {
-    "source": "{% raw %}{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}",
+    "source": "{ {{#limit}} \"size\": \"2\", {{/limit}} {{^limit}} \"size\": \"10\", {{/limit}} \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}",
     "params": {
       "play_name": "Henry IV",
       "limit": true
@@ -614,11 +534,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 循环
@@ -626,18 +541,17 @@ response = client.search_template(
 您还可以使用节标签实现 for-each 循环：
 
 ```
-{% raw %}{{#var}}{{.}}{{/var}}{% endraw %}
+{{#var}}{{.}}{{/var}}
 ```
-{% include copy.html %}
 
-当 `var` 是数组时，标签之间的内容对每个数组元素重复，`{% raw %}{{.}}{% endraw %}` 引用当前元素。写入每个元素后跟逗号的循环会在最后一个元素后留下尾随逗号，这使查询成为无效的 JSON。要将值数组传递给 `terms` 查询，请使用 `toJson` 标签，它将数组转换为 JSON 数组：
+当 `var` 是数组时，标签之间的内容对每个数组元素重复，`{{.}}` 引用当前元素。写入每个元素后跟逗号的循环会在最后一个元素后留下尾随逗号，这使查询成为无效的 JSON。要将值数组传递给 `terms` 查询，请使用 `toJson` 标签，它将数组转换为 JSON 数组：
 
 <!-- spec_insert_start
 component: example_code
 rest: GET /shakespeare/_search/template
 body: |
 {
-  "source": "{% raw %}{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}{% endraw %}",
+  "source": "{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}",
   "params": {
     "play_name": [
       "Henry IV",
@@ -646,10 +560,10 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search/template
 {
-  "source": "{% raw %}{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}{% endraw %}",
+  "source": "{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}",
   "params": {
     "play_name": [
       "Henry IV",
@@ -657,15 +571,11 @@ GET /shakespeare/_search/template
     ]
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   index = "shakespeare",
   body =   {
-    "source": "{% raw %}{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}{% endraw %}",
+    "source": "{\"query\":{\"terms\":{\"play_name\":{{#toJson}}play_name{{/toJson}}}}}",
     "params": {
       "play_name": [
         "Henry IV",
@@ -675,14 +585,9 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
-当您将此模板发送到[渲染模板 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/render-template/) 时，响应包含以下查询：
+当您将此模板发送到[渲染模板 API](/api-reference/search-apis/search-template/render-template) 时，响应包含以下查询：
 
 ```json
 {
@@ -711,7 +616,7 @@ body: |
   "source": {
     "query": {
       "match": {
-        "text_entry": "{% raw %}{{#join}}text_entry{{/join}}{% endraw %}"
+        "text_entry": "{{#join}}text_entry{{/join}}"
       }
     }
   },
@@ -723,13 +628,13 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search/template
 {
   "source": {
     "query": {
       "match": {
-        "text_entry": "{% raw %}{{#join}}text_entry{{/join}}{% endraw %}"
+        "text_entry": "{{#join}}text_entry{{/join}}"
       }
     }
   },
@@ -740,10 +645,6 @@ GET /shakespeare/_search/template
     ]
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   index = "shakespeare",
@@ -751,7 +652,7 @@ response = client.search_template(
     "source": {
       "query": {
         "match": {
-          "text_entry": "{% raw %}{{#join}}text_entry{{/join}}{% endraw %}"
+          "text_entry": "{{#join}}text_entry{{/join}}"
         }
       }
     },
@@ -764,11 +665,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 模板渲染以下查询：
@@ -788,9 +684,8 @@ response = client.search_template(
 要使用不同的分隔符，请在开始和结束标签中指定它。以下标签用空格分隔值并渲染 `To be or not to be`：
 
 ```
-{% raw %}{{#join delimiter=' '}}text_entry{{/join delimiter=' '}}{% endraw %}
+{{#join delimiter=' '}}text_entry{{/join delimiter=' '}}
 ```
-{% include copy.html %}
 
 ### 转换为 JSON
 
@@ -801,7 +696,7 @@ component: example_code
 rest: GET /shakespeare/_search/template
 body: |
 {
-  "source": "{\"query\":{\"bool\":{\"should\":{% raw %}{{#toJson}}clauses{{/toJson}}{% endraw %}}}}",
+  "source": "{\"query\":{\"bool\":{\"should\":{{#toJson}}clauses{{/toJson}}}}}",
   "params": {
     "clauses": [
       { "match": { "text_entry": "love" } },
@@ -810,10 +705,10 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /shakespeare/_search/template
 {
-  "source": "{\"query\":{\"bool\":{\"should\":{% raw %}{{#toJson}}clauses{{/toJson}}{% endraw %}}}}",
+  "source": "{\"query\":{\"bool\":{\"should\":{{#toJson}}clauses{{/toJson}}}}}",
   "params": {
     "clauses": [
       {
@@ -829,15 +724,11 @@ GET /shakespeare/_search/template
     ]
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search_template(
   index = "shakespeare",
   body =   {
-    "source": "{\"query\":{\"bool\":{\"should\":{% raw %}{{#toJson}}clauses{{/toJson}}{% endraw %}}}}",
+    "source": "{\"query\":{\"bool\":{\"should\":{{#toJson}}clauses{{/toJson}}}}}",
     "params": {
       "clauses": [
         {
@@ -855,11 +746,6 @@ response = client.search_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 模板渲染以下查询：
@@ -897,7 +783,7 @@ POST /_render/template
   "source": {
     "query": {
       "term": {
-        "source_url": "https://example.com/plays?name={% raw %}{{#url}}{{play_name}}{{/url}}{% endraw %}"
+        "source_url": "https://example.com/plays?name={{#url}}{{play_name}}{{/url}}"
       }
     }
   },
@@ -906,7 +792,6 @@ POST /_render/template
   }
 }
 ```
-{% include copy-curl.html %}
 
 模板渲染以下查询：
 
@@ -934,11 +819,10 @@ POST _scripts/if_search_template
 {
   "script": {
     "lang": "mustache",
-    "source": "{% raw %}{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}{% endraw %}"
+    "source": "{ {{#limit}} \"size\": \"{{size}}\", {{/limit}}  \"query\":{\"match\":{\"play_name\": \"{{play_name}}\"}}}"
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后在单个请求中运行 `if_search_template` 和 `play_search_template`：
 
@@ -950,7 +834,7 @@ GET _msearch/template
 {"id":"play_search_template","params":{"play_name":"Henry IV"}}
 ```
 
-有关更多信息，请参阅[多搜索模板 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/msearch-template/)。
+有关更多信息，请参阅[多搜索模板 API](/api-reference/search-apis/search-template/msearch-template)。
 
 ## 管理搜索模板
 
@@ -960,23 +844,14 @@ GET _msearch/template
 component: example_code
 rest: GET /_cluster/state/metadata?pretty&filter_path=**.stored_scripts
 -->
-{% capture step1_rest %}
+
 GET /_cluster/state/metadata?pretty&filter_path=**.stored_scripts
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.state(
   metric = "metadata",
   params = { "pretty": "true", "filter_path": "**.stored_scripts" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 要检索特定的搜索模板，请运行以下命令：
@@ -985,22 +860,13 @@ response = client.cluster.state(
 component: example_code
 rest: GET /_scripts/<name_of_search_template>
 -->
-{% capture step1_rest %}
+
 GET /_scripts/<name_of_search_template>
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.get_script(
   id = "<name_of_search_template>"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 要删除搜索模板，请运行以下命令：
@@ -1009,30 +875,21 @@ response = client.get_script(
 component: example_code
 rest: DELETE /_scripts/<name_of_search_template>
 -->
-{% capture step1_rest %}
+
 DELETE /_scripts/<name_of_search_template>
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.delete_script(
   id = "<name_of_search_template>"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 搜索模板 API 操作
 
 以下搜索模板 API 操作可用：
 
-- [多搜索模板]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/msearch-template/)
-- [渲染模板]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/render-template/)
+- [多搜索模板](/api-reference/search-apis/search-template/msearch-template)
+- [渲染模板](/api-reference/search-apis/search-template/render-template)
 
 ## 所需权限
 

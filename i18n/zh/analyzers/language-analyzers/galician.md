@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 加利西亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 160
 ---
 
 # 加利西亚语分析器
@@ -23,7 +19,6 @@ PUT /galician-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_galician_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 加利西亚语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /galician-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /galician-index/_analyze
   "text": "Os estudantes estudan en Santiago e nas universidades galegas. Os seus números son 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

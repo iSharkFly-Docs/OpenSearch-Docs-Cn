@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 过滤结果
-parent: 自定义搜索结果
-nav_order: 36
 ---
 
 # 过滤搜索结果
@@ -32,7 +29,6 @@ PUT /electronics
   }
 }
 ```
-{% include copy-curl.html %}
 
 2. 使用以下请求向 `electronics` 索引添加文档：
 
@@ -45,7 +41,6 @@ POST /_bulk?refresh
 { "index": { "_index": "electronics", "_id": "3" } }
 { "brand": "BrandB", "category": "Smartphone", "price": 799.99, "features": ["5G", "Triple Camera"] }
 ```
-{% include copy-curl.html %}
 
 3. 应用 `boolean` 过滤查询以使用以下请求仅显示来自 `BrandA` 的 `smartphones`：
 
@@ -62,7 +57,6 @@ GET /electronics/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 使用 `post-filter` 缩小结果范围同时保留聚合可见性
 
@@ -86,11 +80,10 @@ GET /electronics/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 结果应在搜索命中中显示 `BrandA` 智能手机，在聚合中显示所有品牌。
 
-要在用户应用过滤器时保持分面选项可见，请将 `post_filter` 与过滤聚合结合使用。有关更多信息，请参阅[在过滤期间维护分面选项]({{site.url}}{{site.baseurl}}/tutorials/faceted-search/#maintaining-facet-options-during-filtering)。
+要在用户应用过滤器时保持分面选项可见，请将 `post_filter` 与过滤聚合结合使用。有关更多信息，请参阅[在过滤期间维护分面选项](/tutorials/faceted-search/#maintaining-facet-options-during-filtering)。
 
 ## 使用聚合级别过滤优化聚合
 
@@ -137,4 +130,3 @@ GET /electronics/_search
   }
 }
 ```
-{% include copy-curl.html %}

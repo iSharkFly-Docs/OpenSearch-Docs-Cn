@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 保留类型
-parent: 词元过滤器
-nav_order: 180
 ---
 
 # Keep types token filter
 
 The `keep_types` token filter is a type of token filter used in text analysis to control which token types are kept or discarded. Different tokenizers produce different token types, for example, `<HOST>`, `<NUM>`, or `<ALPHANUM>`.
 
+::: info NOTE
 The `keyword`, `simple_pattern`, and `simple_pattern_split` tokenizers do not support the `keep_types` token filter because these tokenizers do not support token type attributes.
-{: .note}
+:::
 
 ## 参数
 
@@ -48,7 +46,6 @@ PUT /test_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -61,7 +58,6 @@ GET /test_index/_analyze
   "text": "Hello 2 world! This is an example."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

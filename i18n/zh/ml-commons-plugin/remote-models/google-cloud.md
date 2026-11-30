@@ -1,21 +1,15 @@
 ---
-layout: default
 title: Google Cloud 身份验证
-has_children: false
-nav_order: 60
-parent: 连接器
-grand_parent: 连接到外部托管的模型
-great_grand_parent: 集成 ML 模型
 ---
 
 # Google Cloud 身份验证
-**3.9 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.9 版本引入" />
 
-`google_cloud` 连接器协议使 OpenSearch 能够调用 Google Cloud Vertex AI 模型。OpenSearch 生成并刷新 Google Cloud OAuth 2.0 访问令牌，并向每个请求添加 `Authorization` 标头，因此您无需手动提供或轮换令牌。此协议是 AWS 服务的 [`aws_sigv4` 协议]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/aws-sigv4/)的 Google Cloud 等效协议。
+`google_cloud` 连接器协议使 OpenSearch 能够调用 Google Cloud Vertex AI 模型。OpenSearch 生成并刷新 Google Cloud OAuth 2.0 访问令牌，并向每个请求添加 `Authorization` 标头，因此您无需手动提供或轮换令牌。此协议是 AWS 服务的 [`aws_sigv4` 协议](/ml-commons-plugin/remote-models/aws-sigv4)的 Google Cloud 等效协议。
 
+::: info NOTE
 Google 已将 Vertex AI 重命名为 Gemini Enterprise Agent Platform。连接器调用的 API 端点（如 `aiplatform.googleapis.com`）未更改，因此现有连接器不需要修改。
-{: .note}
+:::
 
 ## 先决条件
 
@@ -31,7 +25,6 @@ Google 已将 Vertex AI 重命名为 Gemini Enterprise Agent Platform。连接�
      }
    }
    ```
-   {% include copy-curl.html %}
 
 1. 如果您更改了 `plugins.ml_commons.trusted_connector_endpoints_regex` 设置或使用早于 3.10 的 OpenSearch 版本，请将 Vertex AI 主机添加到受信任的连接器端点。从 OpenSearch 3.10 开始，此设置的默认值包括 Vertex AI 主机。
 
@@ -40,7 +33,6 @@ Google 已将 Vertex AI 重命名为 Gemini Enterprise Agent Platform。连接�
    ```json
    GET /_cluster/settings?include_defaults=true&filter_path=**.trusted_connector_endpoints_regex
    ```
-   {% include copy-curl.html %}
 
    然后通过附加 Vertex AI 模式来更新列表：
 
@@ -55,10 +47,10 @@ Google 已将 Vertex AI 重命名为 Gemini Enterprise Agent Platform。连接�
      }
    }
    ```
-   {% include copy-curl.html %}
 
-   新列表会覆盖现有列表。如果它只包含 Vertex AI 模式，则 OpenSearch 会阻止连接到其他提供商（如 Amazon Bedrock 或 OpenAI）。有关默认列表，请参阅[添加受信任的端点]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#adding-trusted-endpoints)。
-   {: .warning}
+   ::: danger WARNING
+   新列表会覆盖现有列表。如果它只包含 Vertex AI 模式，则 OpenSearch 会阻止连接到其他提供商（如 Amazon Bedrock 或 OpenAI）。有关默认列表，请参阅[添加受信任的端点](/ml-commons-plugin/remote-models/#adding-trusted-endpoints)。
+   :::
 
 ## 身份验证模式
 
@@ -99,7 +91,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 应用程序默认凭证模式
 
@@ -132,7 +123,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 仅在托管在 Google Cloud 上的节点上使用 ADC 模式。ADC 从节点环境解析凭证，这需要联系 Google Cloud 元数据服务器。服务帐户密钥和 ADC 模式是互斥的：如果在 ADC 模式下包含 `credential` 对象，则它不得包含 `private_key` 或 `client_email`。否则 OpenSearch 会拒绝连接器。
 
@@ -158,5 +148,5 @@ POST /_plugins/_ml/connectors/_create
 
 ## 后续步骤
 
-- 要查找您的模型的蓝图（包括 Gemini、嵌入、流式传输和批量推理），请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
-- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+- 要查找您的模型的蓝图（包括 Gemini、嵌入、流式传输和批量推理），请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors)。
+- 要注册和部署使用此连接器的模型，请参阅[连接到外部托管的模型](/ml-commons-plugin/remote-models/)。

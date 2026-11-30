@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 查询集
-nav_order: 3
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 查询集
 
-查询集是查询的集合。这些查询用于搜索相关性评估实验。搜索相关性工作台提供不同的采样技术，用于从符合[用户行为洞察（UBI）]({{site.url}}{{site.baseurl}}/search-plugins/ubi/schemas/)规范的真实用户数据创建查询集。
+查询集是查询的集合。这些查询用于搜索相关性评估实验。搜索相关性工作台提供不同的采样技术，用于从符合[用户行为洞察（UBI）](/search-plugins/ubi/schemas)规范的真实用户数据创建查询集。
 此外，搜索相关性工作台允许您导入查询集。
 
 ## 创建查询集
@@ -86,7 +81,7 @@ PUT _plugins/_search_relevance/query_sets
 | :--- | :--- | :--- |
 | `queryText` | 字符串 | 用户查询字符串。必需。 |
 | `referenceAnswer` | 字符串 | 用户查询的预期或正确答案。此字段用于生成判断，特别是使用大型语言模型（LLM）时。可选。 |
-| 自定义字段 | 字符串 | 除 `queryText` 和 `referenceAnswer` 之外的任何字段都作为自定义字段存储在条目中。您可以在搜索配置中通过字段名作为 [Mustache 模板变量]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/search-configurations/#using-mustache-templates)引用自定义字段。可选。 |
+| 自定义字段 | 字符串 | 除 `queryText` 和 `referenceAnswer` 之外的任何字段都作为自定义字段存储在条目中。您可以在搜索配置中通过字段名作为 [Mustache 模板变量](/search-plugins/search-relevance/search-configurations#using-mustache-templates)引用自定义字段。可选。 |
 
 ### 基本查询集示例
 
@@ -116,11 +111,11 @@ PUT _plugins/_search_relevance/query_sets
 {"queryText": "When was the first iPhone released?", "referenceAnswer": "June 29, 2007"}
 ```
 
-当使用 [LLM 生成判断]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/)时，`referenceAnswer` 字段特别有用。LLM 可以使用参考答案作为基准真值与检索到的搜索结果进行比较，从而准确评分响应的相关性。
+当使用 [LLM 生成判断](/search-plugins/search-relevance/judgments)时，`referenceAnswer` 字段特别有用。LLM 可以使用参考答案作为基准真值与检索到的搜索结果进行比较，从而准确评分响应的相关性。
 
 ### 带自定义字段的查询集示例
 
-除了 `queryText`，每个条目还可以包含自定义字段。您可以在[搜索配置]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/search-configurations/#using-mustache-templates)中将这些字段作为 Mustache 模板变量引用，以便一个搜索配置可以对每个查询应用不同的过滤器或参数。
+除了 `queryText`，每个条目还可以包含自定义字段。您可以在[搜索配置](/search-plugins/search-relevance/search-configurations#using-mustache-templates)中将这些字段作为 Mustache 模板变量引用，以便一个搜索配置可以对每个查询应用不同的过滤器或参数。
 
 #### 带自定义字段的示例查询集
 
@@ -267,7 +262,6 @@ GET _plugins/_search_relevance/query_sets/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 

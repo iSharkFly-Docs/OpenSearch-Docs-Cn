@@ -1,20 +1,15 @@
 ---
-layout: default
 title: 集群重新路由
-nav_order: 47
-parent: 集群 API
-has_children: false
 ---
 
 # 集群重新路由 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 `/_cluster/reroute` API 允许您手动控制集群内单个分片的分配。这包括移动、分配或取消分片分配。它通常用于高级场景，例如手动恢复或自定义负载均衡。
 
 分片移动受集群分配决策器的约束。在生产环境中应用重新路由命令之前，请始终使用 `dry_run=true` 进行测试。使用 `explain=true` 参数可获得有关分配决策的详细见解，这有助于理解为什么特定的重新路由请求可能被允许或不被允许。如果由于先前的问题或集群不稳定导致分片分配失败，您可以使用 `retry_failed=true` 参数重新尝试分配。
 
-有关分片分布和集群健康的更多信息，请参阅[集群健康]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-health/)和[集群分配说明]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-allocation/)。
+有关分片分布和集群健康的更多信息，请参阅[集群健康](/api-reference/cluster-api/cluster-health)和[集群分配说明](/api-reference/cluster-api/cluster-allocation)。
 
 ## 端点
 
@@ -87,11 +82,13 @@ POST /_cluster/reroute
 
 `allocate_stale_primary` 命令强制将主分片分配给持有陈旧副本的节点。
 
+::: danger WARNING
 此命令应极其谨慎使用。它绕过安全检查，可能导致**数据丢失**，特别是如果另一个暂时离线的节点上存在更新的分片副本。如果该节点稍后重新加入集群，其数据将被删除或替换为被强制提升的陈旧副本。
-{: .warning}
+:::
 
+::: tip TIP
 仅当没有最新副本可用且您无法恢复原始数据时才使用此命令。
-{: .tip}
+:::
 
 `allocate_stale_primary` 命令需要以下参数：
 
@@ -104,8 +101,9 @@ POST /_cluster/reroute
 
 `allocate_empty_primary` 命令强制将新的空主分片分配给节点。此操作初始化一个没有任何现有数据的新主分片。
 
+::: danger WARNING
 分片的任何先前数据都将**永久丢失**。如果稍后具有该分片有效数据的节点重新加入集群，其副本将被擦除。此命令用于灾难恢复，当**不存在有效的分片副本**且无法从备份或快照恢复时使用。
-{: .warning}
+:::
 
 `allocate_empty_primary` 命令需要以下参数：
 
@@ -131,7 +129,6 @@ PUT /test-cluster-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 运行以下重新路由命令，将索引 `test-cluster-index` 的分片 `0` 从节点 `node1` 移动到节点 `node2`：
 
@@ -152,7 +149,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /_cluster/reroute
 {
   "commands": [
@@ -166,10 +163,6 @@ POST /_cluster/reroute
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.reroute(
   body =   {
@@ -186,11 +179,6 @@ response = client.cluster.reroute(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 模拟重新路由
@@ -214,7 +202,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /_cluster/reroute?dry_run=true
 {
   "commands": [
@@ -228,10 +216,6 @@ POST /_cluster/reroute?dry_run=true
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.reroute(
   params = { "dry_run": "true" },
@@ -249,11 +233,6 @@ response = client.cluster.reroute(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 重试失败的分配
@@ -264,22 +243,13 @@ response = client.cluster.reroute(
 component: example_code
 rest: POST /_cluster/reroute?retry_failed=true
 -->
-{% capture step1_rest %}
+
 POST /_cluster/reroute?retry_failed=true
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.reroute(
   params = { "retry_failed": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ### 解释重新路由决策
@@ -303,7 +273,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /_cluster/reroute?explain=true
 {
   "commands": [
@@ -317,10 +287,6 @@ POST /_cluster/reroute?explain=true
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.reroute(
   params = { "explain": "true" },
@@ -338,11 +304,6 @@ response = client.cluster.reroute(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 这将返回一个 `decisions` 数组来解释结果：

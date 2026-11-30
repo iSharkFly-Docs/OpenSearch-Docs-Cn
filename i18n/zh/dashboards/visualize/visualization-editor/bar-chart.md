@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 条形图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 15
 ---
 
 # 可视化编辑器中的条形图
@@ -13,7 +8,7 @@ nav_order: 15
 
 ## 创建条形图
 
-以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例相互构建，从基本图表开始逐步增加复杂性。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本条形图
 
@@ -22,7 +17,6 @@ nav_order: 15
 ```sql
 source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 ```
-{% include copy.html %}
 
 运行此查询后，可视化编辑器会自动选择**条形**图并映射字段：
 
@@ -31,7 +25,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 
 结果是一个比较每个航空公司事件数量的条形图，如下图所示。
 
-![显示按航空公司计数的基本条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-basic-result.png){: width="100%" }
+*显示按航空公司计数的基本条形图*
 
 ### 分组条形图
 
@@ -40,13 +34,12 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier
 ```sql
 source = opensearch_dashboards_sample_data_flights | stats count() by Carrier, Cancelled
 ```
-{% include copy.html %}
 
 此查询按航空公司和 `Cancelled` 字段分组计数。选择 `Cancelled` 作为**颜色**字段，为每个航空公司内的每个取消状态渲染单独的条形。
 
 结果是一个分组条形图，每个航空公司有两个并排的条形——一个用于未取消的航班，一个用于已取消的航班——便于比较每个取消状态的航班数量，如下图所示。
 
-![按航空公司和取消状态显示计数的分组条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-grouped-result.png){: width="100%" }
+*按航空公司和取消状态显示计数的分组条形图*
 
 ### 添加阈值
 
@@ -59,11 +52,11 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier, C
 1. 将基础颜色设置为绿色（`#00BD6B`）并在值 `200` 处添加红色（`#F13939`）阈值。
 1. 将**阈值线模式**设置为**虚线**，如下图所示。
 
-![在 200 处配置阈值的条形图设置]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-threshold-settings.png){: width="400" }
+*在 200 处配置阈值的条形图设置*
 
 结果显示根据阈值规则着色的条形：低于 200 的条形显示为绿色，高于 200 的条形显示为红色。200 处的虚线参考线提供了清晰的视觉锚点，如下图所示。
 
-![带有阈值着色和 200 处虚线参考线的条形图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/bar-chart-threshold-result.png){: width="100%" }
+*带有阈值着色和 200 处虚线参考线的条形图*
 
 ## 配置条形图
 
@@ -81,7 +74,7 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier, C
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 条形
 
@@ -110,19 +103,19 @@ source = opensearch_dashboards_sample_data_flights | stats count() by Carrier, C
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀、小数精度以及最小和最大值的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 坐标轴
 
-X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
+X 轴和 Y 轴共享相同的配置选项。有关更多信息，请参阅[坐标轴](/dashboards/visualize/visualization-editor/configuring-visualizations/#axes)。
 
 ### 图例
 
-有关配置图例的信息，请参阅[图例]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
+有关配置图例的信息，请参阅[图例](/dashboards/visualize/visualization-editor/configuring-visualizations/#legend)。
 
 ### 工具提示
 

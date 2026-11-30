@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Flatten
-parent: 处理器
-grand_parent: 管道
-nav_order: 140
 ---
 
 # Flatten processor
@@ -22,7 +18,7 @@ Option | Required | Type | Description
 `remove_source_keys` | No | Boolean | When `true`, the processor removes all processed fields from the source. Default is `false`.
 `remove_list_elements` | No | Boolean | When `true`, the processor removes list indexes from the flattened keys and collects the values of matching keys into lists in the target field. For example, `list[0].name` and `list[1].name` become a single `list[].name` key containing a list of both values. Default is `false`.
 `remove_brackets` | No | Boolean | When `true`, the processor also removes the empty brackets (`[]`) that remain in the flattened keys after list indexes are removed. For example, `list[].name` becomes `list.name`. This setting takes effect only when `remove_list_elements` is `true`. Default is `false`.
-`flatten_when` | No | String | A [conditional expression]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/), such as `/some-key == "test"'`, that determines whether the `flatten` processor will be run on the event. Default is `null`, which means that all events will be processed unless otherwise stated.
+`flatten_when` | No | String | A [conditional expression](/data-prepper/pipelines/expression-syntax), such as `/some-key == "test"'`, that determines whether the `flatten` processor will be run on the event. Default is `null`, which means that all events will be processed unless otherwise stated.
 `flatten_separator` | No | String | The character used to join nested key names into flattened keys. Must be a single character. Default is `.`.
 `tags_on_failure` | No | List | A list of tags to add to the event metadata when the event fails to process.
 
@@ -42,7 +38,6 @@ The following example shows only the parameters that are required for using the 
         target: "flattened-key2"  
 ...
 ```
-{% include copy.html %}
 
 For example, when the input event contains the following nested objects:
 
@@ -86,7 +81,6 @@ Use the `remove_source_keys` option when flattening all of an event's nested obj
         remove_source_keys: true
 ...
 ```
-{% include copy.html %}
 
 For example, when the input event contains the following nested objects:
 
@@ -115,7 +109,6 @@ For example, when the input event contains the following nested objects:
 }
 ```
 
-
 The `flatten` processor creates a flattened structure in which all processed fields are absent, as shown in the following output:
 
 ```json
@@ -143,7 +136,6 @@ Use the `exclude_keys` option to prevent specific keys from being flattened in t
         exclude_keys: ["key2"]
 ...
 ```
-{% include copy.html %}
 
 For example, when the input event contains the following nested objects:
 
@@ -203,7 +195,6 @@ Use the `remove_list_elements` option to convert the fields from the source map 
         remove_list_elements: true
 ...
 ```
-{% include copy.html %}
 
 For example, when the input event contains the following nested objects:
 
@@ -268,7 +259,6 @@ Use the `flatten_separator` option to specify a custom character for joining nes
         remove_source_keys: true
 ...
 ```
-{% include copy.html %}
 
 Consider an input event that contains the following nested objects:
 

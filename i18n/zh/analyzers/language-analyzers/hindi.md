@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 印地语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 190
 ---
 
 # 印地语分析器
@@ -23,7 +19,6 @@ PUT /hindi-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_hindi_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 印地语分析器 internals
 
@@ -111,7 +105,6 @@ PUT /hindi-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -124,7 +117,6 @@ POST /hindi-index/_analyze
   "text": "छात्र भारतीय विश्वविद्यालयों में पढ़ते हैं। उनके नंबर १२३४५६ हैं।"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

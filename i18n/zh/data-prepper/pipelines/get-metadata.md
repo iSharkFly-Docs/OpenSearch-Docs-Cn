@@ -1,9 +1,5 @@
 ---
-layout: default
 title: getMetadata()
-parent: Functions
-grand_parent: 管道
-nav_order: 15
 ---
 
 <!-- vale off -->
@@ -50,7 +46,6 @@ metadata-pass-demo:
         index: demo-%{yyyy.MM.dd}-${getMetadata("tenant")}
         document_id: ${/id}-${getMetadata("tenant")}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -59,7 +54,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
   -H "Content-Type: application/json" \
   -d '[{"id":"1","tenant":"eu","message":"hello"}, {"id":"2","tenant":"us","message":"hi"}]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

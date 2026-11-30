@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 使用仪表板变量
-parent: 仪表板变量
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 20
 ---
 
 # 使用仪表板变量
@@ -22,7 +17,6 @@ nav_order: 20
 ```sql
 source=logs | where service='$service' | stats count() by region
 ```
-{% include copy.html %}
 
 ### 大括号语法
 
@@ -31,7 +25,6 @@ source=logs | where service='$service' | stats count() by region
 ```sql
 source = logs | where ${env}_level = "error"
 ```
-{% include copy.html %}
 
 大括号语法确保变量名被正确分隔。没有大括号，`$env_level` 会被解释为名为 `env_level` 的变量，而不是 `env`。
 
@@ -46,7 +39,6 @@ source = logs | where ${env}_level = "error"
 ```sql
 source=logs | where service='$service' | stats count() by status_code
 ```
-{% include copy.html %}
 
 当 `service` 设置为 `api` 时，查询解析为：
 
@@ -61,7 +53,6 @@ source=logs | where service='api' | stats count() by status_code
 ```sql
 source=logs | where region IN $region | stats count() by service
 ```
-{% include copy.html %}
 
 当 `region` 选择了多个值（`us-east`、`us-west`）时，查询解析为：
 
@@ -76,7 +67,6 @@ source=logs | where region IN ('us-east', 'us-west') | stats count() by service
 ```sql
 source=logs | where status_code IN $status | stats count()
 ```
-{% include copy.html %}
 
 当 `status` 选择了多个数值时，查询解析为：
 
@@ -91,7 +81,6 @@ source=logs | where status_code IN (200, 404, 500) | stats count()
 ```sql
 source=logs | stats count() by `$group_by`
 ```
-{% include copy.html %}
 
 当 `group_by` 设置为 `region` 时，查询解析为：
 
@@ -106,7 +95,6 @@ source=logs | stats count() by region
 ```sql
 source=logs | stats count() by span(timestamp, $interval)
 ```
-{% include copy.html %}
 
 当 `interval` 设置为 `5m` 时，查询解析为：
 
@@ -121,7 +109,6 @@ source=logs | stats count() by span(timestamp, 5m)
 ```sql
 source=metrics | stats avg($metric) by service
 ```
-{% include copy.html %}
 
 当 `metric` 设置为 `response_time` 时，查询解析为：
 
@@ -167,7 +154,7 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
 1. 在查询编辑器中，输入 `$`。出现一个下拉列表，显示所有可用的仪表板变量。
 1. 从列表中选择变量或继续输入以过滤，如下图所示。
 
-   ![显示可用仪表板变量的自动完成下拉列表的查询编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/variable_autocomplete.png)
+   *显示可用仪表板变量的自动完成下拉列表的查询编辑器*
 1. 按 Enter 或 Tab 插入变量。
 
 ## 在可视化中使用变量
@@ -190,9 +177,7 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
       ```sql
       | FIELDS `machine.os`
       ```
-      {% include copy.html %}
    1. 选择**预览**，确保在**值预览**中看到 `win 8`、`ios` 和 `win xp` 等值。选择**应用**以保存查询，然后选择**添加变量**以保存。
-
 
 1. 按变量值过滤：
    1. 通过在仪表板中选择**新建**然后选择**添加可视化**来打开新的可视化编辑器。
@@ -202,11 +187,10 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
    ```sql
    | WHERE `machine.os` = '${machine_os}' | STATS avg(memory) BY span(`@timestamp`, 1d) 
    ```
-   {% include copy.html %}
 
    要按 `machine_os` 值过滤可视化，请在 `machine_os` 下拉列表中选择值（例如选择 `win 8`），如下图所示。
 
-   ![显示按 machine_os 设置为 win 8 过滤的随时间变化的平均内存的可视化编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/filter_case_variable.png)
+   *显示按 machine_os 设置为 win 8 过滤的随时间变化的平均内存的可视化编辑器*
    
 ### 动态选择指标
 
@@ -231,11 +215,10 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
       source=opensearch_dashboards_sample_data_logs
       | stats avg($log_metric) as avg_${log_metric} by span(`timestamp`, 1h) as timestamp, response
       ```
-      {% include copy.html %}
 
    要在指标之间切换，请在 `log_metric` 下拉列表中选择值（例如选择 `memory` 或 `bytes`）。
 
-   ![显示 log_metric 变量设置为 memory 的随时间变化的平均内存的可视化编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/metrics_case_variable.png)
+   *显示 log_metric 变量设置为 memory 的随时间变化的平均内存的可视化编辑器*
 
 ### 动态更改时间间隔
 
@@ -259,11 +242,10 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
       ```sql
       source=opensearch_dashboards_sample_data_logs | stats AVG(`bytes`) as avg_bytes, MAX(`bytes`) as max_bytes by span(`timestamp`, $interval)
       ```
-      {% include copy.html %}
 
    要在间隔之间切换，请在 `interval` 下拉列表中选择值（例如选择 `6h`）并选择**更新**。可视化反映所选的时间分桶，如下图所示。
 
-   ![显示 interval 变量设置为 1d 的随时间变化的 avg_bytes 和 max_bytes 的可视化编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/interval_case_variable.png)
+   *显示 interval 变量设置为 1d 的随时间变化的 avg_bytes 和 max_bytes 的可视化编辑器*
 
 ### 动态更改聚合函数
 
@@ -287,11 +269,10 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
       ```sql
       | STATS ${function}(memory) BY span(`@timestamp`, 1d)
       ```
-      {% include copy.html %}
 
    要在函数之间切换，请在 `function` 下拉列表中选择值（例如选择 `max`）并选择**更新**。可视化反映所选的聚合函数，如下图所示。
 
-   ![显示 function 变量设置为 avg 的随时间变化的平均内存的可视化编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/function_case_variable.png)
+   *显示 function 变量设置为 avg 的随时间变化的平均内存的可视化编辑器*
 
 ## 级联和跨面板变量
 
@@ -306,14 +287,12 @@ OpenSearch Dashboards 中的查询编辑器为仪表板变量提供自动完成�
 ```sql
 source=logs | dedup region | fields region
 ```
-{% include copy.html %}
 
 创建引用 `region` 的 `service` 变量：
 
 ```sql
 source=logs | where region='$region' | dedup service | fields service
 ```
-{% include copy.html %}
 
 当 `region` 值更改时，`service` 变量会自动刷新其选项，仅显示所选区域中的服务。
 
@@ -326,17 +305,15 @@ source=logs | where region='$region' | dedup service | fields service
 ```sql
 source=logs | where service='$service' | stats count() by status_code
 ```
-{% include copy.html %}
 
 可视化编辑器 2（按服务统计响应时间）：
 
 ```sql
 source=metrics | where service='$service' | stats avg(response_time)
 ```
-{% include copy.html %}
 
 更改 `service` 变量值会同时更新两个可视化编辑器。
 
 ## 下一步
 
-- [创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)
+- [创建仪表板](/dashboards/dashboard/)

@@ -1,21 +1,15 @@
 ---
-layout: default
 title: 创建或更新别名
-parent: 别名 API
-grand_parent: 索引 API
-nav_order: 10
-redirect_from:
-  - /api-reference/index-apis/update-alias/
 ---
 
 # 创建或更新索引别名 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
-创建或更新别名 API 将一个或多个索引添加到索引别名或更新现有别名的设置。有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+创建或更新别名 API 将一个或多个索引添加到索引别名或更新现有别名的设置。有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。
 
-创建或更新别名 API 与[管理别名 API]({{site.url}}{{site.baseurl}}/api-reference/alias/aliases-api/) 不同，后者支持添加和删除别名以及删除索引及其别名。相比之下，以下 API 仅支持添加或更新别名而不更新索引本身。每个 API 还使用不同的请求体参数。
-{: .note}
+::: info NOTE
+创建或更新别名 API 与[管理别名 API](/api-reference/alias/aliases-api) 不同，后者支持添加和删除别名以及删除索引及其别名。相比之下，以下 API 仅支持添加或更新别名而不更新索引本身。每个 API 还使用不同的请求体参数。
+:::
 
 ## 端点
 
@@ -73,23 +67,14 @@ PUT /_alias
 component: example_code
 rest: PUT /products-2024/_alias/current-products
 -->
-{% capture step1_rest %}
+
 PUT /products-2024/_alias/current-products
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_alias(
   name = "current-products",
   index = "products-2024"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：添加基于时间的别名
@@ -100,23 +85,14 @@ response = client.indices.put_alias(
 component: example_code
 rest: PUT /sales-q1-2024/_alias/quarterly-2024
 -->
-{% capture step1_rest %}
+
 PUT /sales-q1-2024/_alias/quarterly-2024
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_alias(
   name = "quarterly-2024",
   index = "sales-q1-2024"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：添加带有路由的过滤别名
@@ -136,7 +112,7 @@ body: |
     }
 }
 -->
-{% capture step1_rest %}
+
 PUT /customer-data
 {
   "mappings": {
@@ -150,10 +126,6 @@ PUT /customer-data
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.create(
   index = "customer-data",
@@ -171,11 +143,6 @@ response = client.indices.create(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 然后为特定客户添加带有路由和过滤的索引别名：
@@ -193,7 +160,7 @@ body: |
     }
 }
 -->
-{% capture step1_rest %}
+
 PUT /customer-data/_alias/customer-123
 {
   "routing": "west",
@@ -203,10 +170,6 @@ PUT /customer-data/_alias/customer-123
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_alias(
   name = "customer-123",
@@ -221,11 +184,6 @@ response = client.indices.put_alias(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例请求：在索引创建期间添加别名
@@ -252,7 +210,7 @@ body: |
     }
 }
 -->
-{% capture step1_rest %}
+
 PUT /inventory-2024
 {
   "mappings": {
@@ -273,10 +231,6 @@ PUT /inventory-2024
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.create(
   index = "inventory-2024",
@@ -301,11 +255,6 @@ response = client.indices.create(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -322,4 +271,4 @@ response = client.indices.create(
 
 ## 相关文档
 
-有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。

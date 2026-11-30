@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取索引映射
-parent: 索引设置和映射
-grand_parent: 索引 API
-nav_order: 20
 ---
 
 # 获取索引映射 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取映射 API 返回一个或多个索引的映射定义。使用此 API 检查索引中字段的配置方式、验证映射更新是否已应用或在重新索引之前查看完整架构。
 
@@ -51,22 +46,13 @@ GET /{index}/_mapping
 component: example_code
 rest: GET /products/_mapping
 -->
-{% capture step1_rest %}
+
 GET /products/_mapping
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_mapping(
   index = "products"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：检索多个索引的映射
@@ -77,22 +63,13 @@ response = client.indices.get_mapping(
 component: example_code
 rest: GET /products,products-us/_mapping
 -->
-{% capture step1_rest %}
+
 GET /products,products-us/_mapping
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.get_mapping(
   index = "products,products-us"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：检索所有映射
@@ -103,18 +80,11 @@ response = client.indices.get_mapping(
 component: example_code
 rest: GET /_mapping
 -->
-{% capture step1_rest %}
-GET /_mapping
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_mapping
 
 response = client.indices.get_mapping()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -123,7 +93,6 @@ response = client.indices.get_mapping()
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

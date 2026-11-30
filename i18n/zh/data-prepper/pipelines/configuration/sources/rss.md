@@ -1,14 +1,10 @@
 ---
-layout: default
 title: RSS
-parent: 源
-grand_parent: 管道
-nav_order: 97
 ---
 
 # RSS source
 
-The `rss` source polls one or more RSS or Atom feeds and converts their items into OpenSearch Data Prepper events. Each feed is polled on a schedule, and new items are written to the [`buffer`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/buffers/).
+The `rss` source polls one or more RSS or Atom feeds and converts their items into OpenSearch Data Prepper events. Each feed is polled on a schedule, and new items are written to the [`buffer`](/data-prepper/pipelines/configuration/buffers/buffers).
 
 Each feed keeps a bounded in-memory cache of recently seen items, so already ingested items are not re-emitted on subsequent polls. This cache is not persisted, so it resets when Data Prepper restarts.
 
@@ -35,9 +31,8 @@ rss-pipeline:
               username: my-username
               password: "p@ss:w0rd#123!"
 ```
-{% include copy.html %}
 
-You can avoid storing plaintext credentials in your pipeline configuration by referencing them from a configured secret store. To use AWS Secrets Manager as a secret store, configure the [`aws` extension]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#aws-extension-plugin). Then specify `{% raw %}${{aws_secrets:<secret-config-id>:<key>}}{% endraw %}` as the `password` value. Data Prepper resolves the reference at startup. For more information, see [Reference secrets]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/#reference-secrets).
+You can avoid storing plaintext credentials in your pipeline configuration by referencing them from a configured secret store. To use AWS Secrets Manager as a secret store, configure the [`aws` extension](/data-prepper/managing-data-prepper/configuring-data-prepper#aws-extension-plugin). Then specify `${{aws_secrets:<secret-config-id>:<key>}}` as the `password` value. Data Prepper resolves the reference at startup. For more information, see [Reference secrets](/data-prepper/managing-data-prepper/configuring-data-prepper#reference-secrets).
 
 ## Configuration options
 
@@ -100,7 +95,6 @@ sink:
       index: "rss-${/feed_name}-%{yyyy.MM.dd}"
       document_id: "${/item_id}"
 ```
-{% include copy.html %}
 
 Do not configure the sink to depend on a channel metadata attribute, because the attribute is absent when the feed does not provide it. Use the always present `feed_name`, `feed_url`, and `item_id` body fields for routing and document IDs.
 
@@ -114,7 +108,6 @@ The `rss` source includes the following metrics (counters). Each metric is recor
 
 * `feedPollsFailed.<feed-name>`: The number of polls that have failed for the feed.
 * `itemsIngested.<feed-name>`: The number of items the source has written to the buffer for the feed.
-
 
 ## Limitations
 

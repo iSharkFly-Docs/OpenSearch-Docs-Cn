@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 将日志数据摄取到 OpenSearch
-parent: 入门指南
-nav_order: 30
 ---
 
 # Ingesting log data into OpenSearch
@@ -28,11 +25,11 @@ Docker Compose downloads the Data Prepper and OpenSearch images when you start t
 
 Install [Docker](https://docs.docker.com/get-docker/), including [Docker Compose](https://docs.docker.com/compose/). The containers use ports `9200` (OpenSearch) and `2021` (Data Prepper), so make sure that these ports are not in use.
 
-If you're using Linux, increase the maximum number of memory maps available to OpenSearch. For more information, see [Important settings]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/index/#important-settings).
+If you're using Linux, increase the maximum number of memory maps available to OpenSearch. For more information, see [Important settings](/install-and-configure/install-opensearch/#important-settings).
 
 ## Step 1: Define a pipeline
 
-Create a directory for this tutorial (for example, `data-prepper-tutorial`). In this directory, create a file named `pipelines.yaml` containing the following pipeline configuration. Replace `<custom-admin-password>` with a password that meets the [admin password requirements]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements). You'll also use this password for OpenSearch in the next step:
+Create a directory for this tutorial (for example, `data-prepper-tutorial`). In this directory, create a file named `pipelines.yaml` containing the following pipeline configuration. Replace `<custom-admin-password>` with a password that meets the [admin password requirements](/security/configuration/demo-configuration#admin-password-requirements). You'll also use this password for OpenSearch in the next step:
 
 ```yaml
 log-pipeline:
@@ -61,18 +58,17 @@ log-pipeline:
         flush_timeout: -1
     - stdout:
 ```
-{% include copy.html %}
 
 This file defines one pipeline named `log-pipeline` containing the following components:
 
-- `source`: The [`http`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/http/) source receives events on port `2021` at the `/log/ingest` path. The `ssl: false` setting accepts plain HTTP requests, which is suitable only for local testing.
+- `source`: The [`http`](/data-prepper/pipelines/configuration/sources/http) source receives events on port `2021` at the `/log/ingest` path. The `ssl: false` setting accepts plain HTTP requests, which is suitable only for local testing.
 - `processor`: Data Prepper runs the processors in the order in which they are listed:
-  - The [`grok`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/grok/) processor matches the `message` field against the built-in `COMMONAPACHELOG` pattern and adds a field for each part of the log line, such as `clientip`, `verb`, `request`, `response`, `bytes`, and `timestamp`.
-  - The [`date`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/date/) processor parses the `timestamp` field and writes the result to the `@timestamp` field in ISO 8601 format so that OpenSearch maps it as a date.
-  - The [`convert_type`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/convert-entry-type/) processor converts the `response` and `bytes` fields from strings to integers so that you can run range queries on them.
+  - The [`grok`](/data-prepper/pipelines/configuration/processors/grok) processor matches the `message` field against the built-in `COMMONAPACHELOG` pattern and adds a field for each part of the log line, such as `clientip`, `verb`, `request`, `response`, `bytes`, and `timestamp`.
+  - The [`date`](/data-prepper/pipelines/configuration/processors/date) processor parses the `timestamp` field and writes the result to the `@timestamp` field in ISO 8601 format so that OpenSearch maps it as a date.
+  - The [`convert_type`](/data-prepper/pipelines/configuration/processors/convert-entry-type) processor converts the `response` and `bytes` fields from strings to integers so that you can run range queries on them.
 - `sink`: Each event is sent to both sinks:
-  - The [`opensearch`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/) sink writes events to the `web-logs` index. The `opensearch` hostname refers to the OpenSearch container that you'll define in the next step. The `insecure: true` setting skips certificate verification because the OpenSearch container uses demo certificates. By default, the sink waits up to 60 seconds to batch events before writing them to OpenSearch. Setting `flush_timeout` to `-1` writes events as soon as they are processed so that you can see the results immediately.
-  - The [`stdout`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/stdout/) sink prints each processed event to the Data Prepper log so that you can inspect it.
+  - The [`opensearch`](/data-prepper/pipelines/configuration/sinks/opensearch) sink writes events to the `web-logs` index. The `opensearch` hostname refers to the OpenSearch container that you'll define in the next step. The `insecure: true` setting skips certificate verification because the OpenSearch container uses demo certificates. By default, the sink waits up to 60 seconds to batch events before writing them to OpenSearch. Setting `flush_timeout` to `-1` writes events as soon as they are processed so that you can see the results immediately.
+  - The [`stdout`](/data-prepper/pipelines/configuration/sinks/stdout) sink prints each processed event to the Data Prepper log so that you can inspect it.
 
 ## Step 2: Create the Docker Compose file
 
@@ -81,7 +77,6 @@ In the same directory, create a file named `.env` containing the following line.
 ```bash
 OPENSEARCH_INITIAL_ADMIN_PASSWORD=<custom-admin-password>
 ```
-{% include copy.html %}
 
 Docker Compose reads the `.env` file automatically and passes the password to OpenSearch. If the password does not meet the requirements, OpenSearch does not start.
 
@@ -107,7 +102,6 @@ services:
     depends_on:
       - opensearch
 ```
-{% include copy.html %}
 
 This file defines two containers:
 
@@ -130,14 +124,12 @@ From the `data-prepper-tutorial` directory, start the containers in the backgrou
 ```bash
 docker compose up -d
 ```
-{% include copy.html %}
 
 Follow the Data Prepper log:
 
 ```bash
 docker compose logs -f data-prepper
 ```
-{% include copy.html %}
 
 While OpenSearch is starting, Data Prepper logs `Failed to initialize OpenSearch sink, retrying` warnings. These warnings are expected. Data Prepper retries until OpenSearch is available, which usually takes less than a minute. When the pipeline is ready, the log contains the following lines:
 
@@ -161,7 +153,6 @@ curl -X POST http://localhost:2021/log/ingest \
     {"message": "10.0.0.7 - - [19/Oct/2026:10:16:03 +0000] \"GET /checkout HTTP/1.1\" 500 98"}
   ]'
 ```
-{% include copy.html %}
 
 Data Prepper responds with `200 OK`.
 
@@ -209,7 +200,6 @@ curl -X GET "https://localhost:9200/web-logs/_search?pretty" -ku admin:<custom-a
     }
   }'
 ```
-{% include copy.html %}
 
 The `-k` option skips certificate verification because OpenSearch uses demo certificates. The response contains the event for the request that returned a `500` response code:
 
@@ -247,7 +237,7 @@ The range query works because the `convert_type` processor converted `response` 
 
 Data Prepper reads pipeline configuration files only at startup, so you must restart Data Prepper after changing a pipeline.
 
-The `timestamp` field duplicates the `@timestamp` field. To remove it, add a [`delete_entries`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/delete-entries/) processor to the end of the `processor` list in `pipelines.yaml`:
+The `timestamp` field duplicates the `@timestamp` field. To remove it, add a [`delete_entries`](/data-prepper/pipelines/configuration/processors/delete-entries) processor to the end of the `processor` list in `pipelines.yaml`:
 
 ```yaml
   processor:
@@ -265,14 +255,12 @@ The `timestamp` field duplicates the `@timestamp` field. To remove it, add a [`d
     - delete_entries:
         with_keys: ["timestamp"]
 ```
-{% include copy.html %}
 
 Restart Data Prepper:
 
 ```bash
 docker compose restart data-prepper
 ```
-{% include copy.html %}
 
 Wait until the Data Prepper log contains a new `Started http source on port 2021` line, and then send another log line:
 
@@ -283,7 +271,6 @@ curl -X POST http://localhost:2021/log/ingest \
     {"message": "10.0.0.7 - - [19/Oct/2026:10:20:11 +0000] \"GET /checkout HTTP/1.1\" 503 64"}
   ]'
 ```
-{% include copy.html %}
 
 The new event in the Data Prepper log no longer contains the `timestamp` field:
 
@@ -311,14 +298,13 @@ To stop and remove the containers, run the following command from the `data-prep
 ```bash
 docker compose down
 ```
-{% include copy.html %}
 
 The containers do not use volumes, so removing them deletes the `web-logs` index.
 
 ## Next steps
 
-- To learn about pipeline structure, conditional routing, and other pipeline options, see [Pipelines]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines/).
-- To find the sources, processors, and sinks that you can use in a pipeline, see [Sources]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/sources/), [Processors]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/processors/), and [Sinks]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/sinks/). Some processor pages include complete examples that send data to `localhost:2021` and write to `https://opensearch:9200`. You can run these examples in the environment from this tutorial by copying the example pipeline into `pipelines.yaml`, replacing `<custom-admin-password>` with the admin password from your `.env` file, and restarting Data Prepper.
-- To configure the Data Prepper server, including its port, TLS, and authentication, see [Configuring OpenSearch Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/).
-- To set up Data Prepper for common use cases, see [Log analytics]({{site.url}}{{site.baseurl}}/data-prepper/common-use-cases/log-analytics/) and [Trace analytics]({{site.url}}{{site.baseurl}}/data-prepper/common-use-cases/trace-analytics/).
+- To learn about pipeline structure, conditional routing, and other pipeline options, see [Pipelines](/data-prepper/pipelines/pipelines).
+- To find the sources, processors, and sinks that you can use in a pipeline, see [Sources](/data-prepper/pipelines/configuration/sources/sources), [Processors](/data-prepper/pipelines/configuration/processors/processors), and [Sinks](/data-prepper/pipelines/configuration/sinks/sinks). Some processor pages include complete examples that send data to `localhost:2021` and write to `https://opensearch:9200`. You can run these examples in the environment from this tutorial by copying the example pipeline into `pipelines.yaml`, replacing `<custom-admin-password>` with the admin password from your `.env` file, and restarting Data Prepper.
+- To configure the Data Prepper server, including its port, TLS, and authentication, see [Configuring OpenSearch Data Prepper](/data-prepper/managing-data-prepper/configuring-data-prepper).
+- To set up Data Prepper for common use cases, see [Log analytics](/data-prepper/common-use-cases/log-analytics) and [Trace analytics](/data-prepper/common-use-cases/trace-analytics).
 - To send logs from a log collector instead of `curl`, see the Data Prepper repository examples for [Fluent Bit](https://github.com/opensearch-project/data-prepper/tree/main/examples/log-ingestion), [Fluentd](https://github.com/opensearch-project/data-prepper/tree/main/examples/log-ingestion-fluentd), [Kubernetes](https://github.com/opensearch-project/data-prepper/tree/main/examples/log-ingestion-k8s), and [Amazon ECS FireLens](https://github.com/opensearch-project/data-prepper/tree/main/examples/log-ingestion-ecs-firelens).

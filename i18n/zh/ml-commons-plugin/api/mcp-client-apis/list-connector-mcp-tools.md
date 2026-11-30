@@ -1,21 +1,17 @@
 ---
-layout: default
 title: 列出连接器 MCP 工具
-parent: MCP 客户端 API
-grand_parent: ML API
-nav_order: 10
 ---
 
 # 列出连接器 MCP 工具 API
-**3.8 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.8 版本引入" />
 
 使用此 API 通过已注册的 MCP 连接器列出外部 MCP 服务器上可用的所有工具。响应包括每个工具的名称、类型、描述和输入架构。
 
-流式代理和对话流式代理需要在代理注册期间预先定义工具。使用此 API 在将 MCP 工具添加到代理配置之前发现可用的工具及其参数。有关更多信息，请参阅[注册代理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/)。
+流式代理和对话流式代理需要在代理注册期间预先定义工具。使用此 API 在将 MCP 工具添加到代理配置之前发现可用的工具及其参数。有关更多信息，请参阅[注册代理 API](/ml-commons-plugin/api/agent-apis/register-agent)。
 
-此 API 与[列出 MCP 工具 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/mcp-server-apis/list-mcp-tools/) 不同，后者列出在 OpenSearch 自己的 MCP 服务器上注册的工具。
-{: .note}
+::: info NOTE
+此 API 与[列出 MCP 工具 API](/ml-commons-plugin/api/mcp-server-apis/list-mcp-tools) 不同，后者列出在 OpenSearch 自己的 MCP 服务器上注册的工具。
+:::
 
 ## 先决条件
 
@@ -25,7 +21,7 @@ nav_order: 10
 2. 在 `plugins.ml_commons.trusted_connector_endpoints_regex` 中配置受信任的 MCP 服务器端点。
 3. 使用协议 `mcp_sse` 或 `mcp_streamable_http` 创建 MCP 连接器。
 
-有关设置说明，请参阅[连接到外部 MCP 服务器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/mcp/mcp-connector/)。
+有关设置说明，请参阅[连接到外部 MCP 服务器](/ml-commons-plugin/agents-tools/mcp/mcp-connector)。
 
 ## 端点
 
@@ -39,7 +35,7 @@ GET /_plugins/_ml/connectors/{connector_id}/tools
 
 | 参数 | 数据类型 | 必需/可选 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `connector_id` | String | 必需 | MCP 连接器的 ID。从[创建连接器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/) 响应中获取此 ID。连接器必须使用 `mcp_sse` 或 `mcp_streamable_http` 协议。 |
+| `connector_id` | String | 必需 | MCP 连接器的 ID。从[创建连接器 API](/ml-commons-plugin/api/connector-apis/create-connector) 响应中获取此 ID。连接器必须使用 `mcp_sse` 或 `mcp_streamable_http` 协议。 |
 
 ## 示例请求
 
@@ -48,7 +44,6 @@ GET /_plugins/_ml/connectors/{connector_id}/tools
 ```json
 GET /_plugins/_ml/connectors/1MlVyZwBBtWLSsWgaB6w/tools
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

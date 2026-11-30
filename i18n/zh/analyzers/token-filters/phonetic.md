@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 语音
-parent: 词元过滤器
-nav_order: 330
 ---
 
 # Phonetic token filter
@@ -14,10 +11,10 @@ The `phonetic` token filter is not included in OpenSearch distributions by defau
 ```bash
 ./bin/opensearch-plugin install analysis-phonetic
 ```
-{% include copy.html %}
 
-For more information about installing plugins, see [Managing OpenSearch plugins]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/).
-{: .note}
+::: info NOTE
+For more information about installing plugins, see [Managing OpenSearch plugins](/install-and-configure/plugins).
+:::
 
 ## 参数
 
@@ -27,7 +24,6 @@ Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `encoder` | 可选 | String | Specifies the phonetic algorithm to use.<br><br>Valid values are:<br>- `metaphone` (default)<br>- `double_metaphone`<br>- `soundex`<br>- `refined_soundex`<br>- `caverphone1`<br>- `caverphone2`<br>- `cologne`<br>- `nysiis`<br>- `koelnerphonetik`<br>- `haasephonetik`<br>- `beider_morse`<br>- `daitch_mokotoff ` 
 `replace` | 可选 | Boolean | Whether to replace the original token. If `false`, the original token is included in the output along with the phonetic encoding. Default is `true`.
-
 
 ## 示例
 
@@ -57,7 +53,6 @@ PUT /names_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -70,7 +65,6 @@ POST /names_index/_analyze
   "analyzer": "phonetic_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 POST /names_index/_analyze
@@ -79,7 +73,6 @@ POST /names_index/_analyze
   "analyzer": "phonetic_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 In both cases, the response contains the same generated token:
 

@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 索引分片存储
-parent: 索引操作
-grand_parent: 索引 API
-nav_order: 95
-redirect_from:
-  - /api-reference/cluster-api/shard-stores/
 ---
 
 # 索引分片存储 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 `_shard_stores` API 提供有关一个或多个索引的分片副本的信息。此 API 通过指示分片未分配的原因并提供其当前状态来帮助诊断未分配分片的问题。
 
@@ -57,7 +50,6 @@ PUT /logs-shardstore
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引一个文档：
 
@@ -70,16 +62,12 @@ body: |
   "message": "Log message 1"
 }
 -->
-{% capture step1_rest %}
+
 POST /logs-shardstore/_doc
 {
   "timestamp": "2025-06-20T12:00:00Z",
   "message": "Log message 1"
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.index(
   index = "logs-shardstore",
@@ -89,11 +77,6 @@ response = client.index(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 获取 `logs-shardstore` 索引的分片存储状态：
@@ -102,23 +85,14 @@ response = client.index(
 component: example_code
 rest: GET /logs-shardstore/_shard_stores?status=all
 -->
-{% capture step1_rest %}
+
 GET /logs-shardstore/_shard_stores?status=all
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.shard_stores(
   index = "logs-shardstore",
   params = { "status": "all" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应

@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 关键词重复
-parent: 词元过滤器
-nav_order: 210
 ---
 
 # Keyword repeat token filter
 
 The `keyword_repeat` token filter emits the keyword version of a token into a token stream. This filter is typically used when you want to retain both the original token and its modified version after further token transformations, such as stemming or synonym expansion. The duplicated tokens allow the original, unchanged version of the token to remain in the final analysis alongside the modified versions.
 
+::: info NOTE
 The `keyword_repeat` token filter should be placed before stemming filters. Stemming is not applied to every token, thus you may have duplicate tokens in the same position after stemming. To remove duplicate tokens, use the `remove_duplicates` token filter after the stemmer.
-{: .note} 
-
+:::
 
 ## 示例
 
@@ -45,7 +42,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -58,7 +54,6 @@ POST /my_index/_analyze
   "text": "Stopped quickly"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -108,7 +103,6 @@ POST /my_index/_analyze
   "attributes": "keyword"
 }
 ```
-{% include copy-curl.html %}
 
 The response includes detailed information, such as tokenization, filtering, and the application of specific token filters:
 

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Sort（排序）
-parent: 摄取处理器
-nav_order: 250
 ---
 
 # Sort 摄取处理器
@@ -24,7 +21,6 @@ nav_order: 250
   ]
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -37,9 +33,9 @@ nav_order: 250
 `target_field` | 可选 | 存储已排序数组的字段名称。如果未指定，则已排序的数组存储在与原始数组相同的字段中（`field` 变量）。
 `description`  | 可选  | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
+`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
 `on_failure` | 可选 | 指定在处理器执行期间失败时要运行的处理器列表。这些处理器按指定的顺序执行。
-`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -64,12 +60,12 @@ PUT _ingest/pipeline/sort-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -85,7 +81,6 @@ POST _ingest/pipeline/sort-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -139,7 +134,6 @@ POST testindex1/_doc?pipeline=sort-pipeline
   "my_array_field": [3, 1, 4, 1, 5, 9, 2, 6, 5]
 }
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中，然后将所有文档的 `my_array_field` 按降序排序，如以下响应所示：
 
@@ -166,6 +160,5 @@ POST testindex1/_doc?pipeline=sort-pipeline
 ```json
 GET testindex1/_doc/no-Py48BwFahnwl9KZzf
 ```
-{% include copy-curl.html %}
 
 响应包含已摄取的文档，如步骤 2 中的响应所示进行转换。

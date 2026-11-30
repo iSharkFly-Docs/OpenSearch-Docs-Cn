@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 基本形式
-parent: 词元过滤器
-nav_order: 230
 ---
 
 # Kuromoji base form token filter
@@ -11,11 +8,11 @@ The `kuromoji_baseform` token filter replaces inflected Japanese tokens with the
 
 The filter applies to tokens that carry dictionary form information from the Kuromoji tokenizer. Tokens without dictionary information (such as unknown words) are passed through unchanged.
 
-Note that the Kuromoji tokenizer splits some conjugated forms into multiple tokens before this filter runs. For example, the past-tense *i*-adjective 美しかった (was beautiful) is split into 美しかっ and た. The filter normalizes 美しかっ to 美しい, but た remains as a separate token. To remove auxiliary verb tokens such as た, add [`kuromoji_part_of_speech`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/) and [`ja_stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ja-stop/) to the filter chain.
+Note that the Kuromoji tokenizer splits some conjugated forms into multiple tokens before this filter runs. For example, the past-tense *i*-adjective 美しかった (was beautiful) is split into 美しかっ and た. The filter normalizes 美しかっ to 美しい, but た remains as a separate token. To remove auxiliary verb tokens such as た, add [`kuromoji_part_of_speech`](/analyzers/token-filters/kuromoji-part-of-speech) and [`ja_stop`](/analyzers/token-filters/ja-stop) to the filter chain.
 
 ## 安装
 
-The `kuromoji_baseform` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_baseform` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -41,7 +38,6 @@ PUT /kuromoji-baseform-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with a sentence that includes conjugated verbs (meaning "I ate sushi and drank tea"):
 
@@ -52,7 +48,6 @@ POST /kuromoji-baseform-index/_analyze
   "text": "寿司を食べてお茶を飲んだ"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows the conjugated verbs normalized to their base forms. The particles を, て, and the auxiliary verb だ are retained because this analyzer uses only `kuromoji_baseform`:
 
@@ -141,7 +136,6 @@ PUT /kuromoji-baseform-full-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Run the same sentence through the combined analyzer:
 
@@ -152,7 +146,6 @@ POST /kuromoji-baseform-full-index/_analyze
   "text": "寿司を食べてお茶を飲んだ"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows only the content words. The particles を, て, and the auxiliary verb だ are removed, and position gaps mark where they were:
 
@@ -193,7 +186,7 @@ The response shows only the content words. The particles を, て, and the auxil
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji part-of-speech token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/)
-- [Japanese stop token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ja-stop/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji part-of-speech token filter](/analyzers/token-filters/kuromoji-part-of-speech)
+- [Japanese stop token filter](/analyzers/token-filters/ja-stop)

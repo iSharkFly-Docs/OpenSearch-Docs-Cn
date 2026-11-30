@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 获取字段映射
-parent: 索引设置和映射
-grand_parent: 索引 API
-nav_order: 25
 ---
 
 # 获取字段映射 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取字段映射 API 检索一个或多个特定字段的映射定义。当您需要检查特定字段的配置方式而无需检索完整索引映射时，这很有用，尤其是对于具有许多字段的索引。
 
@@ -46,7 +41,6 @@ GET /{index}/_mapping/field/{field}
 ```json
 GET /opensearch_dashboards_sample_data_ecommerce/_mapping/field/customer_gender
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

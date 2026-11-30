@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 拆分
-nav_order: 140
-has_children: false
-parent: 用户定义的搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 拆分搜索处理器
-**2.17 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.17 版本引入" />
 
 `split` 处理器根据指定的分隔符将字符串字段拆分为子字符串数组。
 
@@ -25,7 +19,7 @@ grand_parent: 搜索管道
 `target_field` | 字符串 | 存储子字符串数组的字段。如果未指定，则就地更新字段。
 `tag` | 字符串 | 处理器的标识符。
 `description` | 字符串 | 处理器的描述。
-`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
+`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败](/search-plugins/search-pipelines/creating-search-pipeline#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
 
 ## 示例
 
@@ -42,7 +36,6 @@ POST /my_index/_doc/1
   "visibility": "public"
 }
 ```
-{% include copy-curl.html %}
 
 ### 创建搜索管道
 
@@ -62,7 +55,6 @@ PUT /_search/pipeline/my_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用搜索管道
 
@@ -71,7 +63,6 @@ PUT /_search/pipeline/my_pipeline
 ```json
 GET /my_index/_search
 ```
-{% include copy-curl.html %}
 
 响应包含 `message` 字段：
 
@@ -79,7 +70,7 @@ GET /my_index/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
+
 ```json
 {
   "took": 3,
@@ -117,7 +108,6 @@ GET /my_index/_search
 ```json
 GET /my_index/_search?search_pipeline=my_pipeline
 ```
-{% include copy-curl.html %}
 
 `message` 字段被拆分，结果存储在 `split_message` 字段中：
 
@@ -125,7 +115,6 @@ GET /my_index/_search?search_pipeline=my_pipeline
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -173,7 +162,6 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
     "fields": ["visibility", "message"]
 }
 ``` 
-{% include copy-curl.html %}
 
 在响应中，`message` 字段被拆分，结果存储在 `split_message` 字段中：
 
@@ -181,7 +169,6 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

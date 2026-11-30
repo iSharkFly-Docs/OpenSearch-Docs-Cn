@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 字母
-parent: 分词器
-nav_order: 60
 ---
 
 # Letter tokenizer
@@ -36,7 +33,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -50,7 +46,6 @@ POST _analyze
 }
 
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

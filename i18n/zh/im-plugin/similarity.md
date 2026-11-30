@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 相似度
-parent: 调优索引
-nav_order: 40
 ---
 
 # 相似度
 
 相似度定义了在搜索操作期间如何对匹配的文档进行评分和排名。OpenSearch 使用相似度算法计算相关性分数，以确定搜索结果的顺序。
 
-每个字段都可以有自己的相似度配置，从而对不同类型的内容如何评分进行精细控制。您可以在索引级别的索引设置中定义自定义相似度算法。配置后，您可以使用 [`similarity` 映射参数]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/similarity/)将这些算法应用于特定字段。
+每个字段都可以有自己的相似度配置，从而对不同类型的内容如何评分进行精细控制。您可以在索引级别的索引设置中定义自定义相似度算法。配置后，您可以使用 [`similarity` 映射参数](/mappings/mapping-parameters/similarity/)将这些算法应用于特定字段。
 
 配置自定义相似度设置是一项高级功能。内置的相似度对于大多数用例来说已经足够了。
 
@@ -35,7 +32,6 @@ PUT /product_catalog
   }
 }
 ```
-{% include copy-curl.html %}
 
 当您使用特殊的 `default` 名称时，相似度会自动应用于索引中的所有字段。您无需在各个字段映射中指定相似度。
 
@@ -48,7 +44,6 @@ PUT /product_catalog
 ```json
 POST /product_catalog/_close
 ```
-{% include copy-curl.html %}
 
 接下来，更新默认相似度：
 
@@ -68,21 +63,18 @@ PUT /product_catalog/_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 最后，重新打开索引：
 
 ```json
 POST /product_catalog/_open
 ```
-{% include copy-curl.html %}
 
 要验证默认相似度是否已更改，请发送以下请求：
 
 ```json
 GET /product_catalog/_settings
 ```
-{% include copy-curl.html %}
 
 响应确认默认相似度已更新：
 
@@ -128,7 +120,6 @@ GET /product_catalog/_settings
 ```json
 POST /product_catalog/_close
 ```
-{% include copy-curl.html %}
 
 然后更新默认相似度：
 
@@ -144,7 +135,6 @@ PUT /product_catalog/_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 请求失败，因为 `DFR` 参数仍然设置：
 
@@ -182,14 +172,12 @@ PUT /product_catalog/_settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后重新打开索引：
 
 ```json
 POST /product_catalog/_open
 ```
-{% include copy-curl.html %}
 
 ## 在字段级别配置内置相似度
 
@@ -208,7 +196,6 @@ PUT /blog_posts_2/
   }
 }
 ```
-{% include copy-curl.html %}
 
 在此示例中，只有 `content` 字段使用 `boolean` 相似度。索引中的其他字段将使用默认的 `BM25` 相似度。
 
@@ -243,7 +230,6 @@ PUT /blog_posts
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：将自定义相似度应用于字段
 
@@ -260,7 +246,6 @@ PUT /blog_posts/_mapping
   }
 }
 ```
-{% include copy-curl.html %}
 
 在此示例中，只有 `content` 字段使用自定义 `blog_similarity`。索引中的其他字段（如果有）继续使用默认的 `BM25` 相似度，除非另有明确配置。
 
@@ -288,45 +273,45 @@ OpenSearch 支持以下相似度类型。
 
 ### DFR 相似度
 
-`DFR` 相似度实现了用于文档评分的[偏离随机性](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/DFRSimilarity.html)框架。
+`DFR` 相似度实现了用于文档评分的[偏离随机性](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/DFRSimilarity.html)框架。
 
 `DFR` 相似度支持以下参数。
 
 | 参数 | 描述 | 有效值 | 必需 |
 |-----------|-------------|------------------|----------|
-| `basic_model` | DFR 框架的基本模型。 | [`g`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/BasicModelG.html)、[`if`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/BasicModelIF.html)、[`in`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/BasicModelIn.html)、[`ine`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/BasicModelIne.html) | 是 |
-| `after_effect` | DFR 框架的后效模型。 | [`b`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/AfterEffectB.html)、[`l`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/AfterEffectL.html) | 是 |
-| `normalization` | DFR 框架的归一化模型。`h1`、`h2` 和 `h3` 接受可选的 `c` 参数，指定为 `normalization.h1.c`、`normalization.h2.c` 或 `normalization.h3.c`。`z` 接受可选的 `z` 参数，指定为 `normalization.z.z`，其值必须大于 0 且小于 0.5。`no` 不接受参数。 | [`no`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/Normalization.NoNormalization.html)、[`h1`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/NormalizationH1.html)、[`h2`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/NormalizationH2.html)、[`h3`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/NormalizationH3.html)、[`z`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/NormalizationZ.html) | 是 |
+| `basic_model` | DFR 框架的基本模型。 | [`g`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/BasicModelG.html)、[`if`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/BasicModelIF.html)、[`in`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/BasicModelIn.html)、[`ine`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/BasicModelIne.html) | 是 |
+| `after_effect` | DFR 框架的后效模型。 | [`b`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/AfterEffectB.html)、[`l`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/AfterEffectL.html) | 是 |
+| `normalization` | DFR 框架的归一化模型。`h1`、`h2` 和 `h3` 接受可选的 `c` 参数，指定为 `normalization.h1.c`、`normalization.h2.c` 或 `normalization.h3.c`。`z` 接受可选的 `z` 参数，指定为 `normalization.z.z`，其值必须大于 0 且小于 0.5。`no` 不接受参数。 | [`no`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/Normalization.NoNormalization.html)、[`h1`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/NormalizationH1.html)、[`h2`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/NormalizationH2.html)、[`h3`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/NormalizationH3.html)、[`z`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/NormalizationZ.html) | 是 |
 
 ### DFI 相似度
 
-`DFI` 相似度实现了[偏离独立性（DFI）](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/DFISimilarity.html)模型。
+`DFI` 相似度实现了[偏离独立性（DFI）](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/DFISimilarity.html)模型。
 
 `DFI` 相似度支持以下参数。
 
 | 参数 | 描述 | 有效值 | 必需 |
 |-----------|-------------|------------------|----------|
-| `independence_measure` | DFI 模型的独立性度量。 | [`standardized`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/IndependenceStandardized.html)、[`saturated`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/IndependenceSaturated.html)、[`chisquared`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/IndependenceChiSquared.html) | 是 |
+| `independence_measure` | DFI 模型的独立性度量。 | [`standardized`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/IndependenceStandardized.html)、[`saturated`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/IndependenceSaturated.html)、[`chisquared`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/IndependenceChiSquared.html) | 是 |
 
 使用 `DFI` 相似度时，避免删除停用词以获得最佳相关性。频率低于预期的术语将获得 0 分。
 
 ### IB 相似度
 
-`IB` 相似度使用[基于信息的模型](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/IBSimilarity.html)，该模型分析符号分布中基本元素的重复使用。
+`IB` 相似度使用[基于信息的模型](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/IBSimilarity.html)，该模型分析符号分布中基本元素的重复使用。
 
 `IB` 相似度支持以下参数。
 
 | 参数 | 描述 | 有效值 | 必需 |
 |-----------|-------------|------------------|----------|
-| `distribution` | `IB` 框架的分布模型。 | [`ll`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/DistributionLL.html)、[`spl`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/DistributionSPL.html) | 是 |
-| `lambda` | `IB` 框架的 lambda 模型。 | [`df`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/LambdaDF.html)、[`ttf`](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/LambdaTTF.html) | 是 |
+| `distribution` | `IB` 框架的分布模型。 | [`ll`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/DistributionLL.html)、[`spl`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/DistributionSPL.html) | 是 |
+| `lambda` | `IB` 框架的 lambda 模型。 | [`df`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/LambdaDF.html)、[`ttf`](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/LambdaTTF.html) | 是 |
 | `normalization` | `IB` 框架的归一化模型。 | 与 `DFR` 相似度相同的选项 | 是 |
 
 <!-- vale off -->
 ### LM Dirichlet 相似度
 <!-- vale on -->
 
-`LMDirichlet` 相似度使用带有 Dirichlet 平滑的[语言模型相似度](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/LMDirichletSimilarity.html)。
+`LMDirichlet` 相似度使用带有 Dirichlet 平滑的[语言模型相似度](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/LMDirichletSimilarity.html)。
 
 `LMDirichlet` 相似度支持以下参数。
 
@@ -340,7 +325,7 @@ OpenSearch 支持以下相似度类型。
 ### LM Jelinek Mercer 相似度
 <!-- vale on -->
 
-`LMJelinekMercer` 相似度使用带有 Jelinek-Mercer 平滑的[语言模型相似度](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/similarities/LMJelinekMercerSimilarity.html)。
+`LMJelinekMercer` 相似度使用带有 Jelinek-Mercer 平滑的[语言模型相似度](https://lucene.apache.org/core/9_9_2/core/org/apache/lucene/search/similarities/LMJelinekMercerSimilarity.html)。
 
 `LMJelinekMercer` 相似度支持以下参数。
 
@@ -400,7 +385,6 @@ PUT /research_papers
   }
 }
 ```
-{% include copy-curl.html %}
 
 索引示例文档：
 
@@ -410,7 +394,6 @@ PUT /research_papers/_doc/1
   "abstract": "machine learning algorithms data mining"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /research_papers/_doc/2
@@ -418,14 +401,12 @@ PUT /research_papers/_doc/2
   "abstract": "data analysis statistical methods"
 }
 ```
-{% include copy-curl.html %}
 
 刷新索引：
 
 ```json
 POST /research_papers/_refresh
 ```
-{% include copy-curl.html %}
 
 现在您可以搜索索引并请求评分解释：
 
@@ -446,7 +427,6 @@ GET /research_papers/_search?explain=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应显示自定义 TF-IDF 计算，匹配文档的分数为 `1.2570862`。`_explanation` 部分显示脚本可用的所有变量及其在此特定搜索中的值：
 
@@ -568,7 +548,6 @@ PUT /research_papers_optimized
   }
 }
 ```
-{% include copy-curl.html %}
 
 将相同的示例文档索引到 `research_papers_optimized`，刷新索引，然后运行相同的查询。响应显示优化后的相似度如何工作：
 
@@ -667,9 +646,10 @@ PUT /research_papers_optimized
 - 主 `script` 使用预先计算的 `weight` 值计算文档特定因子。
 - 最终分数为 `1.2570862`（与单脚本方法相同，但效率更高）。
 
+::: info NOTE
 `weight_script` 参数名称是保留的，不能更改。结果始终在主脚本中的 `weight` 变量中可用。
-{: .note}
+:::
 
 ## 相关文档
 
-- [`similarity` 映射参数]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/similarity/)
+- [`similarity` 映射参数](/mappings/mapping-parameters/similarity/)

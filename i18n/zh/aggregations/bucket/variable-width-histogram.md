@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 可变宽度直方图
-parent: 桶聚合
-nav_order: 210
 ---
 
 # 可变宽度直方图聚合
 
-`variable_width_histogram` 聚合将数值字段的值划分为目标数量的桶，其宽度适应数据。桶边界通过聚类值得出，因此值范围的密集部分被分成窄桶，而稀疏部分则由宽桶覆盖。对于分布不均匀的数据，使用此聚合，因为在 [`histogram`]({{site.url}}{{site.baseurl}}/aggregations/bucket/histogram/) 聚合中使用固定 `interval` 会产生许多几乎为空的桶或少数几个包含几乎所有文档的桶。
+`variable_width_histogram` 聚合将数值字段的值划分为目标数量的桶，其宽度适应数据。桶边界通过聚类值得出，因此值范围的密集部分被分成窄桶，而稀疏部分则由宽桶覆盖。对于分布不均匀的数据，使用此聚合，因为在 [`histogram`](/aggregations/bucket/histogram) 聚合中使用固定 `interval` 会产生许多几乎为空的桶或少数几个包含几乎所有文档的桶。
 
 每个分片缓冲它收集的前 `initial_buffer` 个值，对它们进行排序，并将它们划分为等于 `shard_size` 四分之三的初始簇数。它将每个剩余值分配给最近的簇，除非该值距离所有簇的距离超过相邻簇质心之间平均距离的两倍，并且分片持有的簇数少于 `shard_size`，在这种情况下，分片开始一个新簇。协调节点从所有分片收集簇，并重复合并质心最近的两个簇，直到剩余 `buckets` 个。
 
@@ -43,7 +40,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -132,7 +128,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应在每个桶中包含子聚合结果：
 
@@ -193,14 +188,14 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
 
 `variable_width_histogram` 聚合具有以下限制：
 
-- 该聚合不能嵌套在收集多个桶的父聚合内部。[`terms`]({{site.url}}{{site.baseurl}}/aggregations/bucket/terms/)、[`histogram`]({{site.url}}{{site.baseurl}}/aggregations/bucket/histogram/)、[`range`]({{site.url}}{{site.baseurl}}/aggregations/bucket/range/) 或 [`filters`]({{site.url}}{{site.baseurl}}/aggregations/bucket/filters/) 父级返回以下错误：
+- 该聚合不能嵌套在收集多个桶的父聚合内部。[`terms`](/aggregations/bucket/terms)、[`histogram`](/aggregations/bucket/histogram)、[`range`](/aggregations/bucket/range) 或 [`filters`](/aggregations/bucket/filters) 父级返回以下错误：
 
   ```
   [variable_width_histogram] cannot be nested inside an aggregation that collects more than a single bucket.
   ```
 
-  支持单桶父级，例如 [`filter`]({{site.url}}{{site.baseurl}}/aggregations/bucket/filter/)、[`global`]({{site.url}}{{site.baseurl}}/aggregations/bucket/global/) 和 [`nested`]({{site.url}}{{site.baseurl}}/aggregations/bucket/nested/)。
-- 当该聚合具有需要文档分数的子聚合（例如 [`top_hits`]({{site.url}}{{site.baseurl}}/aggregations/metric/top-hits/)）时，该聚合不能作为 [`nested`]({{site.url}}{{site.baseurl}}/aggregations/bucket/nested/) 聚合的子级运行。此组合返回错误。
+  支持单桶父级，例如 [`filter`](/aggregations/bucket/filter)、[`global`](/aggregations/bucket/global) 和 [`nested`](/aggregations/bucket/nested)。
+- 当该聚合具有需要文档分数的子聚合（例如 [`top_hits`](/aggregations/metric/top-hits)）时，该聚合不能作为 [`nested`](/aggregations/bucket/nested) 聚合的子级运行。此组合返回错误。
 - 不支持 `keyed` 参数，因此桶始终作为数组返回。
 - `min` 和 `max` 界限是近似的。在合并簇时，如果两个簇的质心相距很远，OpenSearch 可以将边界重叠的两个簇保留为单独的桶。然后，它将两个桶之间的边界设置为重叠的中点，因此边界不一定是数据中存在的值，并且较低的桶包含的值多于其边界指示的值，而较高的桶包含的值较少。以这种方式降低桶的 `max` 可以将其置于桶自己的 `key` 之下，`key` 是桶中值的平均值。第一个示例响应中的第四个桶报告 `key` 为 `318.4`，而 `max` 为 `308.0`，原因就在于此。此合并步骤在单分片索引以及多分片索引上运行。
 - 桶不是连续的。每个桶的边界是它持有的最小值和最大值，因此数据中的间隙显示为相邻桶之间的间隙。在子聚合示例响应中，一个桶在 `370.0` 结束，下一个桶在 `393.0` 开始。

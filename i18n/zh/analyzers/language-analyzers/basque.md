@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 巴斯克语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 30
 ---
 
 # 巴斯克语分析器
@@ -23,7 +19,6 @@ PUT /basque-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_basque_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 巴斯克语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /basque-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /basque-index/_analyze
   "text": "Ikasleek euskal unibertsitateetan ikasten dute. Haien zenbakiak 123456 dira."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

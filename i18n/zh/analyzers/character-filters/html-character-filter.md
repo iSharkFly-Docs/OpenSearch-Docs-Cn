@@ -1,8 +1,5 @@
 ---
-layout: default
 title: HTML 剥离
-parent: 字符过滤器
-nav_order: 100
 ---
 
 # HTML 剥离字符过滤器
@@ -23,7 +20,6 @@ GET /_analyze
   "text": "<p>Commonly used calculus symbols include &alpha;, &beta; and &theta; </p>"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 HTML 字符已转换为其解码值的词元：
 
@@ -77,7 +73,6 @@ PUT /html_strip_and_lowercase_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -88,7 +83,6 @@ GET /html_strip_and_lowercase_analyzer/_analyze
   "text": "<h1>Welcome to <strong>OpenSearch</strong>!</h1>"
 }
 ```
-{% include copy-curl.html %}
 
 在响应中，HTML 标签已被删除，纯文本已转换为小写：
 
@@ -146,7 +140,6 @@ PUT /html_strip_preserve_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 使用以下请求检查使用该分析器生成的词元：
 
@@ -157,7 +150,6 @@ GET /html_strip_preserve_analyzer/_analyze
   "text": "<p>This is a <b>bold</b> and <i>italic</i> text.</p>"
 }
 ```
-{% include copy-curl.html %}
 
 在响应中，`italic` 和 `bold` 标签已保留，如自定义分析器请求中所指定：
 

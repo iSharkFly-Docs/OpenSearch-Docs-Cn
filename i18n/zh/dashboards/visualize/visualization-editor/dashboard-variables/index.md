@@ -1,23 +1,15 @@
 ---
-layout: default
 title: 仪表板变量
-has_children: true
-has_toc: false
-nav_order: 100
-parent: 使用查询创建可视化
-grand_parent: 构建数据可视化
-redirect_from:
-  - /dashboards/visualize/visualization-editor/dashboard-variables/
 ---
 
 # 仪表板变量
-**3.7 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.7 版本引入" />
 
-仪表板变量是可重用的值，您可以在[可视化编辑器]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/)查询中引用它们。使用变量进行过滤、指标、维度、间隔、字段、聚合以及任何其他查询参数，无需在数据视图之间切换时手动编辑 PPL 或 PromQL 查询。
+仪表板变量是可重用的值，您可以在[可视化编辑器](/dashboards/visualize/visualization-editor/)查询中引用它们。使用变量进行过滤、指标、维度、间隔、字段、聚合以及任何其他查询参数，无需在数据视图之间切换时手动编辑 PPL 或 PromQL 查询。
 
-仪表板变量仅在**可观测性**工作区中可用。要使用仪表板变量，如果您还没有可观测性工作区，请创建一个。有关更多信息，请参阅 [OpenSearch Dashboards 工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/)。
-{: .note}
+::: info NOTE
+仪表板变量仅在**可观测性**工作区中可用。要使用仪表板变量，如果您还没有可观测性工作区，请创建一个。有关更多信息，请参阅 [OpenSearch Dashboards 工作区](/dashboards/workspace/)。
+:::
 
 使用仪表板变量可以：
 
@@ -31,7 +23,7 @@ redirect_from:
 
 OpenSearch Dashboards 支持以下变量类型：
 
-- **查询变量**：选项使用管道处理语言（PPL）或 Prometheus 查询语言（PromQL）查询从数据源动态获取。当值随时间变化或依赖于底层数据时使用查询变量，例如日志中的服务名称或指标中的可用区域。对于 Prometheus 数据连接，您可以从 PromQL 查询类型（标签名称、标签值、指标或系列）构建查询，而不是编写原始查询。有关更多信息，请参阅[使用 PromQL 查询变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables/#using-a-promql-query-variable)。
+- **查询变量**：选项使用管道处理语言（PPL）或 Prometheus 查询语言（PromQL）查询从数据源动态获取。当值随时间变化或依赖于底层数据时使用查询变量，例如日志中的服务名称或指标中的可用区域。对于 Prometheus 数据连接，您可以从 PromQL 查询类型（标签名称、标签值、指标或系列）构建查询，而不是编写原始查询。有关更多信息，请参阅[使用 PromQL 查询变量](/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables#using-a-promql-query-variable)。
 
 - **自定义变量**：选项作为静态列表手动定义。对于预定义的类别（如环境类型 `dev`、`staging`、`prod`）或固定状态码，使用自定义变量。
 
@@ -44,18 +36,16 @@ OpenSearch Dashboards 支持以下变量类型：
 ```sql
 source=logs | where service='${service}' | stats count() by region
 ```
-{% include copy.html %}
 
 当您在仪表板中更改变量的值时，引用该变量的所有可视化会自动使用新值刷新。
 
 ## 启用仪表板变量
 
-除了[启用工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace/#enabling-workspaces)外，还要将以下设置添加到您的 `opensearch_dashboards.yml` 文件中：
+除了[启用工作区](/dashboards/workspace/workspace#enabling-workspaces)外，还要将以下设置添加到您的 `opensearch_dashboards.yml` 文件中：
 
 ```yaml
 explore.enabled: true
 ```
-{% include copy.html %}
 
 重新启动 OpenSearch Dashboards 以使更改生效。
 
@@ -71,7 +61,7 @@ explore.enabled: true
 1. 在**用例和功能**部分，保持选中**可观测性**。
 1. 选择**创建工作区**。
 
-有关更多信息，请参阅[创建工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/create-workspace/)。
+有关更多信息，请参阅[创建工作区](/dashboards/workspace/create-workspace)。
 
 ### 步骤 2：设置示例数据
 
@@ -93,7 +83,6 @@ explore.enabled: true
    ```sql
    source=opensearch_dashboards_sample_data_logs | stats count() by extension | fields extension
    ```
-   {% include copy.html %}
 
 1. 要验证结果，请选择**预览**。预览显示 `css`、`deb`、`gz`、`rpm`、`zip` 以及没有文件扩展名的文档的空值。
 1. 在**值字段**下拉列表中，验证已选择 `extension`。预览会自动填写此字段。
@@ -102,7 +91,7 @@ explore.enabled: true
 
 `extension` 变量现在出现在仪表板顶部，带有一个下拉列表。
 
-有关更多信息，请参阅[管理仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables/)。
+有关更多信息，请参阅[管理仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables)。
 
 ### 步骤 4：在可视化中使用变量
 
@@ -113,21 +102,21 @@ explore.enabled: true
    ```sql
    | where extension='$extension' | stats count() by response
    ```
-   {% include copy.html %}
 
 1. 在编辑器顶部的 `extension` 下拉列表中，选择一个值（例如 `css`）。
 1. 选择**更新**以运行查询。
 
 可视化显示按所选扩展名过滤的响应码分布，如下图所示。
 
-![显示按所选扩展名值过滤的响应码条形图的可视化编辑器]({{site.url}}{{site.baseurl}}/images/dashboard-variables/variable-visualization-result.png)
+*显示按所选扩展名值过滤的响应码条形图的可视化编辑器*
 
 当您在下拉列表中更改 `extension` 值时，可视化会自动更新以反映新选择。
 
-如果没有显示结果，请使用右上角的[时间过滤器]({{site.url}}{{site.baseurl}}/dashboards/discover/time-filter/)扩展时间范围（例如**最近 90 天**）。
-{: .tip}
+::: tip TIP
+如果没有显示结果，请使用右上角的[时间过滤器](/dashboards/discover/time-filter)扩展时间范围（例如**最近 90 天**）。
+:::
 
-有关更多信息，请参阅[使用仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/using-variables/)。
+有关更多信息，请参阅[使用仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/using-variables)。
 
 ## 变量存储
 
@@ -145,7 +134,6 @@ explore.enabled: true
   }
 }
 ```
-{% include copy.html %}
 
 变量配置包括以下组件：
 
@@ -162,7 +150,7 @@ explore.enabled: true
 
 ## 相关文档
 
-- [管理仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables/)
-- [使用仪表板变量]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/dashboard-variables/using-variables/)
-- [使用查询创建可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/)
-- [OpenSearch Dashboards 工作区]({{site.url}}{{site.baseurl}}/dashboards/workspace/)
+- [管理仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/managing-variables)
+- [使用仪表板变量](/dashboards/visualize/visualization-editor/dashboard-variables/using-variables)
+- [使用查询创建可视化](/dashboards/visualize/visualization-editor/)
+- [OpenSearch Dashboards 工作区](/dashboards/workspace/)

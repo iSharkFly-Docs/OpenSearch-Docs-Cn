@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 词典复合词分解器
-parent: 词元过滤器
-nav_order: 110
 ---
 
 # Dictionary decompounder token filter
@@ -48,7 +45,6 @@ PUT /decompound_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -61,7 +57,6 @@ POST /decompound_example/_analyze
   "text": "slowgreenturtleswim"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

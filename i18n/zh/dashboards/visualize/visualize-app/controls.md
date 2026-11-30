@@ -1,20 +1,13 @@
 ---
-layout: default
 title: 控件
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 50
-redirect_from:
-  - /dashboards/visualize/controls/
 ---
 
 # 控件可视化
-**实验性**
-{: .label .label-purple }
+<Badge type="tip" text="实验性" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进度的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 控件可视化向仪表板添加交互式过滤面板。控件允许您在不修改仪表板本身的情况下过滤数据。
 
@@ -42,7 +35,7 @@ redirect_from:
 
 下图显示了带有两个选项列表控件（出发城市和目的地城市）和一个范围滑块控件（平均票价）的控件可视化。
 
-![带有下拉列表和范围滑块的控件可视化]({{site.url}}{{site.baseurl}}/images/dashboards/controls-example.png)
+*带有下拉列表和范围滑块的控件可视化*
 
 ### 配置范围滑块
 
@@ -61,8 +54,9 @@ redirect_from:
 5. （可选）启用**动态选项**以自动缩放下拉项目（仅限文本字段）。
 6. 如果禁用了**动态选项**，请设置**大小**（显示的项目数）。
 
+   ::: info NOTE
    控件仅显示前 **大小** 个值，由数据字段的排序方法确定。
-   {: .note}
+   :::
 
 7. 选择**更新**。
 
@@ -70,5 +64,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

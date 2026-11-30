@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 高级功能
-nav_order: 80
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 高级 LTR 功能
@@ -13,7 +8,7 @@ OpenSearch 学习排序（LTR）提供额外的功能。建议您在使用这些
 
 ## 可重用特征
 
-[构建特征]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features/)涉及上传特征列表。为了避免在多个集合中重复常见特征，您可以维护一个可重用特征库。
+[构建特征](/search-plugins/ltr/working-with-features)涉及上传特征列表。为了避免在多个集合中重复常见特征，您可以维护一个可重用特征库。
 	
 例如，如果标题字段查询经常在您的特征集中使用，则可以使用特征 API 创建一个可重用的标题查询：
 
@@ -33,57 +28,52 @@ OpenSearch 学习排序（LTR）提供额外的功能。建议您在使用这些
         }
     }
 ```
-{% include copy-curl.html %}
 
 正常的 CRUD 操作适用，因此您可以使用以下操作删除特征：
 
 ```json
 DELETE _ltr/_feature/titleSearch
 ```
-{% include copy-curl.html %}
-
 
 要获取单个特征，您可以使用以下请求：
 
 ```json
 GET _ltr/_feature/titleSearch
 ```
-{% include copy-curl.html %}
 
 要查看按名称前缀过滤的所有特征的列表，您可以使用以下请求：
 
 ```json
 GET /_ltr/_feature?prefix=t
 ```
-{% include copy-curl.html %}
 
 要创建或更新特征集，您可以使用以下请求引用 `titleSearch` 特征：
 
 ```json
 POST /_ltr/_featureset/my_featureset/_addfeatures/titleSearch
 ```
-{% include copy-curl.html %}
 
 这将 `titleSearch` 特征添加到 `my_featureset` 特征集中的下一个序数位置。
 
 ## 派生特征
 
-派生特征是建立在其他特征之上的特征。这些可以表示为 [Lucene 表达式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)，并通过 `"template_language": "derived_expression"` 标识。
+派生特征是建立在其他特征之上的特征。这些可以表示为 [Lucene 表达式](http://lucene.apache.org/core/9_9_2/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)，并通过 `"template_language": "derived_expression"` 标识。
 
-此外，派生特征可以接受类型为 [`Number`](https://docs.oracle.com/javase/8/docs/api/java/lang/Number.html) 的查询时变量，如[创建特征集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
+此外，派生特征可以接受类型为 [`Number`](https://docs.oracle.com/javase/8/docs/api/java/lang/Number.html) 的查询时变量，如[创建特征集](/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
 
 ### 脚本特征
 
-脚本特征是一种[派生特征](#派生特征)。这些特征可以访问 `feature_vector`，但它们被实现为原生或 Painless OpenSearch 脚本，而不是 [Lucene 表达式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)。
+脚本特征是一种[派生特征](#派生特征)。这些特征可以访问 `feature_vector`，但它们被实现为原生或 Painless OpenSearch 脚本，而不是 [Lucene 表达式](http://lucene.apache.org/core/9_9_2/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)。
 
-要标识这些特征，请设置 `"template_language": "script_feature""`。自定义脚本可以通过 [Java Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) 访问 `feature_vector`，如[创建特征集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
+要标识这些特征，请设置 `"template_language": "script_feature""`。自定义脚本可以通过 [Java Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) 访问 `feature_vector`，如[创建特征集](/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
 
+::: danger WARNING
 基于脚本的特征可能会影响 OpenSearch 集群的性能，因此如果您需要高性能查询，最好避免使用它们。
-{: .warning}
+:::
 
 ### 脚本特征参数
 
-脚本特征是 LTR 上下文中的原生或 Painless 脚本。有关更多信息，请参阅 [Painless 脚本语言]({{site.url}}{{site.baseurl}}/scripting/painless/)。这些脚本特征可以接受参数，如 [OpenSearch 脚本文档]({{site.url}}{{site.baseurl}}/api-reference/script-apis/index/)中所述。在使用 LTR 脚本时，您可以覆盖参数值和名称。参数化的优先级按递增顺序如下：
+脚本特征是 LTR 上下文中的原生或 Painless 脚本。有关更多信息，请参阅 [Painless 脚本语言](/scripting/painless/)。这些脚本特征可以接受参数，如 [OpenSearch 脚本文档](/api-reference/script-apis/)中所述。在使用 LTR 脚本时，您可以覆盖参数值和名称。参数化的优先级按递增顺序如下：
 
 - 参数名称和值直接传递给源脚本，但不在 LTR 脚本参数中。这些不能在查询时配置。
 - 参数名称传递给 `sltr` 查询和源脚本，允许在查询时覆盖脚本参数值。
@@ -131,7 +121,6 @@ POST _ltr/_featureset/more_movie_features
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 多特征存储
 
@@ -142,7 +131,6 @@ POST _ltr/_featureset/more_movie_features
 ```json
 PUT _ltr/wikipedia
 ```
-{% include copy-curl.html %}
 
 然后在该存储中创建特征集：
 
@@ -167,7 +155,6 @@ POST _ltr/wikipedia/_featureset/attempt_1
   }
 }
 ```
-{% include copy-curl.html %}
 
 在记录特征时，您可以使用查询 `sltr` 部分中的 `store` 参数指定特征存储，如以下示例结构所示。如果您不提供 `store` 参数，则使用默认存储来查找特征集。
 
@@ -183,14 +170,12 @@ POST _ltr/wikipedia/_featureset/attempt_1
   }
 }
 ```
-{% include copy-curl.html %}
 
 要删除特征集，您可以使用以下操作：
 
 ```json
 DELETE _ltr/wikipedia/_featureset/attempt_1
 ```
-{% include copy-curl.html %}
 
 ## 模型缓存
 
@@ -199,14 +184,12 @@ DELETE _ltr/wikipedia/_featureset/attempt_1
 ```json
 POST /_ltr/_clearcache
 ```
-{% include copy-curl.html %}
 
 要获取特定存储的集群范围缓存统计信息，请使用以下请求：
 
 ```json
 GET /_ltr/_cachestats
 ```
-{% include copy-curl.html %}
 
 您可以使用以下节点设置控制内部缓存的特性：
 
@@ -215,11 +198,10 @@ GET /_ltr/_cachestats
 # 插入 10 分钟后驱逐缓存条目（默认为 1 小时，设置为 0 禁用）ltr.caches.expire_after_write: 10m
 # 访问 10 分钟后驱逐缓存条目（默认为 1 小时，设置为 0 禁用）ltr.caches.expire_after_read: 10m
 ```
-{% include copy.html %}
 
 ## 额外记录
 
-如[记录特征]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)中所述，您可以使用记录扩展返回每个文档的特征值。对于原生脚本，您还可以返回额外的任意信息以及记录的特征。
+如[记录特征](/search-plugins/ltr/logging-features)中所述，您可以使用记录扩展返回每个文档的特征值。对于原生脚本，您还可以返回额外的任意信息以及记录的特征。
 
 对于原生脚本，`extra_logging` 参数被注入到脚本参数中。此参数是一个 [`Supplier<Map<String,Object>>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html)，仅在记录获取阶段提供非空 `Map<String,Object>`。您添加到此映射的任何值都会与记录的特征一起返回：
 
@@ -237,7 +219,6 @@ GET /_ltr/_cachestats
     }
 }
 ```
-{% include copy-curl.html %}
 
 如果访问了额外记录映射，它将作为记录特征的附加条目返回。记录特征的格式（包括额外记录信息）将类似于以下示例：
 
@@ -266,7 +247,6 @@ GET /_ltr/_cachestats
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 特征分数缓存
 
@@ -306,7 +286,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 在某些环境中，缓存模型推理的特征分数并将它们重用于记录可能更快。要启用特征分数缓存，请在作为特征分数记录目标的 `sltr` 查询中添加 `cache: "true"` 标志，如以下示例所示：
 
@@ -321,7 +300,6 @@ POST tmdb/_search
    }
 }
 ```
-{% include copy-curl.html %}
 
 ## 统计信息
 
@@ -330,7 +308,6 @@ POST tmdb/_search
 ```json
 GET /_plugins/_ltr/stats
 ```
-{% include copy-curl.html %}
 
 响应包括有关集群、配置的存储、各种插件组件的缓存统计信息以及请求计数的信息：
 
@@ -382,14 +359,12 @@ GET /_plugins/_ltr/stats
    }
 }
 ```
-{% include copy-curl.html %}
 
 您可以使用过滤器通过发送以下请求检索单个统计信息：
 
 ```json
 GET /_plugins/_ltr/stats/{stat}
 ```
-{% include copy-curl.html %}
 
 下表列出了可用的 `stat` 值。
 
@@ -409,10 +384,9 @@ GET /_plugins/_ltr/{nodeId}/stats/{stat}
 ```
 
 ## TermStat 查询
-实验性
-{: .label .label-red }
+<Badge type="danger" text="实验性" />
 
-`TermStatQuery` 处于实验阶段，领域特定语言（DSL）可能会随着代码的推进而改变。有关稳定的术语统计访问，请参阅 [`ExplorerQuery`]({{site.url}}{{site.baseurl}}/search-plugins/ltr/feature-engineering/#getting-raw-term-statistics)。
+`TermStatQuery` 处于实验阶段，领域特定语言（DSL）可能会随着代码的推进而改变。有关稳定的术语统计访问，请参阅 [`ExplorerQuery`](/search-plugins/ltr/feature-engineering#getting-raw-term-statistics)。
 
 `TermStatQuery` 是旧版 `ExplorerQuery` 的重新设计版本。它提供了一种更清晰的方式来指定术语，并为实验提供了更大的灵活性。此查询返回与 `ExplorerQuery` 相同的数据，但允许您指定自定义 Lucene 表达式来检索所需的数据，如以下示例所示：
 
@@ -429,7 +403,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 `expr` 参数用于指定 Lucene 表达式。此表达式按每个术语运行。表达式可以是简单的统计类型或包含多个统计类型的自定义公式，例如 `(tf * idf) / 2`。Lucene 表达式上下文中可用的统计类型列在下表中。
 
@@ -486,10 +459,10 @@ POST _ltr/_featureset/test
    }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 在本地指定分析器名称时必须以感叹号(!)为前缀。否则，它们将被视为参数查找值。
-{: .note}
+:::
 
 要设置参数查找，您可以传递要从中提取值的参数名称，如以下示例请求所示：
 
@@ -517,7 +490,6 @@ POST _ltr/_featureset/test
    }
 }
 ```
-{% include copy-curl.html %}
 
 或者，您可以将 `term_stat` 参数作为查询时参数传递，如以下请求所示：
 
@@ -555,4 +527,3 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}

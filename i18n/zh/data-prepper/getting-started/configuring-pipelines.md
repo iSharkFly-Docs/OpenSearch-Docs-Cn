@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 配置管道
-parent: 入门指南
-nav_order: 15
 ---
 
 # Configuring pipelines
@@ -35,10 +32,10 @@ Each pipeline has a name and consists of the following components.
 
 | Component | Required | Description |
 | :--- | :--- | :--- |
-| [`source`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/sources/) | Yes | The component that receives or reads data. Each pipeline has exactly one source. |
-| [`buffer`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/buffers/) | No | The component that holds events between the source and the processors. If you don't specify a buffer, Data Prepper uses the [`bounded_blocking`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/buffers/bounded-blocking/) buffer. |
-| [`processor`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/processors/) | No | A list of processors that transform each event. Data Prepper runs the processors in the order in which they are listed. If you don't specify any processors, events pass through the pipeline unchanged. |
-| [`sink`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/sinks/) | Yes | A list of one or more destinations for the processed events. Each event is sent to every sink. |
+| [`source`](/data-prepper/pipelines/configuration/sources/sources) | Yes | The component that receives or reads data. Each pipeline has exactly one source. |
+| [`buffer`](/data-prepper/pipelines/configuration/buffers/buffers) | No | The component that holds events between the source and the processors. If you don't specify a buffer, Data Prepper uses the [`bounded_blocking`](/data-prepper/pipelines/configuration/buffers/bounded-blocking) buffer. |
+| [`processor`](/data-prepper/pipelines/configuration/processors/processors) | No | A list of processors that transform each event. Data Prepper runs the processors in the order in which they are listed. If you don't specify any processors, events pass through the pipeline unchanged. |
+| [`sink`](/data-prepper/pipelines/configuration/sinks/sinks) | Yes | A list of one or more destinations for the processed events. Each event is sent to every sink. |
 
 A pipeline can also contain the following settings, which control how the pipeline reads events from the buffer.
 
@@ -61,10 +58,10 @@ file-pipeline:
     - file:
         path: /usr/share/data-prepper/data/output.txt
 ```
-{% include copy.html %}
 
+::: warning IMPORTANT
 The `record_type: event` setting makes the `file` source produce events. Without this setting, the source produces raw strings. Processors that operate on event fields, such as `uppercase_string`, cannot process raw strings: the pipeline produces no output and logs no error.
-{: .important}
+:::
 
 Data Prepper converts each line of `input.txt` into an event containing a `message` field and writes the events to `output.txt`. For example, an input file containing the lines `first line` and `second line` produces the following output:
 
@@ -96,14 +93,13 @@ uppercase-pipeline:
     - file:
         path: /usr/share/data-prepper/data/output.txt
 ```
-{% include copy.html %}
 
 This pipeline processes events as follows:
 
 1. The `file` source reads each line of `input.txt` as an event and writes it to the buffer.
 1. The `bounded_blocking` buffer holds up to 1,024 events. If the buffer is full, the source waits until space is available.
 1. Two worker threads read from the buffer. Every 100 milliseconds, each worker reads up to 256 events.
-1. Each worker runs the [`uppercase_string`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/uppercase-string/) processor, which converts the value of the `message` field to uppercase.
+1. Each worker runs the [`uppercase_string`](/data-prepper/pipelines/configuration/processors/uppercase-string) processor, which converts the value of the `message` field to uppercase.
 1. The `file` sink writes the processed events to `output.txt`.
 
 The output file contains the following events:
@@ -115,7 +111,7 @@ The output file contains the following events:
 
 Because two workers process events in parallel, the output order can differ from the input order.
 
-To run the pipelines on this page, see [Running pipelines that read and write files]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/running/#running-pipelines-that-read-and-write-files).
+To run the pipelines on this page, see [Running pipelines that read and write files](/data-prepper/getting-started/running#running-pipelines-that-read-and-write-files).
 
 ## Multiple pipelines
 
@@ -137,10 +133,9 @@ http-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-Pipelines can send events to each other. For more information, see [Pipelines]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines/).
+Pipelines can send events to each other. For more information, see [Pipelines](/data-prepper/pipelines/pipelines).
 
 ## Next steps
 
-- [Run Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/running/) and send it a test event.
+- [Run Data Prepper](/data-prepper/getting-started/running) and send it a test event.

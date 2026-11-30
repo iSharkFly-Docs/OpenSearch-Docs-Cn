@@ -1,20 +1,14 @@
 ---
-layout: default
 title: 连接器工具
-has_children: false
-has_toc: false
-nav_order: 20
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 连接器工具
-**2.15 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.15 版本引入" />
+
 <!-- vale on -->
 
-`ConnectorTool` 使用[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)来调用任何 REST API 功能。例如，您可以使用 `ConnectorTool` 通过其 REST API 接口调用 Lambda 函数。
+`ConnectorTool` 使用[连接器](/ml-commons-plugin/remote-models/connectors)来调用任何 REST API 功能。例如，您可以使用 `ConnectorTool` 通过其 REST API 接口调用 Lambda 函数。
 
 ## 步骤 1：注册带有执行操作的连接器
 
@@ -53,7 +47,6 @@ POST _plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回一个连接器 ID：
 
@@ -96,7 +89,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -121,7 +113,6 @@ POST /_plugins/_ml/agents/az1XEJABXWrLmr4miAFj/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回 Lambda 函数执行的输出。在输出中，字段名称为 `response`，`result` 字段包含 Lambda 函数结果：
 
@@ -169,4 +160,4 @@ OpenSearch 返回 Lambda 函数执行的输出。在输出中，字段名称为 
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。

@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 数据摘要
-parent: OpenSearch Assistant for OpenSearch Dashboards
-nav_order: 30
-has_children: false
 ---
 
 # 数据摘要
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 OpenSearch Dashboards Assistant 数据摘要功能使用大型语言模型 (LLM) 帮助您为存储在 OpenSearch 索引中的数据生成摘要。此工具提供了一种从大型数据集获取洞察的高效方式，使您更容易理解和处理 OpenSearch 索引中包含的信息。
 
@@ -32,17 +29,15 @@ OpenSearch Dashboards Assistant 数据摘要功能使用大型语言模型 (LLM)
 ```yaml
 queryEnhancements.queryAssist.summary.enabled: true
 ```
-{% include copy.html %}
 
 ### 步骤 2: 创建数据摘要代理
 
-要编排数据摘要，请创建一个数据摘要[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)。要创建代理，请发送 `POST /_plugins/_flow_framework/workflow?provision=true` 请求并提供代理模板作为负载:
+要编排数据摘要，请创建一个数据摘要[代理](/ml-commons-plugin/agents-tools/agents/)。要创建代理，请发送 `POST /_plugins/_flow_framework/workflow?provision=true` 请求并提供代理模板作为负载:
 
 <details markdown="block">
   <summary>
     请求
   </summary>
-  {: .text-delta}
 
 ```json
 POST /_plugins/_flow_framework/workflow?provision=true
@@ -141,7 +136,6 @@ POST /_plugins/_flow_framework/workflow?provision=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 </details>
 
@@ -149,7 +143,7 @@ POST /_plugins/_flow_framework/workflow?provision=true
 
 ### 步骤 3: 创建根代理
 
-接下来，为上一步创建的数据摘要代理创建[根代理]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-tutorial/#root_agent):
+接下来，为上一步创建的数据摘要代理创建[根代理](/vector-search/ai-search/workflows/workflow-tutorial/#root_agent):
 
 ```json
 POST /.plugins-ml-config/_doc/os_data2summary
@@ -160,10 +154,10 @@ POST /.plugins-ml-config/_doc/os_data2summary
   }
 }
 ```
-{% include copy-curl.html %}
 
-此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)。有关访问权限，请联系您的系统管理员。
-{: .warning}
+::: danger WARNING
+此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引](/security/configuration/system-indices)。有关访问权限，请联系您的系统管理员。
+:::
 
 ### 步骤 4: 测试代理
 
@@ -180,7 +174,6 @@ POST /_plugins/_ml/agents/{DATA_SUMMARY_AGENT_ID}/_execute
 		"ppl":"source=opensearch_dashboards_sample_data_logs| where QUERY_STRING(['response'], '4* OR 5*')"}
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成数据摘要
 
@@ -196,7 +189,6 @@ POST /api/assistant/data2summary
     "ppl":"source=opensearch_dashboards_sample_data_logs| where QUERY_STRING(['response'], '4* OR 5*')"
 }
 ```
-{% include copy-curl.html %}
 
 下表描述了 Assistant 数据摘要 API 参数。
 
@@ -216,4 +208,4 @@ POST /api/assistant/data2summary
 
 1. 从查询语言下拉列表中，选择 **PPL**。您将在查询文本后看到生成的数据摘要，如下图所示。
 
-    ![数据摘要]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/data-summary.png)
+    *数据摘要*

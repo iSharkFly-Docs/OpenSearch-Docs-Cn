@@ -1,11 +1,5 @@
 ---
-layout: default
 title: 共享自定义工作负载
-parent: 创建自定义工作负载
-nav_order: 20
-redirect_from:
-  - /benchmark/user-guide/contributing-workloads/
-  - /benchmark/user-guide/working-with-workloads/contributing-workloads/
 ---
 
 # 共享自定义工作负载
@@ -39,7 +33,7 @@ redirect_from:
 - `test_procedures/default.json`
 - `operations/default.json`
 
-两个 `default.json` 文件名都可以自定义为具有描述性的名称。工作负载可以包含可选的 `workload.py` 文件以添加更多动态功能。有关文件内容的更多信息，请转到[工作负载剖析]({{site.url}}{{site.baseurl}}/benchmark/anatomy-of-a-workload/)。
+两个 `default.json` 文件名都可以自定义为具有描述性的名称。工作负载可以包含可选的 `workload.py` 文件以添加更多动态功能。有关文件内容的更多信息，请转到[工作负载剖析](/benchmark/anatomy-of-a-workload)。
 
 ## 测试工作负载
 

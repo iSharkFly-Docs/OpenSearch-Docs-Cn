@@ -1,17 +1,14 @@
 ---
-layout: default
 title: Parent ID
-parent: 连接查询
-nav_order: 40
 ---
 
 # Parent ID 查询
 
-`parent_id` 查询返回其父文档具有指定 ID 的子文档。您可以使用 [join]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/) 字段类型在同一索引中的文档之间建立父/子关系。
+`parent_id` 查询返回其父文档具有指定 ID 的子文档。您可以使用 [join](/mappings/supported-field-types/join/) 字段类型在同一索引中的文档之间建立父/子关系。
 
 ## 示例
 
-在运行 `parent_id` 查询之前，您的索引必须包含 [join]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/) 字段以建立父/子关系。此示例使用 `testindex1` 索引，其 `product_to_brand` join 字段将 `brand` 文档定义为父文档，将 `product` 文档定义为子文档：
+在运行 `parent_id` 查询之前，您的索引必须包含 [join](/mappings/supported-field-types/join/) 字段以建立父/子关系。此示例使用 `testindex1` 索引，其 `product_to_brand` join 字段将 `brand` 文档定义为父文档，将 `product` 文档定义为子文档：
 
 ```json
 PUT testindex1
@@ -28,9 +25,8 @@ PUT testindex1
   }
 }
 ```
-{% include copy-curl.html %}
 
-按照 [`has_child` 查询示例]({{site.url}}{{site.baseurl}}/query-dsl/joining/has-child/)中所述索引品牌和产品文档。
+按照 [`has_child` 查询示例](/query-dsl/joining/has-child)中所述索引品牌和产品文档。
 
 要搜索特定父文档的子文档，请使用 `parent_id` 查询。以下查询返回父文档 ID 为 `1` 的子文档（产品）：
 
@@ -45,7 +41,6 @@ GET testindex1/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应返回子产品：
 

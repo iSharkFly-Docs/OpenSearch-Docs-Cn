@@ -1,14 +1,5 @@
 ---
-layout: default
 title: Span 查询
-has_children: true
-has_toc: false
-nav_order: 75
-redirect_from: 
-  - /opensearch/query-dsl/span-query/
-  - /query-dsl/query-dsl/span-query/
-  - /query-dsl/span-query/
-  - /query-dsl/span/
 ---
 
 # Span 查询
@@ -19,15 +10,15 @@ Span 查询包括以下查询类型：
 
 | 查询类型 | 描述 |
 | :--- | :--- |
-| [Span containing]({{site.url}}{{site.baseurl}}/query-dsl/span/span-containing/) | 返回包含较小 span 的较大 span。与 `span_within` 查询相反。 |
-| [Span field masking]({{site.url}}{{site.baseurl}}/query-dsl/span/span-field-masking/) | 通过使一个字段看起来像另一个字段，允许 span 查询跨不同字段工作。当相同的文本使用不同的分析器索引时很有用。 |
-| [Span first]({{site.url}}{{site.baseurl}}/query-dsl/span/span-first/) | 匹配出现在字段开头指定位置数内的词项或短语。 |
-| [Span multi-term]({{site.url}}{{site.baseurl}}/query-dsl/span/span-multi-term/) | 使多词项查询（如 `prefix`、`wildcard` 或 `fuzzy`）能够在 span 查询中工作。 |
-| [Span near]({{site.url}}{{site.baseurl}}/query-dsl/span/span-near/) | 查找在彼此指定距离内出现的词项或短语。支持要求匹配以特定顺序出现。 |
-| [Span not]({{site.url}}{{site.baseurl}}/query-dsl/span/span-not/) | 排除与另一个 span 查询重叠的匹配。 |
-| [Span or]({{site.url}}{{site.baseurl}}/query-dsl/span/span-or/) | 匹配满足任何提供的 span 查询的文档。 |
-| [Span term]({{site.url}}{{site.baseurl}}/query-dsl/span/span-term/) | 匹配单个词项，同时维护位置信息以供其他 span 查询使用。 |
-| [Span within]({{site.url}}{{site.baseurl}}/query-dsl/span/span-within/) | 返回被较大 span 包围的较小 span。与 `span_containing` 查询相反。 |
+| [Span containing](/query-dsl/span/span-containing) | 返回包含较小 span 的较大 span。与 `span_within` 查询相反。 |
+| [Span field masking](/query-dsl/span/span-field-masking) | 通过使一个字段看起来像另一个字段，允许 span 查询跨不同字段工作。当相同的文本使用不同的分析器索引时很有用。 |
+| [Span first](/query-dsl/span/span-first) | 匹配出现在字段开头指定位置数内的词项或短语。 |
+| [Span multi-term](/query-dsl/span/span-multi-term) | 使多词项查询（如 `prefix`、`wildcard` 或 `fuzzy`）能够在 span 查询中工作。 |
+| [Span near](/query-dsl/span/span-near) | 查找在彼此指定距离内出现的词项或短语。支持要求匹配以特定顺序出现。 |
+| [Span not](/query-dsl/span/span-not) | 排除与另一个 span 查询重叠的匹配。 |
+| [Span or](/query-dsl/span/span-or) | 匹配满足任何提供的 span 查询的文档。 |
+| [Span term](/query-dsl/span/span-term) | 匹配单个词项，同时维护位置信息以供其他 span 查询使用。 |
+| [Span within](/query-dsl/span/span-within) | 返回被较大 span 包围的较小 span。与 `span_containing` 查询相反。 |
 
 ## 设置
 
@@ -56,7 +47,6 @@ PUT /clothing
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：索引数据
 
@@ -69,7 +59,6 @@ POST /clothing/_doc/1
 }
 
 ```
-{% include copy-curl.html %}
 
 ```json
 POST /clothing/_doc/2
@@ -77,7 +66,6 @@ POST /clothing/_doc/2
   "description": "Beautiful long dress in red silk, perfect for formal events."
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 POST /clothing/_doc/3
@@ -85,7 +73,6 @@ POST /clothing/_doc/3
   "description": "Short-sleeved shirt with a button-down collar, can be dressed up or down."
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 POST /clothing/_doc/4
@@ -93,4 +80,3 @@ POST /clothing/_doc/4
   "description": "A set of two midi silk shirt dresses with long sleeves in black. "
 }
 ```
-{% include copy-curl.html %}

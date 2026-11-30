@@ -1,9 +1,5 @@
 ---
-layout: default
 title: redline-test
-nav_order: 85
-parent: 命令参考
-grand_parent: 参考
 ---
 
 # 红线测试
@@ -21,8 +17,7 @@ grand_parent: 参考
 
 下图提供了红线测试架构的可视化概述。
 
-![红线概述]({{site.url}}{{site.baseurl}}/images/benchmark/osb-actor-system.png){: width="600" }
-
+*红线概述*
 
 ## 用法
 
@@ -41,15 +36,14 @@ grand_parent: 参考
   "schedule": [
     {
        "operation": "keyword-terms",
-       "warmup-time-period": {% raw %}{{ warmup_time | default(300) | tojson }}{% endraw %},
-       "time-period": {% raw %}{{ time_period | default(900) | tojson }}{% endraw %},
-       "target-throughput": {% raw %}{{ target_throughput | default(20) | tojson }}{% endraw %},
-       "clients": {% raw %}{{ search_clients | default(20) }}{% endraw %}
+       "warmup-time-period": {{ warmup_time | default(300) | tojson }},
+       "time-period": {{ time_period | default(900) | tojson }},
+       "target-throughput": {{ target_throughput | default(20) | tojson }},
+       "clients": {{ search_clients | default(20) }}
     }
   ]
 }
 ```
-{% include copy.html %}
 
 运行以下命令以使用针对 OpenSearch 集群的定时测试程序启动红线测试:
 
@@ -61,7 +55,6 @@ opensearch-benchmark run \
   --test-procedure=timed-mode-test-procedure \
   --redline-test
 ```
-{% include copy.html %}
 
 ## 基于延迟或 CPU 的反馈
 
@@ -91,7 +84,6 @@ OpenSearch Benchmark 支持每个请求的 `timeout` 值,如果请求超过指�
 - `FeedbackActor` 定期查询指标存储以检索每个节点的平均 CPU 使用率。
 - 如果任何节点超过 `--redline-cpu-max-usage` 设置的阈值,系统会启动缩减。
 - 缩减后,参与者会在尝试再次扩展之前等待。
-
 
 ## 结果
 

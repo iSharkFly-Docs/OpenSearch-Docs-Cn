@@ -1,8 +1,5 @@
 ---
-layout: default
 title: KStem
-parent: 词元过滤器
-nav_order: 220
 ---
 
 # KStem token filter
@@ -15,7 +12,7 @@ The `kstem` token filter is a stemming filter used to reduce words to their root
 
 The `kstem` token filter is equivalent to the a `stemmer` filter configured with a `light_english` language. It provides a more conservative stemming compared to other stemming filters like `porter_stem`.
 
-The `kstem` token filter is based on the Lucene KStemFilter. For more information, see the [Lucene documentation](https://lucene.apache.org/core/{{site.lucene_version}}/analysis/common/org/apache/lucene/analysis/en/KStemFilter.html).
+The `kstem` token filter is based on the Lucene KStemFilter. For more information, see the [Lucene documentation](https://lucene.apache.org/core/9_9_2/analysis/common/org/apache/lucene/analysis/en/KStemFilter.html).
 
 ## 示例
 
@@ -53,7 +50,6 @@ PUT /my_kstem_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -66,7 +62,6 @@ POST /my_kstem_index/_analyze
   "text": "stops stopped"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

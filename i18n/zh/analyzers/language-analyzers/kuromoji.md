@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Kuromoji (Japanese)
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 225
 ---
 
 # Kuromoji分析器
@@ -19,9 +15,8 @@ Install the plugin on all nodes and then restart the cluster:
 ```bash
 bin/opensearch-plugin install analysis-kuromoji
 ```
-{% include copy.html %}
 
-For more information about installing plugins, see [Managing OpenSearch plugins]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/).
+For more information about installing plugins, see [Managing OpenSearch plugins](/install-and-configure/plugins).
 
 ## Kuromoji plugin components
 
@@ -38,25 +33,25 @@ The `analysis-kuromoji` plugin provides the following components that you can us
 
 | Tokenizer | Description |
 |:----------|:------------|
-| [`kuromoji_tokenizer`]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/) | Dictionary-based Japanese tokenizer with configurable segmentation modes. |
+| [`kuromoji_tokenizer`](/analyzers/tokenizers/kuromoji) | Dictionary-based Japanese tokenizer with configurable segmentation modes. |
 
 ### Character filter
 
 | Character filter | Description |
 |:----------------|:------------|
-| [`kuromoji_iteration_mark`]({{site.url}}{{site.baseurl}}/analyzers/character-filters/kuromoji-iteration-mark/) | Normalizes Japanese iteration marks (々, ゝ, ゞ, ヽ, and ヾ) by expanding them to the character they repeat. |
+| [`kuromoji_iteration_mark`](/analyzers/character-filters/kuromoji-iteration-mark) | Normalizes Japanese iteration marks (々, ゝ, ゞ, ヽ, and ヾ) by expanding them to the character they repeat. |
 
 ### Token filters
 
 | Token filter | Description |
 |:------------|:------------|
-| [`kuromoji_baseform`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-baseform/) | Replaces inflected tokens with their dictionary base form. |
-| [`kuromoji_part_of_speech`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/) | Removes tokens whose part-of-speech tag is in a configured stop-tag list. |
-| [`kuromoji_readingform`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-readingform/) | Replaces each token with its katakana or romaji reading. |
-| [`kuromoji_stemmer`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-stemmer/) | Removes trailing long vowel marks (ー) from katakana words. |
-| [`ja_stop`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/ja-stop/) | Removes Japanese stop words from the token stream. |
-| [`kuromoji_number`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-number/) | Converts Japanese numeral expressions to standard Arabic numerals. |
-| [`kuromoji_completion`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-completion/) | Generates romaji reading variants for katakana tokens to support autocomplete. |
+| [`kuromoji_baseform`](/analyzers/token-filters/kuromoji-baseform) | Replaces inflected tokens with their dictionary base form. |
+| [`kuromoji_part_of_speech`](/analyzers/token-filters/kuromoji-part-of-speech) | Removes tokens whose part-of-speech tag is in a configured stop-tag list. |
+| [`kuromoji_readingform`](/analyzers/token-filters/kuromoji-readingform) | Replaces each token with its katakana or romaji reading. |
+| [`kuromoji_stemmer`](/analyzers/token-filters/kuromoji-stemmer) | Removes trailing long vowel marks (ー) from katakana words. |
+| [`ja_stop`](/analyzers/token-filters/ja-stop) | Removes Japanese stop words from the token stream. |
+| [`kuromoji_number`](/analyzers/token-filters/kuromoji-number) | Converts Japanese numeral expressions to standard Arabic numerals. |
+| [`kuromoji_completion`](/analyzers/token-filters/kuromoji-completion) | Generates romaji reading variants for katakana tokens to support autocomplete. |
 
 ## Analysis pipeline
 
@@ -110,7 +105,6 @@ PUT /japanese-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with a Japanese sentence meaning "I studied at the Tokyo library":
 
@@ -121,7 +115,6 @@ POST /_analyze
   "text": "東京の図書館で勉強しました"
 }
 ```
-{% include copy-curl.html %}
 
 The analyzer returns base-form tokens with particles and auxiliary verbs removed:
 
@@ -183,7 +176,6 @@ PUT /japanese-custom-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the custom analyzer with a sentence containing the registered term ("I went to Tokyo Skytree"):
 
@@ -194,7 +186,6 @@ POST /japanese-custom-index/_analyze
   "text": "東京スカイツリーに行きました"
 }
 ```
-{% include copy-curl.html %}
 
 The analyzer uses the custom dictionary rule to segment `東京スカイツリー` into `東京` and `スカイツリー`. The default katakana stemmer (`kuromoji_stemmer`) removes the trailing long vowel mark from `スカイツリー` to produce `スカイツリ`. The `kuromoji_part_of_speech` filter removes the particle `に` and the auxiliary verbs `まし` and `た`, and `kuromoji_baseform` normalizes `行き` to its base form `行く`:
 
@@ -238,8 +229,9 @@ Parameter | Data type | Description
 `user_dictionary` | String | Path to a custom user dictionary file. Optional.
 `user_dictionary_rules` | Array of strings | Inline custom dictionary rules. Optional.
 
+::: tip TIP
 Use `query` mode in the search analyzer so that partial IME input typed by a user is correctly assembled before romanization.
-{: .tip}
+:::
 
 ### Example: Autocomplete using the Kuromoji completion analyzer
 
@@ -273,16 +265,16 @@ PUT /autocomplete-index
   }
 }
 ```
-{% include copy-curl.html %}
 
-For more details about the completion token filter, see [Kuromoji completion token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-completion/).
+For more details about the completion token filter, see [Kuromoji completion token filter](/analyzers/token-filters/kuromoji-completion).
 
 ## Using the Kuromoji and ICU plugins together
 
 For the most thorough Japanese text analysis, combine the `analysis-kuromoji` and `analysis-icu` plugins. ICU contributes Unicode normalization of full-width and half-width characters and comprehensive character folding that the Kuromoji components alone do not provide.
 
+::: info NOTE
 Both `analysis-kuromoji` and `analysis-icu` must be installed before creating an index that uses components from both plugins.
-{: .note}
+:::
 
 The following example creates a custom analyzer combining both plugins. The `icu_normalizer` character filter converts full-width characters to their ASCII equivalents before tokenization (for example, `３００` becomes `300`), keeping numeric sequences as single tokens. The `kuromoji_iteration_mark` character filter expands Japanese iteration marks (for example, `時々` becomes `時時`) so the tokenizer can look them up in the dictionary correctly:
 
@@ -313,7 +305,6 @@ PUT /japanese-icu-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the combined analyzer with a sentence containing full-width digits and a long vowel mark ("The computer processes 300 documents"):
 
@@ -324,7 +315,6 @@ POST /japanese-icu-index/_analyze
   "text": "コンピューターは３００件の文書を処理します"
 }
 ```
-{% include copy-curl.html %}
 
 The analyzer applies the following transformations:
 
@@ -380,7 +370,7 @@ The response appears as follows:
 
 ## Related documentation
 
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji iteration mark character filter]({{site.url}}{{site.baseurl}}/analyzers/character-filters/kuromoji-iteration-mark/)
-- [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)
-- [CJK width token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/cjk-width/)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji iteration mark character filter](/analyzers/character-filters/kuromoji-iteration-mark)
+- [ICU analyzer](/analyzers/language-analyzers/icu)
+- [CJK width token filter](/analyzers/token-filters/cjk-width)

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Set（设置）
-parent: 摄取处理器
-nav_order: 240
 ---
 
 # Set 处理器
@@ -24,7 +21,6 @@ nav_order: 240
   ]
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -32,15 +28,15 @@ nav_order: 240
 
 参数 | 必需/可选 | 描述 |
 |-----------|-----------|-----------|
-`field` | 必需 | 要设置或更新的字段名称。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。
-`value` | 必需 | 分配给字段的值。支持[模板片段]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#template-snippets)。
+`field` | 必需 | 要设置或更新的字段名称。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)。
+`value` | 必需 | 分配给字段的值。支持[模板片段](/ingest-pipelines/create-ingest#template-snippets)。
 `override` | 可选 | 一个布尔标志，用于确定处理器是否应覆盖字段的现有值。默认为 `true`。
 `ignore_empty_value` | 可选 | 一个布尔标志，用于确定处理器是否应忽略 `null` 值或空字符串。默认为 `false`。
 `description`  | 可选  | 处理器用途或配置的描述。
 `if` | 可选 | 指定有条件地执行处理器。
-`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败]({{site.url}}{{site.baseurl}}/ingest-pipelines/pipeline-failures/)。
+`ignore_failure` | 可选 | 指定忽略处理器失败。请参阅[处理管道失败](/ingest-pipelines/pipeline-failures)。
 `on_failure` | 可选 | 指定在处理器执行期间失败时要运行的处理器列表。这些处理器按指定的顺序执行。
-`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。用于调试，以便区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 使用处理器
 
@@ -64,12 +60,12 @@ PUT _ingest/pipeline/set-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -85,7 +81,6 @@ POST _ingest/pipeline/set-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -119,7 +114,6 @@ POST testindex1/_doc?pipeline=set-pipeline
   "existing_field": "value"
 }
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中，并将 `new_field` 字段设置为 `some_value`，如以下响应所示：
 
@@ -146,7 +140,6 @@ POST testindex1/_doc?pipeline=set-pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含已摄取的文档，如步骤 2 中的响应所示进行转换。
 
@@ -162,7 +155,7 @@ POST _ingest/pipeline/_simulate
       {
         "set": {
           "field": "shipping.city",
-          "value": "{% raw %}{{{customer.address.city}}}{% endraw %}"
+          "value": "{{{customer.address.city}}}"
         }
       }
     ]
@@ -180,7 +173,6 @@ POST _ingest/pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应显示 `shipping.city` 字段包含复制的值：
 
@@ -210,4 +202,4 @@ POST _ingest/pipeline/_simulate
 }
 ```
 
-模板片段始终生成字符串。例如，复制值为 `24.99` 的数值字段会生成字符串 `"24.99"`。要在保留类型的同时复制值，或复制整个对象，请使用 [`copy` 处理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/copy/)。
+模板片段始终生成字符串。例如，复制值为 `24.99` 的数值字段会生成字符串 `"24.99"`。要在保留类型的同时复制值，或复制整个对象，请使用 [`copy` 处理器](/ingest-pipelines/processors/copy)。

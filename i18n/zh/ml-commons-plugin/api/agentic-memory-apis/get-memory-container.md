@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取记忆容器
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 20
 ---
 
 # 获取记忆容器 API
-**3.3 版本引入**
-{: .label .label-purple }
-
+<Badge type="tip" text="3.3 版本引入" />
 
 使用此 API 通过 ID 检索记忆容器。
 
@@ -32,7 +26,6 @@ GET /_plugins/_ml/memory_containers/{memory_container_id}
 ```json
 GET /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -68,6 +61,6 @@ GET /_plugins/_ml/memory_containers/SdjmmpgBOh0h20Y9kWuN
 
 ## 响应体字段
 
-有关响应字段描述，请参阅[创建记忆容器 API 请求字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/create-memory-container#request-body-fields)。
+有关响应字段描述，请参阅[创建记忆容器 API 请求字段](/ml-commons-plugin/api/agentic-memory-apis/create-memory-container#request-body-fields)。
 
-响应中的每个[策略]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-processing-strategies)还包含由 OpenSearch 生成的 `id`。要更新策略，请在[更新记忆容器 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/update-memory-container/) 请求中提供此 `id`。
+响应中的每个[策略](/ml-commons-plugin/agentic-memory#memory-processing-strategies)还包含由 OpenSearch 生成的 `id`。要更新策略，请在[更新记忆容器 API](/ml-commons-plugin/api/agentic-memory-apis/update-memory-container) 请求中提供此 `id`。

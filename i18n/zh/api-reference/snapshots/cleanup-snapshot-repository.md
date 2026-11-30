@@ -1,13 +1,9 @@
 ---
-layout: default
 title: Clean up snapshot repository
-parent: Snapshot APIs
-nav_order: 45
 ---
 
 # 清理快照存储库 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 清理快照存储库 API 用于清除快照存储库中不再被任何现有快照引用的数据。
 
@@ -16,7 +12,6 @@ nav_order: 45
 ```json
 POST /_snapshot/{repository}/_cleanup
 ```
-
 
 ## 路径参数
 
@@ -43,24 +38,14 @@ POST /_snapshot/{repository}/_cleanup
 component: example_code
 rest: POST /_snapshot/my_backup/_cleanup
 -->
-{% capture step1_rest %}
+
 POST /_snapshot/my_backup/_cleanup
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.snapshot.cleanup_repository(
   repository = "my_backup"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应
 

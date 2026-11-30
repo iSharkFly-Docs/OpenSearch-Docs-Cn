@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 管理工作区
-parent: 工作区
-nav_order: 2
 ---
 
 # 管理工作区
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 您可以在**工作区详情**页面上访问和修改工作区详情，包括名称、描述、用例和图标颜色。
 
@@ -23,7 +19,7 @@ nav_order: 2
 
 1. **没有安全插件:** 所有用户都可以编辑和更新工作区。
 2. **安装了安全插件且 `config/opensearch_dashboards.yml` 文件中 `savedObjects.permission.enabled: false`:** 所有用户都可以编辑和更新工作区。
-3. **安装了安全插件且 `config/opensearch_dashboards.yml` 中 `savedObjects.permission.enabled: true`:** 只有[工作区所有者]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#defining-workspace-collaborators)和[工作区管理员]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#configuring-dashboard-administrators)可以编辑和更新工作区。
+3. **安装了安全插件且 `config/opensearch_dashboards.yml` 中 `savedObjects.permission.enabled: true`:** 只有[工作区所有者](/dashboards/workspace/workspace-acl#defining-workspace-collaborators)和[工作区管理员](/dashboards/workspace/workspace-acl#configuring-dashboard-administrators)可以编辑和更新工作区。
 
 ## 工作区更新限制
 
@@ -41,7 +37,7 @@ nav_order: 2
 
 **工作区详情**页面在右上角提供以下按钮:
 
-1. **删除** ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>{:/} 图标)
+1. **删除** (<img src="/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/> 图标)
     - **没有安装安全插件:** 所有用户都可以删除工作区。
     - **安装了安全插件且 `config/opensearch_dashboards.yml` 文件中 `savedObjects.permission.enabled: false`:** 所有用户都可以删除工作区。
     - **安装了安全插件且 `config/opensearch_dashboards.yml` 文件中 `savedObjects.permission.enabled: true`:** 只有管理员可以删除工作区。
@@ -54,7 +50,7 @@ nav_order: 2
 
 ## 将未分配的资产迁移到工作区
 
-在启用工作区之前创建的保存对象不属于任何工作区。工作区仅显示分配给它的资产，因此这些资产在任何工作区中都不可见，尽管它们仍然存在于集群中。[仪表板管理员]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#configuring-dashboard-administrators)可以使用迁移向导将所有未分配的资产移动到新工作区。
+在启用工作区之前创建的保存对象不属于任何工作区。工作区仅显示分配给它的资产，因此这些资产在任何工作区中都不可见，尽管它们仍然存在于集群中。[仪表板管理员](/dashboards/workspace/workspace-acl#configuring-dashboard-administrators)可以使用迁移向导将所有未分配的资产移动到新工作区。
 
 当存在未分配的资产时，工作区登录页面会向仪表板管理员显示**迁移现有资产 (N)**按钮，其中 N 是未分配资产的数量。
 
@@ -71,8 +67,9 @@ nav_order: 2
 
 ## 在工作区之间复制资产
 
+::: danger WARNING
 不支持数据源和配置复制。
-{: .warning}
+:::
 
 资产页面提供以下跨工作区复制资产的方法:
 
@@ -109,15 +106,16 @@ OpenSearch 连接选项卡显示当前工作区的所有关联连接。按照以
 
 ## 删除工作区
 
-工作区删除仅限于管理员。如果您没有看到 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>{:/} 图标，请检查您的权限。有关更多信息，请参阅[配置仪表板管理员]({{site.url}}{{site.baseurl}}/dashboards/workspace/workspace-acl/#configuring-dashboard-administrators)。
-{: .warning}
+::: danger WARNING
+工作区删除仅限于管理员。如果您没有看到 <img src="/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/> 图标，请检查您的权限。有关更多信息，请参阅[配置仪表板管理员](/dashboards/workspace/workspace-acl#configuring-dashboard-administrators)。
+:::
 
 删除工作区会永久删除其所有资产 (数据源除外) 和工作区本身。此操作无法撤销。
 
 要删除工作区，请执行以下步骤:
 
-1. 从**工作区详情**页面，选择右上角的 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/>{:/} (垃圾桶) 图标以删除当前工作区。
-2. 或者，从工作区列表页面，选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/>{:/} (省略号) 图标并选择**删除**。可选地，选择多个工作区进行批量删除。
+1. 从**工作区详情**页面，选择右上角的 <img src="/images/dashboards/trash-can-icon.png" class="inline-icon" alt="垃圾桶图标"/> (垃圾桶) 图标以删除当前工作区。
+2. 或者，从工作区列表页面，选择 <img src="/images/ellipsis-icon.png" class="inline-icon" alt="省略号图标"/> (省略号) 图标并选择**删除**。可选地，选择多个工作区进行批量删除。
 
 ## 导航工作区列表
 

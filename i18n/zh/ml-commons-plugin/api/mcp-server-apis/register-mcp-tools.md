@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 注册 MCP 工具
-parent: MCP 服务器 API
-grand_parent: ML API
-nav_order: 10
 ---
 
 # 注册 MCP 工具 API
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-使用此 API 注册一个或多个基于模型上下文协议 (MCP) 的工具。有关支持的工具的更多信息，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+使用此 API 注册一个或多个基于模型上下文协议 (MCP) 的工具。有关支持的工具的更多信息，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 
 ## 端点
 
@@ -26,20 +21,19 @@ POST /_plugins/_ml/mcp/tools/_register
 :---  | :--- | :--- | :--- 
 `tools` | 数组 | 必需 | 工具列表。
 
-
 `tools` 数组包含工具列表。每个工具包含以下字段。
 
 字段 | 数据类型 | 必需/可选 | 描述
 :---  | :--- | :--- | :---
 `name`| 字符串 | 可选 | 工具名称。工具名称默认为 `type` 参数值。如果需要在 MCP 服务器中包含相同类型的多个工具，请为工具指定不同的名称。 |
-`type` | 字符串 | 必需 | 工具类型。有关支持的工具列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+`type` | 字符串 | 必需 | 工具类型。有关支持的工具列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 `description` | 字符串 | 可选 | 工具的描述。
-`parameters` | 对象 | 可选 | 工具的参数。参数取决于工具类型。有关特定工具类型的信息，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+`parameters` | 对象 | 可选 | 工具的参数。参数取决于工具类型。有关特定工具类型的信息，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
 `attributes` | 对象 | 可选 | 工具的配置属性。此字段中最重要的属性是工具的 `input_schema`，它定义了工具的预期参数格式。此架构将发送到大型语言模型 (LLM)，以便它在执行工具时可以正确格式化参数。
 
 ## 示例请求
 
-[内置工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)分为零配置工具（不需要参数）或参数化工具（需要参数）。零配置工具使用标准初始化过程，因此具有相同的请求体，因为不需要参数。相比之下，对于参数化工具，您必须提供正确的初始化参数以确保工具按预期运行。
+[内置工具](/ml-commons-plugin/agents-tools/tools/)分为零配置工具（不需要参数）或参数化工具（需要参数）。零配置工具使用标准初始化过程，因此具有相同的请求体，因为不需要参数。相比之下，对于参数化工具，您必须提供正确的初始化参数以确保工具按预期运行。
 
 ### 示例请求：零配置工具
 
@@ -299,13 +293,12 @@ POST /_plugins/_ml/mcp/tools/_register
       ]
 }
 ```
-{% include copy-curl.html %}
 
 </details>
 
 ### 示例请求：参数化工具
 
-以下部分提供了注册参数化工具的示例请求。有关特定于工具的参数的信息，请参阅相应的[工具文档]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+以下部分提供了注册参数化工具的示例请求。有关特定于工具的参数的信息，请参阅相应的[工具文档](/ml-commons-plugin/agents-tools/tools/)。
 
 #### WebSearchTool
 
@@ -344,7 +337,6 @@ POST /_plugins/_ml/mcp/tools/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 <!-- vale off -->
 #### PPLTool
@@ -381,7 +373,6 @@ POST /_plugins/_ml/mcp/tools/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

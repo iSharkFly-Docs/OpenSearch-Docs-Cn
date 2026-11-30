@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 文本到可视化
-parent: OpenSearch Assistant for OpenSearch Dashboards
-nav_order: 40
-has_children: false
 ---
 
 # 文本到可视化
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 OpenSearch Dashboards Assistant 可以使用自然语言指令创建可视化。
 
@@ -24,17 +21,15 @@ OpenSearch Dashboards Assistant 可以使用自然语言指令创建可视化。
 ```yaml
 assistant.text2viz.enabled: true
 ```
-{% include copy.html %}
 
 ### 步骤 2: 创建代理
 
-要编排文本到可视化，您需要创建必要的[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)。通过发送以下请求创建用于创建所有必要文本到可视化代理的工作流模板:
+要编排文本到可视化，您需要创建必要的[代理](/ml-commons-plugin/agents-tools/agents/)。通过发送以下请求创建用于创建所有必要文本到可视化代理的工作流模板:
 
 <details markdown="block">
   <summary>
     请求
   </summary>
-  {: .text-delta}
 
 ```json
 POST /_plugins/_flow_framework/workflow
@@ -163,7 +158,6 @@ POST /_plugins/_flow_framework/workflow
   }
 }
 ```
-{% include copy-curl.html %}
 
 </details>
 
@@ -172,14 +166,12 @@ POST /_plugins/_flow_framework/workflow
 ```json
 POST /_plugins/_flow_framework/workflow/{workflow_id}/_provision
 ```
-{% include copy-curl.html %}
 
 要查看工作流的状态和所有创建的资源，请发送以下请求:
 
 ```json
 GET /_plugins/_flow_framework/workflow/{workflow_id}/_status
 ```
-{% include copy-curl.html %}
 
 ### 步骤 3: 配置根代理
 
@@ -194,7 +186,6 @@ POST /.plugins-ml-config/_doc/os_text2vega
   }
 }
 ```
-{% include copy-curl.html %}
 
 配置代理以接收用户创建可视化的指令:
 
@@ -207,10 +198,10 @@ POST /.plugins-ml-config/_doc/os_text2vega_with_instructions
   }
 }
 ```
-{% include copy-curl.html %}
 
-此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)。有关访问权限，请联系您的系统管理员。
-{: .warning}
+::: danger WARNING
+此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引](/security/configuration/system-indices)。有关访问权限，请联系您的系统管理员。
+:::
 
 ### 步骤 4: 测试代理
 
@@ -228,7 +219,6 @@ POST /_plugins/_ml/agents/{ROOT_AGENT_ID}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 从文本生成可视化
 
@@ -244,7 +234,6 @@ POST /api/assistant/text2vega
   "sampleData": "<sample_data_of_ppl_response>"
 }
 ```
-{% include copy-curl.html %}
 
 下表描述了文本到可视化 API 参数。
 
@@ -264,20 +253,20 @@ POST /api/assistant/text2vega
 
 1. 在**新建可视化**对话框中，选择**自然语言**，如下图所示。
 
-    ![通过选择自然语言创建可视化]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/t2viz-start.png){: width="800px" }
+    *通过选择自然语言创建可视化*
 
 1. 从数据源下拉列表中，选择一个数据源，如下图所示。
 
-    ![通过选择自然语言创建可视化]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/t2viz-select-data-source.png)
+    *通过选择自然语言创建可视化*
 
 1. 在右上角的文本框中，使用自然语言输入问题。将生成新的可视化，如下图所示。
 
-    ![通过选择自然语言创建可视化]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/t2viz-ask-question.png)
+    *通过选择自然语言创建可视化*
 
 1. 要修改生成的可视化，选择**编辑可视化**。在**编辑可视化**对话框中，输入所需的修改，然后选择**应用**，如下图所示。
 
-    ![通过选择自然语言创建可视化]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/t2viz-edit-visual.png)
+    *通过选择自然语言创建可视化*
 
     可视化已更新，如下图所示。
 
-    ![通过选择自然语言创建可视化]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/t2viz-edit-visual-response.png)
+    *通过选择自然语言创建可视化*

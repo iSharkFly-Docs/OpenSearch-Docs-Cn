@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 索引设置和映射
-parent: 索引 API
-nav_order: 40
-has_children: true
-has_toc: false
 ---
 
 # 索引设置和映射
@@ -17,6 +12,6 @@ OpenSearch 支持以下索引设置和映射 API。
 
 | API | 描述 |
 |-----|-------------|
-| [获取设置]({{site.url}}{{site.baseurl}}/api-reference/index-apis/get-settings/) | 返回一个或多个索引的设置信息。 |
-| [更新设置]({{site.url}}{{site.baseurl}}/api-reference/index-apis/update-settings/) | 更新一个或多个索引的设置。 |
-| [放置映射]({{site.url}}{{site.baseurl}}/api-reference/index-apis/put-mapping/) | 添加新字段或更新现有字段映射。 |
+| [获取设置](/api-reference/index-apis/get-settings) | 返回一个或多个索引的设置信息。 |
+| [更新设置](/api-reference/index-apis/update-settings) | 更新一个或多个索引的设置。 |
+| [放置映射](/api-reference/index-apis/put-mapping) | 添加新字段或更新现有字段映射。 |

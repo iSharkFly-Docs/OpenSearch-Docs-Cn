@@ -1,16 +1,6 @@
 ---
-layout: default
 title: 配置 Web 地图服务（WMS）
-parent: 配置地图
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 30
-redirect_from:
-  - /dashboards/visualize/maptiles/
-  - /dashboards/maptiles/
 ---
-
-{%- comment -%}/docs/opensearch-dashboards/maptiles/ 重定向专门用于支持 OpenSearch Dashboards 1.0.0 中的 UI 链接。{%- endcomment -%}
 
 # 配置 Web 地图服务
 
@@ -32,5 +22,6 @@ redirect_from:
    }
    ```
 
+::: info NOTE
 Web 地图服务可能有许可费或限制，您有责任遵守任何此类费用或限制。
-{: .note }
+:::

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Text chunking（文本分块）
-parent: 摄取处理器
-nav_order: 258
 ---
 
 # Text chunking 处理器
@@ -42,13 +39,14 @@ nav_order: 258
 | `algorithm.<parameters>`  | Object  | 可选	 | 分块算法的参数。默认情况下，包含 `fixed_token_length` 算法的默认参数。	                                                                              |
 | `ignore_missing`          | Boolean | 可选	 | 如果为 `true`，则从输出中排除空字段。如果为 `false`，则输出将包含每个空字段的空列表。默认为 `false`。	                                                              |
 | `description`             | String  | 可选	 | 处理器的简要描述。                                                                                                                       |
-| `tag`                     | String  | 可选	 | 处理器的标识符标签。在调试时用于区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。	 |
+| `tag`                     | String  | 可选	 | 处理器的标识符标签。在调试时用于区分相同类型的处理器。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。	 |
 | `if` | 包含布尔表达式的字符串 | 可选 | 运行处理器的条件。 |
 | `ignore_failure` | Boolean | 可选 | 指定处理器即使遇到错误也继续执行。如果设置为 `true`，则忽略处理器失败。默认为 `false`。 |
 | `on_failure` | List | 可选 | 如果处理器失败则运行的处理器列表。 |
 
+::: info NOTE
 要对嵌套字段执行分块，请将 `input_field` 和 `output_field` 值指定为 JSON 对象。不支持嵌套字段的点路径。例如，使用 `"field_map": { "foo": { "bar": "bar_chunk"} }` 而不是 `"field_map": { "foo.bar": "foo.bar_chunk"}`。
-{: .note}
+:::
 
 ### fixed_token_length 算法
 
@@ -56,8 +54,8 @@ nav_order: 258
 
 | 参数               | 数据类型    | 必需/可选  | 描述                                                                                                                                                                                                                                                                                                                 |
 |:-----------------|:--------|:---|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `token_limit`    | Integer | 可选	 | 块中的最大标记数。有效值为至少 `1` 的整数。默认为 `384`，计算为 `512（标记）* 0.75`，以便块不超过 [OpenSearch 支持的预训练模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#supported-pretrained-models)的 512 标记输入限制。`standard` 分词器将文本拆分为单词，根据 [OpenAI](https://platform.openai.com/docs/introduction)，1 个标记约等于 0.75 个英文单词。	 |
-| `tokenizer`      | String  | 可选	 | [单词分词器]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/index/#word-tokenizers)名称。默认为 `standard`。	                                                                                                                                                                                                             |
+| `token_limit`    | Integer | 可选	 | 块中的最大标记数。有效值为至少 `1` 的整数。默认为 `384`，计算为 `512（标记）* 0.75`，以便块不超过 [OpenSearch 支持的预训练模型](/ml-commons-plugin/pretrained-models#supported-pretrained-models)的 512 标记输入限制。`standard` 分词器将文本拆分为单词，根据 [OpenAI](https://platform.openai.com/docs/introduction)，1 个标记约等于 0.75 个英文单词。	 |
+| `tokenizer`      | String  | 可选	 | [单词分词器](/analyzers/tokenizers/#word-tokenizers)名称。默认为 `standard`。	                                                                                                                                                                                                             |
 | `overlap_rate`   | Float   | 可选	 | 块之间的重叠程度。有效值为 `0` 到 `0.5` 之间的浮点数（包括边界值）。默认为 `0`。根据 [Amazon Bedrock](https://aws.amazon.com/blogs/aws/knowledge-bases-now-delivers-fully-managed-rag-experience-in-amazon-bedrock/) 的建议，我们推荐 0--0.2 的值以提高准确性。	                                                                                              |
 | `max_chunk_limit`| Integer | 可选	 | 最大块数。如果处理器生成的块数超过此限制，则将多余的文本添加到最后一个块。默认为 `100`。要禁用此参数，请将其设置为 `-1`。	                                                                                                                                                                                                                                              |
 
@@ -71,8 +69,9 @@ nav_order: 258
 | `overlap_rate`   | Float   | 可选	 | 块之间的重叠程度。有效值为 `0` 到 `0.5` 之间的浮点数（包括边界值）。默认为 `0`。根据 [Amazon Bedrock](https://aws.amazon.com/blogs/aws/knowledge-bases-now-delivers-fully-managed-rag-experience-in-amazon-bedrock/) 的建议，我们推荐 0--0.2 的值以提高准确性。	 |
 | `max_chunk_limit`| Integer | 可选	 | 最大块数。如果处理器生成的块数超过此限制，则将多余的文本添加到最后一个块。默认为 `100`。要禁用此参数，请将其设置为 `-1`。	                                                                                                                                                                  |
 
+::: warning IMPORTANT
 4 个字符等于 1 个标记的估算不适用于中文、日文或韩文文本，其中 1 个标记通常仅覆盖 1--2 个字符。例如，对于 `bert-base-multilingual-uncased` 分词器，2,048 个中文字符的块包含约 2,000 个标记，对于 XLM-RoBERTa 分词器包含约 1,200 个标记。文本嵌入模型会忽略超出其标记限制的文本而不返回错误，因此此类块的大部分不会在其嵌入中表示。对于中文、日文或韩文文本，请将 `char_limit` 设置为大约模型的标记限制（例如，对于具有 512 标记限制的模型，设置为 `500`）。
-{: .important}
+:::
 
 ### delimiter 算法
 
@@ -113,12 +112,12 @@ PUT _ingest/pipeline/text-chunking-ingest-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -136,7 +135,6 @@ POST _ingest/pipeline/text-chunking-ingest-pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应确认，除了 `passage_text` 字段外，处理器还在 `passage_chunk` 字段中生成了分块结果。处理器将段落拆分为 10 个单词的块。由于 `overlap` 设置为 0.2，块的最后 2 个单词在后续块中重复：
 
@@ -164,7 +162,7 @@ POST _ingest/pipeline/text-chunking-ingest-pipeline/_simulate
 }
 ```
 
-创建摄取管道后，您需要创建一个索引以进行文档摄取。要了解更多信息，请参阅[文本分块]({{site.url}}{{site.baseurl}}/search-plugins/text-chunking/)。
+创建摄取管道后，您需要创建一个索引以进行文档摄取。要了解更多信息，请参阅[文本分块](/search-plugins/text-chunking/)。
 
 ## 级联文本分块处理器
 
@@ -204,7 +202,6 @@ PUT _ingest/pipeline/text-chunking-cascade-ingest-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用级联处理器进行递归文本分块
 
@@ -259,12 +256,11 @@ PUT _ingest/pipeline/recursively-text-chunking-cascade-ingest-pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 下一步
 
-- 有关完整示例，请参阅[文本分块]({{site.url}}{{site.baseurl}}/search-plugins/text-chunking/)。
-- 要了解有关语义搜索的更多信息，请参阅[语义搜索]({{site.url}}{{site.baseurl}}/search-plugins/semantic-search/)。
-- 要了解有关稀疏搜索的更多信息，请参阅[神经稀疏搜索]({{site.url}}{{site.baseurl}}/search-plugins/neural-sparse-search/)。
-- 要了解有关在 OpenSearch 中使用模型的更多信息，请参阅[选择模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#choosing-a-model)。
-- 有关使用外部托管模型对长文档进行分块和生成嵌入的教程，请参阅[使用文本分块的语义搜索]({{site.url}}{{site.baseurl}}/tutorials/vector-search/semantic-search/long-document/)。
+- 有关完整示例，请参阅[文本分块](/search-plugins/text-chunking/)。
+- 要了解有关语义搜索的更多信息，请参阅[语义搜索](/search-plugins/semantic-search)。
+- 要了解有关稀疏搜索的更多信息，请参阅[神经稀疏搜索](/search-plugins/neural-sparse-search)。
+- 要了解有关在 OpenSearch 中使用模型的更多信息，请参阅[选择模型](/ml-commons-plugin/integrating-ml-models#choosing-a-model)。
+- 有关使用外部托管模型对长文档进行分块和生成嵌入的教程，请参阅[使用文本分块的语义搜索](/tutorials/vector-search/semantic-search/long-document/)。

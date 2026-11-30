@@ -1,8 +1,5 @@
 ---
-layout: default
 title: ICU 转换
-parent: 词元过滤器
-nav_order: 175
 ---
 
 # ICU transform token filter
@@ -17,7 +14,7 @@ Common use cases include:
 
 ## 安装
 
-The `icu_transform` token filter requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/).
+The `icu_transform` token filter requires the `analysis-icu` plugin. For installation instructions, see [ICU analyzer](/analyzers/language-analyzers/icu).
 
 ## 参数
 
@@ -66,7 +63,6 @@ PUT /icu-transform-latin
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with text in different scripts:
 
@@ -77,7 +73,6 @@ POST /icu-transform-latin/_analyze
   "text": "Москва"
 }
 ```
-{% include copy-curl.html %}
 
 The Cyrillic text is transliterated to Latin:
 
@@ -104,7 +99,6 @@ POST /icu-transform-latin/_analyze
   "text": "東京"
 }
 ```
-{% include copy-curl.html %}
 
 The Japanese characters are transliterated:
 
@@ -147,7 +141,6 @@ PUT /icu-transform-no-accents
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer:
 
@@ -158,7 +151,6 @@ POST /icu-transform-no-accents/_analyze
   "text": "Ênrique Iglesias"
 }
 ```
-{% include copy-curl.html %}
 
 The accents are removed:
 
@@ -201,7 +193,6 @@ PUT /icu-transform-cyrillic
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test with Latin text:
 
@@ -212,7 +203,6 @@ POST /icu-transform-cyrillic/_analyze
   "text": "Sankt Peterburg"
 }
 ```
-{% include copy-curl.html %}
 
 The text is converted to Cyrillic script:
 
@@ -242,6 +232,6 @@ For example, the compound ID `"Any-Latin; NFD; [:Nonspacing Mark:] Remove; NFC"`
 
 ## 相关文档
 
-- [ICU analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/icu/)
-- [ICU tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/icu-tokenizer/)
-- [ICU folding token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-folding/)
+- [ICU analyzer](/analyzers/language-analyzers/icu)
+- [ICU tokenizer](/analyzers/tokenizers/icu-tokenizer)
+- [ICU folding token filter](/analyzers/token-filters/icu-folding)

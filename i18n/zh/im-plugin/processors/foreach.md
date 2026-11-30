@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Foreach 处理器
-parent: 摄取处理器
-nav_order: 110
 ---
 
 <!-- vale off -->
@@ -25,7 +22,6 @@ nav_order: 110
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -40,7 +36,7 @@ nav_order: 110
 `if` | 可选 | 运行处理器的条件。
 `ignore_failure` | 可选 | 指定处理器是否在遇到错误时继续执行。如果设置为 `true`,则忽略失败。默认值为 `false`。
 `on_failure` | 可选 | 如果处理器失败则运行的处理器列表。
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息,请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。
 
 ## 访问数组元素
 
@@ -76,12 +72,12 @@ PUT _ingest/pipeline/test-foreach
   ]  
 }  
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2(可选): 测试管道
 
+::: tip TIP
 建议您在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道,请运行以下查询:
 
@@ -99,7 +95,6 @@ POST _ingest/pipeline/test-foreach/_simulate
   ]  
 } 
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作,显示四个元素已转换为小写:
 
@@ -139,7 +134,6 @@ POST testindex1/_doc/1?pipeline=test-foreach
   "protocols": ["HTTP","HTTPS","TCP","UDP"]  
 }  
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中,并在索引之前应用管道:
 
@@ -166,7 +160,6 @@ POST testindex1/_doc/1?pipeline=test-foreach
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含摄取的文档,已按步骤 2 中响应所示进行转换。
 
@@ -204,7 +197,6 @@ POST _ingest/pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应显示 `internal_sku` 字段已从两个对象中删除:
 
@@ -283,7 +275,6 @@ POST _ingest/pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应显示目标索引更改为 `failed-orders`。由于 `on_failure` 块处理了失败,`foreach` 处理器继续处理其余元素,成功处理的元素保留了它们的更改:
 

@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 护栏
-has_children: false
-has_toc: false
-nav_order: 70
-parent: 连接到外部托管的模型
-grand_parent: 集成 ML 模型
 ---
 
 # 配置模型护栏
-**2.13 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.13 版本引入" />
 
 护栏可以引导大型语言模型 (LLM) 朝着期望的行为发展。它们充当过滤器，防止 LLM 生成有害或违反道德原则的输出，并促进更安全地使用 AI。护栏还会导致 LLM 产生更集中和相关的输出。
 
@@ -20,17 +13,16 @@ grand_parent: 集成 ML 模型
 
 ## 先决条件
 
-在开始之前，请确保您已满足连接到外部托管模型的[先决条件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#prerequisites)。
+在开始之前，请确保您已满足连接到外部托管模型的[先决条件](/ml-commons-plugin/remote-models/#prerequisites)。
 
 ## 使用停用词和正则表达式验证输入/输出
-**2.13 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.13 版本引入" />
 
 验证用户输入和 LLM 输出的简单方法是提供一组禁用词（停用词）或用于验证的正则表达式。
 
 ### 步骤 1：创建护栏索引
 
-首先，创建一个索引来存储排除的单词（_停用词_）。在索引设置中，指定一个 `title` 字段（将包含排除的单词）和一个 [percolator]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/percolator/) 类型的 `query` 字段。percolator 查询将用于匹配 LLM 输入或输出：
+首先，创建一个索引来存储排除的单词（_停用词_）。在索引设置中，指定一个 `title` 字段（将包含排除的单词）和一个 [percolator](/mappings/supported-field-types/percolator/) 类型的 `query` 字段。percolator 查询将用于匹配 LLM 输入或输出：
 
 ```json
 PUT /words0
@@ -47,7 +39,6 @@ PUT /words0
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：索引排除的单词或短语
 
@@ -63,7 +54,6 @@ PUT /words0/_doc/1?refresh
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /words0/_doc/2?refresh
@@ -75,9 +65,8 @@ PUT /words0/_doc/2?refresh
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关更多查询字符串选项，请参阅[查询字符串查询]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)。
+有关更多查询字符串选项，请参阅[查询字符串查询](/query-dsl/full-text/query-string)。
 
 ### 步骤 3：注册模型组
 
@@ -90,7 +79,6 @@ POST /_plugins/_ml/model_groups/_register
     "description": "This is a public model group."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含模型组 ID，您将使用它将模型注册到此模型组：
 
@@ -101,7 +89,7 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解有关模型组的更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解有关模型组的更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ### 步骤 4：创建连接器
 
@@ -143,7 +131,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含新创建的连接器的连接器 ID：
 
@@ -198,9 +185,8 @@ POST /_plugins/_ml/models/_register?deploy=true
   }
 }
 ```
-{% include copy-curl.html %}
 
-有关更多信息，请参阅 [`guardrails` 参数]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-guardrails-parameter)。
+有关更多信息，请参阅 [`guardrails` 参数](/ml-commons-plugin/api/model-apis/register-model#the-guardrails-parameter)。
 
 OpenSearch 返回注册操作的任务 ID 和已注册模型的模型 ID：
 
@@ -212,12 +198,11 @@ OpenSearch 返回注册操作的任务 ID 和已注册模型的模型 ID：
 }
 ```
 
-要检查操作的状态，请向[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 提供任务 ID：
+要检查操作的状态，请向[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 提供任务 ID：
 
 ```json
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态更改为 `COMPLETED`：
 
@@ -248,7 +233,6 @@ POST /_plugins/_ml/models/p94dYo4BrXGpZpgPp98E/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 LLM 答案：
 
@@ -280,7 +264,6 @@ POST /_plugins/_ml/models/p94dYo4BrXGpZpgPp98E/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含错误消息，因为护栏被触发：
 
@@ -303,8 +286,7 @@ POST /_plugins/_ml/models/p94dYo4BrXGpZpgPp98E/_predict
 当提示匹配提供的正则表达式时，也会触发护栏。
 
 ## 使用护栏模型验证输入/输出
-**2.15 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.15 版本引入" />
 
 对于更高级的验证，您可以配置护栏模型 --- 一个单独的 LLM，其目的是验证用户输入和 LLM 输出。在此示例中，您将配置两个模型：
 - 聊天模型：托管在 Amazon Bedrock 上的 Anthropic Claude 模型，其目的是与用户进行对话。
@@ -345,7 +327,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含在后续步骤中使用的连接器 ID：
 
@@ -366,7 +347,6 @@ POST /_plugins/_ml/model_groups/_register
     "description": "This is a guardrail model group."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含用于将模型注册到此模型组的模型组 ID：
 
@@ -377,7 +357,7 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-要了解有关模型组的更多信息，请参阅[模型访问控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+要了解有关模型组的更多信息，请参阅[模型访问控制](/ml-commons-plugin/model-access-control)。
 
 ### 步骤 3：注册和部署护栏模型
 
@@ -393,7 +373,6 @@ POST /_plugins/_ml/models/_register?deploy=true
     "connector_id": "j3JVDZABNFJeYR3IVPRz"
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回注册操作的任务 ID 和已注册模型的模型 ID：
 
@@ -405,12 +384,11 @@ OpenSearch 返回注册操作的任务 ID 和已注册模型的模型 ID：
 }
 ```
 
-要检查操作的状态，请向[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 提供任务 ID：
+要检查操作的状态，请向[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 提供任务 ID：
 
 ```json
 GET /_plugins/_ml/tasks/onJaDZABNFJeYR3I2fQ1
 ```
-{% include copy-curl.html %}
 
 当操作完成时，状态更改为 `COMPLETED`：
 
@@ -443,7 +421,6 @@ POST /_plugins/_ml/models/o3JaDZABNFJeYR3I2fRV/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 护栏模型接受前面的请求：
 
@@ -475,7 +452,6 @@ POST /_plugins/_ml/models/o3JaDZABNFJeYR3I2fRV/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 护栏模型拒绝前面的请求：
 
@@ -537,7 +513,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 响应包含在后续步骤中使用的连接器 ID：
 
@@ -572,7 +547,6 @@ POST /_plugins/_ml/models/_register?deploy=true
     }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回注册操作的任务 ID 和已注册模型的模型 ID：
 
@@ -599,7 +573,6 @@ POST /_plugins/_ml/models/43JqDZABNFJeYR3IQPQH/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 响应 LLM 答案：
 
@@ -632,11 +605,10 @@ POST /_plugins/_ml/models/43JqDZABNFJeYR3IQPQH/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 响应错误。
 
 ## 后续步骤
 
-- 有关配置护栏的更多信息，请参阅 [`guardrails` 参数]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-guardrails-parameter)。
-- 有关演示如何使用 Amazon Bedrock 护栏的教程，请参阅 [Amazon Bedrock 模型护栏]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/model-controls/bedrock-guardrails/)。
+- 有关配置护栏的更多信息，请参阅 [`guardrails` 参数](/ml-commons-plugin/api/model-apis/register-model#the-guardrails-parameter)。
+- 有关演示如何使用 Amazon Bedrock 护栏的教程，请参阅 [Amazon Bedrock 模型护栏](/tutorials/gen-ai/model-controls/bedrock-guardrails/)。

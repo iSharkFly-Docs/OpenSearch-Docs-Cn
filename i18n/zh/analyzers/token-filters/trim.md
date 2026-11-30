@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 修剪
-parent: 词元过滤器
-nav_order: 430
 ---
 
 # Trim token filter
 
 The `trim` token filter removes leading and trailing white space characters from tokens. 
 
+::: info NOTE
 Many popular tokenizers, such as `standard`, `keyword`, and `whitespace` tokenizers, automatically strip leading and trailing white space characters during tokenization. When using these tokenizers, there is no need to configure an additional `trim` token filter. 
-{: .note}
-
+:::
 
 ## 示例
 
@@ -47,7 +44,6 @@ PUT /my_pattern_trim_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -60,7 +56,6 @@ GET /my_pattern_trim_index/_analyze
   "text": " OpenSearch ,  is ,   powerful  "
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

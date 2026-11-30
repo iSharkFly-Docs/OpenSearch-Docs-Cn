@@ -1,8 +1,5 @@
 ---
-layout: default
 title: CJK 宽度
-parent: 词元过滤器
-nav_order: 40
 ---
 
 # CJK width token filter
@@ -23,7 +20,6 @@ The following example illustrates ASCII character normalization:
 ### Converting half-width katakana characters
 
 The `cjk_width` token filter converts half-width katakana characters to their full-width counterparts, which are the standard form used in Japanese text. This normalization, illustrated in the following example, is important for consistency in text processing and searching:
-
 
 ```
         Half-Width katakana:               ｶﾀｶﾅ
@@ -50,7 +46,6 @@ PUT /cjk_width_example_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -63,7 +58,6 @@ POST /cjk_width_example_index/_analyze
   "text": "Ｔｏｋｙｏ 2024 ｶﾀｶﾅ"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

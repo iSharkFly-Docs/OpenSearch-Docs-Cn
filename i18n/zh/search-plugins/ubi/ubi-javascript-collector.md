@@ -1,17 +1,12 @@
 ---
-layout: default
 title: UBI JavaScript 收集器
-parent: 用户行为洞察
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 10
 ---
 
 # 如何使用 UBI JavaScript 收集器
 
 UBI 附带一个非常基础的 JavaScript 客户端，用于管理特定搜索的 `query_id` 生命周期，并可以创建 UBI 事件数据结构并为特定操作存储它们。
 
-有关模式的更多信息，请参阅 [UBI 索引模式]({{site.url}}{{site.baseurl}}/search-plugins/ubi/schemas/)。
+有关模式的更多信息，请参阅 [UBI 索引模式](/search-plugins/ubi/schemas)。
 
 我们建议使用客户端作为起点来满足您的特定需求。
 
@@ -31,8 +26,6 @@ import { UbiClient } from './ubi'
 
 const ubiClient = new  UbiClient('http://localhost:9200');
 ```
-{% include copy.html %}
-
 
 ## 创建事件
 
@@ -47,7 +40,6 @@ var event = new UbiEvent(
     item.title + ' (' + item.id + ')'
 );
 ```
-{% include copy.html %}
 
 ### 参数
 
@@ -101,7 +93,6 @@ function generateGuid() {
   return id;
 };
 ```
-{% include copy.html %}
 
 ## 跟踪事件
 
@@ -110,7 +101,6 @@ function generateGuid() {
 ```js
 ubiClient.trackEvent(event);
 ```
-
 
 ## 跟踪查询
 

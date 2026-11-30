@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 警报洞察
-parent: OpenSearch Assistant for OpenSearch Dashboards
-nav_order: 10
-has_children: false
 ---
 
 # 警报洞察
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 OpenSearch Dashboards Assistant 警报洞察功能帮助生成警报摘要，并根据触发警报的日志提供日志模式。
 
@@ -19,7 +16,7 @@ OpenSearch Dashboards Assistant 警报洞察功能帮助生成警报摘要，并
 
 ### 前提条件
 
-在使用警报洞察之前，您必须在集群上安装 `alerting` 和 `alerting-dashboards` 插件。默认情况下，这些插件作为标准 OpenSearch 发行版的一部分安装。有关更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
+在使用警报洞察之前，您必须在集群上安装 `alerting` 和 `alerting-dashboards` 插件。默认情况下，这些插件作为标准 OpenSearch 发行版的一部分安装。有关更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins)。
 
 ### 步骤 1: 启用警报洞察
 
@@ -28,17 +25,15 @@ OpenSearch Dashboards Assistant 警报洞察功能帮助生成警报摘要，并
 ```yaml
 assistant.alertInsight.enabled: true
 ```
-{% include copy.html %}
 
 ### 步骤 2: 创建代理
 
-要编排警报洞察，您需要创建必要的[代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)。通过发送以下请求创建用于创建所有必要代理的工作流模板:
+要编排警报洞察，您需要创建必要的[代理](/ml-commons-plugin/agents-tools/agents/)。通过发送以下请求创建用于创建所有必要代理的工作流模板:
 
 <details markdown="block">
   <summary>
     请求
   </summary>
-  {: .text-delta}
 
 ```json
 POST /_plugins/_flow_framework/workflow?provision=true
@@ -137,7 +132,6 @@ POST /_plugins/_flow_framework/workflow?provision=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 </details>
 
@@ -153,7 +147,7 @@ POST /_plugins/_flow_framework/workflow?provision=true
 
 ### 步骤 3: 创建根代理
 
-接下来，为上一步创建的代理创建[根代理]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-tutorial/#root_agent)。
+接下来，为上一步创建的代理创建[根代理](/vector-search/ai-search/workflows/workflow-tutorial/#root_agent)。
 
 为警报摘要代理创建根代理:
 
@@ -166,7 +160,6 @@ POST /.plugins-ml-config/_doc/os_summary
   }
 }
 ```
-{% include copy-curl.html %}
 
 为包含日志模式的警报摘要代理创建根代理:
 
@@ -179,7 +172,6 @@ POST /.plugins-ml-config/_doc/os_summary_with_log_pattern
   }
 }
 ```
-{% include copy-curl.html %}
 
 为警报洞察代理创建根代理:
 
@@ -192,13 +184,14 @@ POST /.plugins-ml-config/_doc/os_insight
   }
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 创建的 `os_insight` 代理提供与 OpenSearch 集群指标相关的警报洞察。对于与 OpenSearch 集群指标无关的警报洞察，您需要使用[此模板](https://github.com/opensearch-project/flow-framework/blob/2.x/sample-templates/create-knowledge-base-alert-agent.json)注册代理，并将代理名称更改为 `KB_For_Alert_Insight`。
-{: .note}
+:::
 
-此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)。有关访问权限，请联系您的系统管理员。
-{: .warning}
+::: danger WARNING
+此示例演示了系统索引。在启用安全的域中，只有超级管理员有权执行此代码。有关进行超级管理员调用的信息，请参阅[系统索引](/security/configuration/system-indices)。有关访问权限，请联系您的系统管理员。
+:::
 
 ### 步骤 4: 测试代理
 
@@ -215,7 +208,6 @@ POST /_plugins/_ml/agents/{SUMMARY_AGENT_ID}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 要测试包含日志模式的警报摘要代理，请发送以下请求:
 
@@ -229,7 +221,6 @@ POST /_plugins/_ml/agents/{SUMMARY_WITH_LOG_PATTERNS_AGENT_ID}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 要测试警报洞察代理，请发送以下请求:
 
@@ -243,7 +234,6 @@ POST /_plugins/_ml/agents/{ALERT_INSIGHTS_AGENT_ID}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成警报摘要
 
@@ -260,7 +250,6 @@ POST /api/assistant/summary
   "topNLogPatternData": "[[539,[&quot;[Sun Dec 04 07:12:44 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 06:19:18 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 07:18:00 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 16:52:49 2005] [error] mod_jk child workerEnv in error state 7&quot;,&quot;[Sun Dec 04 06:59:47 2005] [error] mod_jk child workerEnv in error state 8&quot;,&quot;[Sun Dec 04 07:11:22 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 07:18:00 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 17:01:47 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 17:31:12 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 05:04:04 2005] [error] mod_jk child workerEnv in error state 7&quot;,&quot;[Sun Dec 04 20:24:49 2005] [error] mod_jk child workerEnv in error state 8&quot;,&quot;[Sun Dec 04 06:16:23 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 20:47:17 2005] [error] mod_jk child workerEnv in error state 7&quot;,&quot;[Sun Dec 04 06:30:43 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Mon Dec 05 06:35:27 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 07:07:30 2005] [error] mod_jk child workerEnv in error state 8&quot;,&quot;[Sun Dec 04 07:18:00 2005] [error] mod_jk child workerEnv in error state 7&quot;,&quot;[Sun Dec 04 16:32:56 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 17:01:47 2005] [error] mod_jk child workerEnv in error state 6&quot;,&quot;[Sun Dec 04 16:52:49 2005] [error] mod_jk child workerEnv in error state 8&quot;],&quot;[   :: ] [] _      &quot;],[32,[&quot;[Sun Dec 04 14:29:00 2005] [error] [client 4.245.93.87] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 08:54:17 2005] [error] [client 147.31.138.75] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 17:34:57 2005] [error] [client 61.138.216.82] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 07:45:45 2005] [error] [client 63.13.186.196] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 10:53:30 2005] [error] [client 218.76.139.20] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 10:48:48 2005] [error] [client 67.166.248.235] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 15:18:36 2005] [error] [client 67.154.58.130] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 01:30:32 2005] [error] [client 211.62.201.48] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 16:45:04 2005] [error] [client 216.216.185.130] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 17:31:39 2005] [error] [client 218.75.106.250] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 19:00:56 2005] [error] [client 68.228.3.15] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 19:14:09 2005] [error] [client 61.220.139.68] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 09:35:12 2005] [error] [client 207.203.80.15] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Mon Dec 05 10:28:44 2005] [error] [client 198.232.168.9] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 16:24:05 2005] [error] [client 58.225.62.140] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 17:53:43 2005] [error] [client 218.39.132.175] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 12:33:13 2005] [error] [client 208.51.151.210] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 15:59:01 2005] [error] [client 24.83.37.136] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 11:42:43 2005] [error] [client 216.127.124.16] Directory index forbidden by rule: /var/www/html/&quot;,&quot;[Sun Dec 04 05:15:09 2005] [error] [client 222.166.160.184] Directory index forbidden by rule: /var/www/html/&quot;],&quot;[   :: ] [] [ ...]     : ////&quot;],[12,[&quot;[Sun Dec 04 20:47:17 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Sun Dec 04 20:47:17 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 07:57:02 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Sun Dec 04 17:43:12 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Sun Dec 04 20:47:17 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Sun Dec 04 20:47:16 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 07:57:02 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Sun Dec 04 17:43:12 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 11:06:52 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 11:06:52 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 11:06:52 2005] [error] mod_jk child init 1 -2&quot;,&quot;[Mon Dec 05 11:06:52 2005] [error] mod_jk child init 1 -2&quot;],&quot;[   :: ] [] _    -&quot;]]"
 }
 ```
-{% include copy-curl.html %}
 
 下表描述了 Assistant Summary API 参数。
 
@@ -287,7 +276,6 @@ POST /api/assistant/insight
   "summary": <OUTPUT FROM ALERT SUMMARY AGENT>
 }
 ```
-{% include copy-curl.html %}
 
 下表描述了 Assistant Insight API 参数。
 
@@ -299,23 +287,22 @@ POST /api/assistant/insight
 `context` | 必需 | 提供警报的上下文，包括警报监视器定义、活动警报和触发值。
 `summary` | 必需 | 警报摘要代理返回的结果。
 
-
 ## 在 OpenSearch Dashboards 中查看警报洞察
 
-在查看警报洞察之前，您必须在 OpenSearch Dashboards 中配置警报。有关更多信息，请参阅[警报]({{site.url}}{{site.baseurl}}/observing-your-data/alerting/index/)。
+在查看警报洞察之前，您必须在 OpenSearch Dashboards 中配置警报。有关更多信息，请参阅[警报](/observing-your-data/alerting/)。
 
 要在 OpenSearch Dashboards 中查看警报洞察，请使用以下步骤:
 
 1. 在顶部菜单栏上，转到 **OpenSearch 插件 > 警报**。显示所有警报。
 
-1. 将鼠标悬停在所需监视器的警报上。如果您配置了警报洞察，您将在**警报**列中的警报旁边看到一个闪光图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards-assistant/sparkle-icon.png" class="inline-icon" alt="闪光图标"/>{:/})，如下图所示。
+1. 将鼠标悬停在所需监视器的警报上。如果您配置了警报洞察，您将在**警报**列中的警报旁边看到一个闪光图标 (闪光图标)，如下图所示。
     
-    ![带有闪光图标的警报页面]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/alert-insight-start.png)
+    *带有闪光图标的警报页面*
 
 1. 选择警报标签或闪光图标。您将看到生成的摘要，如下图所示。
     
-    ![警报摘要]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/alert-insight-summary.png)
+    *警报摘要*
 
-1. 选择信息图标 ({::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/dashboards-assistant/info-icon.png" class="inline-icon" alt="信息图标"/>{:/}) 以查看警报洞察。您将看到生成的警报洞察，如下图所示。
+1. 选择信息图标 (<img src="/images/icons/info-icon.png" class="inline-icon" alt="信息图标"/>) 以查看警报洞察。您将看到生成的警报洞察，如下图所示。
     
-    ![警报洞察]({{site.url}}{{site.baseurl}}/images/dashboards-assistant/alert-insight-insight.png)
+    *警报洞察*

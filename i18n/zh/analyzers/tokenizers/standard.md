@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 标准
-parent: 分词器
-nav_order: 130
 ---
 
 # Standard tokenizer
@@ -26,7 +23,7 @@ Input | Rule | Tokens
 `https://opensearch.org/docs` | URLs are split at the colon and slashes. | `https`, `opensearch.org`, `docs`
 `東京`, `こんにちは` | Each ideographic and hiragana character becomes a separate token. | `東`, `京`, `こ`, `ん`, `に`, `ち`, `は`
 
-To keep email addresses and URLs as single tokens, use the [`uax_url_email` tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/uax-url-email/). Tokens longer than `max_token_length` are split at that length. For more information, see [Parameters](#parameters).
+To keep email addresses and URLs as single tokens, use the [`uax_url_email` tokenizer](/analyzers/tokenizers/uax-url-email). Tokens longer than `max_token_length` are split at that length. For more information, see [Parameters](#parameters).
 
 ## 示例 usage
 
@@ -54,7 +51,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -67,7 +63,6 @@ POST /my_index/_analyze
   "text": "OpenSearch is powerful, fast, and scalable."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -127,4 +122,3 @@ The `standard` tokenizer can be configured with the following parameter.
 Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `max_token_length` | 可选 | Integer | Sets the maximum length of the produced token. If this length is exceeded, the token is split into multiple tokens at the length configured in `max_token_length`. Default is `255`.
-

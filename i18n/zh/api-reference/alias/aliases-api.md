@@ -1,23 +1,15 @@
 ---
-layout: default
 title: 管理别名
-parent: 别名 API
-grand_parent: 索引 API
-nav_order: 50
-redirect_from:
- - /api-reference/index-apis/alias/
 ---
 
 # 管理别名 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 管理别名 API 在单个原子事务中执行多个索引别名操作。当您需要添加或删除多个别名、将别名从一个索引切换到另一个索引，或在管理别名的同时删除索引时，请使用此 API。此 API 接受操作数组，非常适合必须以原子方式执行的复杂别名操作。
 
-此 API 与[创建或更新别名 API]({{site.url}}{{site.baseurl}}/api-reference/alias/create-alias/) 不同，后者一次操作单个别名并使用不同的请求参数。对于涉及多个别名或索引的批量操作和原子事务，请使用管理别名 API。
+此 API 与[创建或更新别名 API](/api-reference/alias/create-alias) 不同，后者一次操作单个别名并使用不同的请求参数。对于涉及多个别名或索引的批量操作和原子事务，请使用管理别名 API。
 
-有关索引别名的概念信息（包括用例和示例），请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
-
+有关索引别名的概念信息（包括用例和示例），请参阅[索引别名](/im-plugin/index-alias)。
 
 ## 端点
 
@@ -75,7 +67,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /_aliases
 {
   "actions": [
@@ -87,10 +79,6 @@ POST /_aliases
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.update_aliases(
   body =   {
@@ -105,11 +93,6 @@ response = client.indices.update_aliases(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：删除别名
@@ -131,7 +114,7 @@ body: |
   ]
 }
 -->
-{% capture step1_rest %}
+
 POST /_aliases
 {
   "actions": [
@@ -143,10 +126,6 @@ POST /_aliases
     }
   ]
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.update_aliases(
   body =   {
@@ -161,11 +140,6 @@ response = client.indices.update_aliases(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例：重命名别名
@@ -191,10 +165,10 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: warning IMPORTANT
 别名操作是原子的，这意味着 `primary_data` 不会同时指向两个索引或不指向任何索引。
-{: .important}
+:::
 
 ## 示例：向多个索引添加别名
 
@@ -225,8 +199,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
-
 
 <!-- vale off -->
 ## 示例：使用 indices 数组
@@ -247,7 +219,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：使用通配符模式
 
@@ -266,13 +237,14 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: info NOTE
 这将创建一个时间点别名，该别名包含创建时与模式匹配的所有索引。它不会自动包含稍后创建的与模式匹配的新索引。
-{: .note}
+:::
 
+::: warning IMPORTANT
 写入指向多个索引的别名是错误的，除非您指定写入索引。
-{: .important}
+:::
 
 ## 示例：索引交换
 
@@ -296,7 +268,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 此操作在单个原子操作中将新索引添加到别名并删除旧索引。
 
@@ -322,7 +293,6 @@ PUT /user_activity
   }
 }
 ```
-{% include copy-curl.html %}
 
 然后创建过滤别名以分割您的数据：
 
@@ -357,7 +327,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 这些别名会自动将指定的过滤器应用于所有搜索、计数和按查询删除操作。
 
@@ -381,7 +350,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：为索引和搜索操作分别设置路由
 
@@ -402,12 +370,12 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 在此示例中，通过别名索引的所有文档都将进入"mobile"分片，但搜索可以查询"mobile"和"tablet"分片。
 
+::: info NOTE
 当您使用别名路由和路由参数执行搜索时，OpenSearch 使用两个值的交集。例如，如果您搜索 `GET /mobile_sessions/_search?routing=tablet,mobile`，则只会使用"mobile"路由值，因为它是别名路由（`mobile,tablet`）和搜索参数（`tablet,mobile`）的交集。
-{: .note}
+:::
 
 ## 示例：设置写入索引
 
@@ -434,7 +402,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 现在您可以写入别名，所有写入操作都将进入 `logs_2024_01`：
 
@@ -446,7 +413,6 @@ POST /active_logs/_doc
   "message": "Application started successfully"
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：切换写入索引
 
@@ -473,13 +439,13 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
+::: warning IMPORTANT
 > 在使用写入索引时，请记住以下重要注意事项：
 > - 别名一次只能有一个写入索引。
 > - 如果别名指向多个索引而没有指定的写入索引，写入操作将被拒绝。
 > - 对于指向单个索引的别名，该索引会自动充当写入索引。
-{: .important}
+:::
 
 ## 示例：使用 must_exist 参数
 
@@ -499,7 +465,6 @@ POST /_aliases
   ]
 }
 ```
-{% include copy-curl.html %}
 
 - `must_exist: true` - 如果别名不存在，则抛出错误
 - `must_exist: false` - 即使别名不存在也会静默成功
@@ -521,4 +486,4 @@ POST /_aliases
 
 ## 相关文档
 
-有关索引别名的更多信息，请参阅[索引别名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/)。
+有关索引别名的更多信息，请参阅[索引别名](/im-plugin/index-alias)。

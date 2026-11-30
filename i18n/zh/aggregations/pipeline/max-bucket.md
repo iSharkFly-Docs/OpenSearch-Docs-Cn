@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 最大桶
-parent: 管道聚合
-nav_order: 100
 ---
 
 # 最大桶聚合
@@ -17,8 +14,8 @@ nav_order: 100
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#data-gaps)。|
+| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。|
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
 
 ## 示例
@@ -51,7 +48,6 @@ POST opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -113,4 +109,3 @@ POST opensearch_dashboards_sample_data_logs/_search
   }
 }
 ```
-

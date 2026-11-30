@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 土耳其语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 330
 ---
 
 # 土耳其语分析器
@@ -23,7 +19,6 @@ PUT /turkish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_turkish_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 土耳其语分析器 internals
 
@@ -111,7 +105,6 @@ PUT /turkish-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -124,7 +117,6 @@ POST /turkish-index/_analyze
   "text": "Öğrenciler Türk üniversitelerinde öğrenim görüyor. Numara 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

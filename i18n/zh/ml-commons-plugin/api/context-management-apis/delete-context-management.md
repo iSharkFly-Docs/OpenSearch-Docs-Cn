@@ -1,19 +1,15 @@
 ---
-layout: default
 title: 删除上下文管理
-parent: 上下文管理 API
-grand_parent: ML API
-nav_order: 40
 ---
 
 # 删除上下文管理 API
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 使用此 API 删除上下文管理配置。删除后，代理将无法再使用该上下文管理。
 
+::: info NOTE
 代理存储上下文管理配置的名称，而不是其副本。删除配置后，使用其名称执行已注册的代理将失败并返回 404 错误，使用其名称注册新代理将失败并返回 400 错误。要运行此类代理，请使用相同名称重新创建配置，或在执行代理时在 `context_management_name` 参数中指定不同的配置。
-{: .note}
+:::
 
 ## 端点
 
@@ -34,7 +30,6 @@ DELETE /_plugins/_ml/context_management/{context_management_name}
 ```json
 DELETE /_plugins/_ml/context_management/advanced-context-management
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -67,4 +62,4 @@ DELETE /_plugins/_ml/context_management/advanced-context-management
 
 ## 相关文档
 
-有关更多信息，请参阅[上下文管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
+有关更多信息，请参阅[上下文管理](/ml-commons-plugin/context-management)。

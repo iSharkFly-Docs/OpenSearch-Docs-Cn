@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 序列差分
-parent: 管道聚合
-nav_order: 180
 ---
 
 # 序列差分聚合
@@ -17,8 +14,8 @@ nav_order: 180
 
 | 参数             | 必需/可选 | 数据类型       | 描述 |
 | :--                   | :--               |  :--            | :--         |
-| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#buckets-path)。 |
-| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙]({{site.url}}{{site.baseurl}}/aggregations/pipeline/index#data-gaps)。 |
+| `buckets_path`        | 必需          | String          | 要聚合的聚合桶的路径。请参阅[桶路径](/aggregations/pipeline/#buckets-path)。 |
+| `gap_policy`          | 可选          | String          | 应用于缺失数据的策略。有效值为 `skip` 和 `insert_zeros`。默认值为 `skip`。请参阅[数据间隙](/aggregations/pipeline/#data-gaps)。 |
 | `format`              | 可选          | String          | [DecimalFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) 格式化字符串。在聚合的 `value_as_string` 属性中返回格式化输出。 |
 | `lag`                 | 可选          | Integer         | 要从当前桶减去的历史桶。必须是正整数。默认值为 `1`。 |
 
@@ -53,7 +50,6 @@ GET opensearch_dashboards_sample_data_logs/_search
    }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含第二个月和第三个月的月度差异。（第一个月的 `serial_diff` 无法计算，因为没有前一个月可以进行比较）：
 
@@ -116,7 +112,7 @@ GET opensearch_dashboards_sample_data_logs/_search
 
 以下折线图显示了 `serial_diff` 聚合的结果。x 轴表示时间，y 轴显示总传输字节数的月度变化。线上的每个数据点反映该月份总字节数与前一个月份之间的差异。例如，值为 5,000,000 意味着系统传输的字节数比上个月多 500 万；负值表示减少。第一个月从线上排除，因为没有前一个桶可以进行比较（差异未定义）。该线从第二个月开始，并在所有可用数据中继续。
 
-![示例序列差分聚合可视化]({{site.url}}{{site.baseurl}}/images/serial-diff-agg-result.png)
+*示例序列差分聚合可视化*
 
 此可视化有助于您快速发现随时间推移的数据量的峰值、下降或趋势。
 
@@ -151,7 +147,6 @@ GET opensearch_dashboards_sample_data_logs/_search
    }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

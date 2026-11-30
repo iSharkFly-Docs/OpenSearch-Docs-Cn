@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 获取数据流统计信息
-parent: 数据流 API
-nav_order: 30
-redirect_from:
-  - /api-reference/index-apis/data-stream-stats/
 ---
 
 # 数据流统计信息 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 数据流统计信息 API 提供有关一个或多个数据流的统计信息，包括后备索引的数量、存储大小和最大时间戳。使用此 API 监控数据流的存储和索引活动。
 
@@ -63,7 +57,7 @@ body: |
   "data_stream": {}
 }
 -->
-{% capture step1_rest %}
+
 PUT /_index_template/template-logs-app
 {
   "index_patterns": [
@@ -71,10 +65,6 @@ PUT /_index_template/template-logs-app
   ],
   "data_stream": {}
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.put_index_template(
   name = "template-logs-app",
@@ -86,11 +76,6 @@ response = client.indices.put_index_template(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 创建数据流：
@@ -100,24 +85,15 @@ component: example_code
 rest: PUT /_data_stream/logs-app
 body: {}
 -->
-{% capture step1_rest %}
+
 PUT /_data_stream/logs-app
 {}
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.create_data_stream(
   name = "logs-app",
   body =   {}
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 索引一个文档以生成后备索引：
@@ -131,16 +107,12 @@ body: |
   "message": "app started"
 }
 -->
-{% capture step1_rest %}
+
 POST /logs-app/_doc
 {
   "@timestamp": "2025-06-23T10:00:00Z",
   "message": "app started"
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.index(
   index = "logs-app",
@@ -150,11 +122,6 @@ response = client.index(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 检索数据流的统计信息：
@@ -163,23 +130,14 @@ response = client.index(
 component: example_code
 rest: GET /_data_stream/logs-app/_stats?human=true
 -->
-{% capture step1_rest %}
+
 GET /_data_stream/logs-app/_stats?human=true
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.data_streams_stats(
   name = "logs-app",
   params = { "human": "true" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -238,5 +196,5 @@ response = client.indices.data_streams_stats(
 
 ## 相关文档
 
-- [数据流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/)
-- [获取数据流]({{site.url}}{{site.baseurl}}/api-reference/data-stream/data-stream-info/)
+- [数据流](/im-plugin/data-streams)
+- [获取数据流](/api-reference/data-stream/data-stream-info)

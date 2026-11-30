@@ -1,15 +1,9 @@
 ---
-layout: default
 title: 排序
-nav_order: 130
-has_children: false
-parent: 用户定义的搜索处理器
-grand_parent: 搜索管道
 ---
 
 # 排序搜索处理器
-**2.16 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.16 版本引入" />
 
 `sort` 处理器按升序或降序对项目数组进行排序。数字数组按数字排序，而字符串或混合数组（字符串和数字）按字典顺序排序。如果输入不是数组，处理器会抛出错误。
 
@@ -24,7 +18,7 @@ grand_parent: 搜索管道
 `target_field` | 字符串 | 存储排序后数组的字段名称。如果未指定，则排序后的数组存储在与原始数组相同的字段中（`field` 变量）。
 `tag` | 字符串 | 处理器的标识符。
 `description` | 字符串 | 处理器的描述。
-`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
+`ignore_failure` | 布尔值 | 如果为 `true`，则 OpenSearch [忽略此处理器的任何失败](/search-plugins/search-pipelines/creating-search-pipeline#ignoring-processor-failures)并继续运行搜索管道中的其余处理器。可选。默认为 `false`。
 
 ## 示例
 
@@ -41,7 +35,6 @@ POST /my_index/_doc/1
   "visibility": "public"
 }
 ```
-{% include copy-curl.html %}
 
 ### 创建搜索管道
 
@@ -60,7 +53,6 @@ PUT /_search/pipeline/my_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用搜索管道
 
@@ -69,7 +61,6 @@ PUT /_search/pipeline/my_pipeline
 ```json
 GET /my_index/_search
 ```
-{% include copy-curl.html %}
 
 响应包含 `message` 字段：
 
@@ -77,7 +68,6 @@ GET /my_index/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -121,7 +111,6 @@ GET /my_index/_search
 ```json
 GET /my_index/_search?search_pipeline=my_pipeline
 ```
-{% include copy-curl.html %}
 
 `sorted_message` 字段包含按字母顺序排序的 `message` 字段中的字符串：
 
@@ -129,7 +118,6 @@ GET /my_index/_search?search_pipeline=my_pipeline
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -182,7 +170,6 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
     "fields": ["visibility", "message"]
 }
 ``` 
-{% include copy-curl.html %}
 
 在响应中，`message` 字段被排序，结果存储在 `sorted_message` 字段中：
 
@@ -190,7 +177,6 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

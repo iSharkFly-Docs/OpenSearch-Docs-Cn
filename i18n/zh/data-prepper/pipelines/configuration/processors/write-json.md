@@ -1,15 +1,8 @@
 ---
-layout: default
 title: Write JSON
-parent: 处理器
-grand_parent: 管道
-nav_order: 440
-redirect_from:
-  - /data-prepper/pipelines/configuration/processors/write_json/
 ---
 
 # Write JSON processor
-
 
 The `write_json` processor converts an object in an event into a JSON string. You can customize the processor to choose the source and target field names.
 
@@ -55,7 +48,6 @@ write-json-demo-pipeline:
         index_type: custom
         index: write-json-demo-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test this pipeline using the following command:
 
@@ -75,7 +67,6 @@ curl -sS -X POST "http://localhost:2021/logs" \
     }
   ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

@@ -1,17 +1,11 @@
 ---
-layout: default
 title: 网络搜索工具
-has_children: false
-has_toc: false
-nav_order: 130
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 网络搜索工具
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
+
 <!-- vale on -->
 
 `WebSearchTool` 根据用户的问题检索搜索结果。它支持 [Google](#using-google-as-a-search-engine)、Bing 和 [DuckDuckGo](#using-duckduckgo-as-a-search-engine) 作为搜索引擎，或者可以使用[自定义 API](#using-a-custom-api-as-a-search-engine) 执行搜索。
@@ -42,7 +36,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -66,7 +59,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回网络搜索结果：
 
@@ -130,7 +122,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -156,7 +147,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回网络搜索结果：
 
@@ -231,7 +221,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %} 
 
 有关参数描述，请参阅[注册参数](#register-parameters)。
 
@@ -257,7 +246,6 @@ POST /_plugins/_ml/agents/9X7xWI0Bpc3sThaJdY9i/_execute
   }
 }
 ```
-{% include copy-curl.html %} 
 
 OpenSearch 返回网络搜索结果：
 
@@ -293,13 +281,9 @@ OpenSearch 返回网络搜索结果：
 }
 ```
 
-
-
 ## 注册参数
 
 下表列出了注册代理时可用的所有工具参数。
-
-
 
 | 参数 | 类型 | 必需/可选 | 描述 |
 |:---|:---|:---|:---|
@@ -324,4 +308,4 @@ OpenSearch 返回网络搜索结果：
 
 ## 测试工具
 
-您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。
+您可以将此工具作为代理工作流程的一部分运行，也可以使用 [Execute Tool API](/ml-commons-plugin/api/execute-tool) 独立运行。Execute Tool API 对于测试单个工具或执行独立操作很有用。

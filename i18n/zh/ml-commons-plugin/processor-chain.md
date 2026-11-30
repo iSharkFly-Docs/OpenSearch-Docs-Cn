@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 处理器链
-has_children: false
-nav_order: 40
 ---
 
 # 处理器链
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
 处理器链支持灵活的数据转换管道，可以处理输入和输出数据。将多个处理器链接在一起以创建顺序转换，其中每个处理器的输出成为下一个处理器的输入。
 
@@ -18,13 +14,14 @@ nav_order: 40
 - **清理和过滤内容**：删除不需要的字段或应用格式化规则。
 - **标准化数据**：确保不同组件之间的数据格式一致。
 
+::: info NOTE
 处理器按照它们在数组中出现的顺序执行。每个处理器接收前一个处理器的输出。
-{: .note}
+:::
 
 处理器链专门为 ML 工作流设计，与摄取和搜索管道中的处理器不同：
 
-- [**摄取管道**]({{site.url}}{{site.baseurl}}/ingest-pipelines/)：在将文档索引到 OpenSearch 期间转换文档。
-- [**搜索管道**]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/)：在搜索操作期间转换查询和搜索结果。
+- [**摄取管道**](/ingest-pipelines/)：在将文档索引到 OpenSearch 期间转换文档。
+- [**搜索管道**](/search-plugins/search-pipelines/)：在搜索操作期间转换查询和搜索结果。
 - **处理器链**：在 ML Commons 工作流（代理工具、模型输入/输出）中转换数据。
 
 处理器链为 AI/ML 用例提供专门的数据转换能力，例如清理模型响应、从 LLM 输出中提取结构化数据以及准备模型推理的输入。
@@ -475,7 +472,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：执行代理
 
@@ -489,7 +485,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 如果没有输出处理器，原始 `ListIndexTool` 会返回带有标题和额外列的详细 CSV 输出：
 
@@ -546,7 +541,6 @@ POST _plugins/_ml/models/{model_id}/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 在此示例中，`regex_replace` 处理器在将提示发送到模型之前对其进行修改，将"100 words"更改为"20 words"。
 
@@ -592,7 +586,6 @@ POST _plugins/_ml/models/{model_id}/_predict
   }
 }
 ```
-{% include copy-curl.html %}
 
 如果没有输出处理器，原始响应包含具有大量元数据和嵌套结构的完整模型输出：
 

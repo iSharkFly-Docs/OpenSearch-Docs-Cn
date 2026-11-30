@@ -1,15 +1,12 @@
 ---
-layout: default
 title: 缓存设置
-parent: 配置 OpenSearch
-nav_order: 70
 ---
 
 # 缓存设置
 
 OpenSearch 提供各种缓存设置以优化内存使用和性能。这些设置控制 OpenSearch 如何管理缓存的数据结构和缓存操作的内存分配。
 
-要了解如何应用这些设置，请参阅[配置 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+要了解如何应用这些设置，请参阅[配置 OpenSearch](/install-and-configure/configuring-opensearch/)。
 
 ## 缓存回收器设置
 

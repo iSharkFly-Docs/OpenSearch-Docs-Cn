@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 集群状态
-nav_order: 55
-parent: 集群 API
 ---
 
 # Cluster State API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 `/_cluster/state` API 检索集群的当前状态，包括元数据、路由表、节点和其他组件。此 API 主要用于监控、调试和内部目的。它提供了集群管理节点维护的集群状态各个部分的快照。
 
@@ -55,8 +51,6 @@ GET /_cluster/state/{metric}/{target}
 | `expand_wildcards` | String | 指定通配符表达式可以匹配的索引类型。支持逗号分隔的值。<br> 有效值为：<br> - `all`：匹配任何索引，包括隐藏索引。<br> - `closed`：匹配关闭的非隐藏索引。<br> - `hidden`：匹配隐藏索引。必须与 `open`、`closed` 或两者结合使用。<br> - `none`：不接受通配符表达式。<br> - `open`：匹配打开的非隐藏索引。<br> 默认为 `open`。 |
 | `allow_no_indices` | Boolean | 如果通配符表达式或索引别名未解析为任何索引，是否失败。默认为 `true`。 |
 
-
-
 ## 示例请求
 
 检索完整的集群状态：
@@ -65,18 +59,11 @@ GET /_cluster/state/{metric}/{target}
 component: example_code
 rest: GET /_cluster/state
 -->
-{% capture step1_rest %}
-GET /_cluster/state
-{% endcapture %}
 
-{% capture step1_python %}
+GET /_cluster/state
 
 response = client.cluster.state()
-{% endcapture %}
 
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 检索特定索引的元数据和路由表：
@@ -85,23 +72,14 @@ response = client.cluster.state()
 component: example_code
 rest: GET /_cluster/state/metadata,routing_table/my-index
 -->
-{% capture step1_rest %}
+
 GET /_cluster/state/metadata,routing_table/my-index
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.state(
   metric = "metadata,routing_table",
   index = "my-index"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 仅检索当前选定的集群管理节点：
@@ -110,22 +88,13 @@ response = client.cluster.state(
 component: example_code
 rest: GET /_cluster/state/cluster_manager_node
 -->
-{% capture step1_rest %}
+
 GET /_cluster/state/cluster_manager_node
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.state(
   metric = "cluster_manager_node"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 响应字段

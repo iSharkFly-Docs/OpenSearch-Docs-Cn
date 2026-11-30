@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 集群信息
-nav_order: 45
-parent: 集群 API
-has_children: false
 ---
 
 # 集群信息 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 集群信息 API (`/`) 检索有关正在运行的 OpenSearch 集群和节点的信息，包括版本、构建详细信息和集群名称。这是验证集群是否可访问并发现 OpenSearch 版本的最简单方法。
 
@@ -29,7 +24,6 @@ HEAD /
 ```json
 GET /
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 

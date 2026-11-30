@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 截断
-parent: 词元过滤器
-nav_order: 440
 ---
 
 # Truncate token filter
@@ -46,7 +43,6 @@ PUT /truncate_example
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -60,7 +56,6 @@ GET /truncate_example/_analyze
 }
 
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

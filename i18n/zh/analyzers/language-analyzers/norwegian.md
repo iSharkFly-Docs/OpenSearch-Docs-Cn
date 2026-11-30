@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 挪威语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 240
 ---
 
 # 挪威语分析器
@@ -23,7 +19,6 @@ PUT /norwegian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_norwegian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 挪威语分析器 internals
 
@@ -106,7 +100,6 @@ PUT /norwegian-index
 }
 
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -119,7 +112,6 @@ POST /norwegian-index/_analyze
   "text": "Studentene studerer ved norske universiteter. Deres nummer er 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

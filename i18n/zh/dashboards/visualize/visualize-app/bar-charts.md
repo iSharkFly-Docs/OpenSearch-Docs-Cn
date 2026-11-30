@@ -1,12 +1,5 @@
 ---
-layout: default
 title: 条形图
-parent: 可视化类型
-grand_parent: 在可视化应用中创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 40
-redirect_from:
-  - /dashboards/visualize/bar-charts/
 ---
 
 # 条形图
@@ -19,8 +12,9 @@ redirect_from:
 
 ## 创建条形图
 
-本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/#prerequisites)。
-{: .note}
+::: info NOTE
+本页面上的示例使用**示例航班数据**数据集。在开始之前，请完成[先决条件](/dashboards/visualize/visualize-app/#prerequisites)。
+:::
 
 要创建条形图，请按照以下步骤操作：
 
@@ -32,25 +26,27 @@ redirect_from:
 
    图表显示一个高度约为 `47` 的单个条形，这是航班数据库中每个文档的平均航班延误。
 
+   ::: info NOTE
    如果您的可视化显示不同的值，请确保您的时间过滤器窗口足够大以包含所有示例航班数据。
-   {: .note}
+   :::
 
 6. 在**分桶**下，选择**添加** > **X 轴**。
 7. 将**聚合**设置为**词条**，将**字段**设置为 **OriginWeather**。
 8. 将**排序依据**设置为 `指标: FlightDelayMin`，**顺序**设置为**降序**，**大小**设置为 `8`。
 
+   ::: info NOTE
    任何八或更高的数字都会显示所有可用的 `OriginWeather` 词条。
-   {: .note}
+   :::
 
 9. 选择**更新**。
 
    图表显示了每种出发地天气类型的平均延误。最大的平均延误是 `破坏性风`，如下图所示。
 
-   ![按出发地天气显示平均航班延误的条形图]({{site.url}}{{site.baseurl}}/images/dashboards/example-bar-chart-flight-delay.png)
+   *按出发地天气显示平均航班延误的条形图*
 
 ## 配置条形图
 
-条形图与其他基于聚合的可视化共享相同的配置选项卡。有关每个选项卡的信息，请参阅[配置可视化]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/configuring-viz/)。
+条形图与其他基于聚合的可视化共享相同的配置选项卡。有关每个选项卡的信息，请参阅[配置可视化](/dashboards/visualize/visualize-app/configuring-viz)。
 
 ### 数据选项卡
 
@@ -81,5 +77,5 @@ redirect_from:
 
 ## 后续步骤
 
-- 要选择不同的可视化类型，请参阅[可视化类型]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualize-app/viz-types/)。
-- 要将此可视化添加到仪表板，请参阅[创建仪表板]({{site.url}}{{site.baseurl}}/dashboards/dashboard/)。
+- 要选择不同的可视化类型，请参阅[可视化类型](/dashboards/visualize/visualize-app/viz-types)。
+- 要将此可视化添加到仪表板，请参阅[创建仪表板](/dashboards/dashboard/)。

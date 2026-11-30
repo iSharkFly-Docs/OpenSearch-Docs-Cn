@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 稀有词
-parent: 桶聚合
-nav_order: 155
 ---
 
 # 稀有词聚合
 
 `rare_terms` 聚合是一种桶聚合，用于识别数据集中不频繁的词项。与查找最常见词项的 `terms` 聚合相反，`rare_terms` 聚合查找出现频率最低的词项。`rare_terms` 聚合适用于异常检测、长尾分析和异常报告等应用。
 
+::: danger WARNING
 可以使用 `terms` 通过按升序计数排序返回的值（`"order": {"count": "asc"}`）来搜索不频繁的值。但是，我们强烈不建议这种做法，因为在涉及多个分片时可能导致不准确的结果。全局不频繁的词项可能不会在每个单独的分片上显示为不频繁，或者可能完全不在某些分片返回的最不频繁结果中。相反，在一个分片上不频繁出现的词项可能在另一个分片上很常见。在这两种情况下，稀有词都可能在分片级聚合期间被遗漏，导致整体结果不正确。我们建议使用专门设计来更准确地处理这些情况的 `rare_terms` 聚合，而不是 `terms` 聚合。
-{: .warning}
+:::
 
 ## 近似结果
 
@@ -39,17 +37,15 @@ nav_order: 155
 
 ### 管理灵敏度误差
 
-灵敏度误差随唯一值的总数线性增加。有关估计唯一值数量的信息，请参阅[基数聚合]({{site.url}}{{site.baseurl}}/aggregations/metric/cardinality/)。
+灵敏度误差随唯一值的总数线性增加。有关估计唯一值数量的信息，请参阅[基数聚合](/aggregations/metric/cardinality)。
 
 即使对于具有 10-20 百万个唯一值的数据集，在默认 `precision` 下，灵敏度误差也很少超过 2.5%。对于 `precision` 为 `0.00001`，灵敏度误差很少高于 0.6%。但是，非常低的绝对稀有值数量可能会导致错误率出现大的差异（如果只有两个稀有值，遗漏其中一个会导致 50% 的错误率）。
-
 
 ## 与其他聚合的兼容性
 
 `rare_terms` 聚合使用广度优先收集模式，与某些需要在某些子聚合和嵌套配置中使用深度优先收集模式的聚合不兼容。
 
-有关 OpenSearch 中广度优先搜索的更多信息，请参阅[收集模式]({{site.url}}{{site.baseurl}}/aggregations/bucket/terms#collect-mode)。
-
+有关 OpenSearch 中广度优先搜索的更多信息，请参阅[收集模式](/aggregations/bucket/terms#collect-mode)。
 
 ## 参数
 
@@ -63,7 +59,6 @@ nav_order: 155
 | `include`             | 可选          | Array/regex     | 要包含在结果中的词项。可以是正则表达式或值数组。 |
 | `exclude`             | 可选          | Array/regex     | 要从结果中排除的词项。可以是正则表达式或值数组。 |
 | `missing`             | 可选          | String          | 用于没有被聚合字段值的文档的值。 |
-
 
 ## 示例
 
@@ -83,7 +78,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -124,7 +118,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
 }
 ```
 
-
 ## 文档计数限制
 
 使用 `max_doc_count` 参数指定 `rare_terms` 聚合可以返回的最大文档计数。`rare_terms` 返回的词项数量没有限制，因此大的 `max_doc_count` 值可能会返回非常大的结果集。因此，`100` 是允许的最大 `max_doc_count`。
@@ -145,7 +138,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应显示有七个目的地机场代码符合出现在两个或更少文档中的标准，包括前面示例中的两个：
 
@@ -204,7 +196,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
 }
 ```
 
-
 ## 过滤（包含和排除）
 
 使用 `include` 和 `exclude` 参数过滤 `rare_terms` 聚合返回的值。两个参数都可以包含在同一聚合中。`exclude` 过滤器优先；任何排除的值都会从结果中删除，无论它们是否被明确包含。
@@ -219,7 +210,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
   "include": "A.*"
 }
 ```
-
 
 ### 示例：过滤
 
@@ -241,7 +231,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应显示符合过滤要求的两个机场代码：
 
@@ -280,7 +269,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
 }
 ```
 
-
 ### 示例：使用数组输入进行过滤
 
 以下示例返回 OpenSearch Dashboards 示例航班数据中最多出现两次的所有目的地机场代码，但指定要排除的机场代码数组：
@@ -300,7 +288,6 @@ GET /opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应省略了排除的机场代码：
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Split event
-parent: 处理器
-grand_parent: 管道
-nav_order: 340
 ---
 
 # Split event processor
@@ -19,7 +15,7 @@ The following table describes the configuration options for the `split_event` pr
 | `field`          | String  | The event field to be split.                                                           |
 | `delimiter_regex`| String  | The regular expression used as the delimiter for splitting the field.                         |
 | `delimiter`      | String  | The delimiter used for splitting the field. If not specified, the default delimiter is used.  |
-| `split_when`     | String  | A [conditional expression]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/expression-syntax/) that determines whether the processor is applied to the event. If the condition evaluates to `false`, the event remains unchanged. Default is `null` (all events are processed). |
+| `split_when`     | String  | A [conditional expression](/data-prepper/pipelines/expression-syntax) that determines whether the processor is applied to the event. If the condition evaluates to `false`, the event remains unchanged. Default is `null` (all events are processed). |
 
 # Usage
 
@@ -36,7 +32,6 @@ split-event-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
 When an event contains the following example input:
 
@@ -67,6 +62,3 @@ split-event-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
-
-

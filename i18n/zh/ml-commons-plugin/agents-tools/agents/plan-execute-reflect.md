@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 计划-执行-反思代理
-has_children: false
-has_toc: false
-nav_order: 40
-parent: 代理
-grand_parent: 代理和工具
 ---
 
 # 计划-执行-反思代理
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
 计划-执行-反思代理旨在解决需要迭代推理和逐步执行的复杂任务。这些代理使用一个大型语言模型 (LLM)——_规划器_——来创建和更新计划，并使用另一个 LLM（或默认情况下使用同一个 LLM）通过内置对话代理执行每个单独的步骤。
 
@@ -56,12 +49,12 @@ POST /_plugins/_ml/agents/_register
   "app_type": "os_chat"
 }
 ```
-{% include copy-curl.html %}
 
+::: tip TIP
 提供工具的详细描述非常重要，以便 LLM 可以决定在哪些情况下使用这些工具。
-{: .tip}
+:::
 
-有关 Register Agent API 请求字段的更多信息，请参阅[请求正文字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/#request-body-fields)。
+有关 Register Agent API 请求字段的更多信息，请参阅[请求正文字段](/ml-commons-plugin/api/agent-apis/register-agent#request-body-fields)。
 
 ## 支持的 LLM
 
@@ -73,9 +66,9 @@ POST /_plugins/_ml/agents/_register
 
 要请求对 LLM 的默认支持，[在 ML Commons 存储库中创建功能请求问题](https://github.com/opensearch-project/ml-commons/issues)。
 
-有关使用计划-执行-反思代理的分步教程，请参阅[构建计划-执行-反思代理]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
+有关使用计划-执行-反思代理的分步教程，请参阅[构建计划-执行-反思代理](/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
 
-要使用特定模型配置计划-执行-反思代理，您需要在[步骤 1(a)：创建连接器]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-1a-create-a-connector)中修改连接器，并在[步骤 2：创建代理]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-2-create-an-agent)中提供特定于模型的 `llm_interface` 参数：
+要使用特定模型配置计划-执行-反思代理，您需要在[步骤 1(a)：创建连接器](/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-1a-create-a-connector)中修改连接器，并在[步骤 2：创建代理](/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-2-create-an-agent)中提供特定于模型的 `llm_interface` 参数：
 
 ```json
 "parameters": {
@@ -83,7 +76,7 @@ POST /_plugins/_ml/agents/_register
 }
 ```
 
-有关 `_llm_interface` 字段的有效值，请参阅[请求正文字段]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/#request-body-fields)。
+有关 `_llm_interface` 字段的有效值，请参阅[请求正文字段](/ml-commons-plugin/api/agent-apis/register-agent#request-body-fields)。
 
 以下示例提供了支持的模型的连接器和代理创建请求。
 
@@ -121,7 +114,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 要使用 Anthropic Claude Sonnet 4.6 模型创建计划-执行-反思代理，请使用以下请求：
 
@@ -155,7 +147,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### OpenAI GPT-4o
 
@@ -187,7 +178,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 然后注册模型并注册代理，在 `_llm_interface` 字段中指定 `openai/v1/chat/completions`。
 
@@ -225,7 +215,6 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 然后注册模型并注册代理，在 `_llm_interface` 字段中指定 `bedrock/converse/deepseek_r1`。
  
@@ -234,15 +223,14 @@ POST /_plugins/_ml/connectors/_create
 ```json
 "You are a helpful assistant. You can ask Human to use tools to look up information that may be helpful in answering the users original question. The tools the human can use are:\n[${parameters._tools.toString()}]\n\nIf need to use tool, return which tool should be used and the input to user is enough. User will run the tool to get information. To make it easier for user to parse the response to know whether they should invoke a tool or not, please also return \"stop_reason\", it only return one of two enum values: [end_turn, tool_use], add a random tool call id to differenciate in case same tool invoked multiple times. Tool call id follow this pattern \"tool_use_<random string>\". The random string should be some UUID.\n\nFor example, you should return a json like this if need to use tool:\n{\"stop_reason\": \"tool_use\", \"tool_calls\": [{\"id\":\"tool_use_IIHBxMgOTjGb6ascCiOILg\",tool_name\":\"search_opensearch_index\",\"input\": {\"index\":\"population_data\",\"query\":{\"query\":{\"match\":{\"city\":\"New York City\"}}}}}]}\n\nIf don't need to use tool, return a json like this:\n{\"stop_reason\": \"end_turn\", \"message\": {\"role\":\"user\",\"content\":[{\"text\":\"What is the most popular song on WZPZ?\"}]}}\n\nNOTE: Don't wrap response in markdown ```json<response>```. For example don't return ```json\\n{\"stop_reason\": \"end_turn\", \"message\": {\"role\":\"user\",\"content\":[{\"text\":\"What is the most popular song on WZPZ?\"}]}}```\n"
 ```
-{% include copy.html %}
 
 ## 跟踪代理执行和记忆
 
-当您使用 [Agent Execute API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/) 异步执行计划-执行-反思代理时，API 在代理启动后返回 `memory_id` 和规划器代理的 `parent_interaction_id`。
+当您使用 [Agent Execute API](/ml-commons-plugin/api/agent-apis/execute-agent) 异步执行计划-执行-反思代理时，API 在代理启动后返回 `memory_id` 和规划器代理的 `parent_interaction_id`。
 
 在最终响应中，API 还返回 `executor_agent_memory_id` 和 `executor_agent_parent_interaction_id`，它们对应于负责执行计划每个步骤的内部执行器代理。`executor_agent_memory_id` 和 `executor_agent_parent_interaction_id` 在它们可用时立即在任务中更新，即使在代理完成执行之前也是如此。这使得能够实时跟踪执行过程。
 
-有关完整示例，请参阅[构建计划-执行-反思代理]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#test-the-agent)。
+有关完整示例，请参阅[构建计划-执行-反思代理](/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#test-the-agent)。
 
 ## 默认提示
 
@@ -359,8 +347,9 @@ When you deliver your final result, include a comprehensive report. This report 
 6. The final response should be fully self-contained and detailed, allowing a user to understand the full investigation without needing to reference prior messages and steps.
 ````
 
+::: tip TIP
 我们不建议修改响应格式说明。如果您打算修改任何提示，可以通过使用 `${parameters.plan_execute_reflect_response_format}` 参数注入响应格式说明。
-{: .tip}
+:::
 
 ### 自定义规划器系统提示的部分
 
@@ -387,7 +376,6 @@ POST /_plugins/_ml/agents/your_agent_id/_execute?async=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 执行器系统提示
 
@@ -450,7 +438,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 您还可以在代理执行期间修改提示：
 
@@ -464,20 +451,18 @@ POST /_plugins/_ml/agents/your_agent_id/_execute?async=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 跟踪令牌使用情况
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 计划-执行-反思代理支持令牌使用跟踪，它为代理执行期间每次 LLM 调用提供有关令牌消耗的详细指标，包括规划、执行（使用子代理）和反思 LLM 调用。子代理令牌数据会自动合并到父代理的令牌使用报告中。
 
-要启用令牌使用跟踪，请在执行代理时将 `include_token_usage` 参数设置为 `true`。响应将包含一个 `token_usage` 输出，其中包含每轮和每模型聚合指标。有关令牌使用字段的详细信息以及不同模型提供程序如何计算令牌，请参阅 Execute Agent API 文档中的[跟踪令牌使用情况]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#tracking-token-usage)。
+要启用令牌使用跟踪，请在执行代理时将 `include_token_usage` 参数设置为 `true`。响应将包含一个 `token_usage` 输出，其中包含每轮和每模型聚合指标。有关令牌使用字段的详细信息以及不同模型提供程序如何计算令牌，请参阅 Execute Agent API 文档中的[跟踪令牌使用情况](/ml-commons-plugin/api/agent-apis/execute-agent#tracking-token-usage)。
 
 ## 后续步骤
 
-- 要了解更多关于注册代理的信息，请参阅 [Register Agent API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/)。
-- 有关支持的工具列表，请参阅[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
-- 有关使用计划-执行-反思代理的分步教程，请参阅[构建计划-执行-反思代理]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
-- 有关支持的 API，请参阅[代理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/)。
-- 要使用工作流模板创建代理和工具，请参阅 [AI 搜索工作流]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/index/)。
+- 要了解更多关于注册代理的信息，请参阅 [Register Agent API](/ml-commons-plugin/api/agent-apis/register-agent)。
+- 有关支持的工具列表，请参阅[工具](/ml-commons-plugin/agents-tools/tools/)。
+- 有关使用计划-执行-反思代理的分步教程，请参阅[构建计划-执行-反思代理](/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
+- 有关支持的 API，请参阅[代理 API](/ml-commons-plugin/api/agent-apis/)。
+- 要使用工作流模板创建代理和工具，请参阅 [AI 搜索工作流](/vector-search/ai-search/workflows/index/)。

@@ -1,17 +1,14 @@
 ---
-layout: default
 title: 通知访问控制
-nav_order: 30
-parent: 通知
-has_children: false
 ---
 
 # 通知访问控制
 
 通知与安全插件的资源共享和访问控制框架集成，为通知配置提供文档级授权。通知配置是通道的底层文档，因此共享配置可控制对相应通道的访问。资源共享替换了旧的 `opensearch.notifications.general.filter_by_backend_roles` 设置，并允许资源所有者向用户、角色或后端角色授予特定的访问级别。
 
-有关端到端框架概念和 API，请参阅[资源共享和访问控制]({{site.url}}{{site.baseurl}}/security/access-control/resources/)。
-{: .note}
+::: info NOTE
+有关端到端框架概念和 API，请参阅[资源共享和访问控制](/security/access-control/resources/)。
+:::
 
 ## 资源配置
 
@@ -29,8 +26,9 @@ has_children: false
 
 要为通知启用资源共享，请将通知配置资源类型添加到受保护类型列表中，并在集群范围内启用资源共享。
 
+::: warning IMPORTANT
 仅限管理员：这些设置只能由具有更新集群设置权限的集群管理员配置。
-{: .important }
+:::
 
 ### 使用 opensearch.yml 配置
 
@@ -42,7 +40,6 @@ plugins.security.system_indices.enabled: true
 plugins.security.resource_sharing.protected_types:
   - "notification_config"
 ```
-{% include copy.html %}
 
 添加到 `opensearch.yml` 的设置在集群重启后生效。
 
@@ -59,12 +56,12 @@ PUT _cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 `plugins.security.system_indices.enabled` 设置无法使用集群设置 API 更新，因此请在 `opensearch.yml` 中设置它。
 
+::: info NOTE
 将通知配置资源类型添加到现有配置时，请在 `protected_types` 数组中包含所有先前配置的资源类型。
-{: .note}
+:::
 
 ## 通知访问级别
 
@@ -79,7 +76,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/notifications/channels/get'
 - 'cluster:admin/opensearch/notifications/features'
 ```
-{% include copy.html %}
 
 ### notifications_read_write
 
@@ -92,7 +88,6 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/notifications/feature/send'
 - 'cluster:admin/opensearch/notifications/test_notification'
 ```
-{% include copy.html %}
 
 ### notifications_full_access
 
@@ -106,17 +101,18 @@ PUT _cluster/settings
 - 'cluster:admin/opensearch/notifications/test_notification'
 - 'cluster:admin/security/resource/share'
 ```
-{% include copy.html %}
 
+::: info NOTE
 这些访问级别是预定义的，无法修改。要请求其他访问级别，请在 [Notifications GitHub 仓库](https://github.com/opensearch-project/notifications/)中创建问题。
-{: .note}
+:::
 
 ## 从旧框架迁移
 
 在启用资源共享并将通知配置资源类型标记为受保护后，集群管理员必须运行迁移 API，将现有通知共享信息从旧框架传输到新的资源共享系统。在运行迁移之前，现有通知配置没有共享记录，因此所有用户（包括创建它们的用户）都无法访问它们。
 
+::: warning IMPORTANT
 仅限管理员：迁移 API 只能由具有超级管理员或 REST 管理员权限的集群管理员执行。
-{: .important }
+:::
 
 通知配置文档在 `metadata.access` 下跟踪其授权的后端角色，并且不存储每个用户的所有者。将 `backend_roles_path` 设置为 `/metadata/access`。`username_path` 参数是必需的且不能为空，因此将其指向通知文档不包含的字段，如 `/metadata/owner`。路径解析为无值，因此所有权回退到 `default_owner`。
 
@@ -134,7 +130,6 @@ POST _plugins/_security/api/resources/migrate
   }
 }
 ```
-{% include copy-curl.html %}
 
 将 `<replace-with-existing-user>` 替换为应该拥有通知配置的现有用户的用户名。由于通知文档不携带所有者名称，因此每个迁移的配置都归属于此用户。将 `<select-appropriate-access-level>` 替换为可用的通知访问级别之一：`notifications_read_only`、`notifications_read_write` 或 `notifications_full_access`。迁移以此访问级别与存储在其 `metadata.access` 字段中的后端角色共享每个配置。如果省略 `default_access_level`，迁移将使用 `notifications_read_only`。没有后端角色的配置在没有共享的情况下迁移，因此只有默认所有者可以访问它们。
 
@@ -142,6 +137,6 @@ POST _plugins/_security/api/resources/migrate
 
 以下页面提供有关资源共享的更多信息：
 
-- [资源共享和访问控制]({{site.url}}{{site.baseurl}}/security/access-control/resources/)
-- [资源共享 API]({{site.url}}{{site.baseurl}}/security/access-control/resource-sharing-api/)
-- [资源访问管理]({{site.url}}{{site.baseurl}}/dashboards/management/resource-sharing/)
+- [资源共享和访问控制](/security/access-control/resources/)
+- [资源共享 API](/security/access-control/resource-sharing-api/)
+- [资源访问管理](/dashboards/management/resource-sharing)

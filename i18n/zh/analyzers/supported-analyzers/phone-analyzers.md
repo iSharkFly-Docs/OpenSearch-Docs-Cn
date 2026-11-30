@@ -1,24 +1,21 @@
 ---
-layout: default
 title: 电话 number analyzers
-parent: 分析器
-nav_order: 140
 ---
 
 # Phone number analyzers
 
 The `analysis-phonenumber` plugin provides analyzers and tokenizers for parsing phone numbers. A dedicated analyzer is required because parsing phone numbers is a non-trivial task (even though it might seem trivial at first glance). For common misconceptions regarding phone number parsing, see [Falsehoods programmers believe about phone numbers](https://github.com/google/libphonenumber/blob/master/FALSEHOODS.md).
 
-
 OpenSearch supports the following phone number analyzers:
 
-* [`phone`](#the-phone-analyzer): An [index analyzer]({{site.url}}{{site.baseurl}}/analyzers/index-analyzers/) to use at indexing time.
-* [`phone-search`](#the-phone-search-analyzer): A [search analyzer]({{site.url}}{{site.baseurl}}/analyzers/search-analyzers/) to use at search time.
+* [`phone`](#the-phone-analyzer): An [index analyzer](/analyzers/index-analyzers) to use at indexing time.
+* [`phone-search`](#the-phone-search-analyzer): A [search analyzer](/analyzers/search-analyzers) to use at search time.
 
 Internally, the plugin uses the [`libphonenumber`](https://github.com/google/libphonenumber) library and follows its parsing rules.
 
+::: info NOTE
 The phone number analyzers are not meant to find phone numbers in larger texts. Instead, you should use them on fields that only contain phone numbers.
-{: .note}
+:::
 
 ## Installing the plugin
 
@@ -66,7 +63,6 @@ PUT /example-phone
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## The phone analyzer
 
@@ -79,7 +75,6 @@ GET /example-phone/_analyze
   "text" : "+41 60 555 12 34"
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 GET /example-phone/_analyze
@@ -88,7 +83,6 @@ GET /example-phone/_analyze
   "text" : "+41 60 555 12 34"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated n-grams:
 
@@ -106,7 +100,6 @@ GET /example-phone/_analyze
   "text" : "060 555 12 34"
 }
 ```
-{% include copy-curl.html %}
 
 ## The phone-search analyzer
 
@@ -119,7 +112,6 @@ GET /example-phone/_analyze
   "text" : "+41 60 555 12 34"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the following tokens:
 

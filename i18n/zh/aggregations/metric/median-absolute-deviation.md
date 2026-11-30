@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 中位数绝对偏差
-parent: 指标聚合
-nav_order: 65
-redirect_from:
-  - /query-dsl/aggregations/metric/median-absolute-deviation/
 ---
 
 # 中位数绝对偏差聚合
@@ -18,7 +13,6 @@ redirect_from:
 ```
 median_absolute_deviation = median( | x<sub>i</sub> - median(x<sub>i</sub>) | )
 ```
-
 
 由于内存限制，OpenSearch 估计 `median_absolute_deviation`，而不是直接计算它。这种估计的计算成本很高。您可以调整估计准确性和性能之间的权衡。有关更多信息，请参阅[调整估计准确性](#调整估计准确性)。
 
@@ -49,7 +43,6 @@ GET opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -85,7 +78,7 @@ GET opensearch_dashboards_sample_data_flights/_search
 
 OpenSearch 在计算 `median_absolute_deviation` 时会忽略缺失值和空值。
 
-您可以为聚合字段的缺失实例分配一个值。有关更多信息，请参阅[缺失聚合]({{site.url}}{{site.baseurl}}/aggregations/bucket/missing/)。
+您可以为聚合字段的缺失实例分配一个值。有关更多信息，请参阅[缺失聚合](/aggregations/bucket/missing)。
 
 ## 调整估计准确性
 
@@ -105,14 +98,12 @@ GET opensearch_dashboards_sample_data_flights/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 估计误差取决于数据集，但即使对于低至 `100` 的 `compression` 值，通常也低于 5%。（此处使用的低示例值 `10` 是为了说明权衡效果，不建议使用。）
 
 请注意以下响应中减少的计算时间（`took` 时间）和估计参数的略低准确性值。
 
 作为参考，OpenSearch 对 `DistanceMiles` 中位数绝对偏差的最佳估计（将 `compression` 设置为任意高值）为 `1831.076904296875`：
-
 
 ```json
 {

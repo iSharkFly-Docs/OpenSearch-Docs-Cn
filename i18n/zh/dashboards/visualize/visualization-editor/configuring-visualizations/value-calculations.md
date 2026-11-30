@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 值计算
-parent: 配置可视化
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 20
 ---
 
 # 值计算

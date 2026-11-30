@@ -1,13 +1,10 @@
 ---
-layout: default
 title: 谓词词元过滤器
-parent: 词元过滤器
-nav_order: 340
 ---
 
 # Predicate token filter
 
-The `predicate_token_filter` evaluates whether tokens should be kept or discarded, depending on the conditions defined in a custom script. The tokens are evaluated in the analysis predicate context. This filter supports only inline Painless scripts. For more information, see [Painless scripting language]({{site.url}}{{site.baseurl}}/scripting/painless/).
+The `predicate_token_filter` evaluates whether tokens should be kept or discarded, depending on the conditions defined in a custom script. The tokens are evaluated in the analysis predicate context. This filter supports only inline Painless scripts. For more information, see [Painless scripting language](/scripting/painless/).
 
 ## 参数
 
@@ -43,7 +40,6 @@ PUT /predicate_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -56,7 +52,6 @@ POST /predicate_index/_analyze
   "analyzer": "predicate_analyzer"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

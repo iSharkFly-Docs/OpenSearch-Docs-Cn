@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 拉脱维亚语
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 230
 ---
 
 # 拉脱维亚语分析器
@@ -23,7 +19,6 @@ PUT /latvian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 词干排除
 
@@ -44,7 +39,6 @@ PUT index_with_stem_exclusion_latvian_analyzer
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 拉脱维亚语分析器 internals
 
@@ -105,7 +99,6 @@ PUT /latvian-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -118,7 +111,6 @@ POST /latvian-index/_analyze
   "text": "Studenti mācās Latvijas universitātēs. Viņu numuri ir 123456."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含生成的词元：
 

@@ -1,16 +1,14 @@
 ---
-layout: default
 title: 单词分隔符图
-parent: 词元过滤器
-nav_order: 480
 ---
 
 # Word delimiter graph token filter
 
 The `word_delimiter_graph` token filter is used to splits token on predefined characters and also offers optional token normalization based on customizable rules.
 
+::: info NOTE
 The `word_delimiter_graph` filter is used to remove punctuation from complex identifiers like part numbers or product IDs. In such cases, it is best used with the `keyword` tokenizer. For hyphenated words, use the `synonym_graph` token filter instead of the `word_delimiter_graph` filter because users frequently search for these terms both with and without hyphens.
-{: .note}
+:::
 
 By default, the filter applies the following rules.
 
@@ -22,8 +20,9 @@ By default, the filter applies the following rules.
 | Splits tokens when there is a transition between letters and numbers.  | `T1000`         | `T`, `1000`   |
 | Removes the possessive ('s) from the end of tokens.  | `John's`        | `John`  |
 
+::: warning IMPORTANT
 It's important **not** to use tokenizers that strip punctuation, like the `standard` tokenizer, with this filter. Doing so may prevent proper token splitting and interfere with options like `catenate_all` or `preserve_original`. We recommend using this filter with a `keyword` or `whitespace` tokenizer.
-{: .important}
+:::
 
 ## 参数
 
@@ -74,7 +73,6 @@ PUT /my-custom-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -87,7 +85,6 @@ GET /my-custom-index/_analyze
   "text": "FastCar's Model2023"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

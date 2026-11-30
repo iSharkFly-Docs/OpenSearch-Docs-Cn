@@ -1,9 +1,5 @@
 ---
-layout: default
 title: cidrContains()
-parent: Functions
-grand_parent: 管道
-nav_order: 5
 ---
 
 <!-- vale off -->
@@ -21,7 +17,6 @@ For example, if your data contains an IP address field named `client.ip` and you
 ```
 cidrContains('/client.ip', '192.168.0.0/16', '10.0.0.0/8')
 ```
-{% include copy.html %}
 
 This function returns `true` if the IP address matches any of the specified CIDR blocks or `false` if it does not.
 
@@ -50,7 +45,6 @@ cidr-allowlist-pipeline:
         index_type: custom
         index: logs-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test this pipeline using the following command:
 
@@ -63,7 +57,6 @@ curl -ksS -X POST "https://localhost:2021/events" \
     {"client":{"ip":"fd00::1234"},"msg":"allowed ULA IPv6"}
   ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 

@@ -1,9 +1,5 @@
 ---
-layout: default
 title: ICU
-parent: 语言分析器
-grand_parent: 分析器
-nav_order: 205
 ---
 
 # ICU 分析器
@@ -19,11 +15,10 @@ nav_order: 205
 ```bash
 bin/opensearch-plugin install analysis-icu
 ```
-{% include copy.html %}
 
 安装后，重新启动您的 OpenSearch 集群以使插件生效。
 
-有关安装插件的更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
+有关安装插件的更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins)。
 
 ## ICU 插件组件
 
@@ -31,22 +26,21 @@ bin/opensearch-plugin install analysis-icu
 
 ### 分词器
 
-- [`icu_tokenizer`]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/icu-tokenizer/)：使用 ICU Unicode 文本分割规则对文本进行分词。对于单词之间没有空格的语言，比标准分词器更准确。
+- [`icu_tokenizer`](/analyzers/tokenizers/icu-tokenizer)：使用 ICU Unicode 文本分割规则对文本进行分词。对于单词之间没有空格的语言，比标准分词器更准确。
 
 ### 字符过滤器
 
-- [`icu_normalizer`]({{site.url}}{{site.baseurl}}/analyzers/character-filters/icu-normalization/)：将字符规范化为其规范的 Unicode 形式。可以配置不同的规范化模式（NFC、NFD、NFKC、NFKD）。
+- [`icu_normalizer`](/analyzers/character-filters/icu-normalization)：将字符规范化为其规范的 Unicode 形式。可以配置不同的规范化模式（NFC、NFD、NFKC、NFKD）。
 
 ### 词元过滤器
 
 - `icu_normalizer`：将词元规范化为规范的 Unicode 形式（与字符过滤器相同，但对词元进行操作）。
-- [`icu_folding`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-folding/)：执行 Unicode 规范化和大小写折叠，包括删除变音符号。比 `asciifolding` 过滤器更全面。
-- [`icu_transform`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-transform/)：应用 ICU 转换进行音译，例如在脚本之间转换（例如，从西里尔字母到拉丁字母）。
+- [`icu_folding`](/analyzers/token-filters/icu-folding)：执行 Unicode 规范化和大小写折叠，包括删除变音符号。比 `asciifolding` 过滤器更全面。
+- [`icu_transform`](/analyzers/token-filters/icu-transform)：应用 ICU 转换进行音译，例如在脚本之间转换（例如，从西里尔字母到拉丁字母）。
 
 ### 字段类型
 
-- [`icu_collation_keyword`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/icu-collation-keyword/)：为排序和范围查询提供特定语言的排序规则。
-
+- [`icu_collation_keyword`](/mappings/supported-field-types/icu-collation-keyword/)：为排序和范围查询提供特定语言的排序规则。
 
 ## ICU 分析器的工作原理
 
@@ -68,8 +62,9 @@ bin/opensearch-plugin install analysis-icu
 - **多语言应用程序**：包含需要统一文本处理的多种语言的搜索索引。
 - **Unicode 密集内容**：包含特殊 Unicode 字符、连字或组合标记的文档。
 
+::: info NOTE
 与 `cjk` 分析器的二元分词方法相比，`icu_analyzer` 为 CJK 文本提供了更好的单词边界检测。
-{: .note}
+:::
 
 ## 与其他分析器的比较
 
@@ -87,9 +82,9 @@ bin/opensearch-plugin install analysis-icu
 
 对于大多数搜索应用程序，准确性改进证明了性能开销是合理的，特别是在处理非拉丁脚本或多语言内容时。影响在索引期间最为明显；查询时分析对搜索延迟的影响很小。
 
+::: tip TIP
 使用您用例中的代表性数据评估 `icu_analyzer`，以验证性能是否满足您的要求。
-{: .tip}
-
+:::
 
 ## 示例：使用 ICU 分析器
 
@@ -108,7 +103,6 @@ PUT /multilingual-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例：使用 ICU 分析器分析文本
 
@@ -121,7 +115,6 @@ POST /_analyze
   "text": "東京は日本の首都です。OpenSearch supports advanced Unicode processing with café and naïve!"
 }
 ```
-{% include copy-curl.html %}
 
 分析器在自然单词边界处对日文字符进行分词，并规范化带重音的拉丁字符。在此示例中，`café` 通过 Unicode 大小写折叠变为 `cafe`，`naïve` 变为 `naive`。响应演示了日文和英文文本的正确分割：
 
@@ -268,14 +261,13 @@ PUT /custom-icu-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 相关文档
 
-- [ICU 分词器]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/icu-tokenizer/) -- Unicode 文本分割
-- [ICU 规范化字符过滤器]({{site.url}}{{site.baseurl}}/analyzers/character-filters/icu-normalization/) -- 字符级 Unicode 规范化
-- [ICU 折叠词元过滤器]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-folding/) -- 大小写折叠和变音符号删除
-- [ICU 转换词元过滤器]({{site.url}}{{site.baseurl}}/analyzers/token-filters/icu-transform/) -- 音译和文本转换
-- [ICU 排序规则关键字字段]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/icu-collation-keyword/) -- 特定语言的排序
-- [CJK 分析器]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/cjk/) -- CJK 文本的替代方案
-- [管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/#installing-plugins) -- 插件安装指南
+- [ICU 分词器](/analyzers/tokenizers/icu-tokenizer) -- Unicode 文本分割
+- [ICU 规范化字符过滤器](/analyzers/character-filters/icu-normalization) -- 字符级 Unicode 规范化
+- [ICU 折叠词元过滤器](/analyzers/token-filters/icu-folding) -- 大小写折叠和变音符号删除
+- [ICU 转换词元过滤器](/analyzers/token-filters/icu-transform) -- 音译和文本转换
+- [ICU 排序规则关键字字段](/mappings/supported-field-types/icu-collation-keyword/) -- 特定语言的排序
+- [CJK 分析器](/analyzers/language-analyzers/cjk) -- CJK 文本的替代方案
+- [管理 OpenSearch 插件](/install-and-configure/plugins#installing-plugins) -- 插件安装指南

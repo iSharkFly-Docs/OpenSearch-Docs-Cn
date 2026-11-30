@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji 词干提取器
-parent: 词元过滤器
-nav_order: 235
 ---
 
 # Kuromoji stemmer token filter
@@ -16,7 +13,7 @@ The filter makes conversions such as the following:
 
 ## 安装
 
-The `kuromoji_stemmer` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_stemmer` token filter requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -26,8 +23,9 @@ Parameter | 数据类型 | Description
 :--- | :--- | :---
 `minimum_length` | Integer | The minimum number of characters a token must have for the trailing long vowel mark to be removed. Tokens shorter than this threshold are passed through unchanged. Default is `4`.
 
+::: info NOTE
 The default minimum length of `4` prevents short words such as カー (car, two characters) from being incorrectly stemmed to カ.
-{: .note}
+:::
 
 ## 示例
 
@@ -55,7 +53,6 @@ PUT /kuromoji-stemmer-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the analyzer with katakana loanwords (meaning "I use a computer and printer"):
 
@@ -66,7 +63,6 @@ POST /kuromoji-stemmer-index/_analyze
   "text": "コンピューターとプリンターを使う"
 }
 ```
-{% include copy-curl.html %}
 
 The response shows the trailing long vowel marks removed from both words:
 
@@ -114,6 +110,6 @@ The response shows the trailing long vowel marks removed from both words:
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji tokenizer]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/kuromoji/)
-- [Kuromoji base form token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-baseform/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji tokenizer](/analyzers/tokenizers/kuromoji)
+- [Kuromoji base form token filter](/analyzers/token-filters/kuromoji-baseform)

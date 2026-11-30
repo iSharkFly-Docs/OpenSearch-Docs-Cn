@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 指标图
-parent: 可视化类型
-grand_parent: 使用查询创建可视化
-great_grand_parent: 构建数据可视化
-nav_order: 45
 ---
 
 # 可视化编辑器中的指标图
@@ -13,7 +8,7 @@ nav_order: 45
 
 ## 创建指标图
 
-以下示例演示基本的指标可视化。在开始之前，请完成[先决条件]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/#prerequisites)。
+以下示例演示基本的指标可视化。在开始之前，请完成[先决条件](/dashboards/visualize/visualization-editor/#prerequisites)。
 
 ### 基本指标图
 
@@ -22,7 +17,6 @@ nav_order: 45
 ```sql
 source = opensearch_dashboards_sample_data_flights | FIELDS AvgTicketPrice
 ```
-{% include copy.html %}
 
 运行此查询后，选择**指标**作为图表类型。编辑器映射字段如下：
 
@@ -30,7 +24,7 @@ source = opensearch_dashboards_sample_data_flights | FIELDS AvgTicketPrice
 
 结果是一个显示最后一个票价值的大数字，如下图所示。
 
-![显示最后平均票价的指标图]({{site.url}}{{site.baseurl}}/images/dashboards/visualization-editor/metric-chart-basic-result.png){: width="100%" }
+*显示最后平均票价的指标图*
 
 ## 配置指标图
 
@@ -46,7 +40,7 @@ source = opensearch_dashboards_sample_data_flights | FIELDS AvgTicketPrice
 
 ### 拆分
 
-在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
+在**拆分方式**下拉列表中，选择一个字段按值将图表拆分为单独的元素。有关更多信息，请参阅[拆分](/dashboards/visualize/visualization-editor/configuring-visualizations/#split)。
 
 ### 指标
 
@@ -61,15 +55,15 @@ source = opensearch_dashboards_sample_data_flights | FIELDS AvgTicketPrice
 
 | 设置 | 描述 |
 | --- | --- |
-| **计算** | 确定如何将多个数据点简化为单个值。支持的值：**最后 \***、**最后**、**第一 \***、**第一**、**最小**、**最大**、**中位数**、**方差**、**去重计数**、**计数**、**总计**。有关更多信息，请参阅[值计算]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations/)。 |
+| **计算** | 确定如何将多个数据点简化为单个值。支持的值：**最后 \***、**最后**、**第一 \***、**第一**、**最小**、**最大**、**中位数**、**方差**、**去重计数**、**计数**、**总计**。有关更多信息，请参阅[值计算](/dashboards/visualize/visualization-editor/configuring-visualizations/value-calculations)。 |
 
 ### 阈值
 
-有关配置阈值的信息，请参阅[阈值]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds/)。
+有关配置阈值的信息，请参阅[阈值](/dashboards/visualize/visualization-editor/configuring-visualizations/thresholds)。
 
 ### 标准选项
 
-有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项]({{site.url}}{{site.baseurl}}/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options/)。
+有关配置单位、单位后缀和小数精度的信息，请参阅[标准选项](/dashboards/visualize/visualization-editor/configuring-visualizations/standard-options)。
 
 ### 文本大小
 

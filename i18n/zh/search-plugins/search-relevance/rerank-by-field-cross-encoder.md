@@ -1,19 +1,13 @@
 ---
-layout: default
 title: 使用交叉编码器按字段重排序
-parent: 重排序搜索结果
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 30
 ---
 
 # 使用交叉编码器模型按字段重排序
-**2.18 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.18 版本引入" />
 
 在本教程中，您将学习如何使用托管在 Amazon SageMaker 上的交叉编码器模型重排序搜索结果并提高搜索相关性。
 
-要重排序文档，您需要配置一个在查询时处理搜索结果的搜索管道。管道拦截搜索结果并将它们传递给 [`ml_inference` 搜索响应处理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/ml-inference-search-response/)，该处理器调用交叉编码器模型。模型生成用于[按字段]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/rerank-by-field/)重排序匹配文档的分数。
+要重排序文档，您需要配置一个在查询时处理搜索结果的搜索管道。管道拦截搜索结果并将它们传递给 [`ml_inference` 搜索响应处理器](/search-plugins/search-pipelines/ml-inference-search-response)，该处理器调用交叉编码器模型。模型生成用于[按字段](/search-plugins/search-relevance/rerank-by-field)重排序匹配文档的分数。
 
 ## 先决条件：在 Amazon SageMaker 上部署模型
 
@@ -43,7 +37,6 @@ predictor = huggingface_model.deploy(
     instance_type='ml.m5.xlarge' # ec2 instance type
 )
 ```
-{% include copy.html %}
 
 部署模型后，您可以通过进入 AWS 管理控制台中的 Amazon SageMaker 控制台并在左侧选项卡上选择 **Inference > Endpoints** 来找到模型端点。记下创建的模型的 URL；您将使用它来创建连接器。
 
@@ -90,7 +83,6 @@ POST /_plugins/_ml/connectors/_create
   ]
 }
 ```
-{% include copy-curl.html %}
 
 记下响应中包含的连接器 ID；您将在下一步中使用它。
 
@@ -108,8 +100,6 @@ POST /_plugins/_ml/models/_register
   "connector_id": "<YOUR_CONNECTOR_ID>"
 } 
 ```
-{% include copy-curl.html %}
-
 
 ## 步骤 3：将文档摄取到索引中
 
@@ -130,7 +120,6 @@ POST /nyc_areas/_bulk
 { "index": { "_id": 6 } }
 { "borough": "Staten Island", "area_name": "St. George", "description": "St. George is the main commercial and cultural center of Staten Island, offering stunning views of Lower Manhattan.", "population": 15000, "facts": "St. George is home to the Staten Island Ferry terminal and is a gateway to Staten Island, offering stunning views of the Statue of Liberty and Ellis Island." }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 4：创建搜索管道
 
@@ -193,7 +182,6 @@ PUT /_search/pipeline/my_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 5：使用重排序进行搜索
 
@@ -210,7 +198,6 @@ POST /nyc_areas/_search?search_pipeline=my_pipeline
   }
 }
 ```
-{% include copy-curl.html %}
 
 在响应中，`original_query_score` 字段包含文档的 BM25 分数，这是如果您没有应用管道文档将获得的分数。请注意，虽然 BM25 将"Astoria"排名最高，但交叉编码器模型优先考虑"Harlem"，因为它匹配了更多的搜索术语：
 
@@ -280,4 +267,4 @@ POST /nyc_areas/_search?search_pipeline=my_pipeline
 
 ## 后续步骤
 
-- 有关使用 Cohere Rerank 按字段重排序结果的教程，请参阅[使用 Cohere Rerank 按字段重排序搜索结果]({{site.url}}{{site.baseurl}}/tutorials/reranking/reranking-by-field/)。
+- 有关使用 Cohere Rerank 按字段重排序结果的教程，请参阅[使用 Cohere Rerank 按字段重排序搜索结果](/tutorials/reranking/reranking-by-field/)。

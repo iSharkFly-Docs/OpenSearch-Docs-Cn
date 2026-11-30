@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 反转
-parent: 词元过滤器
-nav_order: 360
 ---
 
 # Reverse token filter
@@ -17,7 +14,6 @@ The `reverse` token filter is useful when you need to perform suffix-based searc
 - **File extension searches**: Searching for files by their extensions, such as `.txt` or `.jpg`.
 - **Custom sorting or ranking**: By reversing tokens, you can implement unique sorting or ranking logic based on suffixes.  
 - **Autocomplete for suffixes**: Implementing autocomplete suggestions that use suffixes rather than prefixes.  
-
 
 ## 示例
 
@@ -47,7 +43,6 @@ PUT /my-reverse-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -60,7 +55,6 @@ GET /my-reverse-index/_analyze
   "text": "hello world"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

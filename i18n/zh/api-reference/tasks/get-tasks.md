@@ -1,18 +1,15 @@
 ---
-layout: default
 title: Get task
-parent: Tasks APIs
-nav_order: 20
 ---
 
 # 获取任务 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 获取任务 API 返回单个一般 OpenSearch 任务（例如搜索、重新索引或批量操作）的详细信息。
 
-此 API 与[获取 ML 任务 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 不同，后者跟踪机器学习任务并具有不同的响应格式。
-{: .important }
+::: warning IMPORTANT
+此 API 与[获取 ML 任务 API](/ml-commons-plugin/api/tasks-apis/get-task) 不同，后者跟踪机器学习任务并具有不同的响应格式。
+:::
 
 <!-- spec_insert_start
 api: tasks.get
@@ -70,7 +67,6 @@ POST /_reindex?wait_for_completion=false&requests_per_second=50
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含任务 ID：
 
@@ -80,14 +76,13 @@ POST /_reindex?wait_for_completion=false&requests_per_second=50
 }
 ```
 
-或者，使用[列出任务 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/list-tasks/) 查找正在运行的任务的 ID，例如 `GET /_tasks?actions=*reindex`。
+或者，使用[列出任务 API](/api-reference/tasks/list-tasks) 查找正在运行的任务的 ID，例如 `GET /_tasks?actions=*reindex`。
 
 以下请求返回有关该任务的信息：
 
 ```json
 GET /_tasks/<task_id>
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -155,7 +150,6 @@ GET /_tasks/<task_id>
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {
@@ -221,7 +215,7 @@ GET /_tasks/<task_id>
 | :--- | :--- | :--- |
 | `completed` | Boolean | 任务是否已完成。 |
 | `task` | Object | 有关任务的信息。请参阅 [`task` 对象](#the-task-object)。 |
-| `response` | Object | 操作的结果。仅对已完成或已取消且其结果已存储的任务返回。对象内容取决于操作。例如，重新索引任务返回与[重新索引 API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/reindex/) 响应相同的字段。对于已取消的任务，该对象还包含一个 `canceled` 字段，指定取消的原因。 |
+| `response` | Object | 操作的结果。仅对已完成或已取消且其结果已存储的任务返回。对象内容取决于操作。例如，重新索引任务返回与[重新索引 API](/api-reference/document-apis/reindex) 响应相同的字段。对于已取消的任务，该对象还包含一个 `canceled` 字段，指定取消的原因。 |
 | `error` | Object | 导致任务失败的错误。仅对失败且其结果已存储的任务返回。 |
 
 ### `task` 对象

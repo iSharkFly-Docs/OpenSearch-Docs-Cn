@@ -1,16 +1,9 @@
 ---
-layout: default
 title: 搜索
-parent: 搜索 API
-nav_order: 10
-redirect_from:
-  - /opensearch/rest-api/search/
-  - /api-reference/search/
 ---
 
 # 搜索 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 搜索 API 操作允许您搜索集群中的数据。
 
@@ -26,58 +19,59 @@ POST /_search
 
 ## 查询参数
 
-许多参数仅在您使用 URL `q=` 参数或 `query_string` 查询时适用。有关更多信息，请参阅[查询字符串查询]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)。
-{: .note}
+::: info NOTE
+许多参数仅在您使用 URL `q=` 参数或 `query_string` 查询时适用。有关更多信息，请参阅[查询字符串查询](/query-dsl/full-text/query-string)。
+:::
 
 下表列出了可用的查询参数。所有查询参数都是可选的。
 
 参数 | 类型 | 描述
 :--- | :--- | :---
-`allow_no_indices` | 布尔值 | 是否忽略不匹配任何索引的通配符。默认为 `true`。示例：`GET test-index-*/_search?allow_no_indices=true`。有关更多信息，请参阅[定位多个索引]({{site.url}}{{site.baseurl}}/api-reference/index-name-syntax/#targeting-multiple-indexes)。|
+`allow_no_indices` | 布尔值 | 是否忽略不匹配任何索引的通配符。默认为 `true`。示例：`GET test-index-*/_search?allow_no_indices=true`。有关更多信息，请参阅[定位多个索引](/api-reference/index-name-syntax#targeting-multiple-indexes)。|
 `allow_partial_search_results` | 布尔值 | 如果请求遇到错误或超时，是否返回部分结果。默认为 `true`。示例：`GET test-index/_search?allow_partial_search_results=false`。|
-`analyzer` | 字符串 | 在查询字符串中使用的分析器。需要 `q=` 或 `query_string` 体。示例：`GET test-index/_search?q=title:test&analyzer=standard`。有关更多信息，请参阅[文本分析]({{site.url}}{{site.baseurl}}/analyzers/)。|
+`analyzer` | 字符串 | 在查询字符串中使用的分析器。需要 `q=` 或 `query_string` 体。示例：`GET test-index/_search?q=title:test&analyzer=standard`。有关更多信息，请参阅[文本分析](/analyzers/)。|
 `analyze_wildcard` | 布尔值 | 是否分析查询字符串中的通配符和前缀查询。默认为 `false`。需要 `q=` 或 `query_string`。示例：`GET test-index/_search?q=title:te*&analyze_wildcard=true`。|
 `batched_reduce_size` | 整数 | 在返回最终搜索结果之前，协调节点上将多少个分片结果组合成一个批次的数量。限制一起处理的分片结果数量，有助于在搜索请求跨越许多分片时减少内存使用。默认为 `512`。示例：`GET test-index/_search?batched_reduce_size=2`。|
-`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间。请求级参数优先于 `cancel_after_time_interval` [集群设置]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/)。默认为 `-1`。示例：`GET test-index/_search?cancel_after_time_interval=10ms`。|
+`cancel_after_time_interval` | 时间 | 搜索请求将被取消的时间。请求级参数优先于 `cancel_after_time_interval` [集群设置](/api-reference/cluster-api/cluster-settings)。默认为 `-1`。示例：`GET test-index/_search?cancel_after_time_interval=10ms`。|
 `ccs_minimize_roundtrips` | 布尔值 | 是否最小化节点和远程集群之间的往返次数。默认为 `true`。示例：`GET test-index/_search?ccs_minimize_roundtrips=true`。|
 `default_operator` | 字符串 | 字符串查询的默认运算符。有效值为 `AND` 和 `OR`。默认为 `OR`。需要 `q=` 或 `query_string`。示例：`GET test-index/_search?q=title:test one&default_operator=AND`。|
 `df` | 字符串 | 如果查询字符串中没有提供字段前缀，则使用的默认字段。需要 `q=` 或 `query_string`。示例：`GET test-index/_search?q=test&df=title`。|
-`docvalue_fields` | 字符串 | 应从其文档值表示形式返回其值的字段的逗号分隔列表。文档值是一种优化的列式格式，可提高聚合、排序和脚本编写的性能。示例：`GET test-index/_search?docvalue_fields=ts,views`。有关更多信息，请参阅[使用文档值字段搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-doc-value-fields)。|
-`expand_wildcards` | 字符串 | 指定通配符表达式可以匹配的索引类型。支持逗号分隔的值。<br> 有效值为：<br> - `all`：匹配任何索引，包括隐藏索引。<br> - `closed`：匹配关闭的非隐藏索引。<br> - `hidden`：匹配隐藏索引。必须与 `open`、`closed` 或两者结合使用。<br> - `none`：不接受通配符表达式。<br> - `open`：匹配开放的非隐藏索引。<br> 默认为 `open`。示例：`GET test-index-*/_search?expand_wildcards=open`。有关更多信息，请参阅[定位多个索引]({{site.url}}{{site.baseurl}}/api-reference/index-name-syntax/#targeting-multiple-indexes)。|
-`explain` | 布尔值 | 如果为 `true`，则返回有关 OpenSearch 如何计算每个文档的相关性得分的详细信息。默认为 `false`。仅在搜索响应中包含 `hits` 时适用。示例：`GET test-index/_search?explain=true&size=1&q=title:test`。有关更多信息，请参阅 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/explain/)。|
-`from` | 整数 | 返回结果之前要跳过的命中数。与 `size` 一起使用以对结果进行分页。默认为 `0`。示例：`GET test-index/_search?from=5&size=5`。有关更多信息，请参阅 [from 和 size 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。|
+`docvalue_fields` | 字符串 | 应从其文档值表示形式返回其值的字段的逗号分隔列表。文档值是一种优化的列式格式，可提高聚合、排序和脚本编写的性能。示例：`GET test-index/_search?docvalue_fields=ts,views`。有关更多信息，请参阅[使用文档值字段搜索](/search-plugins/searching-data/retrieve-specific-fields#searching-with-doc-value-fields)。|
+`expand_wildcards` | 字符串 | 指定通配符表达式可以匹配的索引类型。支持逗号分隔的值。<br> 有效值为：<br> - `all`：匹配任何索引，包括隐藏索引。<br> - `closed`：匹配关闭的非隐藏索引。<br> - `hidden`：匹配隐藏索引。必须与 `open`、`closed` 或两者结合使用。<br> - `none`：不接受通配符表达式。<br> - `open`：匹配开放的非隐藏索引。<br> 默认为 `open`。示例：`GET test-index-*/_search?expand_wildcards=open`。有关更多信息，请参阅[定位多个索引](/api-reference/index-name-syntax#targeting-multiple-indexes)。|
+`explain` | 布尔值 | 如果为 `true`，则返回有关 OpenSearch 如何计算每个文档的相关性得分的详细信息。默认为 `false`。仅在搜索响应中包含 `hits` 时适用。示例：`GET test-index/_search?explain=true&size=1&q=title:test`。有关更多信息，请参阅 [Explain API](/api-reference/search-apis/explain)。|
+`from` | 整数 | 返回结果之前要跳过的命中数。与 `size` 一起使用以对结果进行分页。默认为 `0`。示例：`GET test-index/_search?from=5&size=5`。有关更多信息，请参阅 [from 和 size 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。|
 `ignore_throttled` | 布尔值 | 如果它们被冻结，是否忽略具体索引、扩展索引或具有别名的索引。默认为 `true`。示例：`GET test-index/_search?ignore_throttled=true`。|
-`ignore_unavailable` | 布尔值 | 如果为 `true`，OpenSearch 在搜索期间会忽略缺失或关闭的索引以及不可用的分片。如果为 `false`，则在定位缺失或关闭的索引时请求返回错误。默认为 `false`。示例：`GET test-index-*/_search?ignore_unavailable=true`。有关更多信息，请参阅[定位多个索引]({{site.url}}{{site.baseurl}}/api-reference/index-name-syntax/#targeting-multiple-indexes)。|
-`include_named_queries_score` | 布尔值 | 是否为每个命中返回命名查询（使用 `_name` 的查询）的得分贡献。默认为 `false`。需要使用 `_name` 命名的查询。示例：`POST test-index/_search?include_named_queries_score=true {"size":1,"query":{"match":{"title":{"query":"test","_name":"q1"}}}}`。有关更多信息，请参阅[命名查询]({{site.url}}{{site.baseurl}}/query-dsl/named-queries/)。|
+`ignore_unavailable` | 布尔值 | 如果为 `true`，OpenSearch 在搜索期间会忽略缺失或关闭的索引以及不可用的分片。如果为 `false`，则在定位缺失或关闭的索引时请求返回错误。默认为 `false`。示例：`GET test-index-*/_search?ignore_unavailable=true`。有关更多信息，请参阅[定位多个索引](/api-reference/index-name-syntax#targeting-multiple-indexes)。|
+`include_named_queries_score` | 布尔值 | 是否为每个命中返回命名查询（使用 `_name` 的查询）的得分贡献。默认为 `false`。需要使用 `_name` 命名的查询。示例：`POST test-index/_search?include_named_queries_score=true {"size":1,"query":{"match":{"title":{"query":"test","_name":"q1"}}}}`。有关更多信息，请参阅[命名查询](/query-dsl/named-queries)。|
 `lenient` | 布尔值 | OpenSearch 是否应该接受具有格式错误的查询的请求（例如，使用文本查询数字字段）而不是返回错误。默认为 `false`。需要 `q=` 或 `query_string`。示例：`GET test-index/_search?q=views:abc&lenient=true`。|
 `max_concurrent_shard_requests` | 整数 | 此请求应在每个节点上执行的最大并发分片请求数。默认为 `5`。示例：`GET test-index/_search?max_concurrent_shard_requests=2`。|
 `node_level_query_fanout` | 布尔值 | 是否对此搜索请求使用节点级查询扇出，在提供时覆盖 `search.node_level_query_fanout.enabled` 集群设置。节点级查询扇出按目标数据节点对分片级 `query_then_fetch` 查询和 `can_match` 请求进行分组。默认为 `false`。示例：`POST index1/_search?node_level_query_fanout=true`。|
 `phase_took` | 布尔值 | 是否在响应中返回阶段级 `took` 时间值。默认为 `false`。示例：`GET test-index/_search?phase_took=true`。|
 `pre_filter_shard_size` | 整数 | 触发搜索分片上的预过滤操作的预过滤大小阈值。如果搜索请求扩展到的分片数超过此值，OpenSearch 会执行预过滤操作，以根据查询重写消除无法匹配文档的分片。默认为 `128`。示例：`GET test-index/_search?pre_filter_shard_size=1`。|
-`preference` | 字符串 | 指定 OpenSearch 应在哪些分片或节点上执行搜索。示例：`GET test-index/_search?preference=_local`。有关有效值，请参阅 [preference 查询参数]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#the-preference-query-parameter)。|
-`q` | 字符串 | Lucene 查询字符串查询。启用查询字符串助手。优先于请求体中的 `query` 参数。如果同时指定了两者，则只返回匹配此参数的文档；忽略请求体中的查询。示例：`GET test-index/_search?q=title:test&size=5`。有关更多信息，请参阅[查询字符串查询]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/)。|
-`request_cache` | 布尔值 | 如果指定了 `size=0`，OpenSearch 是否应该对请求使用搜索结果缓存。默认为索引级 `request_cache` 设置。示例：`GET test-index/_search?request_cache=true`。有关更多信息，请参阅[索引请求缓存]({{site.url}}{{site.baseurl}}/search-plugins/caching/request-cache/)。|
+`preference` | 字符串 | 指定 OpenSearch 应在哪些分片或节点上执行搜索。示例：`GET test-index/_search?preference=_local`。有关有效值，请参阅 [preference 查询参数](/api-reference/search-apis/search#the-preference-query-parameter)。|
+`q` | 字符串 | Lucene 查询字符串查询。启用查询字符串助手。优先于请求体中的 `query` 参数。如果同时指定了两者，则只返回匹配此参数的文档；忽略请求体中的查询。示例：`GET test-index/_search?q=title:test&size=5`。有关更多信息，请参阅[查询字符串查询](/query-dsl/full-text/query-string)。|
+`request_cache` | 布尔值 | 如果指定了 `size=0`，OpenSearch 是否应该对请求使用搜索结果缓存。默认为索引级 `request_cache` 设置。示例：`GET test-index/_search?request_cache=true`。有关更多信息，请参阅[索引请求缓存](/search-plugins/caching/request-cache)。|
 `rest_total_hits_as_int` | 布尔值 | 是否将 `hits.total` 作为整数返回。否则返回对象。默认为 `false`。与 `track_total_hits` 设置为 `true` 一起使用。示例：`GET test-index/_search?track_total_hits=true&rest_total_hits_as_int=true`。|
-`routing` | 字符串 | 用于将搜索路由到特定分片的自定义值。示例：`GET test-index/_search?routing=user-42`。有关更多信息，请参阅[路由]({{site.url}}{{site.baseurl}}/mappings/metadata-fields/routing/)。|
-`scroll` | 时间 | 保持搜索上下文打开的时间量。需要 `size` 大于 `0` 以及后续的 `_search/scroll`。示例：`GET test-index/_search?scroll=1m&size=2`。有关更多信息，请参阅[滚动搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#scroll-search)。|
+`routing` | 字符串 | 用于将搜索路由到特定分片的自定义值。示例：`GET test-index/_search?routing=user-42`。有关更多信息，请参阅[路由](/mappings/metadata-fields/routing/)。|
+`scroll` | 时间 | 保持搜索上下文打开的时间量。需要 `size` 大于 `0` 以及后续的 `_search/scroll`。示例：`GET test-index/_search?scroll=1m&size=2`。有关更多信息，请参阅[滚动搜索](/search-plugins/searching-data/paginate#scroll-search)。|
 `search_type` | 字符串 | OpenSearch 在计算相关性分数时是否应该使用全局词项和文档频率。有效值为 `query_then_fetch` 和 `dfs_query_then_fetch`。`query_then_fetch` 使用分片的本地词项和文档频率对文档进行评分。它通常更快但不太准确。`dfs_query_then_fetch` 使用所有分片的全局词项和文档频率对文档进行评分。它通常较慢但更准确。默认为 `query_then_fetch`。示例：`GET test-index/_search?search_type=dfs_query_then_fetch`。|
 `seq_no_primary_term` | 布尔值 | 是否返回每个文档命中的最后一次操作的序列号和主词项。示例：`GET test-index/_search?seq_no_primary_term=true&size=1&q=title:test`。|
-`size` | 整数 | 要返回的最大结果数。与 `from` 一起使用以对结果进行分页。默认为 `10`。示例：`GET test-index/_search?size=3`。有关更多信息，请参阅 [from 和 size 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。|
-`sort` | 列表 | 要排序的 `<field>:<direction>` 对的逗号分隔列表。如果您在按非分数字段排序时想要分数，请使用 `track_scores=true`。示例：`GET test-index/_search?sort=views:desc&track_scores=true&size=3`。有关更多信息，请参阅[排序结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/sort/)。|
+`size` | 整数 | 要返回的最大结果数。与 `from` 一起使用以对结果进行分页。默认为 `10`。示例：`GET test-index/_search?size=3`。有关更多信息，请参阅 [from 和 size 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。|
+`sort` | 列表 | 要排序的 `<field>:<direction>` 对的逗号分隔列表。如果您在按非分数字段排序时想要分数，请使用 `track_scores=true`。示例：`GET test-index/_search?sort=views:desc&track_scores=true&size=3`。有关更多信息，请参阅[排序结果](/search-plugins/searching-data/sort)。|
 `_source` | 字符串或布尔值 | 控制响应中提供的 `_source` 字段。有效值为 `true`（返回文档源）、`false`（不返回文档源）和 `<string>`（要返回的源中的字段或字段，作为列表或通配符模式提供）。示例：`GET test-index/_search?_source=false&size=1`、`GET test-index/_search?_source=titl*&size=1`、`GET test-index/_search?_source=title,description&size=1`。有关更多信息，请参阅[源过滤](#source-filtering)。|
 `_source_excludes` | 列表 | 要从响应中排除的源字段的逗号分隔列表。如果 `_source` 参数为 `false`，则忽略此参数。示例：`GET test-index/_search?_source_excludes=title&size=1`。有关更多信息，请参阅[源过滤](#source-filtering)。|
 `_source_includes` | 列表 | 要包含在响应中的源字段的逗号分隔列表。如果 `_source` 参数为 `false`，则忽略此参数。示例：`GET test-index/_search?_source_includes=title&size=1`。有关更多信息，请参阅[源过滤](#source-filtering)。|
 `stats` | 字符串 | 与请求关联的[搜索统计组](#search-stats-groups)的逗号分隔列表。示例：`GET test-index/_search?stats=group1`。|
-`stored_fields` | 列表 | 为每个命中返回的存储字段的逗号分隔列表。示例：`GET test-index-stored/_search?stored_fields=note&size=1`。有关更多信息，请参阅[使用存储字段搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-stored-fields)。|
-`suggest_field` | 字符串 | 用于词项建议的字段。需要 `suggest_mode` 和 `suggest_text` 或 `q`。要在请求体中配置建议，请使用 `suggest` 字段。有关更多信息，请参阅 [Did-you-mean]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/did-you-mean/)。
+`stored_fields` | 列表 | 为每个命中返回的存储字段的逗号分隔列表。示例：`GET test-index-stored/_search?stored_fields=note&size=1`。有关更多信息，请参阅[使用存储字段搜索](/search-plugins/searching-data/retrieve-specific-fields#searching-with-stored-fields)。|
+`suggest_field` | 字符串 | 用于词项建议的字段。需要 `suggest_mode` 和 `suggest_text` 或 `q`。要在请求体中配置建议，请使用 `suggest` 字段。有关更多信息，请参阅 [Did-you-mean](/search-plugins/searching-data/did-you-mean)。
 `suggest_mode` | 字符串 | 搜索时使用的模式。有效值为 `always`（根据 `suggest_text` 中的词项提供建议）、`popular`（提供在分片上比搜索词项出现在更多文档中的建议）和 `missing`（为分片上不存在的词项提供建议）。当您使用 `suggest_field` 时需要。
 `suggest_size` | 整数 | 要返回的建议数。需要 `suggest_field` 和 `suggest_mode`。
 `suggest_text` | 字符串 | OpenSearch 应该为其返回建议的输入文本。需要 `suggest_field` 和 `suggest_mode`。如果省略，OpenSearch 使用 `q` 的值。
 `terminate_after` | 整数 | OpenSearch 在终止请求之前应处理的最大匹配文档数（命中数）。默认为 `0`（无最大值）。示例：`GET test-index/_search?terminate_after=1&size=10`。|
 `timeout` | 时间 | 操作应该等待活动分片响应的时间。默认为 `1m`（1 分钟）。示例：`GET test-index/_search?timeout=10ms`。|
-`track_scores` | 布尔值 | 是否返回文档分数。默认为 `false`。与 `sort` 一起使用。示例：`GET test-index/_search?sort=views:desc&track_scores=true&size=3`。有关更多信息，请参阅[跟踪分数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/sort/#tracking-scores)。|
+`track_scores` | 布尔值 | 是否返回文档分数。默认为 `false`。与 `sort` 一起使用。示例：`GET test-index/_search?sort=views:desc&track_scores=true&size=3`。有关更多信息，请参阅[跟踪分数](/search-plugins/searching-data/sort#tracking-scores)。|
 `track_total_hits` | 布尔值或整数 | 要计数的匹配文档数。默认为 `10000`。示例：`GET test-index/_search?track_total_hits=2`。有关更多信息，请参阅[跟踪总命中数](#track-total-hits)。|
-`typed_keys` | 布尔值 | 返回的聚合和建议词项是否应在响应中包含其类型。默认为 `false`。仅适用于聚合或建议器。示例：`POST test-index/_search?typed_keys=true {"size":0,"aggs":{"a":{"terms":{"field":"views"}}}}`。有关更多信息，请参阅[在响应中包含建议器类型]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/did-you-mean/#including-suggester-types-in-the-response)。|
+`typed_keys` | 布尔值 | 返回的聚合和建议词项是否应在响应中包含其类型。默认为 `false`。仅适用于聚合或建议器。示例：`POST test-index/_search?typed_keys=true {"size":0,"aggs":{"a":{"terms":{"field":"views"}}}}`。有关更多信息，请参阅[在响应中包含建议器类型](/search-plugins/searching-data/did-you-mean#including-suggester-types-in-the-response)。|
 `version` | 布尔值 | 是否将文档版本作为匹配包含。示例：`GET test-index/_search?version=true&size=1&q=title:test`。|
 
 ### `preference` 查询参数
@@ -100,44 +94,44 @@ POST /_search
 
 字段 | 类型 | 描述
 :--- | :--- | :---
-`aggregations`、`aggs` | 对象 | 在可选的 `aggregations` 参数（或其简写形式 `aggs`）中，您可以定义任意数量的聚合。每个聚合由其名称和 OpenSearch 支持的聚合类型之一定义。有关更多信息，请参阅[聚合]({{site.url}}{{site.baseurl}}/aggregations/)。
-`collapse` | 对象 | 折叠搜索结果，以便仅返回指定字段的每个值的顶部文档。有关更多信息，请参阅[折叠搜索结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/collapse-search/)。
-`derived` | 对象 | 定义派生字段，这些字段在搜索时由脚本计算，并且可以像索引字段一样被查询、聚合和返回。有关更多信息，请参阅[派生字段]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/derived/)。
-`docvalue_fields` | 对象数组 | 要以其 `doc_values` 形式返回的字段。您可以为返回的值包含格式（例如，日期格式）。对于 `knn_vector` 字段，支持的格式为 `binary`（默认，Base64 编码）和 `array`（JSON 数字数组）。有关更多信息，请参阅[使用 `docvalue_fields` 检索向量字段]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#retrieving-vector-fields-using-docvalue_fields)。
+`aggregations`、`aggs` | 对象 | 在可选的 `aggregations` 参数（或其简写形式 `aggs`）中，您可以定义任意数量的聚合。每个聚合由其名称和 OpenSearch 支持的聚合类型之一定义。有关更多信息，请参阅[聚合](/aggregations/)。
+`collapse` | 对象 | 折叠搜索结果，以便仅返回指定字段的每个值的顶部文档。有关更多信息，请参阅[折叠搜索结果](/search-plugins/searching-data/collapse-search)。
+`derived` | 对象 | 定义派生字段，这些字段在搜索时由脚本计算，并且可以像索引字段一样被查询、聚合和返回。有关更多信息，请参阅[派生字段](/mappings/supported-field-types/derived/)。
+`docvalue_fields` | 对象数组 | 要以其 `doc_values` 形式返回的字段。您可以为返回的值包含格式（例如，日期格式）。对于 `knn_vector` 字段，支持的格式为 `binary`（默认，Base64 编码）和 `array`（JSON 数字数组）。有关更多信息，请参阅[使用 `docvalue_fields` 检索向量字段](/search-plugins/searching-data/retrieve-specific-fields#retrieving-vector-fields-using-docvalue_fields)。
 `explain` | 布尔值 | 是否返回有关 OpenSearch 如何计算文档得分的详细信息。默认为 `false`。
 `ext` | 对象 | 插件使用的设置，例如搜索管道处理器。有关更多信息，请参阅 [ext 对象](#the-ext-object)。
-`fields` | 数组 | 要在每个命中的 `fields` 对象中返回的字段。您可以使用通配符模式并为日期字段指定格式。有关更多信息，请参阅[检索特定字段]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/)。
-`from` | 整数 | 返回结果之前要跳过的结果数。与 `size` 一起使用以对结果进行分页。默认为 `0`。有关更多信息，请参阅 [from 和 size 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。
-`highlight` | 对象 | 返回突出显示搜索词项的匹配文本片段。有关更多信息，请参阅[突出显示查询匹配]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/highlight/)。
+`fields` | 数组 | 要在每个命中的 `fields` 对象中返回的字段。您可以使用通配符模式并为日期字段指定格式。有关更多信息，请参阅[检索特定字段](/search-plugins/searching-data/retrieve-specific-fields)。
+`from` | 整数 | 返回结果之前要跳过的结果数。与 `size` 一起使用以对结果进行分页。默认为 `0`。有关更多信息，请参阅 [from 和 size 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。
+`highlight` | 对象 | 返回突出显示搜索词项的匹配文本片段。有关更多信息，请参阅[突出显示查询匹配](/search-plugins/searching-data/highlight)。
 `include_named_queries_score` | 布尔值 | 是否返回命名查询的分数。
 `indices_boost` | 对象数组 | 提升来自特定索引的文档的 `_score`。每个条目以 `<index>: <boost-multiplier>` 格式指定索引和提升因子。大于 `1.0` 的提升会增加分数，而 `0` 和 `1.0` 之间的提升会降低分数。
 `min_score` | 浮点数 | 文档必须具有的最低分数才能在结果中返回。
-`pit` | 对象 | 要搜索的时间点 (PIT)。当您搜索 PIT 时，不要在请求路径中指定索引。有关更多信息，请参阅[时间点]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/point-in-time/)。
-`post_filter` | 对象 | 在计算聚合后过滤结果的查询。聚合包括匹配 `query` 的所有文档，而结果仅包括也匹配 `post_filter` 的文档。有关更多信息，请参阅[过滤搜索结果]({{site.url}}{{site.baseurl}}/search-plugins/filter-search/#narrowing-results-using-post-filter-while-preserving-aggregation-visibility)。
-`profile` | 布尔值 | 是否返回有关查询的每个部分如何执行的详细时间信息。默认为 `false`。有关更多信息，请参阅 [Profile API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/profile/)。
-`query` | 对象 | 请求中使用的 [DSL 查询]({{site.url}}{{site.baseurl}}/query-dsl/)。
-`rescore` | 对象或对象数组 | 使用第二个通常更昂贵的查询重新排序 `query` 返回的顶部结果。有关更多信息，请参阅 [Rescore]({{site.url}}{{site.baseurl}}/query-dsl/rescore/)。
-`script_fields` | 对象 | 其值由脚本为每个命中计算并在 `fields` 对象中返回的字段。有关更多信息，请参阅[使用脚本字段]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#using-scripted-fields)。
-`search_after` | 数组 | 上一页上最后一次命中的排序值。返回排序顺序中跟在它后面的结果。需要 `sort`。有关更多信息，请参阅 [search_after 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-search_after-parameter)。
-`search_pipeline` | 对象 | 仅应用于此请求的临时搜索管道。有关更多信息，请参阅[搜索管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)。
+`pit` | 对象 | 要搜索的时间点 (PIT)。当您搜索 PIT 时，不要在请求路径中指定索引。有关更多信息，请参阅[时间点](/search-plugins/searching-data/point-in-time)。
+`post_filter` | 对象 | 在计算聚合后过滤结果的查询。聚合包括匹配 `query` 的所有文档，而结果仅包括也匹配 `post_filter` 的文档。有关更多信息，请参阅[过滤搜索结果](/search-plugins/filter-search#narrowing-results-using-post-filter-while-preserving-aggregation-visibility)。
+`profile` | 布尔值 | 是否返回有关查询的每个部分如何执行的详细时间信息。默认为 `false`。有关更多信息，请参阅 [Profile API](/api-reference/search-apis/profile)。
+`query` | 对象 | 请求中使用的 [DSL 查询](/query-dsl/)。
+`rescore` | 对象或对象数组 | 使用第二个通常更昂贵的查询重新排序 `query` 返回的顶部结果。有关更多信息，请参阅 [Rescore](/query-dsl/rescore)。
+`script_fields` | 对象 | 其值由脚本为每个命中计算并在 `fields` 对象中返回的字段。有关更多信息，请参阅[使用脚本字段](/search-plugins/searching-data/retrieve-specific-fields#using-scripted-fields)。
+`search_after` | 数组 | 上一页上最后一次命中的排序值。返回排序顺序中跟在它后面的结果。需要 `sort`。有关更多信息，请参阅 [search_after 参数](/search-plugins/searching-data/paginate#the-search_after-parameter)。
+`search_pipeline` | 对象 | 仅应用于此请求的临时搜索管道。有关更多信息，请参阅[搜索管道](/search-plugins/search-pipelines/)。
 `seq_no_primary_term` | 布尔值 | 是否返回每个文档命中的最后一次操作的序列号和主词项。
-`size` | 整数 | 要返回的最大结果数。与 `from` 一起使用以对结果进行分页。默认为 `10`。有关更多信息，请参阅 [from 和 size 参数]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-from-and-size-parameters)。
-`slice` | 对象 | 将滚动或 PIT 搜索拆分为可以独立处理的切片。有关更多信息，请参阅[滚动搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#scroll-search)。
-`sort` | 对象或字符串数组 | 指定如何排序结果。可以是字段名称、具有字段和排序选项的对象或这些的数组。请参阅[排序结果]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/sort/)。
+`size` | 整数 | 要返回的最大结果数。与 `from` 一起使用以对结果进行分页。默认为 `10`。有关更多信息，请参阅 [from 和 size 参数](/search-plugins/searching-data/paginate#the-from-and-size-parameters)。
+`slice` | 对象 | 将滚动或 PIT 搜索拆分为可以独立处理的切片。有关更多信息，请参阅[滚动搜索](/search-plugins/searching-data/paginate#scroll-search)。
+`sort` | 对象或字符串数组 | 指定如何排序结果。可以是字段名称、具有字段和排序选项的对象或这些的数组。请参阅[排序结果](/search-plugins/searching-data/sort)。
 `_source` | 布尔值、字符串、字符串数组或对象 | 要在每个命中中返回的文档源字段。默认为 `true`（返回完整文档）。有关更多信息，请参阅[源过滤](#source-filtering)。
 `stats` | 字符串数组 | 与请求关联的[搜索统计组](#search-stats-groups)列表。
-`stored_fields` | 字符串数组 | 为每个命中返回的存储字段。如果指定 `stored_fields`，则不返回 `_source`，除非您请求它。有关更多信息，请参阅[使用存储字段搜索]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#searching-with-stored-fields)。
-`suggest` | 对象 | 返回与提供的文本相似的建议词项或短语。有关更多信息，请参阅 [Did-you-mean]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/did-you-mean/)。
+`stored_fields` | 字符串数组 | 为每个命中返回的存储字段。如果指定 `stored_fields`，则不返回 `_source`，除非您请求它。有关更多信息，请参阅[使用存储字段搜索](/search-plugins/searching-data/retrieve-specific-fields#searching-with-stored-fields)。
+`suggest` | 对象 | 返回与提供的文本相似的建议词项或短语。有关更多信息，请参阅 [Did-you-mean](/search-plugins/searching-data/did-you-mean)。
 `terminate_after` | 整数 | OpenSearch 在终止请求之前应处理的最大匹配文档数（命中数）。默认为 0。
 `timeout` | 时间 | 等待响应的时间。默认为无超时。
 `track_scores` | 布尔值 | 在按 `_score` 以外的字段排序时是否计算和返回文档分数。默认为 `false`，在这种情况下，排序结果中的 `_score` 为 `null`。
 `track_total_hits` | 布尔值或整数 | 要准确计数的匹配文档数。默认为 `10000`。有关更多信息，请参阅[跟踪总命中数](#track-total-hits)。
-`verbose_pipeline` | 布尔值 | 是否返回有关为请求运行的每个搜索管道处理器的信息。默认为 `false`。有关更多信息，请参阅[调试搜索管道]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/debugging-search-pipeline/)。
+`verbose_pipeline` | 布尔值 | 是否返回有关为请求运行的每个搜索管道处理器的信息。默认为 `false`。有关更多信息，请参阅[调试搜索管道](/search-plugins/search-pipelines/debugging-search-pipeline)。
 `version` | 布尔值 | 是否在响应中包含文档版本。
 
 ### 搜索统计组
 
-您可以通过在请求体的 `stats` 字段中指定组名称或作为查询参数，将搜索请求与一个或多个统计组关联。OpenSearch 维护每组搜索统计信息，您可以使用[索引统计 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/stats/#specific-search-groups) 检索。
+您可以通过在请求体的 `stats` 字段中指定组名称或作为查询参数，将搜索请求与一个或多个统计组关联。OpenSearch 维护每组搜索统计信息，您可以使用[索引统计 API](/api-reference/index-apis/stats#specific-search-groups) 检索。
 
 以下示例将搜索请求与两个组关联：
 
@@ -150,21 +144,18 @@ POST /my-index/_search
   "stats": ["group1", "group2"]
 }
 ```
-{% include copy-curl.html %}
 
 要检索特定组的搜索统计信息，请使用索引统计 API 的 `groups` 查询参数：
 
 ```json
 GET /my-index/_stats/search?groups=group1,group2
 ```
-{% include copy-curl.html %}
 
 要返回所有组的统计信息，请使用 `_all`：
 
 ```json
 GET /my-index/_stats/search?groups=_all
 ```
-{% include copy-curl.html %}
 
 ## 示例请求
 
@@ -180,7 +171,7 @@ body: |
   }
 }
 -->
-{% capture step1_rest %}
+
 GET /movies/_search
 {
   "query": {
@@ -189,10 +180,6 @@ GET /movies/_search
     }
   }
 }
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.search(
   index = "movies",
@@ -205,13 +192,7 @@ response = client.search(
   }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-
 
 ## 示例响应
 
@@ -275,9 +256,9 @@ response = client.search(
 | `hits` | 对象 | 匹配的文档及其元数据。|
 | `aggregations` | 对象 | 聚合结果，按聚合名称键入。仅当请求体包含 `aggs` 对象时返回。|
 | `suggest` | 对象 | 建议结果，按建议器名称键入。仅当请求体包含 `suggest` 对象时返回。|
-| `profile` | 对象 | 查询和获取阶段的每分片时间详细信息。仅当请求体将 `profile` 设置为 `true` 时返回。有关更多信息，请参阅 [Profile API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/profile/)。|
-| `_scroll_id` | 字符串 | 标识搜索上下文的滚动 ID。将此值传递给[滚动 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/scroll/) 以检索下一批结果。仅当请求包含 `scroll` 查询参数时返回。|
-| `pit_id` | 字符串 | 标识搜索上下文的时间点 (PIT) ID。仅当请求搜索 PIT 时返回。有关更多信息，请参阅[时间点 API]({{site.url}}{{site.baseurl}}/api-reference/search-apis/point-in-time-api/)。|
+| `profile` | 对象 | 查询和获取阶段的每分片时间详细信息。仅当请求体将 `profile` 设置为 `true` 时返回。有关更多信息，请参阅 [Profile API](/api-reference/search-apis/profile)。|
+| `_scroll_id` | 字符串 | 标识搜索上下文的滚动 ID。将此值传递给[滚动 API](/api-reference/search-apis/scroll) 以检索下一批结果。仅当请求包含 `scroll` 查询参数时返回。|
+| `pit_id` | 字符串 | 标识搜索上下文的时间点 (PIT) ID。仅当请求搜索 PIT 时返回。有关更多信息，请参阅[时间点 API](/api-reference/search-apis/point-in-time-api)。|
 | `_clusters` | 对象 | 跨集群搜索运行的集群数以及每组集群的结果。仅对跨集群搜索返回。|
 | `num_reduce_phases` | 整数 | OpenSearch 为了将部分分片结果组合到最终结果集中而执行的归约阶段数。仅当搜索使用多个归约阶段时返回。|
 
@@ -331,7 +312,7 @@ response = client.search(
 
 要在请求 URL 而不是请求体中过滤源，请使用 `_source`、`_source_includes` 和 `_source_excludes` 查询参数。
 
-有关示例和限制，请参阅[使用源过滤]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#using-source-filtering)。
+有关示例和限制，请参阅[使用源过滤](/search-plugins/searching-data/retrieve-specific-fields#using-source-filtering)。
 
 ## 跟踪总命中数
 
@@ -364,7 +345,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 因为 `relation` 为 `gte`，索引至少包含 10,000 个匹配文档：
 
@@ -395,7 +375,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 因为 `relation` 为 `eq`，`value` 是匹配文档的确切数量：
 
@@ -428,7 +407,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 少于 50 个文档匹配，因此计数是精确的：
 
@@ -477,7 +455,6 @@ GET /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 `hits` 对象包含匹配的文档但没有 `total` 对象：
 
@@ -502,8 +479,7 @@ GET /logs/_search
 ```
 
 ## `ext` 对象
-**引入版本 2.10**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 2.10" />
 
 插件作者可以向搜索请求和搜索响应添加 `ext` 对象。`ext` 对象包含特定于插件的字段，允许插件在请求中传递其他参数或在响应中返回其他信息。
 

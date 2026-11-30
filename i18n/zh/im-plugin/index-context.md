@@ -1,45 +1,41 @@
 ---
-layout: default
 title: 索引上下文
-parent: 调优索引
-nav_order: 50
-redirect_from:
-  - /opensearch/index-context/
 ---
 
 # 索引上下文
-**2.17 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="2.17 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/)上的讨论。
-{: .warning}
+:::
 
 索引上下文声明索引的用例。使用上下文信息，OpenSearch 应用预定的设置和映射集，这提供了以下好处：
 
 - 优化的性能
 - 针对您特定用例调优的设置
-- 基于 [OpenSearch 集成]({{site.url}}{{site.baseurl}}/integrations/)的准确映射和别名
+- 基于 [OpenSearch 集成](/integrations/)的准确映射和别名
 
+::: danger WARNING
 使用组件模板应用的设置和元数据配置在集群启动时自动加载。以 `@abc_template@` 或应用程序基础配置（ABC）模板开头的组件模板只能通过 `context` 对象声明使用，以防止配置问题。
-{: .warning}
+:::
 
 ## 启用索引上下文
 
 索引上下文需要两个设置，这两个设置都在节点启动时应用。在集群中的每个节点上启用这两个设置，然后重启节点：
 
-1. 将 `opensearch.experimental.feature.application_templates.enabled` 功能标志设置为 `true`。有关更多信息，请参阅[实验性功能标志]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/experimental/)。
+1. 将 `opensearch.experimental.feature.application_templates.enabled` 功能标志设置为 `true`。有关更多信息，请参阅[实验性功能标志](/install-and-configure/configuring-opensearch/experimental)。
 
 2. 将以下行添加到 `opensearch.yml`：
 
    ```yaml
    cluster.application_templates.enabled: true
    ```
-   {% include copy.html %}
 
-不要使用[集群设置 API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/) 设置 `cluster.application_templates.enabled`。该 API 接受更新并返回 `200`，但节点随后无法应用结果集群状态，记录未启用功能标志的错误。节点会反复放弃其集群管理器角色，并且每个更改集群状态的请求（例如创建索引）都会停止响应，直到您重启节点。如果将该值设置为持久设置，则在重启后会重新应用。
-{: .warning}
+::: danger WARNING
+不要使用[集群设置 API](/api-reference/cluster-api/cluster-settings) 设置 `cluster.application_templates.enabled`。该 API 接受更新并返回 `200`，但节点随后无法应用结果集群状态，记录未启用功能标志的错误。节点会反复放弃其集群管理器角色，并且每个更改集群状态的请求（例如创建索引）都会停止响应，直到您重启节点。如果将该值设置为持久设置，则在重启后会重新应用。
+:::
 
-`opensearch-system-templates` 插件提供支持每个上下文的组件模板。它与除最小发行版之外的所有 OpenSearch 发行版捆绑在一起。如果使用最小发行版，请使用其中一种[安装方法]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/#installing-plugins)安装它。
+`opensearch-system-templates` 插件提供支持每个上下文的组件模板。它与除最小发行版之外的所有 OpenSearch 发行版捆绑在一起。如果使用最小发行版，请使用其中一种[安装方法](/install-and-configure/plugins#installing-plugins)安装它。
 
 ## 使用 `context` 设置
 
@@ -72,14 +68,12 @@ PUT /my-metrics-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 创建后，上下文将添加到索引，并应用相应的设置。要确认这一点，请发送以下请求：
 
 ```json
 GET /my-metrics-index
 ```
-{% include copy-curl.html %}
 
 响应包含上下文及其应用的设置：
 
@@ -112,7 +106,6 @@ GET /my-metrics-index
 }
 ```
 
-
 #### 创建索引模板
 
 您还可以在创建索引模板时使用 `context` 参数。以下示例请求创建一个索引模板，其上下文信息为 `logs`：
@@ -129,14 +122,12 @@ PUT _index_template/my-logs
     ]
 }
 ```
-{% include copy-curl.html %}
 
 使用此索引模板创建的所有索引都将获得关联组件模板提供的元数据。要确认 `context` 已添加到模板，请发送以下请求：
 
 ```json
 GET _index_template/my-logs
 ```
-{% include copy-curl.html %}
 
 响应包含上下文：
 
@@ -160,7 +151,6 @@ GET _index_template/my-logs
 ```
 
 如果模板直接声明的任何设置、映射或别名与上下文的后备组件模板之间存在任何冲突，则在索引创建期间后者具有更高的优先级。
-
 
 ## 可用的上下文模板
 

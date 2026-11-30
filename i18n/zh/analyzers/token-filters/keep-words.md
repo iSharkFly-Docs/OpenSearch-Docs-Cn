@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 保留单词
-parent: 词元过滤器
-nav_order: 190
 ---
 
 # Keep words token filter
@@ -46,7 +43,6 @@ PUT my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -59,7 +55,6 @@ GET /my_index/_analyze
   "text": "Hello, world! This is an OpenSearch example."
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

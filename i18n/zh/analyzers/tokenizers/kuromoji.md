@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Kuromoji
-parent: 分词器
-nav_order: 55
 ---
 
 # Kuromoji tokenizer
@@ -11,7 +8,7 @@ The `kuromoji_tokenizer` performs dictionary-based morphological analysis for Ja
 
 ## 安装
 
-The `kuromoji_tokenizer` requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/).
+The `kuromoji_tokenizer` requires the `analysis-kuromoji` plugin. For installation instructions, see [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji).
 
 ## 参数
 
@@ -55,7 +52,6 @@ PUT /kuromoji-tokenizer-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test the tokenizer with a sentence meaning "Kansai International Airport is a large airport":
 
@@ -66,7 +62,6 @@ POST /kuromoji-tokenizer-index/_analyze
   "text": "関西国際空港は大きな空港です"
 }
 ```
-{% include copy-curl.html %}
 
 In `search` mode, the compound place name 関西国際空港 (Kansai International Airport) is split into its components and also kept as a compound token:
 
@@ -161,7 +156,6 @@ PUT /kuromoji-mode-comparison
   }
 }
 ```
-{% include copy-curl.html %}
 
 Test with text that contains a known compound word (関西国際空港 meaning "Kansai International Airport") and an unknown loanword (アバクロンビー meaning "Abercrombie"):
 
@@ -174,7 +168,6 @@ POST /kuromoji-mode-comparison/_analyze
   "text": "関西国際空港とアバクロンビー"
 }
 ```
-{% include copy-curl.html %}
 
 In `normal` mode, the compound 関西国際空港 is kept as a single token and the unknown loanword アバクロンビー is also kept as a single token:
 
@@ -215,7 +208,6 @@ POST /kuromoji-mode-comparison/_analyze
   "text": "関西国際空港とアバクロンビー"
 }
 ```
-{% include copy-curl.html %}
 
 In `search` mode, the compound 関西国際空港 is split into sub-tokens (関西, 国際, 空港) while also being retained as a compound token with `positionLength: 3`. The unknown loanword アバクロンビー is kept as a single token, the same as in `normal` mode:
 
@@ -278,7 +270,6 @@ POST /kuromoji-mode-comparison/_analyze
   "text": "関西国際空港とアバクロンビー"
 }
 ```
-{% include copy-curl.html %}
 
 In `extended` mode, the known compound 関西国際空港 is handled the same as in `search` mode. The unknown loanword アバクロンビー is split into individual characters (unigrams), ensuring every character is indexed:
 
@@ -403,7 +394,6 @@ PUT /kuromoji-user-dict-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Each `user_dictionary_rules` entry is a CSV string with four comma-separated fields, in the order `<text>,<subtokens>,<readings>,<part of speech>`. The following table describes each field.
 
@@ -423,7 +413,6 @@ POST /kuromoji-user-dict-index/_analyze
   "text": "東京スカイツリーに登る"
 }
 ```
-{% include copy-curl.html %}
 
 The user dictionary controls how the text is segmented. Because the rule defines `東京 スカイツリー` as two sub-tokens, the tokenizer emits 東京 and スカイツリー as separate tokens rather than keeping 東京スカイツリー as a single token:
 
@@ -470,5 +459,5 @@ To keep 東京スカイツリー as a single token, define it as a single sub-to
 
 ## 相关文档
 
-- [Kuromoji analyzer]({{site.url}}{{site.baseurl}}/analyzers/language-analyzers/kuromoji/)
-- [Kuromoji part-of-speech token filter]({{site.url}}{{site.baseurl}}/analyzers/token-filters/kuromoji-part-of-speech/)
+- [Kuromoji analyzer](/analyzers/language-analyzers/kuromoji)
+- [Kuromoji part-of-speech token filter](/analyzers/token-filters/kuromoji-part-of-speech)

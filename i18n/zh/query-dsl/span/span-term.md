@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Span term
-parent: Span 查询
-grand_parent: 查询 DSL
-nav_order: 80
 ---
 
 # Span term 查询
@@ -17,8 +13,9 @@ nav_order: 80
 
 ## 示例
 
-要尝试本节中的示例，请完成[设置步骤]({{site.url}}{{site.baseurl}}/query-dsl/span/#setup)。
-{: .tip}
+::: tip TIP
+要尝试本节中的示例，请完成[设置步骤](/query-dsl/span/#setup)。
+:::
 
 以下查询搜索精确词项"formal"：
 
@@ -32,7 +29,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 或者，您可以在 `value` 参数中指定搜索词项：
 
@@ -48,7 +44,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 您还可以指定 `boost` 值以提升文档分数：
 
@@ -65,7 +60,6 @@ GET /clothing/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询匹配文档 1 和 2，因为它们包含精确词项"formal"。位置信息被保留以供其他 span 查询使用。
 
@@ -73,7 +67,6 @@ GET /clothing/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

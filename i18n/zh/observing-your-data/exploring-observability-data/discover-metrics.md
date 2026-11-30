@@ -1,17 +1,13 @@
 ---
-layout: default
 title: 指标
-nav_order: 30
-parent: 可观测性工作区应用程序
 ---
 
 # 在 Discover 中分析指标
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
 OpenSearch Dashboards 中的**指标**页面提供了一个专用界面，用于发现、查询和可视化时间序列指标数据。此页面如下图所示，针对使用 PromQL 处理 Prometheus 指标进行了优化。
 
-![指标页面界面]({{site.url}}{{site.baseurl}}/images/dashboards/prometheus.png){: width="700" }
+*指标页面界面*
 
 **指标**页面在可观测性工作区中可用。要访问**指标**页面，请导航到**可观测性**工作区。然后，在左侧导航栏中，选择**指标**。
 
@@ -26,7 +22,6 @@ OpenSearch Dashboards 中的**指标**页面提供了一个专用界面，用于
    explore.enabled: true
    explore.discoverMetrics.enabled: true
    ```
-   {% include copy.html %}
 
    更新配置文件后，重启 OpenSearch Dashboards 以使更改生效。
 
@@ -55,7 +50,7 @@ OpenSearch Dashboards 中的**指标**页面提供了一个专用界面，用于
 
 ### 使用 API 配置 Prometheus 数据源
 
-或者，您可以以编程方式配置 Prometheus 数据源。有关更多信息，请参阅[数据源]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/)。
+或者，您可以以编程方式配置 Prometheus 数据源。有关更多信息，请参阅[数据源](/dashboards/management/data-sources)。
 
 ## 查询面板
 
@@ -68,7 +63,6 @@ OpenSearch Dashboards 中的**指标**页面提供了一个专用界面，用于
 ```json
 up{job="prometheus"}
 ```
-{% include copy.html %}
 
 ### 运行查询
 
@@ -80,20 +74,19 @@ up{job="prometheus"}
 up{job="prometheus"};
 node_cpu_seconds_total{mode="idle"};
 ```
-{% include copy.html %}
 
 每个查询独立运行，结果在输出中组合。
 
 ## 时间过滤器
 
-使用时间过滤器指定指标数据的时间范围。选择 {::nomarkdown}<img src="{{site.url}}{{site.baseurl}}/images/icons/calendar-icon.png" class="inline-icon" alt="calendar icon"/>{:/}（日历）图标以访问时间过滤器选项：
+使用时间过滤器指定指标数据的时间范围。选择 <img src="/images/icons/calendar-icon.png" class="inline-icon" alt="calendar icon"/>（日历）图标以访问时间过滤器选项：
 
 - **快速选择**：选择相对时间范围（例如，最近 15 分钟或最近 1 小时）。
 - **常用**：从预定义的时间范围中选择。
 - **自定义**：指定绝对开始和结束时间。
 - **自动刷新**：设置自动刷新间隔。
 
-有关更多信息，请参阅[时间过滤器]({{site.url}}{{site.baseurl}}/dashboards/discover/time-filter/)。
+有关更多信息，请参阅[时间过滤器](/dashboards/discover/time-filter)。
 
 ## 查看结果
 

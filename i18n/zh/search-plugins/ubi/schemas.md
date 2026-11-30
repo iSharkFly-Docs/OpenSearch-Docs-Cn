@@ -1,12 +1,5 @@
 ---
-layout: default
 title: UBI 索引模式
-parent: 用户行为洞察
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 5
-redirect_from:
-  - /search-plugins/ubi/data-structures/
 ---
 
 # UBI 索引模式
@@ -37,96 +30,19 @@ redirect_from:
 蓝色箭头说明标准搜索，粗虚线说明 UBI 特定的添加，
 红色箭头说明 `query_id` 到和从 OpenSearch 的流动。
 
-![]({{site.url}}{{site.baseurl}}/images/ubi/ubi-schema-interactions_legend.png)
-![]({{site.url}}{{site.baseurl}}/images/ubi/ubi-schema-interactions.png)
-
-{% comment %}
-下面的 mermaid 源代码被转换为 PNG，位于 
-.../images/ubi/ubi-schema-interactions.png
-
-
-```mermaid
-graph LR
-style L fill:none,stroke-dasharray: 5 5
-subgraph L["`*图例*`"]
-  style ss height:150px
-  subgraph ss["标准搜索"]
-   direction LR
-    
-   style ln1a fill:blue
-   ln1a[ ]--->ln1b[ ];
-  end
-  subgraph ubi-leg["UBI 数据流"]
-   direction LR
-   
-   ln2a[ ].->|"`**UBI 交互**`"|ln2b[ ];
-   style ln1c fill:red
-   ln1c[ ]-->|<span style="font-family:Courier New">query_id</span> 流|ln1d[ ];
-  end
-end
-linkStyle 0 stroke-width:2px,stroke:#0A1CCF
-linkStyle 2 stroke-width:2px,stroke:red
-```
-```mermaid
-%%{init: {
-  "flowchart": {"htmlLabels": false},
-
-  } 
-}%%
-graph TB
-
-User--1) <i>原始搜索字符串</i>-->Search;  
-Search--2) <i>搜索字符串</i>-->Docs 
-style OS stroke-width:2px, stroke:#0A1CCF, fill:#62affb, opacity:.5
-subgraph OS[OpenSearch 集群 fa:fa-database]
-  style E stroke-width:1px,stroke:red
-  E[(&emsp;<b>UBI 事件</b>&emsp;)]
-  style Docs stroke-width:1px,stroke:#0A1CCF
-  style Q stroke-width:1px,stroke:red
-  Docs[(文档索引)] -."3) {<i>DSL</i>...} & [<i>object_id's</i>,...]".-> Q[(&emsp;<b>UBI 查询</b>&emsp;)]; 
-  Q -.4) <span style="font-family:Courier New">query_id</span>.-> Docs ;  
-end
-
-Docs -- "5) <i>返回</i> <span style="font-family:Courier New">query_id</span> 和 [<i>objects</i>,...]" --->Search ;
-Search-.6) <span style="font-family:Courier New">query_id</span>.->U;
-Search --7) [<i>结果</i>, ...]--> User
-
-style *客户端* stroke-width:1px, stroke:#D35400
-subgraph "`*客户端*`"
-  style User stroke-width:4px, stroke:#EC636
-  User["`**用户**`" fa:fa-user]
-  App
-  Search  
-  U
-  style App fill:#D35400,opacity:.35, stroke:#0A1CCF, stroke-width:2px
-  subgraph App[&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;用户应用 fa:fa-store]
-    style Search stroke-width:2px, stroke:#0A1CCF
-    Search(&emsp;搜索客户端&emsp;)    
-    style U stroke-width:1px,stroke:red
-    U(&emsp;<b>UBI 客户端</b>&emsp;)
-  end
-end
-
-User -.8) <i>选择</i> <span style="font-family:Courier New">object_id:123</span>.->U;
-U-."9) <i>索引</i> event:{<span style="font-family:Courier New">query_id, onClick, object_id:123</span>}".->E;
-
-linkStyle 1,2,0,6 stroke-width:2px,fill:none,stroke:#0A1CCF
-linkStyle 3,4,5,8 stroke-width:2px,fill:none,stroke:red
-```
-{% endcomment %}
 以下是关于角色的一些关键点：
 - **搜索客户端**负责搜索并从 OpenSearch 文档索引接收*对象*（上图中的 1、2、**5** 和 7）。
 
+ ::: info NOTE
 步骤 **5** 是粗体的，因为它表示 UBI 特定的添加，如 `query_id`，到标准 OpenSearch 交互。
- {: .note}
+ :::
+
 - 如果在搜索请求的 `ext.ubi` 节中激活，**用户行为洞察**插件在后台管理**UBI 查询**存储，索引每个查询，确保所有返回的 `object_id` 值都有唯一的 `query_id`，然后将 `query_id` 传回**搜索客户端**，以便事件可以链接到查询（上图中的 3、4 和 **5**）。
 - **对象**代表用户使用查询搜索的项目。激活 UBI 涉及将您的真实世界对象（使用其标识符，如 `isbn` 或 `sku`）映射到搜索的索引中的 `object_id` 字段。
 - **搜索客户端**（如果与**UBI 客户端**分开）将索引的 `query_id` 转发到**UBI 客户端**。
     即使在此图中*搜索*和*UBI 事件索引*角色是分开的，许多实现可以对这两个角色使用相同的 OpenSearch 客户端实例（上图中的 6）。
 - **UBI 客户端**然后使用指定的 `query_id` 索引所有用户事件，直到执行新搜索。此时，**用户行为洞察**插件生成新的 `query_id` 并传回**UBI 客户端**。
 - 如果**UBI 客户端**与结果**对象**交互，例如在**添加到购物车**事件期间，则 `object_id`、`add_to_cart` `action_name` 和 `query_id` 都一起索引，表示*搜索*和*对象*之间的因果关系（上图中的 8 和 9）。
-
-
 
 ## UBI 存储
 
@@ -137,7 +53,6 @@ linkStyle 3,4,5,8 stroke-width:2px,fill:none,stroke:red
 ### UBI 查询索引
 
 所有底层查询信息和结果（`object_ids`）都存储在 `ubi_queries` 索引中，并且在后台基本上不可见。
-
 
 `ubi_queries` 索引[模式](https://github.com/OpenSearch-project/user-behavior-insights/tree/main/src/main/resources/queries-mapping.json)包括以下字段：
 
@@ -156,8 +71,9 @@ linkStyle 3,4,5,8 stroke-width:2px,fill:none,stroke:red
 客户端直接将事件索引到 `ubi_events` 索引，链接事件 [`action_name`](#action_name)、对象（每个都有 `object_id`）和查询（每个都有 `query_id`），以及任何其他重要的事件信息。
 因为此模式是动态的，您可以在索引时添加当前**UBI 事件**[模式](https://github.com/opensearch-project/user-behavior-insights/tree/main/src/main/resources/events-mapping.json)中不存在的任何新字段或结构（如用户信息或地理位置信息）。
 
+::: info NOTE
 开发者可以在 [`event_attributes`](#event_attributes) 下定义新字段。
-{: .note}
+:::
 
 以下是 `ubi_events` 索引中的预定义最小字段：
 
@@ -189,8 +105,10 @@ linkStyle 3,4,5,8 stroke-width:2px,fill:none,stroke:red
 
 - `event_attributes`：描述事件重要上下文的可扩展结构。此结构由两个主要结构组成：`position` 和 `object`。该结构是可扩展的，因此您可以添加有关事件的自定义信息，如事件的时间、用户或会话。
   
+
+  ::: danger WARNING
  因为 `ubi_events` 索引配置为执行动态映射，索引可能会因许多新字段而变得臃肿。
-  {: .warning} 
+  :::
 
  - `event_attributes.position`：包含关于事件来源位置的信息的结构，如屏幕 x、y 坐标，或对象在结果列表中的位置：
  

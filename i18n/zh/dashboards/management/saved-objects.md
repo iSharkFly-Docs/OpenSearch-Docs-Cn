@@ -1,9 +1,5 @@
 ---
-layout: default
 title: 保存的对象
-parent: Dashboards 管理
-has_children: true
-nav_order: 12
 ---
 
 # 保存的对象
@@ -12,7 +8,7 @@ _保存的对象_是您创建和重用的 OpenSearch Dashboards 资源，包括�
 
 对象相互依赖: 仪表板引用其可视化，可视化引用其索引模式。将对象与其引用的对象一起导出，以便可以将导出导入到尚未包含这些对象的实例中。
 
-要以编程方式执行这些任务，例如作为 CI/CD 管道的一部分，请参阅[保存对象 API]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects-api/)。
+要以编程方式执行这些任务，例如作为 CI/CD 管道的一部分，请参阅[保存对象 API](/dashboards/management/saved-objects-api)。
 
 ## 导出保存的对象
 
@@ -26,15 +22,15 @@ _保存的对象_是您创建和重用的 OpenSearch Dashboards 资源，包括�
 
 要导出实例的全部内容，请选择**导出所有对象**，选择要包含的类型，然后选择**导出**。
 
-下载的文件使用 NDJSON 格式，每行一个对象，最后一行是摘要。这与[导出保存对象 API]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects-api/#export-saved-objects) 生成的格式相同，因此从 OpenSearch Dashboards 导出的文件可以使用 API 导入，使用 API 导出的文件可以从 OpenSearch Dashboards 导入。
+下载的文件使用 NDJSON 格式，每行一个对象，最后一行是摘要。这与[导出保存对象 API](/dashboards/management/saved-objects-api#export-saved-objects) 生成的格式相同，因此从 OpenSearch Dashboards 导出的文件可以使用 API 导入，使用 API 导出的文件可以从 OpenSearch Dashboards 导入。
 
 要在导出之前查看对象引用的内容，请为该对象选择**关系**操作。
 
-启用多租户时，每个租户都有自己的保存对象集，导出仅包含您当前使用的租户的对象。这适用于**导出所有对象**，因此要捕获实例中的每个对象，请切换到每个租户并分别导出。启用聚合视图时，列表可以同时显示多个租户的对象，但按租户过滤列表不会更改导出包含的内容。有关更多信息，请参阅 [OpenSearch Dashboards 多租户保存对象聚合视图]({{site.url}}{{site.baseurl}}/security/multi-tenancy/mt-agg-view/)。
+启用多租户时，每个租户都有自己的保存对象集，导出仅包含您当前使用的租户的对象。这适用于**导出所有对象**，因此要捕获实例中的每个对象，请切换到每个租户并分别导出。启用聚合视图时，列表可以同时显示多个租户的对象，但按租户过滤列表不会更改导出包含的内容。有关更多信息，请参阅 [OpenSearch Dashboards 多租户保存对象聚合视图](/security/multi-tenancy/mt-agg-view)。
 
 启用工作区时，您从工作区内部启动的导出仅包含与该工作区关联的对象。您从任何工作区外部的**保存的对象**启动的导出涵盖每个工作区: 列表包括您可以访问的所有工作区的对象，在**工作区**列中标记每个对象，**导出所有对象**将它们全部写入文件。
 
-要将对象复制到同一实例中的另一个工作区而不是导出它们，请选择对象，选择**复制到**，然后选择目标工作区。要复制当前工作区中的每个对象，请选择**将所有对象复制到**。要以编程方式执行相同的任务，请参阅[复制保存的对象]({{site.url}}{{site.baseurl}}/dashboards/workspace/apis/#duplicate-saved-objects)。
+要将对象复制到同一实例中的另一个工作区而不是导出它们，请选择对象，选择**复制到**，然后选择目标工作区。要复制当前工作区中的每个对象，请选择**将所有对象复制到**。要以编程方式执行相同的任务，请参阅[复制保存的对象](/dashboards/workspace/apis#duplicate-saved-objects)。
 
 ## 导入保存的对象
 
@@ -69,4 +65,4 @@ _保存的对象_是您创建和重用的 OpenSearch Dashboards 资源，包括�
 
 从 OpenSearch Dashboards 导入接受 `.ndjson` 文件，它还接受 NDJSON 之前版本的 OpenSearch Dashboards 或 Kibana 导出的旧版 `.json` 文件。对 `.json` 文件的支持已弃用，保存对象 API 仅接受 `.ndjson`。在将旧版文件与 API 一起使用之前，请重新导出它们。
 
-单次导出或导入限制为 10,000 个对象和 25 MB 的请求大小。有关控制这些限制的设置以及适用于 OpenSearch Dashboards 和 API 的其他注意事项，请参阅[限制]({{site.url}}{{site.baseurl}}/dashboards/management/saved-objects-api/#limitations)。
+单次导出或导入限制为 10,000 个对象和 25 MB 的请求大小。有关控制这些限制的设置以及适用于 OpenSearch Dashboards 和 API 的其他注意事项，请参阅[限制](/dashboards/management/saved-objects-api#limitations)。

@@ -1,23 +1,18 @@
 ---
-layout: default
 title: 搜索模板填充工具
-has_children: false
-has_toc: false
-nav_order: 105
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 搜索模板填充工具
-**3.10 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.10 版本引入" />
+
 <!-- vale on -->
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。有关该功能进展的更新或如果您想留下反馈，请参阅相关的 [GitHub 问题](https://github.com/opensearch-project/opensearch-agent-server/issues/150)。
-{: .warning}
+:::
 
-`SearchTemplateFillTool` 通过填充注册的代理搜索模板的参数，从自然语言问题生成 OpenSearch 查询领域特定语言（DSL）查询。大语言模型（LLM）仅返回参数值，OpenSearch 将它们渲染到存储的 Mustache 模板中。在以下情况下，工具会回退到 [`QueryPlanningTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/)，后者编写完整的查询：
+`SearchTemplateFillTool` 通过填充注册的代理搜索模板的参数，从自然语言问题生成 OpenSearch 查询领域特定语言（DSL）查询。大语言模型（LLM）仅返回参数值，OpenSearch 将它们渲染到存储的 Mustache 模板中。在以下情况下，工具会回退到 [`QueryPlanningTool`](/ml-commons-plugin/agents-tools/tools/query-planning-tool)，后者编写完整的查询：
 
 - `template_ids` 中没有可用于该索引的模板，例如，因为没有为该索引注册模板，或者每个模板的参数架构都为空。
 - LLM 设置 `cannot_express` 以指示没有模板可以表达该问题，或者不选择任何模板。
@@ -26,14 +21,14 @@ grand_parent: 代理和工具
 
 如果读取注册的模板或 LLM 调用失败，工具将返回错误而不回退。
 
-有关完整示例，包括如何存储和注册模板，请参阅[填充搜索模板]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
+有关完整示例，包括如何存储和注册模板，请参阅[填充搜索模板](/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
 
 ## 前提条件
 
 在使用工具之前，请完成以下步骤：
 
 1. 将 `plugins.ml_commons.agentic_search_template_enabled` 设置为 `true`。启用多租户时，该工具不可用。
-1. 存储一个或多个搜索模板，并使用注册代理搜索模板 API 注册每个模板。有关更多信息，请参阅[注册代理搜索模板 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-search-template-apis/register-agentic-search-template/)。
+1. 存储一个或多个搜索模板，并使用注册代理搜索模板 API 注册每个模板。有关更多信息，请参阅[注册代理搜索模板 API](/ml-commons-plugin/api/agentic-search-template-apis/register-agentic-search-template)。
 1. 注册一个外部托管的模型，其连接器 `request_body` 包括 `${parameters.tool_configs:-}`、`${parameters.system_prompt}` 以及 `${parameters.user_prompt}` 或 `${parameters.prompt}`。
 
 ## 步骤 1：注册流式代理
@@ -60,7 +55,6 @@ POST /_plugins/_ml/agents/_register
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 步骤 2：执行代理
 
@@ -75,7 +69,6 @@ POST /_plugins/_ml/agents/<agent_id>/_execute
   }
 }
 ```
-{% include copy-curl.html %}
 
 OpenSearch 返回渲染的查询：
 
@@ -102,9 +95,9 @@ OpenSearch 返回渲染的查询：
 :--- | :--- | :--- | :---
 `model_id` | 字符串 | 必需 | 填充模板的 LLM 的模型 ID。回退的 `QueryPlanningTool` 使用相同的模型。
 `_llm_interface` | 字符串 | 必需 | 模型的函数调用接口。有效值为 `bedrock/converse/claude`、`openai/v1/chat/completions` 和 `gemini/v1beta/generatecontent`。
-`response_filter` | 字符串 | 可选 | 从 LLM 响应中提取生成的查询的 JSONPath 表达式。仅由回退的 `QueryPlanningTool` 使用。请参阅[响应过滤器配置]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/#response-filter-configuration)。
+`response_filter` | 字符串 | 可选 | 从 LLM 响应中提取生成的查询的 JSONPath 表达式。仅由回退的 `QueryPlanningTool` 使用。请参阅[响应过滤器配置](/ml-commons-plugin/agents-tools/tools/query-planning-tool#response-filter-configuration)。
 
-所有其他参数都传递给回退的 `QueryPlanningTool`。例如，`fallback_query` 和 `query_planner_system_prompt` 自定义回退。有关更多信息，请参阅[查询规划工具注册参数]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/#register-parameters)。
+所有其他参数都传递给回退的 `QueryPlanningTool`。例如，`fallback_query` 和 `query_planner_system_prompt` 自定义回退。有关更多信息，请参阅[查询规划工具注册参数](/ml-commons-plugin/agents-tools/tools/query-planning-tool#register-parameters)。
 
 下表列出了可以在工具的 `config` 中设置的字段。执行请求无法覆盖这些字段，因此在 `parameters` 中注册带有任一字段的代理会返回错误。
 
@@ -128,7 +121,7 @@ OpenSearch 返回渲染的查询：
 
 ## 相关文档
 
-- [填充搜索模板]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)
-- [代理搜索模板 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-search-template-apis/index/)
-- [查询规划工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/)
-- [代理搜索]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)
+- [填充搜索模板](/vector-search/ai-search/agentic-search/agentic-search-templates/index/)
+- [代理搜索模板 API](/ml-commons-plugin/api/agentic-search-template-apis/)
+- [查询规划工具](/ml-commons-plugin/agents-tools/tools/query-planning-tool)
+- [代理搜索](/vector-search/ai-search/agentic-search/index/)

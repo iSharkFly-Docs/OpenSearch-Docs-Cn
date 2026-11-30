@@ -1,8 +1,5 @@
 ---
-layout: default
 title: Community ID
-parent: 摄取处理器
-nav_order: 25
 ---
 
 # Community ID 处理器
@@ -24,7 +21,6 @@ nav_order: 25
   }
 }
 ```
-{% include copy.html %}
 
 ## 参数
 
@@ -47,7 +43,7 @@ nav_order: 25
 `if` | 可选 | 运行处理器的条件。 |
 `ignore_failure` | 可选 | 如果设置为 `true`，则忽略失败。默认为 `false`。 |
 `on_failure` | 可选 | 如果处理器失败，要运行的处理器列表。 |
-`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息，请参阅[使用处理器标签进行监控和调试]({{site.url}}{{site.baseurl}}/ingest-pipelines/create-ingest/#using-processor-tags-for-monitoring-and-debugging)。 |
+`tag` | 可选 | 处理器的标识符标签。对于调试以区分相同类型的处理器很有用。有关更多信息，请参阅[使用处理器标签进行监控和调试](/ingest-pipelines/create-ingest#using-processor-tags-for-monitoring-and-debugging)。 |
 
 ## 使用处理器
 
@@ -75,12 +71,12 @@ PUT /_ingest/pipeline/commnity_id_pipeline
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2（可选）：测试管道
 
+::: tip TIP
 建议您在摄取文档之前测试管道。
-{: .tip}
+:::
 
 要测试管道，请运行以下查询：
 
@@ -102,7 +98,6 @@ POST _ingest/pipeline/commnity_id_pipeline/_simulate
   ]
 }
 ```
-{% include copy-curl.html %}
 
 以下示例响应确认管道按预期工作：
 
@@ -144,7 +139,6 @@ PUT testindex1/_doc/1?pipeline=commnity_id_pipeline
   "iana_protocol_number": 6
 }
 ```
-{% include copy-curl.html %}
 
 该请求将文档索引到 `testindex1` 索引中：
 
@@ -171,6 +165,5 @@ PUT testindex1/_doc/1?pipeline=commnity_id_pipeline
 ```json
 GET testindex1/_doc/1
 ```
-{% include copy-curl.html %}
 
 响应包含已摄取的文档，如步骤 2 中的响应所示进行转换。

@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 特征工程
-nav_order: 40
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 特征工程
@@ -36,7 +31,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 查询返回术语 `rambo` 和 `rocky` 之间的最高文档频率。
 
@@ -76,7 +70,6 @@ POST tmdb/_search
     }
 }
 ```
-{% include copy-curl.html %}
 
 在示例中，查询的分数由 `vote_average` 字段的值确定，该字段可能是文档受欢迎程度或质量的度量。
 
@@ -86,4 +79,4 @@ POST tmdb/_search
 
 ## 后续步骤
 
-了解[记录特征分数]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)。
+了解[记录特征分数](/search-plugins/ltr/logging-features)。

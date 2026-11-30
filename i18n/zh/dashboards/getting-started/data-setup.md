@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 准备数据
-parent: 入门指南
-nav_order: 20
 ---
 
 # 准备数据
@@ -31,16 +28,17 @@ nav_order: 20
 
 下图显示了可用的示例数据集。
 
-![添加示例数据窗口]({{site.url}}{{site.baseurl}}/images/dashboards/add-sample.png)
+![添加示例数据窗口](/images/dashboards/add-sample.png)
 
-如果您安装了示例数据，索引模式会自动创建，您可以开始[探索发现应用程序]({{site.url}}{{site.baseurl}}/dashboards/getting-started/explore-discover/)。
-{: .note}
+::: info NOTE
+如果您安装了示例数据，索引模式会自动创建，您可以开始[探索发现应用程序](/dashboards/getting-started/explore-discover)。
+:::
 
 ### 摄取您自己的数据
 
-OpenSearch Dashboards 从 OpenSearch 读取数据，因此您需要将自己的数据添加到 OpenSearch。使用批量 API、Data Prepper 或其他摄取工具将数据加载到 OpenSearch 中。有关更多信息，请参阅[摄取数据]({{site.url}}{{site.baseurl}}/getting-started/ingest-data/)。
+OpenSearch Dashboards 从 OpenSearch 读取数据，因此您需要将自己的数据添加到 OpenSearch。使用批量 API、Data Prepper 或其他摄取工具将数据加载到 OpenSearch 中。有关更多信息，请参阅[摄取数据](/getting-started/ingest-data/)。
 
-要从 OpenSearch Dashboards 发送 API 请求(如批量 API 请求)，请使用开发工具控制台。有关更多信息，请参阅[在开发工具控制台中运行查询]({{site.url}}{{site.baseurl}}/dashboards/getting-started/explore-dev-tools/)。
+要从 OpenSearch Dashboards 发送 API 请求(如批量 API 请求)，请使用开发工具控制台。有关更多信息，请参阅[在开发工具控制台中运行查询](/dashboards/getting-started/explore-dev-tools)。
 
 摄取数据后，按照[步骤 2](#step-2-create-an-index-pattern) 中的描述为其创建索引模式。
 
@@ -57,13 +55,13 @@ OpenSearch Dashboards 从 OpenSearch 读取数据，因此您需要将自己的�
 5. 如果您的索引包含时间戳字段，请从**时间字段**下拉列表中选择它。对于本节中的示例，选择 `timestamp`。这将在发现和可视化中启用基于时间的过滤。
 6. 选择**创建索引模式**。
 
-有关更多信息，请参阅[索引模式]({{site.url}}{{site.baseurl}}/dashboards/management/index-patterns/)。
+有关更多信息，请参阅[索引模式](/dashboards/management/index-patterns)。
 
 ## 进一步阅读
 
-- 有关索引模式的更多信息，请参阅[索引模式]({{site.url}}{{site.baseurl}}/dashboards/management/index-patterns/)。
-- [连接数据源]({{site.url}}{{site.baseurl}}/dashboards/management/data-sources/)。
+- 有关索引模式的更多信息，请参阅[索引模式](/dashboards/management/index-patterns)。
+- [连接数据源](/dashboards/management/data-sources)。
 
 ## 后续步骤
 
-- 在[了解主要应用程序]({{site.url}}{{site.baseurl}}/dashboards/getting-started/learn-dashboards/)中了解每个应用程序。
+- 在[了解主要应用程序](/dashboards/getting-started/learn-dashboards)中了解每个应用程序。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 词干提取器
-parent: 词元过滤器
-nav_order: 390
 ---
 
 # Stemmer token filter
@@ -47,8 +44,9 @@ The `stemmer` token filter can be configured with a `language` parameter that ac
 - Swedish: `swedish`, `light_swedish`
 - Turkish: `turkish`
 
+::: info NOTE
 You can also use the `name` parameter as an alias for the `language` parameter. If both are set, the `name` parameter is ignored.
-{: .note}
+:::
 
 ## 示例
 
@@ -79,7 +77,6 @@ PUT /my-stemmer-index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -92,7 +89,6 @@ GET /my-stemmer-index/_analyze
   "text": "running runs"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

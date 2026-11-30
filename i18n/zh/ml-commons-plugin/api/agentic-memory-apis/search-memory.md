@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 搜索代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 54
 ---
 
 # 搜索代理记忆 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-使用此 API 在记忆容器中搜索特定类型的记忆。此统一 API 支持搜索 `sessions`、`working`、`long-term` 和 `history` [记忆类型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-types)。
+使用此 API 在记忆容器中搜索特定类型的记忆。此统一 API 支持搜索 `sessions`、`working`、`long-term` 和 `history` [记忆类型](/ml-commons-plugin/agentic-memory#memory-types)。
 
 ## 端点
 
@@ -30,7 +25,7 @@ POST /_plugins/_ml/memory_containers/{memory_container_id}/memories/{type}/_sear
 
 ## 请求字段
 
-请求体支持标准的 OpenSearch 查询领域特定语言 (DSL)。有关更多信息，请参阅[查询 DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+请求体支持标准的 OpenSearch 查询领域特定语言 (DSL)。有关更多信息，请参阅[查询 DSL](/query-dsl/)。
 
 ## 示例请求：搜索会话
 
@@ -49,7 +44,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/sessions/_sear
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：搜索长期记忆
 
@@ -76,7 +70,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/_sea
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：搜索历史记忆
 
@@ -95,7 +88,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/history/_searc
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：使用命名空间过滤搜索工作记忆
 
@@ -129,7 +121,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/_searc
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：按会话搜索跟踪数据
 
@@ -150,7 +141,6 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/_searc
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -198,4 +188,4 @@ GET /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/_searc
 
 ## 响应字段
 
-响应字段因搜索的记忆类型而异。有关字段描述，请参阅[获取记忆]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agentic-memory-apis/get-memory/#response-fields)。
+响应字段因搜索的记忆类型而异。有关字段描述，请参阅[获取记忆](/ml-commons-plugin/api/agentic-memory-apis/get-memory#response-fields)。

@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 运行 Data Prepper
-parent: 入门指南
-nav_order: 20
 ---
 
 # Running Data Prepper
@@ -13,7 +10,7 @@ OpenSearch Data Prepper requires at least one pipeline to start. If Data Prepper
 ERROR org.opensearch.dataprepper.pipeline.parser.PipelineConfigurationFileReader - Pipelines configuration file not found at /usr/share/data-prepper/pipelines
 ```
 
-On this page, you'll define a minimal pipeline, start Data Prepper, and send it a test event. If you haven't installed Data Prepper, see [Installing Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/installing/). For more information about pipeline configuration, see [Configuring pipelines]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/configuring-pipelines/).
+On this page, you'll define a minimal pipeline, start Data Prepper, and send it a test event. If you haven't installed Data Prepper, see [Installing Data Prepper](/data-prepper/getting-started/installing). For more information about pipeline configuration, see [Configuring pipelines](/data-prepper/getting-started/configuring-pipelines).
 
 ## Step 1: Define a pipeline
 
@@ -27,9 +24,8 @@ test-pipeline:
   sink:
     - stdout:
 ```
-{% include copy.html %}
 
-This pipeline, named `test-pipeline`, receives events using the [`http`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/http/) source on port `2021` and prints each event to the Data Prepper log using the [`stdout`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/stdout/) sink. The pipeline contains no processors, so events are not modified.
+This pipeline, named `test-pipeline`, receives events using the [`http`](/data-prepper/pipelines/configuration/sources/http) source on port `2021` and prints each event to the Data Prepper log using the [`stdout`](/data-prepper/pipelines/configuration/sinks/stdout) sink. The pipeline contains no processors, so events are not modified.
 
 ## Step 2: Start Data Prepper
 
@@ -45,9 +41,8 @@ docker run --name data-prepper \
   -v ${PWD}/pipelines.yaml:/usr/share/data-prepper/pipelines/pipelines.yaml \
   opensearchproject/data-prepper:latest
 ```
-{% include copy.html %}
 
-The `-v` option mounts `pipelines.yaml` into the `pipelines` directory of the container. `${PWD}` is your current directory, so `${PWD}/pipelines.yaml` is the absolute path to the file, which Docker requires for mounts. The `-p` options publish port `2021` for the `http` source and port `4900` for the [core APIs]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/core-apis/).
+The `-v` option mounts `pipelines.yaml` into the `pipelines` directory of the container. `${PWD}` is your current directory, so `${PWD}/pipelines.yaml` is the absolute path to the file, which Docker requires for mounts. The `-p` options publish port `2021` for the `http` source and port `4900` for the [core APIs](/data-prepper/managing-data-prepper/core-apis).
 
 To use your own server configuration file, mount it as `/usr/share/data-prepper/config/data-prepper-config.yaml`:
 
@@ -58,7 +53,6 @@ docker run --name data-prepper \
   -v ${PWD}/data-prepper-config.yaml:/usr/share/data-prepper/config/data-prepper-config.yaml \
   opensearchproject/data-prepper:latest
 ```
-{% include copy.html %}
 
 ### Linux archive
 
@@ -67,14 +61,12 @@ Copy `pipelines.yaml` into the `pipelines` directory of the Data Prepper home di
 ```bash
 bin/data-prepper
 ```
-{% include copy.html %}
 
 Alternatively, provide the pipeline configuration file and the server configuration file as arguments, in that order:
 
 ```bash
 bin/data-prepper /path/to/pipelines.yaml /path/to/data-prepper-config.yaml
 ```
-{% include copy.html %}
 
 ## Step 3: Send a test event
 
@@ -91,7 +83,6 @@ curl -X POST http://localhost:2021/log/ingest \
   -H "Content-Type: application/json" \
   -d '[{"message": "Hello, Data Prepper!"}]'
 ```
-{% include copy.html %}
 
 Data Prepper responds with `200 OK`, and the `stdout` sink prints the event to the Data Prepper log:
 
@@ -101,21 +92,19 @@ Data Prepper responds with `200 OK`, and the `stdout` sink prints the event to t
 
 ## Step 4: List the running pipelines
 
-To list the running pipelines, send a request to the core APIs. The request depends on the [default server configuration]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/installing/#server-configuration) of your installation.
+To list the running pipelines, send a request to the core APIs. The request depends on the [default server configuration](/data-prepper/getting-started/installing#server-configuration) of your installation.
 
 For the Docker image, use `https` and the default credentials. The `-k` option skips certificate verification because the image uses a self-signed certificate:
 
 ```bash
 curl -k -u admin:admin https://localhost:4900/list
 ```
-{% include copy.html %}
 
 For a Linux archive, use `http`:
 
 ```bash
 curl http://localhost:4900/list
 ```
-{% include copy.html %}
 
 The response contains the pipeline that you defined:
 
@@ -132,20 +121,18 @@ Alternatively, send a shutdown request to the core APIs. For the Docker image, s
 ```bash
 curl -k -u admin:admin -X POST https://localhost:4900/shutdown
 ```
-{% include copy.html %}
 
 For a Linux archive, send the following request:
 
 ```bash
 curl -X POST http://localhost:4900/shutdown
 ```
-{% include copy.html %}
 
 To remove the stopped Docker container so that you can reuse the `data-prepper` container name, run `docker rm data-prepper`.
 
 ## Running pipelines that read and write files
 
-The file-based examples in [Configuring pipelines]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/configuring-pipelines/) read from and write to the `/usr/share/data-prepper/data` directory. To run these examples, create a `data` directory containing an `input.txt` file.
+The file-based examples in [Configuring pipelines](/data-prepper/getting-started/configuring-pipelines) read from and write to the `/usr/share/data-prepper/data` directory. To run these examples, create a `data` directory containing an `input.txt` file.
 
 In Docker, mount the `data` directory into the container along with the pipeline file:
 
@@ -155,7 +142,6 @@ docker run --name data-prepper \
   -v ${PWD}/data:/usr/share/data-prepper/data \
   opensearchproject/data-prepper:latest
 ```
-{% include copy.html %}
 
 Data Prepper writes the processed events to `data/output.txt`.
 
@@ -163,7 +149,7 @@ For a Linux archive, replace the `path` values in the pipeline with the absolute
 
 ## Running multiple pipelines
 
-Data Prepper loads every YAML file in the `pipelines` directory, and each file can define one or more pipelines. For more information, see [Multiple pipelines]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/configuring-pipelines/#multiple-pipelines). To run pipelines from multiple files in Docker, mount a directory instead of a single file:
+Data Prepper loads every YAML file in the `pipelines` directory, and each file can define one or more pipelines. For more information, see [Multiple pipelines](/data-prepper/getting-started/configuring-pipelines#multiple-pipelines). To run pipelines from multiple files in Docker, mount a directory instead of a single file:
 
 ```bash
 docker run --name data-prepper \
@@ -171,7 +157,6 @@ docker run --name data-prepper \
   -v ${PWD}/pipelines:/usr/share/data-prepper/pipelines \
   opensearchproject/data-prepper:latest
 ```
-{% include copy.html %}
 
 ## Updating pipelines
 
@@ -179,4 +164,4 @@ Data Prepper reads pipeline configuration files only at startup. After you edit,
 
 ## Next steps
 
-- [Ingest log data into OpenSearch]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/ingesting-log-data/) by building a pipeline that parses raw Apache access logs and writes them to OpenSearch.
+- [Ingest log data into OpenSearch](/data-prepper/getting-started/ingesting-log-data) by building a pipeline that parses raw Apache access logs and writes them to OpenSearch.

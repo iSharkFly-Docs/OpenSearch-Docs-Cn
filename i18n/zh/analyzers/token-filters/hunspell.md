@@ -1,15 +1,12 @@
 ---
-layout: default
 title: Hunspell
-parent: 词元过滤器
-nav_order: 160
 ---
 
 # Hunspell token filter
 
 The `hunspell` token filter is used for stemming and morphological analysis of words in a specific language. This filter applies Hunspell dictionaries, which are widely used in spell checkers. It works by breaking down words into their root forms (stemming).
 
-If an algorithmic stemmer, such as the [`stemmer`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stemmer/) or [`porter_stem`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/porter-stem/) filter, is available for your language, try it before using `hunspell`. Algorithmic stemmers are faster, use less memory, and require no dictionary files, and they often produce comparable or better search results. For more information, see [Stemming]({{site.url}}{{site.baseurl}}/analyzers/stemming/).
+If an algorithmic stemmer, such as the [`stemmer`](/analyzers/token-filters/stemmer) or [`porter_stem`](/analyzers/token-filters/porter-stem) filter, is available for your language, try it before using `hunspell`. Algorithmic stemmers are faster, use less memory, and require no dictionary files, and they often produce comparable or better search results. For more information, see [Stemming](/analyzers/stemming).
 
 The Hunspell dictionary files are automatically loaded at startup from the `<OS_PATH_CONF>/hunspell/<locale>` directory. For example, the `en_GB` locale must have at least one `.aff` file and one or more `.dic` files in the `<OS_PATH_CONF>/hunspell/en_GB/` directory. 
 
@@ -30,7 +27,7 @@ Parameter | 是否必需 | 数据类型 | Description
 `dedup` | 可选 | Boolean | Determines whether to remove multiple duplicate stemming terms for the same token. Default is `true`.
 `dictionary` | 可选 | Array of strings | Configures the dictionary files to be used for the Hunspell dictionary. Default is all files in the `<OS_PATH_CONF>/hunspell/<locale>` directory if `ref_path` is not specified or all files in the `<OS_PATH_CONF>/<ref_path>/hunspell/<locale>/` directory when `ref_path` is specified. See [Custom dictionary loading with ref_path](#custom-dictionary-loading).
 `longest_only` | 可选 | Boolean | Specifies whether only the longest stemmed version of the token should be returned. Default is `false`.
-`updateable` | 可选 | Boolean | When set to `true`, the filter operates in search-time analysis mode, allowing dictionaries to be hot-reloaded by using the [Refresh search analyzer]({{site.url}}{{site.baseurl}}/im-plugin/refresh-analyzer/) API without restarting the node. Default is `false`. **Introduced 3.7.**
+`updateable` | 可选 | Boolean | When set to `true`, the filter operates in search-time analysis mode, allowing dictionaries to be hot-reloaded by using the [Refresh search analyzer](/im-plugin/refresh-analyzer) API without restarting the node. Default is `false`. **Introduced 3.7.**
 
 ## 示例
 
@@ -63,7 +60,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Hunspell node settings
 
@@ -81,8 +77,9 @@ You can also set `ignore_case` for a single dictionary by adding a `settings.yml
 
 When you specify a `ref_path` parameter, dictionaries are loaded from a custom directory instead of the default directory. This is useful when you need multiple independent dictionary sets for the same locale, for example, when different indexes require different custom dictionaries.
 
+::: info NOTE
 The `ref_path` value is resolved relative to `<OS_PATH_CONF>` and can contain forward slashes for nested paths. In OpenSearch 3.6 and earlier, `ref_path` was resolved relative to `<OS_PATH_CONF>/analyzers/`. To preserve the previous directory layout when upgrading from 3.6 or earlier, prefix your existing `ref_path` value with `analyzers/`.
-{: .note}
+:::
 
 Place dictionary files in the following directory structure:
 
@@ -121,7 +118,6 @@ PUT /my_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 Multiple indexes can use different `ref_path` directories configured for the same locale. Each `ref_path` maintains its own independent dictionary cache:
 
@@ -141,7 +137,6 @@ PUT /index_medical
   }
 }
 ```
-{% include copy-curl.html %}
 
 ```json
 PUT /index_legal
@@ -159,11 +154,9 @@ PUT /index_legal
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Hot-reloading Hunspell dictionaries
-**Introduced 3.7**
-{: .label .label-purple }
+<Badge type="tip" text="Introduced 3.7" />
 
 You can update Hunspell dictionaries at runtime without restarting the node. To enable this, set the `updateable` parameter to `true` on the Hunspell token filter. This registers the filter in search-time analysis mode, so it can only be used at search time (for example, in a `search_analyzer`), not at index time.
 
@@ -207,16 +200,14 @@ To hot-reload a Hunspell dictionary, follow these steps:
      }
    }
    ```
-   {% include copy-curl.html %}
 
 1. Replace the `.aff` and `.dic` files on disk on every node that holds a shard for the index.
 
-1. Call the [Refresh Search Analyzer API]({{site.url}}{{site.baseurl}}/im-plugin/refresh-analyzer/). When `reload_cached_resources` is `false` (the default), the API rebuilds analyzer factories but reuses the previously cached Hunspell dictionary. Specify `reload_cached_resources=true` to force the dictionary to be reloaded from disk:
+1. Call the [Refresh Search Analyzer API](/im-plugin/refresh-analyzer). When `reload_cached_resources` is `false` (the default), the API rebuilds analyzer factories but reuses the previously cached Hunspell dictionary. Specify `reload_cached_resources=true` to force the dictionary to be reloaded from disk:
 
    ```json
    POST /_plugins/_refresh_search_analyzers/my_index?reload_cached_resources=true
    ```
-   {% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -229,7 +220,6 @@ POST /my_index/_analyze
   "text": "the turtle moves slowly"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 

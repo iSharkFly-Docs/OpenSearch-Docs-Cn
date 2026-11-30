@@ -1,14 +1,9 @@
 ---
-layout: default
 title: 块
-parent: 索引块和分配
-grand_parent: 索引 API
-nav_order: 10
 ---
 
 # 块 API
-**引入版本 1.0**
-{: .label .label-purple }
+<Badge type="tip" text="引入版本 1.0" />
 
 使用块 API 限制指定索引上的某些操作。不同类型的块允许您限制索引的写入、读取或元数据操作。
 例如，通过 API 添加 `write` 块可确保所有索引分片在返回成功响应之前正确记录该块。对索引的任何正在进行的写入操作必须在 `write` 块生效之前完成。
@@ -46,23 +41,14 @@ PUT /{index}/_block/{block}
 component: example_code
 rest: PUT /test-index/_block/write
 -->
-{% capture step1_rest %}
+
 PUT /test-index/_block/write
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.indices.add_block(
   block = "write",
   index = "test-index"
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 示例响应
@@ -80,7 +66,7 @@ response = client.indices.add_block(
 
 ## 移除块
 
-块 API 仅添加块。要移除块，请使用更新索引设置 API 将相应的索引设置设为 `false`。设置名称遵循块名称：`index.blocks.read`、`index.blocks.read_only`、`index.blocks.metadata` 或 `index.blocks.write`。有关更多信息，请参阅[更新索引设置 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/update-settings/)。
+块 API 仅添加块。要移除块，请使用更新索引设置 API 将相应的索引设置设为 `false`。设置名称遵循块名称：`index.blocks.read`、`index.blocks.read_only`、`index.blocks.metadata` 或 `index.blocks.write`。有关更多信息，请参阅[更新索引设置 API](/api-reference/index-apis/update-settings)。
 
 以下示例请求从测试索引中移除 `write` 块：
 
@@ -90,10 +76,9 @@ PUT /test-index/_settings
   "index.blocks.write": false
 }
 ```
-{% include copy-curl.html %}
 
 如果索引具有 `read_only`、`read_only_allow_delete` 或 `metadata` 块，则移除该块的请求必须仅包含该块设置。在更新任何其他设置之前，在单独的请求中移除该块。
 
-OpenSearch 会将 `index.blocks.read_only_allow_delete` 块添加到在磁盘使用率超过洪水阶段水位线的节点上具有分片的索引。当磁盘使用率降至高水位线以下时，OpenSearch 会移除该块。有关更多信息，请参阅[集群级路由和分配设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/cluster-settings/#cluster-level-routing-and-allocation-settings)。
+OpenSearch 会将 `index.blocks.read_only_allow_delete` 块添加到在磁盘使用率超过洪水阶段水位线的节点上具有分片的索引。当磁盘使用率降至高水位线以下时，OpenSearch 会移除该块。有关更多信息，请参阅[集群级路由和分配设置](/install-and-configure/configuring-opensearch/cluster-settings#cluster-level-routing-and-allocation-settings)。
 
-OpenSearch 通过 Scale API 管理 `search_only` 块，因此请勿使用更新索引设置 API 移除它。要禁用仅搜索模式，请参阅 [Scale API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/scale/)。
+OpenSearch 通过 Scale API 管理 `search_only` 块，因此请勿使用更新索引设置 API 移除它。要禁用仅搜索模式，请参阅 [Scale API](/api-reference/index-apis/scale)。

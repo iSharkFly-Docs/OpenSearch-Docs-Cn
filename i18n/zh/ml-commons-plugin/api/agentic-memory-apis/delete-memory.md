@@ -1,16 +1,11 @@
 ---
-layout: default
 title: 删除代理记忆
-parent: 代理记忆 API
-grand_parent: ML API
-nav_order: 53
 ---
 
 # 删除代理记忆 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
-使用此 API 通过类型和 ID 删除特定记忆，或删除与查询匹配的记忆。此统一 API 支持删除任何[记忆类型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/#memory-types)的记忆：`sessions`、`working`、`long-term` 或 `history`。
+使用此 API 通过类型和 ID 删除特定记忆，或删除与查询匹配的记忆。此统一 API 支持删除任何[记忆类型](/ml-commons-plugin/agentic-memory#memory-types)的记忆：`sessions`、`working`、`long-term` 或 `history`。
 
 ## 通过类型和 ID 删除记忆
 
@@ -37,28 +32,24 @@ DELETE /_plugins/_ml/memory_containers/{memory_container_id}/memories/{type}/{id
 ```json
 DELETE /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/XyEuiJkBeh2gPPwzjYWM
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：删除长期记忆
 
 ```json
 DELETE /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/long-term/DcxjTpkBvwXRq366C1Zz
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：删除会话记忆
 
 ```json
 DELETE /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/sessions/CcxjTpkBvwXRq366A1aE
 ```
-{% include copy-curl.html %}
 
 ### 示例请求：删除历史记忆
 
 ```json
 DELETE /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/history/eMxnTpkBvwXRq366hmAU
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -145,7 +136,6 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/_dele
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 示例响应
 
@@ -187,4 +177,3 @@ POST /_plugins/_ml/memory_containers/HudqiJkB1SltqOcZusVU/memories/working/_dele
 | `requests_per_second` | 浮点数 | 每秒处理的请求数。 |
 | `throttled_until_millis` | 整数 | 节流解除前的时间（以毫秒为单位）。 |
 | `failures` | 数组 | 操作期间发生的任何故障。 |
-

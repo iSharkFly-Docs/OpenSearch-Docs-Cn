@@ -1,10 +1,5 @@
 ---
-layout: default
 title: 判断
-nav_order: 8
-parent: 搜索相关性工作台
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 判断
@@ -25,13 +20,13 @@ has_children: false
 
 当您没有人工标注员可用时，或者您需要将判断数量扩展到超出人类能力范围时，可以在 SRW 中使用 LLM 生成显式判断。
 
-有关分步说明，请参阅[使用 LLM-as-a-Judge 进行搜索相关性评估]({{site.url}}{{site.baseurl}}/tutorials/llm-as-a-judge-tutorial/)。
+有关分步说明，请参阅[使用 LLM-as-a-Judge 进行搜索相关性评估](/tutorials/llm-as-a-judge-tutorial/)。
 
 ### 先决条件
 
 要使用 LLM-as-a-Judge，请配置以下组件：
 
-- 用于生成判断的 LLM 连接器。有关更多信息，请参阅[连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+- 用于生成判断的 LLM 连接器。有关更多信息，请参阅[连接器](/ml-commons-plugin/remote-models/connectors)。
 - 查询集：与 `size` 参数一起，查询集定义了生成判断的范围。对于每个查询，从指定索引检索前 k 个文档，其中 k 由 `size` 参数定义。
 - 搜索配置：搜索配置定义如何检索文档以用于查询-文档对。
 
@@ -57,10 +52,9 @@ PUT _plugins/_search_relevance/judgments
     "size":5,
     "contextFields": ["title", "description", "category"],
     "llmJudgmentRatingType": "SCORE0_1",
-    "promptTemplate": "Rate the relevance of these search results {% raw %}{{hits}}{% endraw %} for the query '{% raw %}{{queryText}}{% endraw %}' on a scale of 0-1, where 0 is completely irrelevant and 1 is perfectly relevant. Consider the product title, description, and category."
+    "promptTemplate": "Rate the relevance of these search results {{hits}} for the query '{{queryText}}' on a scale of 0-1, where 0 is completely irrelevant and 1 is perfectly relevant. Consider the product title, description, and category."
 }
 ```
-{% include copy-curl.html %}
 
 ### 请求正文字段
 
@@ -79,13 +73,13 @@ PUT _plugins/_search_relevance/judgments
 | `contextFields` | 字符串数组 | 可选。指定向 LLM 发送内容时要包含的文档字段。如果未指定，则发送整个文档源。使用此参数可降低成本并使 LLM 专注于相关字段。 |
 | `ignoreFailure` | 布尔值 | 如果 LLM 无法为某些文档生成判断，是否继续处理其他文档。默认为 `false`。 |
 | `llmJudgmentRatingType` | 字符串 | 要使用的评分量表类型。有效值为 `SCORE0_1`（0--1 数字量表）和 `RELEVANT_IRRELEVANT`（二元相关/不相关）。对于 NDCG 等分级相关性指标使用 `SCORE0_1`。对于精确率和召回率等二元指标使用 `RELEVANT_IRRELEVANT`。 |
-| `promptTemplate` | 字符串 | 可选。LLM 的自定义提示模板。支持 {% raw %}`{{queryText}}`{% endraw %} 和 {% raw %}`{{hits}}`{% endraw %} 占位符。如果未提供，则使用默认模板。 |
+| `promptTemplate` | 字符串 | 可选。LLM 的自定义提示模板。支持 `{{queryText}}` 和 `{{hits}}` 占位符。如果未提供，则使用默认模板。 |
 | `existingJudgments` | 字符串数组 | 可选。最多 5 个现有判断 ID 的列表，其评分将被重用。对于每个查询-文档对，SRW 按顺序检查这些判断，使用找到的第一个匹配项的评分。只有在这些判断中没有现有评分的对才会发送到 LLM 进行评估。 |
 | `overwriteCache` | 布尔值 | 可选。已弃用。接受但被忽略。全局判断缓存已移除。 |
 
 ### 重试失败的判断请求
 
-生成判断会为每个查询-文档对发送一个 LLM 请求。在大规模时偶尔失败是预期的：例如，提供商可能会限制请求或请求可能超时。要自动重试这些请求，请使用连接器的 `client_config` 设置（`max_retry_times`、`retry_backoff_policy` 和相关选项）在用于判断的连接器上配置重试。有关更多信息，请参阅 [client_config 对象]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-client_config-object)。
+生成判断会为每个查询-文档对发送一个 LLM 请求。在大规模时偶尔失败是预期的：例如，提供商可能会限制请求或请求可能超时。要自动重试这些请求，请使用连接器的 `client_config` 设置（`max_retry_times`、`retry_backoff_policy` 和相关选项）在用于判断的连接器上配置重试。有关更多信息，请参阅 [client_config 对象](/ml-commons-plugin/api/connector-apis/create-connector#the-client_config-object)。
 
 ### 重试失败的文档
 
@@ -112,7 +106,6 @@ POST _plugins/_search_relevance/judgments/{judgment_list_id}/_retry
 ```json
 POST _plugins/_search_relevance/judgments/b54f791a-3b02-49cb-a06c-46ab650b2ade/_retry
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -149,11 +142,10 @@ PUT /_plugins/_search_relevance/judgments
   "modelId": "MODEL_ID_HERE",
   "querySetId": "QUERY_SET_ID_HERE",
   "searchConfigurationList": ["SEARCH_CONFIGURATION_ID_HERE"],
-  "promptTemplate": "As an e-commerce search expert, evaluate how well these products {% raw %}{{hits}}{% endraw %} match the user's search for '{% raw %}{{queryText}}{% endraw %}'. Consider product relevance, brand reputation, and price competitiveness. Rate each result from 0-1.",
+  "promptTemplate": "As an e-commerce search expert, evaluate how well these products {{hits}} match the user's search for '{{queryText}}'. Consider product relevance, brand reputation, and price competitiveness. Rate each result from 0-1.",
   "llmJudgmentRatingType": "SCORE0_1"
 }
 ```
-{% include copy-curl.html %}
 
 ### 二元相关性判断
 
@@ -168,14 +160,13 @@ PUT /_plugins/_search_relevance/judgments
   "querySetId": "QUERY_SET_ID_HERE",
   "searchConfigurationList": ["SEARCH_CONFIGURATION_ID_HERE"],
   "llmJudgmentRatingType": "RELEVANT_IRRELEVANT",
-  "promptTemplate": "Determine if these search results {% raw %}{{hits}}{% endraw %} are relevant or irrelevant for the query '{% raw %}{{queryText}}{% endraw %}'. Consider exact matches and semantic relevance."
+  "promptTemplate": "Determine if these search results {{hits}} are relevant or irrelevant for the query '{{queryText}}'. Consider exact matches and semantic relevance."
 }
 ```
-{% include copy-curl.html %}
 
 ### 使用不同的 LLM 提供商
 
-LLM-as-a-Judge 可与您可以使用 [ML Commons 连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)连接的任何 LLM 提供商配合使用。蓝图可用于 OpenAI、Azure OpenAI、DeepSeek、Ollama、Google Gemini 和 Amazon Bedrock。有关更多信息，请参阅 [OpenSearch 提供的连接器蓝图]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/#llm-judgment-blueprints-for-search-relevance-workbench)。
+LLM-as-a-Judge 可与您可以使用 [ML Commons 连接器](/ml-commons-plugin/remote-models/connectors)连接的任何 LLM 提供商配合使用。蓝图可用于 OpenAI、Azure OpenAI、DeepSeek、Ollama、Google Gemini 和 Amazon Bedrock。有关更多信息，请参阅 [OpenSearch 提供的连接器蓝图](/ml-commons-plugin/remote-models/supported-connectors#llm-judgment-blueprints-for-search-relevance-workbench)。
 
 #### Amazon Bedrock 示例
 
@@ -217,23 +208,24 @@ POST /_plugins/_ml/connectors/_create
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ## 隐式判断
 
 隐式判断是从过去的用户交互中派生的。SRW 支持点击超过预期点击（COEC）点击模型，该模型使用*展示*和*点击*信号来计算判断。
 
-输入数据必须遵循 [UBI 索引模式]({{site.url}}{{site.baseurl}}/search-plugins/ubi/schemas/)。COEC 使用 `ubi_events` 索引中 `action_name` 为 `impression` 或 `click` 的每个事件。使用 `ubiEventsIndex` 参数从不同名称的索引中读取。
+输入数据必须遵循 [UBI 索引模式](/search-plugins/ubi/schemas)。COEC 使用 `ubi_events` 索引中 `action_name` 为 `impression` 或 `click` 的每个事件。使用 `ubiEventsIndex` 参数从不同名称的索引中读取。
 
 COEC 通过将点击总数除以在该排名处观察到的展示总数来计算每个排名的预期点击率（CTR），基于 `ubi_events` 中的所有事件。这个比率代表该位置的预期 CTR。
 
 对于查询后显示在命中列表中的每个文档，该排名的平均 CTR 作为查询-文档对的预期值。COEC 计算查询-文档对的实际 CTR，并将其除以此预期的基于排名的 CTR。因此，CTR 高于该排名平均值的查询-文档对的判断值大于 1。相反，如果 CTR 低于平均值，则判断值低于 1。
 
+::: info NOTE
 根据跟踪实现，可以在 `ubi_events` 索引中记录单个查询的多次点击。因此，平均 CTR 有时可能超过 1（或 100%）。
-{: .note}
+:::
 
+::: info NOTE
 对于出现在不同位置的查询-文档观察，假定所有展示和点击都发生在最低（最佳）位置。这种聚合方法使最终判断偏向较低值，反映了排名较高的结果通常获得较高 CTR 的常见趋势。
-{: .note}
+:::
 
 ### 示例请求
 
@@ -248,7 +240,6 @@ PUT _plugins/_search_relevance/judgments
   "maxRank": 20
 }
 ```
-{% include copy-curl.html %}
 
 ### 请求正文字段
 
@@ -332,7 +323,6 @@ PUT _plugins/_search_relevance/judgments
   ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 请求正文字段
 
@@ -372,7 +362,6 @@ GET _plugins/_search_relevance/judgments/{judgment_list_id}
 ```json
 GET _plugins/_search_relevance/judgments/b54f791a-3b02-49cb-a06c-46ab650b2ade
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -493,7 +482,6 @@ DELETE _plugins/_search_relevance/judgments/{judgment_list_id}
 ```json
 DELETE _plugins/_search_relevance/judgments/b54f791a-3b02-49cb-a06c-46ab650b2ade
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -544,7 +532,6 @@ GET _plugins/_search_relevance/judgments/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 示例响应
 
@@ -593,4 +580,4 @@ GET _plugins/_search_relevance/judgments/_search
 
 ## 相关文档
 
-- [使用 LLM-as-a-Judge 进行搜索相关性评估]({{site.url}}{{site.baseurl}}/tutorials/llm-as-a-judge-tutorial/)
+- [使用 LLM-as-a-Judge 进行搜索相关性评估](/tutorials/llm-as-a-judge-tutorial/)

@@ -1,15 +1,10 @@
 ---
-layout: default
 title: 使用特征
-nav_order: 30
-parent: 学习排序
-grand_parent: 优化搜索质量
-has_children: false
 ---
 
 # 使用特征
 
-以下部分描述了学习排序插件提供的特定功能。此信息将帮助您为学习排序（LTR）系统构建和上传特征。有关学习排序插件的角色和功能的更多信息，请参阅 [ML 排序核心概念]({{site.url}}{{site.baseurl}}/search-plugins/ltr/core-concepts/)和[插件范围]({{site.url}}{{site.baseurl}}/search-plugins/ltr/fits-in/)。
+以下部分描述了学习排序插件提供的特定功能。此信息将帮助您为学习排序（LTR）系统构建和上传特征。有关学习排序插件的角色和功能的更多信息，请参阅 [ML 排序核心概念](/search-plugins/ltr/core-concepts)和[插件范围](/search-plugins/ltr/fits-in)。
 
 ## 了解特征在学习排序插件中的作用
 
@@ -19,12 +14,11 @@ has_children: false
 {
     "query": {
         "match": {
-            "title": "{% raw %}{{keywords}}{% endraw %}"
+            "title": "{{keywords}}"
         }
     }
 }
 ```
-{% include copy-curl.html %}
 
 除了简单的基于查询的特征外，您还可以使用文档属性（例如 `popularity`）作为特征。例如，您可以使用 function score 查询来获取平均电影评分：
 
@@ -42,7 +36,6 @@ has_children: false
     }
 }
 ```
-{% include copy-curl.html %}
 
 另一个例子是基于位置的查询，例如地理距离过滤器：
 
@@ -57,8 +50,8 @@ has_children: false
                 "geo_distance" : {
                     "distance" : "200km",
                     "pin.location" : {
-                        "lat" : "{% raw %}{{users_lat}}{% endraw %}",
-                        "lon" : "{% raw %}{{users_lon}}{% endraw %}"
+                        "lat" : "{{users_lat}}",
+                        "lon" : "{{users_lon}}"
                     }
                 }
             }
@@ -66,13 +59,12 @@ has_children: false
     }
 }
 ```
-{% include copy-curl.html %}
 
 这些类型的查询是您正在训练的排序 `f` 函数的构建块，它们在数学上组合以确定相关性分数。
 
 ## 在 LTR 查询中使用 Mustache 模板
 
-LTR 查询中的特征使用 Mustache 模板。这允许您将变量插入搜索查询中。例如，您可以有一个使用 `{% raw %}{{keywords}}{% endraw %}` 插入搜索词的查询。或者您可以使用 `{% raw %}{{users_lat}}{% endraw %}` 和 `{% raw %}{{users_lon}}{% endraw %}` 来包含位置。这使您能够灵活地个性化搜索。
+LTR 查询中的特征使用 Mustache 模板。这允许您将变量插入搜索查询中。例如，您可以有一个使用 `{{keywords}}` 插入搜索词的查询。或者您可以使用 `{{users_lat}}` 和 `{{users_lon}}` 来包含位置。这使您能够灵活地个性化搜索。
 
 ## 上传和命名特征
 
@@ -87,17 +79,16 @@ LTR 查询中的特征使用 Mustache 模板。这允许您将变量插入搜索
 ```
 PUT _ltr
 ```
-{% include copy-curl.html %}
 
 如果需要从头开始，可以使用以下操作删除默认特征存储：
 
 ```
 DELETE _ltr
 ```
-{% include copy-curl.html %}
 
+::: danger WARNING
 删除特征存储会删除所有现有的特征和模型数据。
-{: .warning}
+:::
 
 本指南的其余部分使用默认特征存储。
 
@@ -122,7 +113,7 @@ POST _ltr/_featureset/more_movie_features
                 "template_language": "mustache",
                 "template": {
                     "match": {
-                        "title": "{% raw %}{{keywords}}{% endraw %}"
+                        "title": "{{keywords}}"
                     }
                 }
             },
@@ -152,7 +143,6 @@ POST _ltr/_featureset/more_movie_features
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 管理特征集
 
@@ -161,21 +151,18 @@ POST _ltr/_featureset/more_movie_features
 ```
 GET _ltr/_featureset/more_movie_features
 ```
-{% include copy-curl.html %}
 
 要查看所有定义的特征集的列表，您可以使用以下请求：
 
 ```
 GET _ltr/_featureset
 ```
-{% include copy-curl.html %}
 
 如果您有许多特征集，可以使用前缀过滤列表，如以下示例请求所示：
 
 ```
 GET _ltr/_featureset?prefix=mor
 ```
-{% include copy-curl.html %}
 
 这仅返回名称以 `mor` 开头的特征集。
 
@@ -184,7 +171,6 @@ GET _ltr/_featureset?prefix=mor
 ```
 DELETE _ltr/_featureset/more_movie_features
 ```
-{% include copy-curl.html %}
 
 ## 验证特征
 
@@ -200,7 +186,6 @@ DELETE _ltr/_featureset/more_movie_features
     "index": "tmdb"
 },
 ```
-{% include copy-curl.html %}
 
 将验证块放在特征集定义旁边。在以下示例中，`match` 查询格式不正确（Mustache 模板中缺少花括号）。验证失败，返回错误：
 
@@ -222,7 +207,7 @@ DELETE _ltr/_featureset/more_movie_features
                 "template_language": "mustache",
                 "template": {
                     "match": {
-                        "title": "{% raw %}{{keywords{% endraw %}"
+                        "title": "{{keywords"
                     }
                 }
             }
@@ -230,7 +215,6 @@ DELETE _ltr/_featureset/more_movie_features
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 扩展特征集
 
@@ -256,7 +240,6 @@ POST /_ltr/_featureset/my_featureset/_addfeatures
     }]
 }
 ```
-{% include copy-curl.html %}
 
 ## 强制唯一特征名称
 
@@ -268,4 +251,4 @@ POST /_ltr/_featureset/my_featureset/_addfeatures
 
 ## 后续步骤
 
-了解[特征工程]({{site.url}}{{site.baseurl}}/search-plugins/ltr/feature-engineering/)和[高级功能]({{site.url}}{{site.baseurl}}/search-plugins/ltr/advanced-functionality/)。
+了解[特征工程](/search-plugins/ltr/feature-engineering)和[高级功能](/search-plugins/ltr/advanced-functionality)。

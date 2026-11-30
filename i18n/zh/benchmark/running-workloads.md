@@ -1,16 +1,10 @@
 ---
-layout: default
 title: 运行工作负载
-nav_order: 30
-redirect_from:
-  - /benchmark/user-guide/running-workloads/
-  - /benchmark/user-guide/working-with-workloads/running-workloads/
-  - /benchmark/user-guide/working-with-workloads/
 ---
 
 # 运行工作负载
 
-一旦您完全了解 OpenSearch Benchmark [工作负载]({{site.url}}{{site.baseurl}}/benchmark/anatomy-of-a-workload/)的各个组成部分，您就可以运行您的第一个工作负载。
+一旦您完全了解 OpenSearch Benchmark [工作负载](/benchmark/anatomy-of-a-workload)的各个组成部分，您就可以运行您的第一个工作负载。
 
 ## 步骤 1：查找工作负载名称
 
@@ -19,7 +13,6 @@ redirect_from:
 ```
 opensearch-benchmark list workloads
 ```
-{% include copy.html %}
 
 将显示 OpenSearch Benchmark 支持的所有工作负载的列表。查看该列表并选择最类似于您的集群用例的工作负载。
 
@@ -32,8 +25,6 @@ opensearch-benchmark list workloads
 ```bash
 opensearch-benchmark run --pipeline=benchmark-only --workload=nyc_taxis --target-host=https://localhost:9200 --client-options=basic_auth_user:admin,basic_auth_password:admin,verify_certs:false
 ```
-{% include copy.html %}
-
 
 测试结果将显示在 `run` 命令中 `--output-path` 选项设置的目录中。
 
@@ -64,11 +55,9 @@ opensearch-benchmark run \
 --workload-params="bulk_size:500,index_name:nyc_custom"
 ```
 
+::: tip TIP
 可用的工作负载参数可以在 [OpenSearch Benchmark Workloads GitHub 存储库](https://github.com/opensearch-project/opensearch-benchmark-workloads)中每个工作负载的 `README` 中找到。
-{: .tip}
-
-
-
+:::
 
 ## 步骤 3：验证测试
 
@@ -173,14 +162,10 @@ opensearch-benchmark run \
 |                                  100th percentile service time | percolator_no_score_with_content_ignore_me |      11.316 |     ms |
 |                                                     error rate | percolator_no_score_with_content_ignore_me |           0 |      % |
 
-
-
 -----------------------------------
 [INFO] ✅ SUCCESS (took 18 seconds)
 -----------------------------------
 ```
-
-
 
 ## 运行外部集群上的工作负载
 
@@ -197,4 +182,3 @@ opensearch-benchmark run \
 ```bash
 opensearch-benchmark run --pipeline=benchmark-only --workload=nyc_taxis --target-host=<OpenSearch Cluster Endpoint> --client-options=basic_auth_user:admin,basic_auth_password:admin
 ```
-{% include copy.html %}

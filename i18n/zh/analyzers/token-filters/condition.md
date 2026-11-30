@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 条件
-parent: 词元过滤器
-nav_order: 70
 ---
 
 # Condition token filter
@@ -11,7 +8,6 @@ The `condition` token filter is a special type of filter that allows you to appl
 Multiple filters can be configured and only applied when they meet the conditions you define. 
 This token filter can be very useful for language-specific processing and handling of special characters.
 
-
 ## 参数
 
 There are two parameters that must be configured in order to use the `condition` token filter.
@@ -19,8 +15,7 @@ There are two parameters that must be configured in order to use the `condition`
 Parameter | 是否必需 | 数据类型 | Description
 :--- | :--- | :--- | :--- 
 `filter` | 必需 | Array | Specifies which token filters should be applied to the tokens when the specified condition (defined by the `script` parameter) is met.
-`script` | 必需 | Object | Configures an [inline script]({{site.url}}{{site.baseurl}}/api-reference/script-apis/exec-script/) that defines the condition that needs to be met in order for the filters specified in the `filter` parameter to be applied (only inline scripts are accepted).
-
+`script` | 必需 | Object | Configures an [inline script](/api-reference/script-apis/exec-script) that defines the condition that needs to be met in order for the filters specified in the `filter` parameter to be applied (only inline scripts are accepted).
 
 ## 示例
 
@@ -53,7 +48,6 @@ PUT /my_conditional_index
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 生成的词元
 
@@ -66,7 +60,6 @@ GET /my_conditional_index/_analyze
   "text": "THE BLACK CAT JUMPS OVER A LAZY DOG"
 }
 ```
-{% include copy-curl.html %}
 
 响应包含 the generated tokens:
 
@@ -132,4 +125,3 @@ GET /my_conditional_index/_analyze
   ]
 }
 ```
-

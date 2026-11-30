@@ -1,15 +1,10 @@
 ---
-layout: default
 title: UBI SQL 查询示例
-parent: 用户行为洞察
-grand_parent: 优化搜索质量
-has_children: false
-nav_order: 20
 ---
 
 # UBI SQL 查询示例
 
-您可以通过 OpenSearch Dashboards [查询工作台]({{site.url}}{{site.baseurl}}/dashboards/query-workbench/)运行用户行为洞察（UBI）SQL 查询示例。
+您可以通过 OpenSearch Dashboards [查询工作台](/dashboards/query-workbench)运行用户行为洞察（UBI）SQL 查询示例。
 
 ## 零结果的查询
 
@@ -38,9 +33,6 @@ select
 from ubi_events
 where event_attributes.result_count > 0
 ```
-
-
-
 
 ## 热门查询
 
@@ -101,8 +93,6 @@ abraza metodologías B2C|3
 
 <!-- vale on -->
 
-
-
 ## 事件类型分布计数
 
 要创建一个可视化最常见事件的饼图小部件，请运行以下查询：
@@ -139,7 +129,6 @@ order by Total desc
 <!-- vale on -->
 
 以下查询显示跨用户操作的利润分布：
-
 
 ```sql
 select 
@@ -257,7 +246,6 @@ order by timestamp
 
 <!-- vale on -->
 
-
 ## 用户会话
 
 要查找更多相同用户的会话（客户端 ID 为 `a15f1ef3-6bc6-4959-9b83-6699a4d29845`），请运行以下查询：
@@ -292,7 +280,6 @@ order by query_id, timestamp
 `ubi-demo`|844ca4b5-b6f8-4f7b-a5ec-7f6d95788e0b|0cf185be-91a8-49cf-9401-92ad079ce43b|view_search_results|INFO|46.436115|||2024-06-04 19:04:40.942
 
 <!-- vale on -->
-
 
 ## 列出未提交任何查询就登出的用户会话
 

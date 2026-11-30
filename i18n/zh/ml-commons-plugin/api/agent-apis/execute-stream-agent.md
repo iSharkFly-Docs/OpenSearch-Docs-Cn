@@ -1,22 +1,19 @@
 ---
-layout: default
 title: 执行代理流
-parent: 代理 API
-grand_parent: ML API
-nav_order: 25
 ---
 
 # 执行代理流 API
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。要获取功能进展的更新或留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/) 的讨论。
-{: .warning}
+:::
 
-执行代理流 API 提供与[执行代理 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/) 相同的功能，但以流式格式返回响应，在数据可用时以块的形式传递数据。这种流式方法对于具有冗长响应的大型语言模型交互特别有益，允许您立即看到部分结果，而不是等待完整响应。
+执行代理流 API 提供与[执行代理 API](/ml-commons-plugin/api/agent-apis/execute-agent) 相同的功能，但以流式格式返回响应，在数据可用时以块的形式传递数据。这种流式方法对于具有冗长响应的大型语言模型交互特别有益，允许您立即看到部分结果，而不是等待完整响应。
 
-或者，您可以通过 gRPC 流式传输代理执行。有关更多信息，请参阅 [gRPC 执行代理流 API]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/execute-agent-stream/)。
-{: .note}
+::: info NOTE
+或者，您可以通过 gRPC 流式传输代理执行。有关更多信息，请参阅 [gRPC 执行代理流 API](/api-reference/grpc-apis/execute-agent-stream)。
+:::
 
 此 API 支持以下代理类型：
 
@@ -24,7 +21,7 @@ nav_order: 25
     - [OpenAI Chat Completion](https://platform.openai.com/docs/api-reference/completions)
     - [Amazon Bedrock Converse Stream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)
 
-- **AG-UI 代理**，使用 AG-UI 协议请求和响应格式。有关更多信息，请参阅 [AG-UI 代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/ag-ui/)。
+- **AG-UI 代理**，使用 AG-UI 协议请求和响应格式。有关更多信息，请参阅 [AG-UI 代理](/ml-commons-plugin/agents-tools/agents/ag-ui)。
 
 ## 端点
 
@@ -49,7 +46,7 @@ bin/opensearch-plugin install transport-reactor-netty4
 bin/opensearch-plugin install arrow-flight-rpc
 ```
 
-有关更多信息，请参阅[管理 OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。
+有关更多信息，请参阅[管理 OpenSearch 插件](/install-and-configure/plugins)。
 
 #### 步骤 2：配置 OpenSearch 设置
 
@@ -72,12 +69,12 @@ transport.stream.type.default: FLIGHT-SECURE
 flight.ssl.enable: true
 transport.ssl.enforce_hostname_verification: false
 ```
-{% include copy.html %}
 
+::: info NOTE
 如果您使用安全演示证书，请在 `opensearch.yml` 文件中将 `plugins.security.ssl.transport.enforce_hostname_verification: false` 更改为 `transport.ssl.enforce_hostname_verification: false`。
-{: .note}
+:::
 
-有关启用实验性功能的更多信息，请参阅[实验性功能标志]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/experimental/)。
+有关启用实验性功能的更多信息，请参阅[实验性功能标志](/install-and-configure/configuring-opensearch/experimental)。
 
 #### 步骤 3：配置 JVM 选项
 
@@ -90,7 +87,6 @@ transport.ssl.enforce_hostname_verification: false
 -Dio.netty.tryReflectionSetAccessible=true
 --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED
 ```
-{% include copy.html %}
 
 ### 配置必要的 API
 
@@ -108,7 +104,6 @@ PUT /_cluster/settings
   }
 }
 ```
-{% include copy-curl.html %}
 
 #### 步骤 2：注册兼容的外部托管模型
 
@@ -146,7 +141,6 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 要注册 Amazon Bedrock Converse Stream 模型，请发送以下请求：
 
@@ -185,7 +179,6 @@ POST /_plugins/_ml/models/_register
     }
 }
 ```
-{% include copy-curl.html %}
 
 #### 步骤 3：注册会话代理
 
@@ -233,7 +226,6 @@ POST /_plugins/_ml/agents/_register
     "app_type": "my_app"
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例请求：会话代理
 
@@ -245,7 +237,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute/stream
     }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：会话代理
 
@@ -282,8 +273,7 @@ data: {"inference_results":[{"output":[{"name":"memory_id","result":"LvU1iJkBCzH
 ```
 
 ## 包含令牌使用情况的示例请求
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 要在流式响应中接收详细的令牌使用情况指标，请将 `include_token_usage` 设置为 `true`：
 
@@ -296,7 +286,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute/stream
     }
 }
 ```
-{% include copy-curl.html %}
 
 ### 包含令牌使用情况的示例响应
 
@@ -311,11 +300,11 @@ data: {"inference_results":[{"output":[{"name":"memory_id","result":"LvU1iJkBCzH
 ```
 
 ## 示例请求：AG-UI 代理
-**3.5 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.5 版本引入" />
 
+::: danger WARNING
 这是一个实验性功能，不建议在生产环境中使用。要获取功能进展的更新或留下反馈，请加入 [OpenSearch 论坛](https://forum.opensearch.org/) 的讨论。
-{: .warning}
+:::
 
 AG-UI 代理使用 AG-UI 协议格式进行前端集成：
 
@@ -337,7 +326,6 @@ POST /_plugins/_ml/agents/{agent_id}/_execute/stream
     "forwardedProps": {}
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应：AG-UI 代理
 
@@ -355,7 +343,7 @@ data: {"type":"TEXT_MESSAGE_END","timestamp":1734567890140,"messageId":"msg-xxxx
 data: {"type":"RUN_FINISHED","timestamp":1734567890251,"threadId":"thread-xxxxx","runId":"run-xxxxx"}
 ```
 
-有关完整的 AG-UI 代理文档，包括设置、前提条件、字段定义和实现细节，请参阅 [AG-UI 代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/ag-ui/)。
+有关完整的 AG-UI 代理文档，包括设置、前提条件、字段定义和实现细节，请参阅 [AG-UI 代理](/ml-commons-plugin/agents-tools/agents/ag-ui)。
 
 ## 响应体字段
 
@@ -373,8 +361,7 @@ data: {"type":"RUN_FINISHED","timestamp":1734567890251,"threadId":"thread-xxxxx"
 | `inference_results.output.dataAsMap.token_usage` | 对象 | 代理执行的令牌使用情况指标。在最终完成块之前作为单独的流块传递。仅在 `include_token_usage` 设置为 `true` 时存在。**3.6 版本引入** |
 
 ### 流式响应中的令牌使用情况
-**3.6 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.6 版本引入" />
 
 要在流式响应中启用令牌使用情况跟踪，请在请求中将 `parameters.include_token_usage` 字段设置为 `true`。启用后，流式响应序列如下：
 
@@ -387,4 +374,4 @@ data: {"type":"RUN_FINISHED","timestamp":1734567890251,"threadId":"thread-xxxxx"
 - **`per_turn_usage`**：代理执行期间每次 LLM 调用的令牌使用记录数组。每条记录包括 `turn`（序列号）、`model_id`、`model_name`、`model_url`、`input_tokens`、`output_tokens`、`total_tokens` 和可选的缓存相关字段。
 - **`per_model_usage`**：按模型分组的聚合令牌使用情况。每条记录包括 `model_id`、`model_name`、`model_url`、`call_count`（LLM 调用次数）、`input_tokens`、`output_tokens`、`total_tokens` 和可选的缓存相关字段。
 
-有关令牌使用字段的完整描述以及不同模型提供商如何计算令牌，请参阅执行代理 API 文档中的[跟踪令牌使用情况]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#tracking-token-usage)。
+有关令牌使用字段的完整描述以及不同模型提供商如何计算令牌，请参阅执行代理 API 文档中的[跟踪令牌使用情况](/ml-commons-plugin/api/agent-apis/execute-agent#tracking-token-usage)。

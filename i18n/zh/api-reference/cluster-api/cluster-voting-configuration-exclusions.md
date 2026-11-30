@@ -1,13 +1,9 @@
 ---
-layout: default
 title: 投票配置排除
-parent: 集群 API
-nav_order: 75
 ---
 
 # 投票配置排除 API
-**1.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="1.0 版本引入" />
 
 `_cluster/voting_config_exclusions` API 允许您从投票配置中排除一个或多个节点。当您想要安全地从集群中移除具有集群管理器资格的节点或更改当前集群管理器时，这很有用。
 
@@ -39,23 +35,13 @@ component: example_code
 rest: POST /_cluster/voting_config_exclusions?node_names=opensearch-node1
 body: 
 -->
-{% capture step1_rest %}
+
 POST /_cluster/voting_config_exclusions?node_names=opensearch-node1
-
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.post_voting_config_exclusions(
   params = { "node_names": "opensearch-node1" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 或者，您可以将节点 ID 指定为逗号分隔的列表：
@@ -65,23 +51,13 @@ component: example_code
 rest: POST /_cluster/voting_config_exclusions?node_ids=6ITS4DmNR7OJT1G5lyW8Lw,PEEW2S7-Su2XCA4zUE9_2Q
 body: 
 -->
-{% capture step1_rest %}
+
 POST /_cluster/voting_config_exclusions?node_ids=6ITS4DmNR7OJT1G5lyW8Lw,PEEW2S7-Su2XCA4zUE9_2Q
-
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.post_voting_config_exclusions(
   params = { "node_ids": "6ITS4DmNR7OJT1G5lyW8Lw,PEEW2S7-Su2XCA4zUE9_2Q" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
 
 ## 移除投票配置排除
@@ -111,22 +87,11 @@ component: example_code
 rest: DELETE /_cluster/voting_config_exclusions?wait_for_removal=false
 body: 
 -->
-{% capture step1_rest %}
+
 DELETE /_cluster/voting_config_exclusions?wait_for_removal=false
-
-{% endcapture %}
-
-{% capture step1_python %}
-
 
 response = client.cluster.delete_voting_config_exclusions(
   params = { "wait_for_removal": "false" }
 )
 
-{% endcapture %}
-
-{% include code-block.html
-    rest=step1_rest
-    python=step1_python %}
 <!-- spec_insert_end -->
-

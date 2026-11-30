@@ -1,7 +1,5 @@
 ---
-layout: default
 title: 版本历史
-nav_order: 105
 ---
 
 # OpenSearch Benchmark 版本历史

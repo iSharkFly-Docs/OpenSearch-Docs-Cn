@@ -1,7 +1,5 @@
 ---
-layout: default
 title: Rewrite
-nav_order: 85
 ---
 
 # Rewrite 参数
@@ -25,7 +23,6 @@ nav_order: 85
 | `top_terms_boost_N`         | 静态提升                          | 快速        | 准确性较低                                 |
 | `top_terms_blended_freqs_N` | 混合分数                          | 平衡    | 最佳的评分/效率权衡              |
 
-
 ## 可用的重写方法
 
 下表总结了可用的重写方法。
@@ -40,7 +37,7 @@ nav_order: 85
 
 ## 基于布尔的重写限制
 
-所有基于布尔的重写，如 `scoring_boolean`、`constant_score_boolean` 和 `top_terms_*`，都受以下索引动态[集群设置]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/cluster-settings-for-indexes/#dynamic-settings)的约束：
+所有基于布尔的重写，如 `scoring_boolean`、`constant_score_boolean` 和 `top_terms_*`，都受以下索引动态[集群设置](/install-and-configure/configuring-opensearch/cluster-settings-for-indexes#dynamic-settings)的约束：
 
 ```json
 indices.query.bool.max_clause_count
@@ -63,7 +60,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 查询在内部扩展如下：
 
@@ -103,7 +99,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Scoring Boolean
 
@@ -127,7 +122,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Constant score Boolean
 
@@ -156,7 +150,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 此查询在内部扩展如下：
 
@@ -200,7 +193,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Top terms boost N
 
@@ -225,7 +217,6 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## Top terms blended frequencies N
 
@@ -250,4 +241,3 @@ POST /logs/_search
   }
 }
 ```
-{% include copy-curl.html %}

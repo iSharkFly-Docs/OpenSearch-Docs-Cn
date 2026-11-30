@@ -1,16 +1,10 @@
 ---
-layout: default
 title: 告警和发现 API
-parent: 威胁情报 API
-grand_parent: 威胁情报
-nav_order: 50
 ---
-
 
 # 告警和发现 API
 
 威胁情报告警和发现 API 检索来自威胁情报源的告警和发现信息。
-
 
 ---
 
@@ -23,8 +17,6 @@ nav_order: 50
 ```json
 GET /_plugins/_security_analytics/threat_intel/alerts
 ```
-{% include copy-curl.html %}
-
 
 ### 路径参数
 
@@ -46,7 +38,6 @@ GET /_plugins/_security_analytics/threat_intel/alerts
 ```json
 GET /_plugins/_security_analytics/threat_intel/alerts
 ```
-{% include copy-curl.html %}
 
 ### 响应示例
 
@@ -165,8 +156,6 @@ PUT /plugins/security_analytics/threat_intel/alerts/status?state=COMPLETED&alert
   "failure_messages": []
 }
 ```
-
-
 
 ---
 

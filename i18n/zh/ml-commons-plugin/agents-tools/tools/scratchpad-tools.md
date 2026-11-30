@@ -1,23 +1,18 @@
 ---
-layout: default
 title: 草稿板工具
-has_children: false
-has_toc: false
-nav_order: 60
-parent: 工具
-grand_parent: 代理和工具
 ---
 
 <!-- vale off -->
 # 草稿板工具
-**3.3 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.3 版本引入" />
+
 <!-- vale on -->
 
 草稿板工具由 `WriteToScratchPadTool` 和 `ReadFromScratchPadTool` 组成，它们使代理能够在运行时存储和检索中间思路和结果。这些工具作为单个代理执行会话的临时内存，允许代理在工具执行期间做笔记并存储重要发现。
 
+::: warning IMPORTANT
 草稿板作为运行时内存，仅在单个代理执行期间持久存在。当您调用代理的 `_execute` API 时，会为该会话创建一个新的草稿板。除 `persistent_notes` 外的所有笔记和数据在执行完成时都会被清除，确保每次执行都从新的草稿板开始。
-{: .important}
+:::
 
 ## 用例
 
@@ -86,7 +81,6 @@ POST /_plugins/_ml/models/_register?deploy=true
   }
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 2：注册带有草稿板工具的代理
 
@@ -137,7 +131,6 @@ POST /_plugins/_ml/agents/_register
     ]
 }
 ```
-{% include copy-curl.html %}
 
 ### 步骤 3：执行代理
 
@@ -151,8 +144,6 @@ POST /_plugins/_ml/agents/{your-agent-id}/_execute?async=true
     }
 }
 ```
-{% include copy-curl.html %}
-
 
 代理将：
 1. 读取其草稿板以检查现有的相关信息（新执行开始时为空）。
@@ -175,7 +166,7 @@ POST /_plugins/_ml/agents/{your-agent-id}/_execute?async=true
 
 注意 `parent_interaction_id`，以便稍后跟踪步骤。有关更多信息，请参阅[查看草稿板活动](#viewing-scratchpad-activity)。
 
-要获取代理的答案，请使用 `task_id` 发送 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 请求。当任务 `state` 为 `COMPLETED` 时，任务 `response` 包含代理的 `inference_results`。
+要获取代理的答案，请使用 `task_id` 发送 [Get ML Task API](/ml-commons-plugin/api/tasks-apis/get-task) 请求。当任务 `state` 为 `COMPLETED` 时，任务 `response` 包含代理的 `inference_results`。
 
 ## 工具参数
 
@@ -210,7 +201,6 @@ POST /_plugins/_ml/agents/{your-agent-id}/_execute?async=true
 `notes` | 字符串 | 必需 | 要写入草稿板的内容。
 `return_history` | 布尔值 | 可选 | 当设置为 `true` 时，在写入后返回完整的草稿板内容。当为 `false` 或省略（默认）时，返回新添加的笔记和确认。
 
-
 ## 测试工具
 
 您可以直接使用 Tools API 执行两个草稿板工具，并在将它们注册到代理之前测试其响应。
@@ -225,7 +215,6 @@ POST /_plugins/_ml/tools/_execute/ReadFromScratchPadTool
   }
 }
 ```
-{% include copy-curl.html %}
 
 当提供 `persistent_notes` 时，工具会尝试在响应中显示持久笔记：
 
@@ -255,7 +244,6 @@ POST /_plugins/_ml/tools/_execute/ReadFromScratchPadTool
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应表示草稿板为空：
 
@@ -286,7 +274,6 @@ POST /_plugins/_ml/tools/_execute/WriteToScratchPadTool
   }
 }
 ```
-{% include copy-curl.html %}
 
 以下是工具输出的示例响应：
 
@@ -316,7 +303,6 @@ POST /_plugins/_ml/tools/_execute/WriteToScratchPadTool
   }
 }
 ```
-{% include copy-curl.html %}
 
 响应包含完整的草稿板内容：
 
@@ -343,11 +329,10 @@ POST /_plugins/_ml/tools/_execute/WriteToScratchPadTool
 ```json
 GET /_plugins/_ml/memory/message/{parent_interaction_id}/traces?next_token=0
 ```
-{% include copy-curl.html %}
 
 跟踪显示草稿板读取和写入的序列，演示代理如何在执行会话期间积累知识。
 
 ## 相关文档
 
-- [代理和工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/)
-- [对话代理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/)
+- [代理和工具](/ml-commons-plugin/agents-tools/)
+- [对话代理](/ml-commons-plugin/agents-tools/agents/)

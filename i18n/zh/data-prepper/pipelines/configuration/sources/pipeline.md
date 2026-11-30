@@ -1,9 +1,5 @@
 ---
-layout: default
 title: Pipeline
-parent: 源
-grand_parent: 管道
-nav_order: 90
 ---
 
 # Pipeline source
@@ -28,4 +24,3 @@ sample-pipeline:
     - pipeline:
         name: "movies"
 ```
-{% include copy.html %}

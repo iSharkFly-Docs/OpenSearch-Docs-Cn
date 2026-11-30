@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 标准 analyzer
-parent: 分析器
-nav_order: 50
 ---
 
 # Standard analyzer
@@ -11,11 +8,10 @@ The `standard` analyzer is the built-in default analyzer used for general-purpos
 
 The `standard` analyzer performs the following operations:
 
-- **Tokenization**: Uses the [`standard`]({{site.url}}{{site.baseurl}}/analyzers/tokenizers/standard/) tokenizer, which splits text into words based on Unicode text segmentation rules, handling spaces, punctuation, and common delimiters.
-- **Lowercasing**: Applies the [`lowercase`]({{site.url}}{{site.baseurl}}/analyzers/token-filters/lowercase/) token filter to convert all tokens to lowercase, ensuring consistent matching regardless of input case.
+- **Tokenization**: Uses the [`standard`](/analyzers/tokenizers/standard) tokenizer, which splits text into words based on Unicode text segmentation rules, handling spaces, punctuation, and common delimiters.
+- **Lowercasing**: Applies the [`lowercase`](/analyzers/token-filters/lowercase) token filter to convert all tokens to lowercase, ensuring consistent matching regardless of input case.
 
 This combination makes the `standard` analyzer ideal for indexing a wide range of natural language content without needing language-specific customizations.
-
 
 ## 示例: Creating an index with the standard analyzer
 
@@ -34,8 +30,6 @@ PUT /my_standard_index
   }
 }
 ```
-{% include copy-curl.html %}
-
 
 ## 参数
 
@@ -44,11 +38,12 @@ The `standard` analyzer supports the following optional parameters.
 | 参数 | 数据类型 | Default | 描述 |
 |:----------|:-----|:--------|:------------|
 | `max_token_length` | Integer | `255` | The maximum length that a token can be before it is split. |
-| `stopwords` | String or list of strings | None | A list of stopwords or a [predefined stopword set for a language]({{site.url}}{{site.baseurl}}/analyzers/token-filters/stop/#predefined-stopword-sets-by-language) to remove during analysis. For example, `_english_`. |
+| `stopwords` | String or list of strings | None | A list of stopwords or a [predefined stopword set for a language](/analyzers/token-filters/stop#predefined-stopword-sets-by-language) to remove during analysis. For example, `_english_`. |
 | `stopwords_path` | String | None | The path to a file containing stopwords to be used during analysis. |
 
+::: info NOTE
 Only use one of the parameters `stopwords` or `stopwords_path`. If both are used, no error is returned but only the `stopwords` parameter is applied.
-{: .note}
+:::
 
 ## 示例: Analyzer with parameters
 
@@ -72,7 +67,6 @@ PUT /animals
   }
 }
 ```
-{% include copy-curl.html %}
 
 Use the following `_analyze` API request to see how the `my_manual_stopwords_analyzer` processes text:
 
@@ -83,7 +77,6 @@ POST /animals/_analyze
   "text": "The Turtle is Large but it is Slow"
 }
 ```
-{% include copy-curl.html %}
 
 The returned tokens:
 

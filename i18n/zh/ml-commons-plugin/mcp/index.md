@@ -1,11 +1,5 @@
 ---
-layout: default
 title: MCP 服务器和客户端
-nav_order: 25
-has_children: true
-has_toc: false
-redirect_from:
-  - /ml-commons-plugin/mcp/
 ---
 
 # MCP 服务器和客户端
@@ -14,9 +8,9 @@ redirect_from:
 
 | 组件 | 用例 | 运行位置 |
 | :--- | :--- | :--- |
-| [MCP 连接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/mcp/) | 让 OpenSearch 代理调用托管在外部 MCP 服务器上的工具。OpenSearch 充当 MCP 客户端。 | 在您的集群中 |
-| [集群内 MCP 服务器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/mcp/in-cluster-mcp-server/) | 让外部 MCP 客户端调用在您的集群中注册的工具。OpenSearch 充当 MCP 服务器。 | 在您的集群中 |
-| [独立 MCP 服务器]({{site.url}}{{site.baseurl}}/ai-agent-integrations/mcp-server/) | 让外部 AI 助手使用其 REST API 查询 OpenSearch。 | 在您的集群外 |
+| [MCP 连接器](/ml-commons-plugin/agents-tools/mcp/) | 让 OpenSearch 代理调用托管在外部 MCP 服务器上的工具。OpenSearch 充当 MCP 客户端。 | 在您的集群中 |
+| [集群内 MCP 服务器](/ml-commons-plugin/mcp/in-cluster-mcp-server) | 让外部 MCP 客户端调用在您的集群中注册的工具。OpenSearch 充当 MCP 服务器。 | 在您的集群中 |
+| [独立 MCP 服务器](/ai-agent-integrations/mcp-server/) | 让外部 AI 助手使用其 REST API 查询 OpenSearch。 | 在您的集群外 |
 
 独立 MCP 服务器是开源 [OpenSearch MCP 服务器](https://github.com/opensearch-project/opensearch-mcp-server-py)项目。
 

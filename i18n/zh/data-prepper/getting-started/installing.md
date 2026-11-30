@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 安装和配置 Data Prepper
-parent: 入门指南
-nav_order: 10
 ---
 
 # Installing and configuring Data Prepper
@@ -16,13 +13,12 @@ To use Data Prepper in Docker, install [Docker](https://docs.docker.com/get-dock
 ```bash
 docker pull opensearchproject/data-prepper:latest
 ```
-{% include copy.html %}
 
-The Data Prepper home directory in the image is `/usr/share/data-prepper`. To provide configuration files, mount them into this directory when you start the container. For more information, see [Running Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/running/).
+The Data Prepper home directory in the image is `/usr/share/data-prepper`. To provide configuration files, mount them into this directory when you start the container. For more information, see [Running Data Prepper](/data-prepper/getting-started/running).
 
 ## Installing a Linux archive
 
-Download a Data Prepper archive for your platform from the [OpenSearch downloads page](https://opensearch.org/downloads/){:target='\_blank'}. Each release provides the following archives:
+Download a Data Prepper archive for your platform from the [OpenSearch downloads page](https://opensearch.org/downloads/). Each release provides the following archives:
 
 - `opensearch-data-prepper-jdk-<version>-linux-<architecture>.tar.gz`: Includes a Java runtime.
 - `opensearch-data-prepper-<version>-linux-<architecture>.tar.gz`: Does not include a Java runtime. To use this archive, install Java on your host.
@@ -32,7 +28,6 @@ Extract the archive, replacing `<version>` and `<architecture>` with the values 
 ```bash
 tar -xzf opensearch-data-prepper-jdk-<version>-linux-<architecture>.tar.gz
 ```
-{% include copy.html %}
 
 The extracted directory is the Data Prepper home directory.
 
@@ -54,15 +49,16 @@ Data Prepper also reads the following optional configuration files from the `con
 
 ### Server configuration
 
-The `config/data-prepper-config.yaml` file configures the Data Prepper server, which exposes the [core APIs]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/core-apis/) on port `4900`. The Docker image and the Linux archives include different default server configurations.
+The `config/data-prepper-config.yaml` file configures the Data Prepper server, which exposes the [core APIs](/data-prepper/managing-data-prepper/core-apis) on port `4900`. The Docker image and the Linux archives include different default server configurations.
 
 | Setting | Docker image | Linux archive |
 | :--- | :--- | :--- |
 | TLS | Enabled, using a self-signed certificate. Send requests using `https`. | Disabled. Send requests using `http`. |
 | Authentication | HTTP basic authentication using the username `admin` and the password `admin`. | None. |
 
+::: danger WARNING
 The default certificate and credentials in the Docker image are intended for testing only. Replace them before using Data Prepper in production.
-{: .warning}
+:::
 
 To change these settings, replace `config/data-prepper-config.yaml` with your own file. For example, the following file disables TLS for the core APIs:
 
@@ -70,9 +66,8 @@ To change these settings, replace `config/data-prepper-config.yaml` with your ow
 ssl: false
 serverPort: 4900
 ```
-{% include copy.html %}
 
-For all server settings, see [Configuring OpenSearch Data Prepper]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-data-prepper/).
+For all server settings, see [Configuring OpenSearch Data Prepper](/data-prepper/managing-data-prepper/configuring-data-prepper).
 
 ### Logging configuration
 
@@ -81,10 +76,9 @@ Data Prepper reads its logging configuration from `config/log4j2-rolling.propert
 ```bash
 export JAVA_OPTS="-Dlog4j.configurationFile=/path/to/log4j2.properties"
 ```
-{% include copy.html %}
 
-For more information, see [Configuring Log4j]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/configuring-log4j/).
+For more information, see [Configuring Log4j](/data-prepper/managing-data-prepper/configuring-log4j).
 
 ## Next steps
 
-- [Configure a pipeline]({{site.url}}{{site.baseurl}}/data-prepper/getting-started/configuring-pipelines/) for Data Prepper to run.
+- [Configure a pipeline](/data-prepper/getting-started/configuring-pipelines) for Data Prepper to run.

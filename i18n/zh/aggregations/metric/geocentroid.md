@@ -1,8 +1,5 @@
 ---
-layout: default
 title: 地理中心点
-parent: 指标聚合
-nav_order: 45
 ---
 
 # 地理中心点聚合
@@ -21,7 +18,6 @@ nav_order: 45
 
 以下示例返回电子商务示例数据中每个订单的 `geoip.location` 的 `geo_centroid`。每个 `geoip.location` 都是一个地理点：
 
-
 ```json
 GET /opensearch_dashboards_sample_data_ecommerce/_search
 {
@@ -35,7 +31,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 ## 示例响应
 
@@ -103,7 +98,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   }
 }
 ```
-{% include copy-curl.html %}
 
 这将为每个大陆的桶返回一个质心位置：
 
@@ -111,7 +105,6 @@ GET /opensearch_dashboards_sample_data_ecommerce/_search
   <summary>
     响应
   </summary>
-  {: .text-delta}
 
 ```json
 {

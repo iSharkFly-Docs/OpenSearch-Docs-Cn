@@ -1,19 +1,12 @@
 ---
-layout: default
 title: run
-nav_order: 90
-parent: 命令参考
-grand_parent: 参考
-redirect_from:
-  - /benchmark/commands/execute-test/
-  - /benchmark/reference/commands/execute-test/
 ---
 
 <!-- vale off -->
 # run 命令
 <!-- vale on -->
 
-无论您使用的是随附的 [OpenSearch 基准测试工作负载](https://github.com/opensearch-project/opensearch-benchmark-workloads)还是[自定义工作负载]({{site.url}}{{site.baseurl}}/benchmark/creating-custom-workloads/)，请使用 `run` 命令根据所选工作负载收集有关 OpenSearch 集群性能的数据。
+无论您使用的是随附的 [OpenSearch 基准测试工作负载](https://github.com/opensearch-project/opensearch-benchmark-workloads)还是[自定义工作负载](/benchmark/creating-custom-workloads)，请使用 `run` 命令根据所选工作负载收集有关 OpenSearch 集群性能的数据。
 
 ## 用法
 
@@ -100,18 +93,17 @@ opensearch-benchmark run --workload=geonames --test-mode
 - `--results-file`：当提供文件路径时，将比较结果写入路径中指示的文件。
 - `--show-in-results`：确定是否在结果文件中包含比较。
 
-
 ### 分发
 
 以下选项设置基准测试使用的 OpenSearch 和 OpenSearch 插件的版本：
 
-- `--distribution-version`：根据版本号下载指定的 OpenSearch 分发。有关已发布的 OpenSearch 版本的列表，请参阅[版本历史]({{site.url}}{{site.latesturl}}/version-history/)。
+- `--distribution-version`：根据版本号下载指定的 OpenSearch 分发。有关已发布的 OpenSearch 版本的列表，请参阅[版本历史](https://opensearch.isharkfly.com{{site.latesturl}}/version-history/)。
 - `--distribution-repository`：定义应从中下载 OpenSearch 分发的存储库。默认为 `release`。
 - `--revision`：定义用于运行基准测试的当前源代码修订版本。默认为 `current`。
    - `current`：根据您的 OpenSearch 分发使用源树的当前修订版本。
    - `latest`：从源树的主分支获取最新的修订版本。
    - 您还可以使用源树中的时间戳或提交 ID。使用时间戳时，指定 `@ts`，其中"ts"是有效的 ISO 8601 时间戳，例如 `@2013-07-27T10:37:00Z`。
--  `--opensearch-plugins`：定义要安装的 [OpenSearch 插件]({{site.url}}{{site.baseurl}}/install-and-configure/plugins/)。默认情况下，不安装插件。
+-  `--opensearch-plugins`：定义要安装的 [OpenSearch 插件](/install-and-configure/plugins)。默认情况下，不安装插件。
 - `--plugin-params:`：定义一个逗号分隔的 key:value 对列表，这些对逐字注入到所有插件中作为变量。
 - `--runtime-jdk`：要使用的 JDK 的主要版本。
 - `--client-options`：定义要使用的以逗号分隔的客户端列表。所有选项都传递给 OpenSearch Python 客户端。默认为 `timeout:60`。
@@ -121,7 +113,6 @@ opensearch-benchmark run --workload=geonames --test-mode
 以下选项与基准测试的目标集群相关。
 
 - `--target-hosts`：定义在使用管道 `benchmark-only` 时应针对的以逗号分隔的主机-端口对列表。默认为 `localhost:9200`。
-
 
 ### 分布式工作负载生成
 
@@ -139,7 +130,6 @@ opensearch-benchmark run --workload=geonames --test-mode
 - `--cluster-config-revision`：定义 OpenSearch 基准测试应使用的 `cluster-config` 中的特定 Git 修订版本。
 - `--cluster-config-instance`：定义要使用的 `--cluster-config-instance`。您可以使用命令 `opensearch-benchmark list cluster-config-instances` 查看可能的配置实例。
 - `--cluster-config-instance-params`：作为变量逐字注入到 `cluster-config-instance` 的以逗号分隔的键值对列表。
-
 
 ### 工作负载
 
@@ -164,14 +154,12 @@ opensearch-benchmark run --workload=geonames --test-mode
 
 `--pipeline` 选项选择要运行的管道。您可以通过运行 `opensearch-benchmark list pipelines` 来查找 OpenSearch 基准测试支持的管道列表。
 
-
 ### 遥测
 
 以下选项在 OpenSearch 基准测试上启用遥测设备：
 
 - `--telemetry`：当使用逗号分隔列表提供设备时，启用提供的遥测设备。您可以使用 `opensearch-benchmark list telemetry` 找到可能的遥测设备列表。
 - `--telemetry-params`：定义作为参数逐字注入到遥测设备中的以逗号分隔的键值对列表。
-
 
 ### 错误
 

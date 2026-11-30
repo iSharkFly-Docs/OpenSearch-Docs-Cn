@@ -1,23 +1,19 @@
 ---
-layout: default
 title: Search (gRPC)
-parent: gRPC APIs
-nav_order: 10
 ---
 
 # Search API (gRPC)
-**3.0 版本引入**
-{: .label .label-purple }
+<Badge type="tip" text="3.0 版本引入" />
 
-
+::: danger WARNING
 This is an experimental feature and is not recommended for use in a production environment。For updates on the progress of the feature or if you want to leave feedback, see the associated [GitHub issue](https://github.com/opensearch-project/OpenSearch/issues/16787)。
-{: .warning}
+:::
 
-gRPC Search API 通过 gRPC 使用 protocol buffers 提供了一个高性能的二进制接口来运行[查询]({{site.url}}{{site.baseurl}}/api-reference/search/)。它镜像了 HTTP Search API 的功能，同时受益于 protobuf 类型契约和 gRPC 传输。gRPC APIs 是低延迟、高吞吐量应用程序的理想选择。
+gRPC Search API 通过 gRPC 使用 protocol buffers 提供了一个高性能的二进制接口来运行[查询](/api-reference/search)。它镜像了 HTTP Search API 的功能，同时受益于 protobuf 类型契约和 gRPC 传输。gRPC APIs 是低延迟、高吞吐量应用程序的理想选择。
 
 ## 前提条件
 
-要提交 gRPC 请求，您必须在客户端拥有一套 protobufs。有关获取 protobufs 的方法，请参阅[使用 gRPC APIs]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/index/#how-to-use-grpc-apis)。
+要提交 gRPC 请求，您必须在客户端拥有一套 protobufs。有关获取 protobufs 的方法，请参阅[使用 gRPC APIs](/api-reference/grpc-apis/#how-to-use-grpc-apis)。
 
 ## gRPC 服务和方法
 
@@ -25,8 +21,9 @@ gRPC Document APIs 位于 [`SearchService`](https://github.com/opensearch-projec
 
 您可以通过调用 [`Search`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/services/search_service.proto#L23) gRPC 方法提交批量请求。该方法接受一个 `SearchService` 并返回一个 [`SearchRequest`](#searchrequest-字段) [`SearchResponse`](#searchresponse-字段)。
 
+::: info NOTE
 See [Supported Queries](#supported-queries) for supported search queries。Additional query types will be supported in future versions。
-{: .note}
+:::
 
 ## 请求字段
 
@@ -58,7 +55,7 @@ The [`SearchRequest`](https://github.com/opensearch-project/opensearch-protobufs
 | `phase_took` | `bool` | Whether to return phase-level `took` values。Default is `false`。|
 | `pre_filter_shard_size` | `int32` | 该threshold at which to trigger prefiltering by shard size。Default is `128`。|
 | `preference` | `string` | 该shard or node preferences for query execution。|
-| `q` | `string` | 该query string in [Lucene syntax]({{site.url}}{{site.baseurl}}/query-dsl/full-text/query-string/#query-string-syntax)。|
+| `q` | `string` | 该query string in [Lucene syntax](/query-dsl/full-text/query-string#query-string-syntax)。|
 | `request_cache` | `bool` | Whether to use the request cache。Defaults to the index's settings。|
 | `total_hits_as_int` | `bool` | Whether to return the number of total hits 中将 an integer。Default is `false`。|
 | `routing` | `repeated string` | 该routing values used to direct requests to specific shards。|
@@ -85,7 +82,7 @@ The [`SearchRequestBody`](https://github.com/opensearch-project/opensearch-proto
 | `highlight` | [`Highlight`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1728) | Highlights matched terms 指定为 result snippets。|
 | `track_total_hits` | [`TrackHits`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L252) | Whether to return the total hit count。|
 | `indices_boost` | `map<string, float>` | **Deprecated。** Use `indices_boost_2` instead。|
-| `docvalue_fields` | `repeated` [`FieldAndFormat`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1965) | 该fields to return in their `doc_values` form。You can include a format for the returned values (for example, a date format)。For `knn_vector` fields, supported formats are `binary` (default, Base64-encoded) and `array` (JSON numeric arrays)。For more information, see [Retrieving vector fields using `docvalue_fields`]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/retrieve-specific-fields/#retrieving-vector-fields-using-docvalue_fields)。|
+| `docvalue_fields` | `repeated` [`FieldAndFormat`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1965) | 该fields to return in their `doc_values` form。You can include a format for the returned values (for example, a date format)。For `knn_vector` fields, supported formats are `binary` (default, Base64-encoded) and `array` (JSON numeric arrays)。For more information, see [Retrieving vector fields using `docvalue_fields`](/search-plugins/searching-data/retrieve-specific-fields#retrieving-vector-fields-using-docvalue_fields)。|
 | `min_score` | `float` | 该minimum score required in order for a document to be included 指定为 results。|
 | `post_filter` | [`QueryContainer`](#querycontainer-fields) | Filters hits after aggregations are applied。|
 | `profile` | `bool` | Enables profiling to analyze query performance。|
@@ -133,8 +130,9 @@ The [`DerivedField`](https://github.com/opensearch-project/opensearch-protobufs/
 
 在每个 `QueryContainer` 字段中提供。
 
+::: info NOTE
 Note that some query types are currently unsupported。See [Supported queries](#supported-queries) for the current list of implemented query types。
-{: .note}
+:::
 
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
@@ -176,7 +174,7 @@ The gRPC Search API supports the following query types：
 * Joining queries： `nested`
 * Specialized queries： `knn`, `script`
 
-For more information about these query types, see [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。
+For more information about these query types, see [Query DSL](/query-dsl/)。
 
 ### Term-level query fields
 
@@ -539,7 +537,7 @@ The [`FunctionScoreQuery`](https://github.com/opensearch-project/opensearch-prot
 | `query` | `optional` [`QueryContainer`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1368) | 该query used to select documents before applying score functions。|
 | `score_mode` | `optional` [`FunctionScoreMode`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3636) | Determines how scores from multiple functions are combined into a single score。|
 
-For more information, see [Function score query]({{site.url}}{{site.baseurl}}/query-dsl/compound/function-score/)。
+For more information, see [Function score query](/query-dsl/compound/function-score)。
 
 ### Joining query fields
 
@@ -599,11 +597,11 @@ A geodistance query returns documents with geopoints that are within a specified
 
 The following sections describe the fields for each specialized query 字段中提供。
 
-For `knn` query fields, see [k-NN (gRPC)]({{site.url}}{{site.baseurl}}/api-reference/grpc-apis/knn/)。
+For `knn` query fields, see [k-NN (gRPC)](/api-reference/grpc-apis/knn)。
 
 #### ScriptQuery 字段
 
-A script query filters documents based on a custom condition written 指定为 Painless scripting language。For more information, see [Painless scripting language]({{site.url}}{{site.baseurl}}/scripting/painless/)。The [`ScriptQuery`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1471) message accepts the following fields。
+A script query filters documents based on a custom condition written 指定为 Painless scripting language。For more information, see [Painless scripting language](/scripting/painless/)。The [`ScriptQuery`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1471) message accepts the following fields。
 
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
@@ -627,17 +625,18 @@ A hybrid query combines relevance scores from multiple queries into one score fo
 
 `AggregationContainer` defines the aggregation to run。Specify exactly one of the following fields in each `AggregationContainer` 字段中提供。
 
+::: info NOTE
 The gRPC Search API supports only the following aggregation types： `max`, `min`, and `terms`。
-{: .note}
+:::
 
 The [`AggregationContainer`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3026) message wraps a single aggregation definition 并在ccepts the following fields。
 
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
 | `meta` | [`ObjectMap`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3890) | 可选 custom metadata attached to the aggregation。|
-| `max` | [`MaxAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3101) | A [`max`]({{site.url}}{{site.baseurl}}/aggregations/metric/maximum/) metric aggregation。Must be the only aggregation type set。|
-| `min` | [`MinAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3115) | A [`min`]({{site.url}}{{site.baseurl}}/aggregations/metric/minimum/) metric aggregation。Must be the only aggregation type set。|
-| `terms_aggregation` | [`TermsAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3179) | A [`terms`]({{site.url}}{{site.baseurl}}/aggregations/bucket/terms/) bucket aggregation that groups documents by term values。Must be the only aggregation type set。|
+| `max` | [`MaxAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3101) | A [`max`](/aggregations/metric/maximum) metric aggregation。Must be the only aggregation type set。|
+| `min` | [`MinAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3115) | A [`min`](/aggregations/metric/minimum) metric aggregation。Must be the only aggregation type set。|
+| `terms_aggregation` | [`TermsAggregation`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3179) | A [`terms`](/aggregations/bucket/terms) bucket aggregation that groups documents by term values。Must be the only aggregation type set。|
 
 ### Common message values
 
@@ -650,7 +649,7 @@ The [`Fuzziness`](https://github.com/opensearch-project/opensearch-protobufs/blo
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
 | `string` | `string` | `AUTO` generates an edit distance based on the length of the term。You can optionally provide `AUTO：[low],[high]`。|
-| `int32` | `int32` | `0`, `1`, or `2`： The maximum allowed [Damerau–Levenshtein distance](https://en。wikipedia。org/wiki/Damerau%E2%80%93Levenshtein_distance)。For more information, see [Fuzziness]({{site.url}}{{site.baseurl}}/query-dsl/fuzziness/)。|
+| `int32` | `int32` | `0`, `1`, or `2`： The maximum allowed [Damerau–Levenshtein distance](https://en。wikipedia。org/wiki/Damerau%E2%80%93Levenshtein_distance)。For more information, see [Fuzziness](/query-dsl/fuzziness)。|
 
 #### Rewrite parameter values
 
@@ -658,6 +657,7 @@ Multi-term queries like `wildcard`, `prefix`, `regexp`, `fuzzy`, and `range` exp
 
 The rewrite parameter gives you control over how multi-term queries behave internally。
 
+::: info NOTE
 | Value | Scoring | Performance | Notes |
 | ：---- | ：---- | ：---- | ：---- |
 | `constant_score` | Same score for all matches | Best | Default mode, ideal for filters。|
@@ -666,8 +666,7 @@ The rewrite parameter gives you control over how multi-term queries behave inter
 | `top_terms_<n>` | TF/IDF on top `<n>` terms | Efficient | Truncates expansion to top scoring terms。|
 | `top_terms_boost_<n>` | Static boosts | Fast | Less accurate scoring。|
 | `top_terms_blended_freqs_<n>` | Blended score | Balanced | Best scoring/efficiency trade-off。|
-
-{: .note}
+:::
 
 #### MinimumShouldMatch
 
@@ -676,7 +675,7 @@ The [`MinimumShouldMatch`](https://github.com/opensearch-project/opensearch-prot
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
 | `int32` | `int32` | An integer specifying the minimum number of terms that should match。|
-| `string` | `string` | A string specifying a percentage or combination。See [Minimum should match]({{site.url}}{{site.baseurl}}/query-dsl/minimum-should-match/)。|
+| `string` | `string` | A string specifying a percentage or combination。See [Minimum should match](/query-dsl/minimum-should-match)。|
 
 #### FieldValue
 
@@ -706,7 +705,6 @@ The [`InnerHits`](https://github.com/opensearch-project/opensearch-protobufs/blo
 | `script_fields` | `map<string, `[`ScriptField`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L1677)`>` | Custom fields whose values are computed using scripts。|
 | `seq_no_primary_term` | `optional bool` | Whether to return sequence number and primary term of the last operation of each document hit。|
 
-
 除了 of the following examples show valid request payloads that can be sent to the `SearchService/Search` gRPC method。
 
 ### Match all query
@@ -723,7 +721,6 @@ A `match_all` query returns all documents 指定为 index。For example, the fol
   }
 }
 ```
-{% include copy。html %}
 
 ### Term query
 
@@ -745,7 +742,6 @@ A `term` query matches a single field with a specific term。For example, the fo
   }
 }
 ```
-{% include copy。html %}
 
 ### Terms query
 
@@ -771,7 +767,6 @@ A `terms` query matches documents in which a specific field contains any value f
   }
 }
 ```
-{% include copy。html %}
 
 ### Terms query with a terms lookup
 
@@ -796,7 +791,6 @@ A `terms` query with a `terms` lookup is a specialized form of the `terms` query
   }
 }
 ```
-{% include copy。html %}
 
 To select the lookup document using a query rather than an ID, use the `query` field：
 
@@ -821,7 +815,6 @@ To select the lookup document using a query rather than an ID, use the `query` f
   }
 }
 ```
-{% include copy。html %}
 
 The deprecated `id` field is still honored for backward compatibility when neither `id_2` nor `query` is set：
 
@@ -844,8 +837,6 @@ The deprecated `id` field is still honored for backward compatibility when neith
   }
 }
 ```
-{% include copy。html %}
-
 
 ### Match none query
 
@@ -860,7 +851,6 @@ A `match_none` query matches none of the documents：
   }
 }
 ```
-{% include copy。html %}
 
 ## 响应字段
 
@@ -870,8 +860,9 @@ The gRPC Search API returns the following response fields。
 
 The following table lists the supported fields for the [`SearchResponse`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L262) 字段中提供。
 
+::: info NOTE
 The source documents are returned 中将 bytes。Use Base64 decoding to read the `_source` field 指定为 gRPC response。
-{: .note}
+:::
 
 | 字段 | Protobuf 类型 | 描述 |
 | ：---- | ：---- | ：---- |
@@ -943,8 +934,9 @@ The `HitsMetadata` object contains information about the search results, includi
 | `meta_fields` | [`ObjectMap`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L3890) | 该metadata values for the document。|
 | `matched_queries_2` | [`HitMatchedQueries`](https://github.com/opensearch-project/opensearch-protobufs/blob/1.7.0/protos/schemas/common.proto#L2851) | 该current protobuf representation of matched query names for the document。|
 
+::: info NOTE
 `source` is Base64 encoded and must be decoded to obtain the JSON document。
-{: .note}
+:::
 
 ## 示例响应
 
@@ -982,7 +974,6 @@ The `HitsMetadata` object contains information about the search results, includi
   }
 }
 ```
-{% include copy。html %}
 
 ## Java gRPC 客户端示例
 
@@ -1053,7 +1044,6 @@ public class SearchClient {
     }
 }
 ```
-{% include copy。html %}
 
 ## Python gRPC 客户端示例
 
@@ -1064,7 +1054,6 @@ The following example shows how to send the same request using a Python client a
 ```bash
 pip install opensearch-protobufs==1。2。0
 ```
-{% include copy。html %}
 
 Use the following code to send the request：
 
@@ -1073,7 +1062,6 @@ import grpc
 
 from opensearch.protobufs。schemas import *
 from opensearch.protobufs。services import SearchServiceStub
-
 
 channel = grpc。insecure_channel(
     target="localhost：9400",

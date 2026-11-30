@@ -1,9 +1,5 @@
 ---
-layout: default
 title: substringAfterLast()
-parent: Functions
-grand_parent: 管道
-nav_order: 70
 ---
 
 <!-- vale off -->
@@ -23,7 +19,6 @@ For example, to extract the file extension from the `/filepath` field containing
 ```
 'substringAfterLast(/filepath, ".")'
 ```
-{% include copy.html %}
 
 If the `/filepath` field contains `archive.tar.gz`, the function returns `gz`.
 
@@ -32,12 +27,12 @@ Alternatively, you can use a literal string as the first argument:
 ```
 'substringAfterLast("one-two-three", "-")'
 ```
-{% include copy.html %}
 
 The function returns `three` because it extracts the portion of the string after the last `-` character.
 
+::: info NOTE
 The `substringAfterLast()` function performs a case-sensitive search.
-{: .note}
+:::
 
 ## Example
 
@@ -64,7 +59,6 @@ substring-after-last-demo:
         index_type: custom
         index: demo-index-%{yyyy.MM.dd}
 ```
-{% include copy.html %}
 
 You can test the pipeline using the following command:
 
@@ -76,7 +70,6 @@ curl -sS -X POST "http://localhost:2021/log/ingest" \
         {"filepath":"/home/user/docs/report.pdf"}
       ]'
 ```
-{% include copy.html %}
 
 The documents stored in OpenSearch contain the following information:
 
