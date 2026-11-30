@@ -2,11 +2,11 @@
 layout: default
 title: Search model group
 parent: Model group APIs
-grand_parent: ML Commons APIs
-nav_order: 30
+grand_parent: ML APIs
+nav_order: 40
 ---
 
-# Search for a model group
+# Search Model Group API
 
 When you search for a model group, only those model groups to which you have access will be returned. For example, for a match all query, model groups that will be returned are:
 
@@ -23,7 +23,7 @@ POST /_plugins/_ml/model_groups/_search
 GET /_plugins/_ml/model_groups/_search
 ```
 
-#### Example request: Match all
+## Example request: Match all
 
 The following request is sent by `user1` who has the `IT` and `HR` roles:
 
@@ -38,7 +38,7 @@ POST /_plugins/_ml/model_groups/_search
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -81,7 +81,8 @@ POST /_plugins/_ml/model_groups/_search
               "test_ml"
             ],
             "name": "user1",
-            "user_requested_tenant": "__user__"
+            "user_requested_tenant": "__user__",
+            "user_requested_tenant_access": "NONE"
           },
           "created_time": 1685734407714,
           "access": "restricted",
@@ -114,7 +115,8 @@ POST /_plugins/_ml/model_groups/_search
               "test_ml"
             ],
             "name": "user1",
-            "user_requested_tenant": "__user__"
+            "user_requested_tenant": "__user__",
+            "user_requested_tenant_access": "NONE"
           },
           "created_time": 1685734410470,
           "access": "restricted",
@@ -130,7 +132,7 @@ POST /_plugins/_ml/model_groups/_search
 }
 ```
 
-#### Example request: Search for model groups with an owner name
+## Example request: Search for model groups with an owner name
 
 The following request to search for model groups of `user` is sent by `user2` who has the `IT` backend role:
 
@@ -163,7 +165,7 @@ GET /_plugins/_ml/model_groups/_search
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -206,7 +208,8 @@ GET /_plugins/_ml/model_groups/_search
               "test_ml"
             ],
             "name": "user1",
-            "user_requested_tenant": "__user__"
+            "user_requested_tenant": "__user__",
+            "user_requested_tenant_access": "NONE"
           },
           "created_time": 1685734407714,
           "access": "restricted",
@@ -222,7 +225,7 @@ GET /_plugins/_ml/model_groups/_search
 }
 ```
 
-#### Example request: Search for model groups with a model group ID
+## Example request: Search for model groups with a model group ID
 
 ```json
 GET /_plugins/_ml/model_groups/_search
@@ -244,7 +247,7 @@ GET /_plugins/_ml/model_groups/_search
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -276,7 +279,6 @@ GET /_plugins/_ml/model_groups/_search
           ],
           "owner": {
             "backend_roles": [
-              "",
               "HR",
               "IT"
             ],
@@ -287,9 +289,11 @@ GET /_plugins/_ml/model_groups/_search
               "test-ml"
             ],
             "name": "user1",
-            "user_requested_tenant": null
+            "user_requested_tenant": null,
+            "user_requested_tenant_access": "NONE"
           },
           "created_time": 1684362035938,
+          "access": "restricted",
           "latest_version": 2,
           "last_updated_time": 1684362571300,
           "name": "model_group_test",

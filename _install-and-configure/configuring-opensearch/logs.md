@@ -2,7 +2,7 @@
 layout: default
 title: Logs
 parent: Configuring OpenSearch
-nav_order: 120
+nav_order: 190
 redirect_from:
   - /opensearch/logs/
   - /monitoring-your-cluster/logs/
@@ -32,18 +32,19 @@ Rather than changing the default log level (`logger.level`), you change the log 
 PUT /_cluster/settings
 {
   "persistent" : {
-    "logger.org.opensearch.index.reindex" : "DEBUG"
+    "logger.org.opensearch.index.reindex" : "DEBUG",
+    "logger.org.opensearch.indices.recovery": "TRACE"
   }
 }
 ```
 {% include copy-curl.html %}
 
-The easiest way to identify modules is not from the logs, which abbreviate the path (for example, `o.o.i.r`), but from the [OpenSearch source code](https://github.com/opensearch-project/opensearch/tree/master/server/src/main/java/org/opensearch).
+Common categories can be found in [Common core logging categories](#common-core-logging-categories) and [Plugin logger categories](#plugin-logger-categories); however, the easiest way to identify modules is not in the logs, which abbreviate the path (for example, `o.o.i.r`), but in the [OpenSearch source code](https://github.com/opensearch-project/opensearch/tree/master/server/src/main/java/org/opensearch).
 {: .tip }
 
 After this sample change, OpenSearch emits much more detailed logs during reindex operations:
 
-```plaintext
+```
 [2019-10-18T16:52:51,184][DEBUG][o.o.i.r.TransportReindexAction] [node1] [1626]: starting
 [2019-10-18T16:52:51,186][DEBUG][o.o.i.r.TransportReindexAction] [node1] executing initial scroll against [some-index]
 [2019-10-18T16:52:51,291][DEBUG][o.o.i.r.TransportReindexAction] [node1] scroll returned [3] documents with a scroll id of [DXF1Z==]
@@ -93,7 +94,70 @@ There are other ways to change log levels:
 
    - `${sys:opensearch.logs.base_path}` is the directory for logs (for example, `/var/log/opensearch/`).
    - `${sys:opensearch.logs.cluster_name}` is the name of the cluster.
+   - `${sys:opensearch.logs.node_name}` is the name of the node.
    - `[%node_name]` is the name of the node.
+
+### Common core logging categories
+
+The following table lists the common core logging categories.
+
+| Logger key prefix             | Description  | 
+| :--------- | :------- 
+| `org.opensearch.action`       | Transport actions, such as `index`, `bulk`, `get`, or `cluster` actions. Useful when tracing request execution across nodes.        |
+| `org.opensearch.cluster`      | Cluster state publication, routing, and metadata updates. Turn on for cluster formation, routing, and allocation issues.     |
+| `org.opensearch.discovery`    | Node discovery and cluster coordination. Helpful during cluster formation or network partition tests. Sub-packages include cloud discovery.   |
+| `org.opensearch.gateway`      | Gateway, ClusterState, Recoveries and Allocations. Useful for node restarts, shard allocations and shard recovery from on-disk and remote storage.       |
+| `org.opensearch.http`         | Low-level HTTP layer request handling. Use for issues with HTTP communication and settings.       |
+| `org.opensearch.index`        | Per-index internals, such as engine, translog, or shard operations. Use for shard/engine behavior debugging.     |
+| `org.opensearch.indices`      | Cross-index services, such as recovery, storage, or cluster state services. Enable during shard recovery and indexing pressure analysis.   |
+| `org.opensearch.ingest`       | Ingest pipelines and processors. Turn on when debugging pipeline execution.        |
+| `org.opensearch.node`         | Node lifecycle and bootstrap. Useful for addressing boot up issues.   |
+| `org.opensearch.repositories` | Snapshot/restore repository interactions, such as with Amazon Simple Storage Service (Amazon S3), Amazon Elastic File System (Amazon EFS), and others. Use for repository errors and snapshot coordination.    |
+| `org.opensearch.rest`         | REST handlers and routing to actions. Helpful for REST API handling details.      |
+| `org.opensearch.script`       | Scripting engine. Use for script compilation and execution debugging.     |
+| `org.opensearch.search`       | Search phase, such as `query`, `fetch`, or `rewrite`. Turn on for query execution debugging.      |
+| `org.opensearch.snapshots`    | Snapshot and restore orchestration. Use when diagnosing a snapshot lifecycle.        |
+| `org.opensearch.threadpool`   | Thread pool execution. Helpful for understanding queuing and pool saturation.     |
+| `org.opensearch.transport`    | Inter-node transport TCP layer. Use for node-to-node communication issues.         |
+| `org.opensearch.deprecation`  | Deprecation warnings. Useful during upgrades for finding deprecated APIs and settings.        |
+
+
+### Plugin logger categories
+
+The following table lists the common plugin logger categories.
+
+| Plugin           | Logger prefix example            | Description           |
+| :--------- | :------- | :------ |
+| Security         | `org.opensearch.security`        | Used for debugging authentication, authorization, and TLS within the Security plugin.  |
+| k-NN             | `org.opensearch.knn`             | Used for debugging k-NN index building, search, and memory management.     |
+| ML Commons       | `org.opensearch.ml`              | Used for model registration, inference, and task runners.  |
+| Alerting         | `org.opensearch.alerting`        | Used to monitor execution and notifications.     |
+| Index Management | `org.opensearch.indexmanagement` | Used for Index State Management (ISM) policies, rollups, and transforms.    |
+| Discovery -- Amazon Elastic Compute Cloud (Amazon EC2)  | `org.opensearch.discovery.ec2`   | Cloud discovery information.       |
+
+
+
+## Error logs
+
+OpenSearch logs errors at the `WARN`, `ERROR`, and `FATAL` levels. Additionally, certain exceptions from the `DEBUG` level are logged, including the following:
+
+- `org.opensearch.index.mapper.MapperParsingException`
+- `org.opensearch.index.query.QueryShardException`
+- `org.opensearch.action.search.SearchPhaseExecutionException`
+- `org.opensearch.common.util.concurrent.OpenSearchRejectedExecutionException`
+- `java.lang.IllegalArgumentException`
+
+Error logs can help with troubleshooting in many situations, including the following:
+
+- Painless script compilation issues
+- Invalid queries
+- Indexing issues
+- Snapshot failures
+- Index State Management migration failures
+
+### Mapper parsing exception scope
+
+Mapper parsing exceptions are logged only when they are triggered by explicit mapping requests, such as the [Put Mapping API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/put-mapping/) requests. They are not logged when triggered by document indexing operations, such as the [Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) or the [Index API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/index-document/) requests. For example, if a document contains a field value that conflicts with the index mapping (for example, when you send a string value in an integer field), the Bulk API returns a `mapper_parsing_exception` in the response body, but this error is not written to the error logs. To identify documents causing a `mapper_parsing_exception` during bulk indexing, inspect the Bulk API response for errors rather than relying on error logs.
 
 ## Search request slow logs
 
@@ -118,7 +182,7 @@ PUT /_cluster/settings
 A line from `opensearch_index_search_slowlog.log` might look like this:
 
 ```plaintext
-[2023-10-30T15:47:42,630][TRACE][c.s.r.slowlog] [runTask-0] took[80.8ms], took_millis[80], phase_took_millis[{expand=0, query=39, fetch=22}], total_hits[4 hits], search_type[QUERY_THEN_FETCH], shards[{total: 10, successful: 10, skipped: 0, failed: 0}], source[{"query":{"match_all":{"boost":1.0}}}], id[]
+[2023-10-30T15:47:42,630][TRACE][c.s.r.slowlog] [runTask-0] took[80.8ms], took_millis[80], phase_took_millis[{expand=0, query=39, fetch=22}], total_hits[4 hits], search_type[QUERY_THEN_FETCH], shards[{total: 10, successful: 10, skipped: 0, failed: 0}], indices[index_1, index_2, my_index_*], source[{"query":{"match_all":{"boost":1.0}}}], id[]
 ```
 
 Search request slow logs can consume considerable disk space and affect performance if you set low threshold values. Consider enabling them temporarily for troubleshooting or performance tuning. To disable search request slow logs, return all thresholds to `-1`.
@@ -133,7 +197,7 @@ These logs rely on thresholds to define what qualifies as a "slow" search or "sl
 Unlike search request slow logs, shard slow log thresholds are configured for individual shard took time.
 
 ```json
-GET <some-index>/_settings?include_defaults=true
+GET {some-index}/_settings?include_defaults=true
 {
   "indexing": {
     "slowlog": {
@@ -176,7 +240,7 @@ GET <some-index>/_settings?include_defaults=true
 To enable these logs, increase one or more thresholds:
 
 ```json
-PUT <some-index>/_settings
+PUT {some-index}/_settings
 {
   "indexing": {
     "slowlog": {
@@ -208,7 +272,8 @@ A line from `opensearch_index_indexing_slowlog.log` might look like this:
 node1 | [2019-10-24T19:48:51,012][WARN][i.i.s.index] [node1] [some-index/i86iF5kyTyy-PS8zrdDeAA] took[3.4ms], took_millis[3], type[_doc], id[1], routing[], source[{"title":"Your Name", "Director":"Makoto Shinkai"}]
 ```
 
-Shard slow logs can consume considerable disk space and affect performance if you set low threshold values. Consider enabling them temporarily for troubleshooting or performance tuning. To disable shard slow logs, return all thresholds to `-1`.
+Shard slow logs can consume considerable disk space and affect performance if you set low threshold values. The logs produced are more verbose than [Search request slow logs](#search-request-slow-logs). Consider enabling them temporarily for troubleshooting or performance tuning. To disable shard slow logs, return all thresholds to `-1`.
+{: .important}
 
 ## Task logs
 

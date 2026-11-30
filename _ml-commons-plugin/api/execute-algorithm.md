@@ -1,21 +1,34 @@
 ---
 layout: default
 title: Execute algorithm 
-parent: ML Commons APIs
-nav_order: 30
+parent: Model APIs
+grand_parent: ML APIs
+nav_order: 80
 ---
 
-# Execute algorithm
+# Execute Algorithm API
 
 Some algorithms, such as [Localization]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms#localization), don't require trained models. You can run no-model-based algorithms using the `execute` API.
 
-## Path and HTTP methods
+## Endpoints
 
 ```json
-POST _plugins/_ml/_execute/<algorithm_name>
+POST /_plugins/_ml/_execute/{algorithm_name}
 ```
 
-#### Example request: Execute localization 
+## Path parameters
+
+The following table lists the available path parameters.
+
+| Parameter | Data type | Description |
+| :--- | :--- | :--- |
+| `algorithm_name` | String | The name of the algorithm to run, for example, `anomaly_localization` or `metrics_correlation`. Required. |
+
+## Request body fields
+
+The request body fields depend on the algorithm. For the fields of each algorithm, see [Localization]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms#localization) and [Metrics correlation]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms#metrics-correlation).
+
+## Example request: Execute localization 
 
 The following example uses the Localization algorithm to find subset-level information for aggregate data (for example, aggregated over time) that demonstrates the activity of interest, such as spikes, drops, changes, or anomalies.
 
@@ -44,7 +57,7 @@ POST /_plugins/_ml/_execute/anomaly_localization
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {

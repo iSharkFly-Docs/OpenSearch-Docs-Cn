@@ -2,27 +2,24 @@
 layout: default
 title: Search agent
 parent: Agent APIs
-grand_parent: ML Commons APIs
-nav_order: 30
+grand_parent: ML APIs
+nav_order: 35
 ---
 
-# Search for an agent
-**Introduced 2.12**
+# Search Agent API
+**Introduced 2.13**
 {: .label .label-purple }
-
-This is an experimental feature and is not recommended for use in a production environment. For updates on the progress of the feature or if you want to leave feedback, see the associated [GitHub issue](https://github.com/opensearch-project/ml-commons/issues/1161).    
-{: .warning}
 
 Use this command to search for agents you've already created. You can provide any OpenSearch search query in the request body.
 
-## Path and HTTP methods
+## Endpoints
 
 ```json
 GET /_plugins/_ml/agents/_search
 POST /_plugins/_ml/agents/_search
 ```
 
-#### Example request: Searching for all agents
+## Example request: Searching for all agents
 
 ```json
 POST /_plugins/_ml/agents/_search
@@ -35,7 +32,7 @@ POST /_plugins/_ml/agents/_search
 ```
 {% include copy-curl.html %}
 
-#### Example request: Searching for agents of a certain type
+## Example request: Searching for agents of a certain type
 
 ```json
 POST /_plugins/_ml/agents/_search
@@ -51,10 +48,10 @@ POST /_plugins/_ml/agents/_search
 ```
 {% include copy-curl.html %}
 
-#### Example: Searching for an agent by description
+## Example request: Searching for an agent by description
 
 ```json
-GET _plugins/_ml/agents/_search
+GET /_plugins/_ml/agents/_search
 {
   "query": {
     "bool": {
@@ -72,7 +69,7 @@ GET _plugins/_ml/agents/_search
 ```
 {% include copy-curl.html %}
 
-#### Example response
+## Example response
 
 ```json
 {
@@ -102,6 +99,7 @@ GET _plugins/_ml/agents/_search
           "created_time": 1707532959502,
           "last_updated_time": 1707532959502,
           "name": "Test_Agent_For_RagTool",
+          "is_hidden": false,
           "description": "this is a test flow agent",
           "type": "flow",
           "tools": [
@@ -117,16 +115,12 @@ GET _plugins/_ml/agents/_search
                 "embedding_field": "embedding",
                 "index": "my_test_data",
                 "query_type": "neural",
-                "prompt": """
+                "prompt": """You are a professional data analyst. You will always answer question based on the given context first. If the answer is not directly shown in the context, you will analyze the data and find the answer. If you don't know the answer, just say don't know. 
 
-Human:You are a professional data analyst. You will always answer question based on the given context first. If the answer is not directly shown in the context, you will analyze the data and find the answer. If you don't know the answer, just say don't know. 
-
- Context:
+Context:
 ${parameters.output_field}
 
-Human:${parameters.question}
-
-Assistant:"""
+Question: ${parameters.question}"""
               }
             }
           ]
@@ -137,6 +131,6 @@ Assistant:"""
 }
 ```
 
-## Response fields
+## Response body fields
 
-For response field descriptions, see [Register Agent API request fields]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent#request-fields).
+For response field descriptions, see [Register Agent API request fields]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent#request-body-fields).

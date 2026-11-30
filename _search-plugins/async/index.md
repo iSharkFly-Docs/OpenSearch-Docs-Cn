@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Asynchronous search
-nav_order: 51
+nav_order: 40
 parent: Improving search performance
 has_children: true
 redirect_from:
@@ -31,6 +31,7 @@ Options | Description | Default value | Required
 `wait_for_completion_timeout` |  The amount of time that you plan to wait for the results. You can see whatever results you get within this time just like in a normal search. You can poll the remaining results based on an ID. The maximum value is 300 seconds. | 1 second | No
 `keep_on_completion` |  Whether you want to save the results in the cluster after the search is complete. You can examine the stored results at a later time. | `false` | No
 `keep_alive` |  The amount of time that the result is saved in the cluster. For example, `2d` means that the results are stored in the cluster for 48 hours. The saved search results are deleted after this period or if the search is canceled. Note that this includes the query execution time. If the query overruns this time, the process cancels this query automatically. | 12 hours | No
+`index` | The name of the index to be searched. Can be an individual name, a comma-separated list of indexes, or a wildcard expression of index names. | All indexes in the cluster | No
 
 #### Example request
 
@@ -52,7 +53,7 @@ POST _plugins/_asynchronous_search/?pretty&size=10&wait_for_completion_timeout=1
 
 ```json
 {
-  "*id*": "FklfVlU4eFdIUTh1Q1hyM3ZnT19fUVEUd29KLWZYUUI3TzRpdU5wMjRYOHgAAAAAAAAABg==",
+  "id": "FklfVlU4eFdIUTh1Q1hyM3ZnT19fUVEUd29KLWZYUUI3TzRpdU5wMjRYOHgAAAAAAAAABg==",
   "state": "RUNNING",
   "start_time_in_millis": 1599833301297,
   "expiration_time_in_millis": 1600265301297,
@@ -120,7 +121,7 @@ Introduced 1.0
 After you submit an asynchronous search request, you can request partial responses with the ID that you see in the asynchronous search response.
 
 ```json
-GET _plugins/_asynchronous_search/<ID>?pretty
+GET _plugins/_asynchronous_search/{ID}?pretty
 ```
 
 #### Example response
@@ -197,7 +198,7 @@ Introduced 1.0
 To delete an asynchronous search:
 
 ```
-DELETE _plugins/_asynchronous_search/<ID>?pretty
+DELETE _plugins/_asynchronous_search/{ID}?pretty
 ```
 
 - If the search is still running, OpenSearch cancels it.
@@ -261,5 +262,5 @@ Options | Description
 `search_failed` | The number of asynchronous search requests that completed with a failed response.
 `persisted` | The number of asynchronous search requests whose final result successfully persisted in the cluster.
 `persist_failed` | The number of asynchronous search requests whose final result failed to persist in the cluster.
-`running_current` | The number of asynchronous search requests that are running on a given coordinator node.
+`running_current` | The number of asynchronous search requests that are running on a given coordinating node.
 `cancelled` | The number of asynchronous search requests that were canceled while the search was running.
