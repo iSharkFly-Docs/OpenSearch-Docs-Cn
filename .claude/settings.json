@@ -17,7 +17,11 @@
       "Bash(grep -r \"^parent: 代理 API$\" .)",
       "Bash(grep -r \"^parent: 模型组 API$\" .)",
       "Bash(grep -r \"^parent: 任务 API$\" .)",
-      "Bash(grep -r \"^parent: 训练和预测 API$\" .)"
+      "Bash(grep -r \"^parent: 训练和预测 API$\" .)",
+      "Bash(cd /tmp/opensearch-docs-check/documentation-website && find . -name \"multi-search.md\" 2>/dev/null)",
+      "Read(//private/tmp/opensearch-docs-check/documentation-website/**)",
+      "Read(//tmp/opensearch-docs-check/documentation-website/_api-reference/search-apis/**)",
+      "Read(//private/tmp/opensearch-docs-check/documentation-website/_api-reference/search-apis/**)"
     ],
     "additionalDirectories": [
       "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/OpenSearch-iSharkFly-Com/i18n/zh/clients"
