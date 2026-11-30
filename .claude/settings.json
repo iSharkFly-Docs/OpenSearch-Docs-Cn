@@ -21,10 +21,29 @@
       "Bash(cd /tmp/opensearch-docs-check/documentation-website && find . -name \"multi-search.md\" 2>/dev/null)",
       "Read(//private/tmp/opensearch-docs-check/documentation-website/**)",
       "Read(//tmp/opensearch-docs-check/documentation-website/_api-reference/search-apis/**)",
-      "Read(//private/tmp/opensearch-docs-check/documentation-website/_api-reference/search-apis/**)"
+      "Read(//private/tmp/opensearch-docs-check/documentation-website/_api-reference/search-apis/**)",
+      "Bash(comm -23 /tmp/source_files.txt /tmp/translated_files.txt | wc -l)",
+      "Read(//private/tmp/**)",
+      "Bash(comm -23 /tmp/source_files.txt /tmp/translated_files.txt | head -20)",
+      "Bash(comm -23 /tmp/source_files.txt /tmp/translated_files.txt)",
+      "Bash(find _data-prepper -name \"*.md\" -type f | sort > /tmp/source_files.txt && cat /tmp/source_files.txt)",
+      "Bash(python3)",
+      "Bash(grep -E \"^\\(gsub|html-strip|index-processors|ip2geo|join|json|kv|lowercase|ml-inference|pipeline|remove-by-pattern|remove\\\\.md|remove_by_pattern|rename|script\\)\\\\.md$\")",
+      "Bash(grep -E \"\\\\.md$\")",
+      "Bash(grep -E \"\\(connector-tool|create-anomaly-detector|data-distribution-tool|list-index-tool|log-pattern-analysis-tool|log-pattern-tool|query-planning-tool|scratchpad-tools|search-template-fill-tool|web-search-tool\\)\\\\.md$\")",
+      "Bash(grep -E '\\\\.md$')",
+      "Bash(chmod +x /tmp/check_missing_files.sh)",
+      "Bash(/tmp/check_missing_files.sh)",
+      "Bash(chmod +x /tmp/check_all_files.sh)",
+      "Bash(/tmp/check_all_files.sh)",
+      "Bash(grep \"\\\\.md$\")",
+      "Bash(chmod +x /tmp/verify_files.sh)",
+      "Bash(/tmp/verify_files.sh)",
+      "Bash(xargs -n1 basename)"
     ],
     "additionalDirectories": [
-      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/OpenSearch-iSharkFly-Com/i18n/zh/clients"
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/OpenSearch-iSharkFly-Com/i18n/zh/clients",
+      "/tmp"
     ]
   }
 }

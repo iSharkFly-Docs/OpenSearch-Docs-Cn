@@ -1,16 +1,21 @@
 ---
+layout: default
 title: 使用自托管地图服务器
+grand_parent: 构建数据可视化
+parent: 使用坐标和区域地图
+nav_order: 40
+redirect_from:
+  - /dashboards/selfhost-maps-server/
 ---
 
 # 使用自托管地图服务器
 
-OpenSearch Dashboards 的自托管地图服务器允许用户在隔离网络环境中访问默认地图服务。OpenSearch 兼容的地图 URL 包括带有地图切片和矢量的地图清单、地图切片和地图矢量。
+OpenSearch Dashboards 的自托管地图服务器允许用户在隔离网络环境中访问默认地图服务。与 OpenSearch 兼容的地图 URL 包括带有地图切片和矢量的地图清单、地图切片和地图矢量。
 
-以下部分提供了设置和使用自托管地图服务器与 OpenSearch Dashboards 的步骤。
+以下部分提供了在 OpenSearch Dashboards 中设置和使用自托管地图服务器的步骤。
 
-::: info NOTE
-你可以通过官方 OpenSearch [Docker Hub 仓库](https://hub.docker.com/u/opensearchproject)访问 `maps-server` 镜像。
-:::
+您可以通过官方 OpenSearch [Docker Hub 仓库](https://hub.docker.com/u/opensearchproject)访问 `maps-server` 镜像。
+{: .note}
 
 ## 拉取 Docker 镜像
 
@@ -20,7 +25,7 @@ OpenSearch Dashboards 的自托管地图服务器允许用户在隔离网络环�
 
 ## 设置服务器
 
-在运行服务器之前，你必须设置地图切片。你有两个设置选项：使用 OpenSearch 提供的地图服务切片集，或生成栅格切片集。
+在运行服务器之前，您必须设置地图切片。您有两个设置选项：使用 OpenSearch 提供的地图服务切片集，或生成栅格切片集。
 
 ### 选项 1：使用 OpenSearch 提供的地图服务切片集
 
@@ -33,9 +38,8 @@ OpenSearch Dashboards 的自托管地图服务器允许用户在隔离网络环�
 - 缩放级别 8 (https://maps.opensearch.org/offline/planet-osm-default-z0-z8.tar.gz)
 - 缩放级别 10 (https://maps.opensearch.org/offline/planet-osm-default-z0-z10.tar.gz)
 
-::: info NOTE
-缩放级别 10 的行星切片集（压缩后 2 GB/解压后 6.8 GB）大约是缩放级别 8（压缩后 225 MB/解压后 519 MB）的 10 倍大。
-:::
+缩放级别 10 的行星切片集（压缩后 2 GB/解压后 6.8 GB）大约是缩放级别 8 切片集（压缩后 225 MB/解压后 519 MB）的 10 倍。
+{: .note} 
 
 ```
 docker run \
@@ -47,7 +51,7 @@ docker run \
 
 ### 选项 2：生成栅格切片集
 
-要生成栅格切片集，请使用[栅格切片生成管道](https://github.com/opensearch-project/maps/tree/main/tiles-generation/cdk)，然后使用切片集的绝对路径创建卷以启动服务器。
+要生成栅格切片集，请使用[栅格切片生成管道](https://github.com/opensearch-project/maps/tree/main/tiles-generation/cdk)，然后使用切片集的绝对路径创建一个卷来启动服务器。
 
 ## 启动服务器
 
@@ -62,7 +66,7 @@ docker run \
     run
 ```
 
-或者，如果你生成了栅格切片集，请使用该切片集运行服务器：
+或者，如果您生成了栅格切片集，请使用该切片集运行服务器：
 
 ```
 docker run \
@@ -73,6 +77,7 @@ docker run \
 ```
 要访问切片集，请在主机上的浏览器中打开 URL 或使用 `curl` 命令 `curl http://localhost:8080/manifest.json`。
 
+
 通过在主机上的浏览器中打开以下每个链接或使用 `curl` 命令（例如，`curl http://localhost:8080/manifest.json`）确认服务器正在运行。
 
 * 地图清单 URL：`http://localhost:8080/manifest.json`
@@ -81,7 +86,7 @@ docker run \
 
 ## 在 OpenSearch Dashboards 中使用自托管地图服务器
 
-你可以通过将参数添加到 `opensearch_dashboards.yml` 或在 OpenSearch Dashboards 中配置默认 WMS 属性来将自托管地图服务器与 OpenSearch Dashboards 一起使用。
+您可以通过将参数添加到 `opensearch_dashboards.yml` 或在 OpenSearch Dashboards 中配置默认 WMS 属性来在 OpenSearch Dashboards 中使用自托管地图服务器。
 
 ### 选项 1：配置 opensearch_dashboards.yml
 
@@ -91,8 +96,8 @@ docker run \
 
 ### 选项 2：在 OpenSearch Dashboards 中配置默认 WMS 属性
 
-1. 在 OpenSearch Dashboards 控制台上，选择 **Dashboards 管理** > **高级设置**。
-2. 在 **默认 WMS 属性** 下找到 `visualization:tileMap:WMSdefaults`。
+1. 在 OpenSearch Dashboards 控制台中，选择 **Dashboards 管理** > **高级设置**。
+2. 在**默认 WMS 属性**下找到 `visualization:tileMap:WMSdefaults`。
 3. 将 `"enabled": false` 更改为 `"enabled": true` 并添加有效地图服务器的 URL。
 
 ## 许可证
@@ -101,5 +106,5 @@ docker run \
 
 ## 相关文章
 
-* [配置 Web 地图服务 (WMS)](/dashboards/visualize/maptiles)
-* [使用坐标和区域地图](/dashboards/visualize/geojson-regionmaps)
+* [配置 Web 地图服务（WMS）]({{site.url}}{{site.baseurl}}/dashboards/visualize/maptiles/)
+* [使用坐标和区域地图]({{site.url}}{{site.baseurl}}/dashboards/visualize/geojson-regionmaps/)
