@@ -16,9 +16,6 @@ pipeline {
         PRJ_NAME = 'opensearch-isharkfly-com'
         // 显式指定 wrangler 配置文件
         WRANGLER_CONFIG = 'wrangler.jsonc'
-        // 本仓库原是 Jekyll 项目（根目录没有 package.json），文档工具链单独安装在 .vitepress/node_modules
-        DOCS_TOOLS = '.vitepress/node_modules'
-        WRANGLER = '.vitepress/node_modules/.bin/wrangler'
         // 发布到线上的分支
         RELEASE_BRANCH = 'main'
         // Worker Preview 的自定义预览域名
@@ -39,22 +36,23 @@ pipeline {
                 sh 'git config --global url."https://github.com/".insteadOf git://github.com/'
                 sh '''
                     set -eu
+                    corepack enable
                     node --version
-                    npm --version
+                    pnpm --version
                 '''
             }
         }
 
         stage('Install') {
             steps {
-                // 只安装文档工具链（VitePress + Wrangler），不需要 Ruby / Jekyll
+                // 只安装文档工具链（VitePress + Vue + Wrangler，版本见 package.json / pnpm-lock.yaml），不需要 Ruby / Jekyll
                 sh '''
                     set -eu
-                    npm install --prefix .vitepress --no-save --no-package-lock --no-audit --no-fund \
-                      vitepress@1.6.3 vue@3.5.13 wrangler@4.164.0
-                    # VitePress 只在客户端构建时把 vue 指向自带依赖；SSR 构建时 site/ 下的页面按 Node 规则
-                    # 向上查找 node_modules/vue。让根目录 node_modules 指向工具链，保证只有一份 vue。
-                    ln -sfn .vitepress/node_modules node_modules
+                    # 清理旧的 npm 安装方式留下的文件：.vitepress/node_modules 和根目录指向它的软链接
+                    # （Jenkins 工作区不会自动删除 git 忽略的文件）
+                    rm -rf .vitepress/node_modules
+                    if [ -L node_modules ]; then rm -f node_modules; fi
+                    pnpm install --frozen-lockfile
                 '''
             }
         }
@@ -62,13 +60,9 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Build VitePress docs ...'
-                sh '''
-                    set -eu
-                    node scripts/generate.mjs
-                    node scripts/sync-zh.mjs
-                    # 默认堆内存（及 8 GB）构建时会内存溢出，需 16 GB
-                    node --max-old-space-size=16384 ${DOCS_TOOLS}/vitepress/bin/vitepress.js build .
-                '''
+                // docs:build = generate.mjs + sync-zh.mjs + vitepress build，
+                // 默认堆内存（及 8 GB）会内存溢出，脚本中已设置 --max-old-space-size=16384
+                sh 'pnpm run docs:build'
             }
         }
 
@@ -88,7 +82,7 @@ pipeline {
                         // Tag 构建：部署到 production 环境（wrangler.jsonc 中的 env.production）
                         if (env.TAG_NAME?.trim()) {
                             sh """
-                                ${env.WRANGLER} deploy --config ${env.WRANGLER_CONFIG} --env production \
+                                pnpm exec wrangler deploy --config ${env.WRANGLER_CONFIG} --env production \
                                   --message '${deployMsg}' \
                                   --tag '${env.TAG_NAME}'
                             """
@@ -98,7 +92,7 @@ pipeline {
                         // main 分支：部署默认 Worker
                         if (env.BRANCH_NAME == env.RELEASE_BRANCH) {
                             sh """
-                                ${env.WRANGLER} deploy --config ${env.WRANGLER_CONFIG} --env="" \
+                                pnpm exec wrangler deploy --config ${env.WRANGLER_CONFIG} --env="" \
                                   --message '${deployMsg}' \
                                   --tag '${shortSha}'
                             """
@@ -121,17 +115,17 @@ pipeline {
                         previewName = previewName.take(40).replaceAll(/-+$/, '')
 
                         // 打印当前 token 所属账号，便于排查 "Worker does not yet exist"（通常是账号不对）
-                        sh "${env.WRANGLER} whoami"
+                        sh 'pnpm exec wrangler whoami'
 
                         // Preview 挂在已有 Worker 下；首次构建时先 deploy 一次创建 Worker
                         def workerExists = sh(
-                            script: "${env.WRANGLER} deployments list --config ${env.WRANGLER_CONFIG} --env=\"\" > /dev/null 2>&1",
+                            script: "pnpm exec wrangler deployments list --config ${env.WRANGLER_CONFIG} --env=\"\" > /dev/null 2>&1",
                             returnStatus: true
                         ) == 0
                         if (!workerExists) {
                             echo "Worker ${env.PRJ_NAME} 尚不存在，先执行首次 deploy 创建 Worker ..."
                             sh """
-                                ${env.WRANGLER} deploy --config ${env.WRANGLER_CONFIG} --env="" \
+                                pnpm exec wrangler deploy --config ${env.WRANGLER_CONFIG} --env="" \
                                   --message 'Initial deploy: ${deployMsg}'
                             """
                         }
@@ -139,7 +133,7 @@ pipeline {
                         // 用新版 Previews（需要 wrangler >= 4.135.0），才会出现在自定义预览域名下。
                         // Jenkins 检出的是 detached HEAD，无法自动识别分支，所以必须显式传 --name。
                         sh """
-                            ${env.WRANGLER} preview --config ${env.WRANGLER_CONFIG} --env="" \
+                            pnpm exec wrangler preview --config ${env.WRANGLER_CONFIG} --env="" \
                               --name '${previewName}' \
                               --message '${deployMsg}' \
                               --tag '${shortSha}'

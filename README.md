@@ -28,24 +28,20 @@
 | `.vitepress/` | VitePress 配置与主题 |
 
 ```bash
-# 安装文档工具链（安装到 .vitepress/node_modules，与 Jenkinsfile 一致）
-npm install --prefix .vitepress --no-save --no-package-lock vitepress@1.6.3 vue@3.5.13
-# SSR 构建时页面需要从项目根目录解析 vue：让根目录 node_modules 指向工具链
-# （Windows 下用 mklink /J node_modules .vitepress\node_modules）
-ln -sfn .vitepress/node_modules node_modules
+# 安装文档工具链（pnpm 12.23.0，版本见 package.json，与 Jenkinsfile 一致）
+corepack enable
+pnpm install
 
 # 上游 Jekyll 原文更新后，重新生成 src/ 和 scripts/nav.json（结果需要提交）
 node scripts/import-jekyll.mjs
 
-# 生成侧边栏配置、合成双语站点、构建
-node scripts/generate.mjs
-node scripts/sync-zh.mjs
-node --max-old-space-size=16384 .vitepress/node_modules/vitepress/bin/vitepress.js build .
+# 生成侧边栏配置、合成双语站点并构建（generate.mjs + sync-zh.mjs + vitepress build）
+pnpm run docs:build
 # 本地预览
-node .vitepress/node_modules/vitepress/bin/vitepress.js preview .
+pnpm run docs:preview
 ```
 
-在 Windows 上构建时，请用大写盘符的绝对路径代替 `.`（例如 `build D:/WorkDir/.../OpenSearch-iSharkFly-Com`），否则 VitePress 会因盘符大小写不一致在 rendering pages 阶段报错 `Cannot read properties of undefined (reading 'imports')`。
+在 Windows 上构建时，`pnpm run docs:build` 中的 `.` 需要换成大写盘符的绝对路径：先执行 `pnpm run docs:generate`，再执行 `node --max-old-space-size=16384 node_modules/vitepress/bin/vitepress.js build D:/WorkDir/.../OpenSearch`，否则 VitePress 会因盘符大小写不一致在 rendering pages 阶段报错 `Cannot read properties of undefined (reading 'imports')`。
 
 部署由 [Jenkinsfile](Jenkinsfile) 完成：构建后使用 Wrangler 发布到 Cloudflare Workers Static Assets（配置见 [wrangler.jsonc](wrangler.jsonc)）。
 

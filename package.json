@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "devDependencies": {
+    "vitepress": "1.6.3",
+    "vue": "3.5.13",
+    "wrangler": "4.164.0"
+  },
+  "scripts": {
+    "docs:generate": "node scripts/generate.mjs && node scripts/sync-zh.mjs",
+    "docs:dev": "pnpm run docs:generate && vitepress dev .",
+    "docs:build": "pnpm run docs:generate && node --max-old-space-size=16384 node_modules/vitepress/bin/vitepress.js build .",
+    "docs:preview": "vitepress preview ."
+  }
+}

@@ -16,6 +16,7 @@ const site: { locales: Record<string, GeneratedLocale> } = JSON.parse(fs.readFil
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const englishSrcDir = path.join(rootDir, 'src');
 
+const SITE_URL = 'https://opensearch.isharkfly.com/';
 const EN_PREFIX = '/en';
 const FORUM_URL = 'https://www.isharkfly.com/tag/opensearch';
 const CONTACT_URL = 'https://www.isharkfly.com/t/opensearch/15530';
@@ -216,6 +217,9 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   ignoreDeadLinks: true,
+  sitemap: {
+    hostname: SITE_URL,
+  },
   locales,
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
